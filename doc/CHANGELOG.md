@@ -13,16 +13,23 @@ Historia projektu obejmuje trzy etapy narzędziowe:
 
 ## Etap III — Antigravity (`2026-10-21` – `2026-11-30`)
 
+## [3.0.7] — 2026-11-30
+
+### 2026-11-30 — Rozdzielenie nieangielskich instalatorów bazowych i Service Packów w menu „Zaznacz wszystko dla:”
+- **Dodano i zmieniono (`scripts/modules/SPInstaller.Catalog.ps1`, `scripts/ui/Tab.Download.ps1`, `scripts/ui/Tab.Logs.ps1`, `scripts/Show-SPInstallerGUI.ps1`)**:
+  - Rozdzielono menu **„Zaznacz wszystko dla:”** na dwie sekcje: główne pakiety edycji (**baza EN + wszystkie pakiety językowe, Proofing Tools, CU, wymagania wstępne, SQL i aktualizacje OS**) oraz osobne pozycje opcjonalne **„Dodatkowe instalatory bazowe w innych językach (nie-EN + SP)”** (`<EDYCJA>:NON_EN`) dla wszystkich 7 edycji SharePoint (`SPF2010`–`SPSSE`).
+  - Dodano osobne skróty masowe (*Zaznacz wszystkie wersje EN + LPK*, *Zaznacz wszystkie bazy nie-EN*, *Zaznacz absolutnie wszystko*, *Wyczyść zaznaczenie*), pomocniki `Resolve-SPDownloadAllEditionCodes`, `Test-SPCoreItemIsNonEnglishBase` i `Test-SPDownloadAllItemChecked`, tłumaczenia 10 nowych kluczy interfejsu (`777` kluczy UI) oraz zaktualizowaną podpowiedź `DlAllForEditions` we wszystkich 50 językach.
+  - Dodano test jednostkowy w `tests/SPInstaller.Tests.ps1` weryfikujący rozdzielenie pozycji EN i nie-EN dla wszystkich 7 edycji (`23/23 PASS`).
+
 ## [3.0.6] — 2026-11-26
 
 ### 2026-11-30 — Pierwsze publiczne wydanie na GitHubie (`v3.0.6`), wsparcie projektu (`buycoffee.to` + kod QR offline) oraz pełna higiena publikacyjna
 - **Dodano (wsparcie projektu `buycoffee.to` oraz integracja GitHub)**:
   - `.github/FUNDING.yml`, `.github/README.md`, `doc/README.md`, `LICENSE`: dodano oficjalną konfigurację przycisku **Sponsor** na GitHubie (`https://buycoffee.to/jaroslaw-huba`), stronę główną repozytorium `.github/README.md`, plik licencji **MIT** oraz sekcję wsparcia w dokumentacji.
   - `scripts/modules/SPInstaller.Drawing.ps1`, `scripts/Show-SPInstallerGUI.ps1`, `scripts/ui/Tab.Logs.ps1`: dodano dyskretny przycisk **Postaw kawę / Buy me a coffee** w dolnym pasku stopki głównego okna WinForms z wektorową ikoną filiżanki GDI+ oraz okienkiem modalnym **Wesprzyj projekt** zawierającym bezpośredni link, przycisk kopiowania adresu URL do schowka oraz wbudowany, działający w pełni offline kod QR (ISO/IEC 18004 Version 3-M, 29×29) do zeskanowania telefonem nawet na odizolowanych serwerach SharePoint.
-  - `config/tooltips.json` oraz wszystkie 50 słowników `config/languages/*.json`: przetłumaczono nowe klucze interfejsu (`777` kluczy UI) oraz podpowiedzi (`121` tooltipów) we wszystkich 50 obsługiwanych językach.
-  - `scripts/modules/SPInstaller.Catalog.ps1`, `scripts/ui/Tab.Download.ps1`, `scripts/ui/Tab.Logs.ps1`: rozdzielono w menu **„Zaznacz wszystko dla:”** główne edycje SharePoint (**baza EN + wszystkie pakiety językowe, Proofing Tools, CU, SQL i aktualizacje OS**) od osobnej sekcji opcjonalnej **„Dodatkowe instalatory bazowe w innych językach (nie-EN + SP)”** (`<EDYCJA>:NON_EN`), z osobnymi skrótami masowymi oraz pełną lokalizacją na 50 języków i testem jednostkowym dla wszystkich 7 edycji.
+  - `config/tooltips.json` oraz wszystkie 50 słowników `config/languages/*.json`: przetłumaczono 9 nowych kluczy interfejsu oraz tooltip `SupportProject` (`121` tooltipów) we wszystkich 50 obsługiwanych językach.
 - **Zmieniono i zweryfikowano (higiena publikacji publicznej)**:
-  - Przywrócono domyślne zablokowanie `config/license-override.ini`, zanonimizowano nazwy domen laboratoryjnych w historii zmian i testach do `cantoso.local` / `CANTOSO` oraz potwierdzono 100% zielonych testów CI (`tests/validate_catalogs.py` + `tests/SPInstaller.Tests.ps1` **23/23 PASS**).
+  - Przywrócono domyślne zablokowanie `config/license-override.ini`, zanonimizowano nazwy domen laboratoryjnych w historii zmian i testach do `cantoso.local` / `CANTOSO` oraz potwierdzono 100% zielonych testów CI (`tests/validate_catalogs.py` + `tests/SPInstaller.Tests.ps1`).
 
 ### 2026-11-23 `16:25` – 2026-11-25 `01:15` — Pełna 20-maszynowa weryfikacja regresyjna (WS2012R2–WS2025 × SPF2010/SPF2013 × Mode 2/Mode 3) oraz utwardzenie AD, gMSA, Kerberos i pakietów językowych
 - **Naprawiono (Active Directory, gMSA, Kerberos i SQL Server w Mode 3 Single-Server Farm)**:

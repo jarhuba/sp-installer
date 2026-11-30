@@ -227,7 +227,7 @@ pwsh -NoProfile -NonInteractive -File tests/SPInstaller.Tests.ps1
 
 All documentation resides in the [`doc/`](../doc/) directory:
 
-- **[CHANGELOG.md](../doc/CHANGELOG.md)** — Full release history in Polish (covering all three development stages from `2026-06-10` through `v3.0.6` / `2026-11-30`).
+- **[CHANGELOG.md](../doc/CHANGELOG.md)** — Full release history in Polish (covering all three development stages from `2026-06-10` through `v3.0.7` / `2026-11-30`).
 - **[KERBEROS-SPF2013-SEARCH-GUI.en.md](../doc/KERBEROS-SPF2013-SEARCH-GUI.en.md)** / **[PL](../doc/KERBEROS-SPF2013-SEARCH-GUI.pl.md)** — Complete Windows Server GUI guide for network, DNS, Firewall, AD, SQL, IIS (`useAppPoolCredentials`), Central Admin, and Windows Client Kerberos SSO for SharePoint Foundation 2013 + Dedicated Search.
 - **[RETIRED-SHAREPOINT-FEATURES-AND-MEDIA.en.md](../doc/RETIRED-SHAREPOINT-FEATURES-AND-MEDIA.en.md)** / **[PL](../doc/RETIRED-SHAREPOINT-FEATURES-AND-MEDIA.pl.md)** — Comprehensive catalog of pulled Microsoft Download Center media/CUs (e.g., 15 localized `SPS2013` base images including `pl-PL`, SHA-1 purge, `WebPI`) and retired SharePoint technologies (*SkyDrive Pro / `groove.exe`*, *SharePoint Store / Add-ins*, *Access Services*, *InfoPath*, *Silverlight BI*, *FIM*, etc.).
 - **[UNSUPPORTED-SHAREPOINT-EDITIONS.en.md](../doc/UNSUPPORTED-SHAREPOINT-EDITIONS.en.md)** / **[PL](../doc/UNSUPPORTED-SHAREPOINT-EDITIONS.pl.md)** — Full 7-edition × 9-OS compatibility matrix, client OS provisions, Hive 16 / WS2025 notes, and technical root-cause analyses.
