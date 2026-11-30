@@ -1,0 +1,130 @@
+================================================================================
+ZBIORCZE ZESTAWIENIE WARUNKOW LICENCYJNYCH OPROGRAMOWANIA MICROSOFT (MSLT / EULA)
+MICROSOFT SOFTWARE LICENSE TERMS - CONSOLIDATED SUMMARY & OFFICIAL LINKS
+================================================================================
+
+Niniejszy instalator (Unified SharePoint Installer) automatyzuje pobieranie,
+wypakowywanie oraz nienadzorowana instalacje (w trybie cichym: /quiet, /passive,
+/norestart, /IACCEPTSQLSERVERLICENSETERMS, <Setting Id="SERVERROLE" ...>)
+komponentow serwerowych firmy Microsoft Corporation oraz narzedzia 7-Zip.
+
+Zatwierdzenie pola wyboru "Akceptuje warunki licencyjne oprogramowania Microsoft
+oraz 7-Zip" w zakladce "Tryb instalacji i konfiguracja" oznacza zapoznanie sie
+i akceptacje postanowien licencyjnych dla wszystkich wybranych pakietow, ktorych
+automatyczna instalacja zostanie uruchomiona przez uzytkownika.
+
+Oryginalne pliki licencyjne (.rtf / .txt) zawarte w pobranych i rozpakowanych
+obrazach instalacyjnych (w folderach InstallersUnpacked oraz SharePoint*) sa
+automatycznie wykrywane i udostepniane do bezposredniego odczytu w oknie
+"Warunki licencji (EULA)".
+
+--------------------------------------------------------------------------------
+1. MICROSOFT SHAREPOINT (2010 / 2013 / 2016 / 2019 / SUBSCRIPTION EDITION)
+--------------------------------------------------------------------------------
+Obejmuje:
+  - Microsoft SharePoint Foundation 2010 SP2 i Pakiety Jezykowe (Language Packs)
+  - Microsoft SharePoint Server 2010 SP2 i Server Language Packs
+  - Microsoft SharePoint Foundation 2013 SP1 i Pakiety Jezykowe (Language Packs)
+  - Microsoft SharePoint Server 2013 SP1 i Server Language Packs
+  - Microsoft SharePoint Server 2016 i Server Language Packs
+  - Microsoft SharePoint Server 2019 i Server Language Packs
+  - Microsoft SharePoint Server Subscription Edition (SE) i Language Packs
+  - Narzedzia sprawdzajace pisownie (Microsoft Office Proofing Tools Kit)
+
+Kluczowe warunki licencyjne (Microsoft Software License Terms / Product Terms):
+  * Wersje SharePoint Foundation (2010 / 2013) NIE sa darmowym oprogramowaniem
+    typu freeware: nie wymagaja oddzielnego klucza produktu, lecz prawnie stanowia
+    oprogramowanie dodatkowe (Supplemental Software) wymagajace waznej licencji
+    systemu Windows Server (oraz odpowiednich licencji CAL) lub subskrypcji MSDN /
+    Visual Studio Subscription. Sama licencja klienckiego systemu Windows 7/8.1/10/11
+    nie nadaje prawa do uruchamiania SharePoint Foundation ani hostowania uslug
+    serwerowych (zakaz w EULA Windows Client).
+  * Domyslnie sp-installer blokuje instalacje w wariantach wykraczajacych poza
+    oficjalna macierz wsparcia i licencji Microsoft (systemy klienckie Windows,
+    nowsze wersje Windows Server poza oficjalna macierza danej edycji oraz obejscia
+    ograniczen technicznych instalatora / dbwrap.exe). Odblokowanie takich wariantow
+    wymaga swiadomej, samodzielnej modyfikacji pliku config\license-override.ini
+    przez uzytkownika, potwierdzenia posiadania wymaganych licencji oraz podania
+    hasla autoryzujacego — na wylaczna odpowiedzialnosc osoby modyfikujacej.
+  * Wersje SharePoint Server (2010 / 2013 / 2016 / 2019 / SE) wymagaja waznej
+    licencji serwerowej oraz odpowiednich licencji dostepowych (CAL - Standard
+    lub Enterprise) dla uzytkownikow lub urzadzen, z wyjatkiem okresu testowego.
+  * Oficjalne klucze ewaluacyjne (Trial Keys - 180 dni) udostepniane przez
+    Microsoft sluza wylacznie do celow ewaluacyjnych, testowych, laboratoryjnych
+    oraz demonstracyjnych przez okres do 180 dni od instalacji. Po uplywie okresu
+    probnego konieczne jest wprowadzenie licencjonowanego klucza produktu w
+    Central Administration lub odinstalowanie oprogramowania.
+
+Oficjalne dokumenty licencyjne Microsoft:
+  - https://www.microsoft.com/licensing/terms
+  - https://www.microsoft.com/en-us/Useterms
+
+--------------------------------------------------------------------------------
+2. MICROSOFT SQL SERVER EXPRESS & SQL SERVER MANAGEMENT STUDIO (SSMS)
+--------------------------------------------------------------------------------
+Obejmuje:
+  - Microsoft SQL Server 2012 Express with SP4 (x64)
+  - Microsoft SQL Server 2014 Express with SP3 (x64)
+  - Microsoft SQL Server 2016 Express with SP3 (x64)
+  - Microsoft SQL Server 2017 Express (x64) i Cumulative Updates
+  - Microsoft SQL Server 2019 Express (x64) i Cumulative Updates
+  - Microsoft SQL Server Management Studio (SSMS)
+
+Kluczowe warunki licencyjne (parametr /IACCEPTSQLSERVERLICENSETERMS):
+  * Edycja SQL Server Express jest udostepniana bezplatnie do zastosowan
+    deweloperskich, testowych oraz produkcyjnych z ograniczeniami sprzetowymi
+    okreslonymi dla danej wersji (limit pamieci RAM na instancje silnika bazy
+    danych oraz maksymalny rozmiar pojedynczej bazy danych do 10 GB).
+  * Oprogramowanie nie moze byc odsprzedawane ani dekompilowane.
+  * Przekazanie parametru /IACCEPTSQLSERVERLICENSETERMS instalatorowi SQL Server
+    stanowi formalne potwierdzenie akceptacji warunkow Microsoft Software
+    License Terms dla Microsoft SQL Server Express.
+
+Oficjalne dokumenty licencyjne SQL Server / SSMS:
+  - https://www.microsoft.com/en-us/Useterms
+  - https://learn.microsoft.com/en-us/sql/ssms/sql-server-management-studio-license-terms
+
+--------------------------------------------------------------------------------
+3. KOMPONENTY WYMAGANE SHAREPOINT (SHAREPOINT PREREQUISITES)
+--------------------------------------------------------------------------------
+Obejmuje pakiety redystrybucyjne i biblioteki systemowe firmy Microsoft:
+  - Microsoft .NET Framework 3.5 SP1 oraz .NET Framework 4.5 / 4.6 / 4.7.2 / 4.8
+  - Windows Management Framework (WMF) 3.0 / 5.1
+  - Windows Identity Foundation (WIF) 1.0 (KB974405) i WIF Extensions v1.0
+  - Windows Server AppFabric 1.1 for Windows Server i aktualizacje CU (KB2671763, KB3092423)
+  - Microsoft WCF Data Services 5.0 i 5.6
+  - Microsoft Information Protection and Control Client (MSIPC / AD RMS Client 2.x)
+  - Microsoft Sync Framework Runtime v1.0 SP1 (x64)
+  - Microsoft SQL Server 2008 R2 / 2012 Native Client (SNAC), ADOMD.NET, SQL System CLR Types
+  - Microsoft ODBC Driver 11 / 17 for SQL Server
+  - Microsoft Visual C++ 2008 / 2010 / 2012 / 2013 / 2015-2022 Redistributable (x86/x64)
+  - Microsoft Filter Pack 2.0, Microsoft Chart Controls, Microsoft Speech Platform Runtime 11
+  - Microsoft ULS Viewer (narzedzie diagnostyczne logow SharePoint)
+
+Kluczowe warunki licencyjne:
+  * Pakiety te sa licencjonowane jako komponenty uzupelniajace (Supplemental /
+    Redistributable Software) do systemu Windows Server oraz platformy Microsoft
+    SharePoint zgodnie z postanowieniami Microsoft Software License Terms
+    dolaczonymi do kazdego instalatora MSI/EXE.
+
+--------------------------------------------------------------------------------
+4. AKTUALIZACJE WINDOWS SERVER ORAZ PAKIETY CUMULATIVE UPDATE (KB / CU / SSU)
+--------------------------------------------------------------------------------
+Obejmuje:
+  - Aktualizacje bezpieczenstwa, Servicing Stack Updates (SSU) i Monthly Rollup
+    dla systemow Windows Server 2012 R2, Windows Server 2016 oraz Windows Server 2019
+  - Pakiety Service Pack (SP1 / SP2) oraz Cumulative Updates (CU) dla platformy
+    Microsoft SharePoint 2010 / 2013 / 2016 / 2019 / SE
+
+Kluczowe warunki licencyjne:
+  * Aktualizacje (Updates / Hotfixes / Cumulative Updates) uzupelniaja lub
+    zastepuja pliki podstawowego oprogramowania Microsoft i podlegaja warunkom
+    licencyjnym wlasciwego oprogramowania bazowego (Windows Server / SharePoint).
+  * Aktualizacje moga byc instalowane wylacznie na systemach posiadajacych
+    wazna licencje na oprogramowanie bazowe.
+
+Oficjalne katalogi i postanowienia licencyjne Microsoft:
+  - https://www.microsoft.com/en-us/Useterms
+  - https://www.microsoft.com/licensing/terms
+  - https://www.catalog.update.microsoft.com/
+================================================================================

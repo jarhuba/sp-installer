@@ -1,0 +1,64 @@
+# ==============================================================================
+# Downloaded installers and binary archives (too large for Git)
+# ==============================================================================
+DL/*
+!DL/.gitkeep
+!DL/sxs/**/.gitkeep
+!DL/global/**/.gitkeep
+!DL/prerequisities-2013/.gitkeep
+*.iso
+
+# Extracted / unpacked installer directories
+SharePointFundation2010/
+SharePointServer2010/
+SharePointFundation2013/
+SharePoint2013Fundation/
+SharePointServer2013/
+SharePointServer2016/
+SharePointServer2019/
+SharePointServerSE/
+SharePointUnpacked/
+InstallersUnpacked/
+SharePoint_installation/
+
+# ==============================================================================
+# Installation logs and transcripts
+# ==============================================================================
+logs/*
+!logs/.gitkeep
+*.log
+*.tmp
+Installation_Timings.txt
+install_mode.txt
+
+# ==============================================================================
+# Installation runtime state flags
+# ==============================================================================
+*.done
+config/state/*
+!config/state/.gitkeep
+
+# ==============================================================================
+# OS, Python, and IDE artifacts
+# ==============================================================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+*.swp
+.venv/
+requirements.txt
+
+# ==============================================================================
+# Local lab configuration, secrets, and elevated runtime scripts
+# ==============================================================================
+lab.local.json
+.env
+.env.*
+runtime/

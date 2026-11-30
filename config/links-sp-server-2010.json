@@ -1,0 +1,4146 @@
+[
+  {
+    "id": "sps2010-rtm-en-us",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (English)",
+    "description": "SharePoint Server 2010 x64 installation media (English, en-US)",
+    "downloadFileName": "SharePointServer.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1033
+    ],
+    "cultureCodes": [
+      "en-US"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-en-us-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (English)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (English, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-en-us.exe",
+    "downloadFileSizeBytes": 458461888,
+    "fileSizeDisplay": "437.22 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/9/b/f/9bfc169f-befd-4344-b1ec-24ccf34570c0/oserversp2010-kb2687453-fullfile-x64-en-us.exe",
+    "extractedInternalPath": null,
+    "sha256": "75511B0875C6E5390606E754CA6BD18BFD5D1C22C551C6422A2E5E7B41A0DB46",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1033
+    ],
+    "cultureCodes": [
+      "en-US"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-pl-pl",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Polish)",
+    "description": "SharePoint Server 2010 x64 installation media (Polish, pl-PL)",
+    "downloadFileName": "SharePointServer_pl-pl.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1045
+    ],
+    "cultureCodes": [
+      "pl-PL"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-pl-pl-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Polish)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Polish, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-pl-pl.exe",
+    "downloadFileSizeBytes": 458221872,
+    "fileSizeDisplay": "436.99 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/a/0/2a042f11-1f26-4385-9be2-689ebfe931e6/oserversp2010-kb2687453-fullfile-x64-pl-pl.exe",
+    "extractedInternalPath": null,
+    "sha256": "3A293E9D8AD36079EDD48E6EACA8D7DD48087BD956160A343DD3502942FFDAEC",
+    "articleUrl": "https://www.microsoft.com/pl-pl/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1045
+    ],
+    "cultureCodes": [
+      "pl-PL"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-ar-sa",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Arabic)",
+    "description": "SharePoint Server 2010 x64 installation media (Arabic, ar-SA)",
+    "downloadFileName": "SharePointServer_ar-sa.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1025
+    ],
+    "cultureCodes": [
+      "ar-SA"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-ar-sa-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Arabic)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Arabic, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-ar-sa.exe",
+    "downloadFileSizeBytes": 458155648,
+    "fileSizeDisplay": "436.93 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/5/5/f55fae4d-e731-497a-9eb4-ddb6ad3714ec/oserversp2010-kb2687453-fullfile-x64-ar-sa.exe",
+    "extractedInternalPath": null,
+    "sha256": "9AFEECE7F14CC31C84A1E1829B6859D3CDB75E413490027FCBDA2D591B7DC498",
+    "articleUrl": "https://www.microsoft.com/ar-sa/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1025
+    ],
+    "cultureCodes": [
+      "ar-SA"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-cs-cz",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Czech)",
+    "description": "SharePoint Server 2010 x64 installation media (Czech, cs-CZ)",
+    "downloadFileName": "SharePointServer_cs-cz.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1029
+    ],
+    "cultureCodes": [
+      "cs-CZ"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-cs-cz-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Czech)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Czech, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-cs-cz.exe",
+    "downloadFileSizeBytes": 458301232,
+    "fileSizeDisplay": "437.07 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/a/f/c/afc85dfd-9996-4261-855c-d82c2a18b15e/oserversp2010-kb2687453-fullfile-x64-cs-cz.exe",
+    "extractedInternalPath": null,
+    "sha256": "B9C0208C2FDAE974E4D3CCB7AD93AEE2CF83D4730EBA9036D880DF53BB239B2A",
+    "articleUrl": "https://www.microsoft.com/cs-cz/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1029
+    ],
+    "cultureCodes": [
+      "cs-CZ"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-da-dk",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Danish)",
+    "description": "SharePoint Server 2010 x64 installation media (Danish, da-DK)",
+    "downloadFileName": "SharePointServer_da-dk.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1030
+    ],
+    "cultureCodes": [
+      "da-DK"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-da-dk-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Danish)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Danish, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-da-dk.exe",
+    "downloadFileSizeBytes": 458719944,
+    "fileSizeDisplay": "437.47 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/1/c/8/1c826863-3927-4fb9-abc8-1191377cbc9d/oserversp2010-kb2687453-fullfile-x64-da-dk.exe",
+    "extractedInternalPath": null,
+    "sha256": "ADC1D3DEF0F85AB974C773313152BA09F4A219D94F826D9CD478DA143BB90D5A",
+    "articleUrl": "https://www.microsoft.com/da-dk/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1030
+    ],
+    "cultureCodes": [
+      "da-DK"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-de-de",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (German)",
+    "description": "SharePoint Server 2010 x64 installation media (German, de-DE)",
+    "downloadFileName": "SharePointServer_de-de.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1031
+    ],
+    "cultureCodes": [
+      "de-DE"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-de-de-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (German)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (German, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-de-de.exe",
+    "downloadFileSizeBytes": 458090288,
+    "fileSizeDisplay": "436.87 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/9/7/e/97e2a9ab-f1b1-48f0-97ac-544f4b36ad0a/oserversp2010-kb2687453-fullfile-x64-de-de.exe",
+    "extractedInternalPath": null,
+    "sha256": "7103929FCE7EB63CE8012C4CA68386A71D13C2E33BD1AC9A1112B5580DE0CAC0",
+    "articleUrl": "https://www.microsoft.com/de-de/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1031
+    ],
+    "cultureCodes": [
+      "de-DE"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-el-gr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Greek)",
+    "description": "SharePoint Server 2010 x64 installation media (Greek, el-GR)",
+    "downloadFileName": "SharePointServer_el-gr.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1032
+    ],
+    "cultureCodes": [
+      "el-GR"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-el-gr-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Greek)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Greek, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-el-gr.exe",
+    "downloadFileSizeBytes": 458582800,
+    "fileSizeDisplay": "437.34 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/b/8/2b841ad6-8717-4485-9313-f202e4e6d52a/oserversp2010-kb2687453-fullfile-x64-el-gr.exe",
+    "extractedInternalPath": null,
+    "sha256": "EB96D10728EA21374C5F658C5597990552805812159086774972695A61762145",
+    "articleUrl": "https://www.microsoft.com/el-gr/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1032
+    ],
+    "cultureCodes": [
+      "el-GR"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-es-es",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Spanish)",
+    "description": "SharePoint Server 2010 x64 installation media (Spanish, es-ES)",
+    "downloadFileName": "SharePointServer_es-es.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      3082
+    ],
+    "cultureCodes": [
+      "es-ES"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-es-es-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Spanish)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Spanish, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-es-es.exe",
+    "downloadFileSizeBytes": 458072088,
+    "fileSizeDisplay": "436.85 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/9/e/89e83fc4-80d7-4b52-86d9-e7ac3252eebc/oserversp2010-kb2687453-fullfile-x64-es-es.exe",
+    "extractedInternalPath": null,
+    "sha256": "193386E62DE83F79EB9B40DC5ED8678D1AA0B7CAA16957559E7148B1DD7702D6",
+    "articleUrl": "https://www.microsoft.com/es-es/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      3082
+    ],
+    "cultureCodes": [
+      "es-ES"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-fi-fi",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Finnish)",
+    "description": "SharePoint Server 2010 x64 installation media (Finnish, fi-FI)",
+    "downloadFileName": "SharePointServer_fi-fi.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1035
+    ],
+    "cultureCodes": [
+      "fi-FI"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-fi-fi-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Finnish)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Finnish, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-fi-fi.exe",
+    "downloadFileSizeBytes": 458174656,
+    "fileSizeDisplay": "436.95 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/7/d/d7db0871-d074-454a-96a9-934b989dd37b/oserversp2010-kb2687453-fullfile-x64-fi-fi.exe",
+    "extractedInternalPath": null,
+    "sha256": "77162C1E551C3EE14CCA8FEE151627F7C12D7375CEC26DD5565DBB3E773C5834",
+    "articleUrl": "https://www.microsoft.com/fi-fi/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1035
+    ],
+    "cultureCodes": [
+      "fi-FI"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-fr-fr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (French)",
+    "description": "SharePoint Server 2010 x64 installation media (French, fr-FR)",
+    "downloadFileName": "SharePointServer_fr-fr.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1036
+    ],
+    "cultureCodes": [
+      "fr-FR"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-fr-fr-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (French)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (French, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-fr-fr.exe",
+    "downloadFileSizeBytes": 458055376,
+    "fileSizeDisplay": "436.84 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/b/b/e/bbe57b5d-9a23-41a3-bde7-833e2559f07e/oserversp2010-kb2687453-fullfile-x64-fr-fr.exe",
+    "extractedInternalPath": null,
+    "sha256": "E8D5AFB6CE3A5B64F6F411D1C080971B1F8E32B811703848530C8B3B0428B4A3",
+    "articleUrl": "https://www.microsoft.com/fr-fr/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1036
+    ],
+    "cultureCodes": [
+      "fr-FR"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-he-il",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Hebrew)",
+    "description": "SharePoint Server 2010 x64 installation media (Hebrew, he-IL)",
+    "downloadFileName": "SharePointServer_he-il.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1037
+    ],
+    "cultureCodes": [
+      "he-IL"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-he-il-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Hebrew)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Hebrew, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-he-il.exe",
+    "downloadFileSizeBytes": 458068232,
+    "fileSizeDisplay": "436.85 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c/8/c/c8c5c677-c08a-4fff-89e4-e7e9b9f4f7b2/oserversp2010-kb2687453-fullfile-x64-he-il.exe",
+    "extractedInternalPath": null,
+    "sha256": "721A052D5485FDB882AD5D755DC65679F67CA7C0EF95D21571DF7565D254F7DA",
+    "articleUrl": "https://www.microsoft.com/he-il/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1037
+    ],
+    "cultureCodes": [
+      "he-IL"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-hu-hu",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Hungarian)",
+    "description": "SharePoint Server 2010 x64 installation media (Hungarian, hu-HU)",
+    "downloadFileName": "SharePointServer_hu-hu.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1038
+    ],
+    "cultureCodes": [
+      "hu-HU"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-hu-hu-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Hungarian)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Hungarian, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-hu-hu.exe",
+    "downloadFileSizeBytes": 458282128,
+    "fileSizeDisplay": "437.05 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/e/0/2e08d865-72d7-47ce-8604-e1dc5af83651/oserversp2010-kb2687453-fullfile-x64-hu-hu.exe",
+    "extractedInternalPath": null,
+    "sha256": "C91DE77B2659206DEABEE86D8799057ABF65541854D48A086C9564E2AD1480DB",
+    "articleUrl": "https://www.microsoft.com/hu-hu/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1038
+    ],
+    "cultureCodes": [
+      "hu-HU"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-it-it",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Italian)",
+    "description": "SharePoint Server 2010 x64 installation media (Italian, it-IT)",
+    "downloadFileName": "SharePointServer_it-it.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1040
+    ],
+    "cultureCodes": [
+      "it-IT"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-it-it-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Italian)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Italian, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-it-it.exe",
+    "downloadFileSizeBytes": 458012872,
+    "fileSizeDisplay": "436.80 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/7/b/77b211dd-88bd-4c9c-8fab-5a31fcf8fe2b/oserversp2010-kb2687453-fullfile-x64-it-it.exe",
+    "extractedInternalPath": null,
+    "sha256": "8C783A67C28B5ED6F89C7DFBCC956BFD456A9C4CF4A662D73E63C82BFBCF6DFD",
+    "articleUrl": "https://www.microsoft.com/it-it/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1040
+    ],
+    "cultureCodes": [
+      "it-IT"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-ja-jp",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Japanese)",
+    "description": "SharePoint Server 2010 x64 installation media (Japanese, ja-JP)",
+    "downloadFileName": "SharePointServer_ja-jp.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1041
+    ],
+    "cultureCodes": [
+      "ja-JP"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-ja-jp-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Japanese)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Japanese, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-ja-jp.exe",
+    "downloadFileSizeBytes": 462360528,
+    "fileSizeDisplay": "440.94 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c/1/0/c10bc75e-6964-45c1-9af5-926989da959c/oserversp2010-kb2687453-fullfile-x64-ja-jp.exe",
+    "extractedInternalPath": null,
+    "sha256": "E4D9AC0B70CA964A1B0224754C95223EA5C2887D44AE2CEA3ECE12DB92F8FE34",
+    "articleUrl": "https://www.microsoft.com/ja-jp/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1041
+    ],
+    "cultureCodes": [
+      "ja-JP"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-ko-kr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Korean)",
+    "description": "SharePoint Server 2010 x64 installation media (Korean, ko-KR)",
+    "downloadFileName": "SharePointServer_ko-kr.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1042
+    ],
+    "cultureCodes": [
+      "ko-KR"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-ko-kr-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Korean)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Korean, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-ko-kr.exe",
+    "downloadFileSizeBytes": 457956304,
+    "fileSizeDisplay": "436.74 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/a/6/5/a65e5e12-0596-4d00-a260-e8be9a170059/oserversp2010-kb2687453-fullfile-x64-ko-kr.exe",
+    "extractedInternalPath": null,
+    "sha256": "5D0921447F55B5BF482CBE3FA83E34D6CB2BBB92E31E34ED509BB27B53C07C84",
+    "articleUrl": "https://www.microsoft.com/ko-kr/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1042
+    ],
+    "cultureCodes": [
+      "ko-KR"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-nb-no",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Norwegian (Bokmål))",
+    "description": "SharePoint Server 2010 x64 installation media (Norwegian (Bokmål), nb-NO)",
+    "downloadFileName": "SharePointServer_nb-no.exe",
+    "downloadFileSizeBytes": 590806672,
+    "fileSizeDisplay": "563.44 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/6/2/062aca11-4fa6-4d17-ae07-073d019947e1/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "E962751A122083449366695413F94523345826355BEB12DF25214A83A111BCE2",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1044
+    ],
+    "cultureCodes": [
+      "nb-NO"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-nb-no-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Norwegian (Bokmål))",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Norwegian (Bokmål), KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-nb-no.exe",
+    "downloadFileSizeBytes": 458156552,
+    "fileSizeDisplay": "436.93 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/a/2/f/a2fa6c1c-ee57-45d9-a83b-56749fa35d72/oserversp2010-kb2687453-fullfile-x64-nb-no.exe",
+    "extractedInternalPath": null,
+    "sha256": "E964DFD2D79F340CF60C4BF6F98C687F1A81067C23ADB22A1537CA6DA9A994B8",
+    "articleUrl": "https://www.microsoft.com/nb-no/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1044
+    ],
+    "cultureCodes": [
+      "nb-NO"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-nl-nl",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Dutch)",
+    "description": "SharePoint Server 2010 x64 installation media (Dutch, nl-NL)",
+    "downloadFileName": "SharePointServer_nl-nl.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1043
+    ],
+    "cultureCodes": [
+      "nl-NL"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-nl-nl-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Dutch)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Dutch, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-nl-nl.exe",
+    "downloadFileSizeBytes": 458176448,
+    "fileSizeDisplay": "436.95 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c/e/8/ce8b1556-2321-44e0-ac59-c00e493a9852/oserversp2010-kb2687453-fullfile-x64-nl-nl.exe",
+    "extractedInternalPath": null,
+    "sha256": "A0D926DA437D8E1DE8798E91C4B3E8806F6D0896BB59C145A40CC38B060CACC8",
+    "articleUrl": "https://www.microsoft.com/nl-nl/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1043
+    ],
+    "cultureCodes": [
+      "nl-NL"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-pt-br",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Portuguese (Brazil))",
+    "description": "SharePoint Server 2010 x64 installation media (Portuguese (Brazil), pt-BR)",
+    "downloadFileName": "SharePointServer_pt-br.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1046
+    ],
+    "cultureCodes": [
+      "pt-BR"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-pt-br-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Portuguese (Brazil))",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Portuguese (Brazil), KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-pt-br.exe",
+    "downloadFileSizeBytes": 458127248,
+    "fileSizeDisplay": "436.90 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/d/7/2d7eb358-2b00-4ad3-9e45-068c0863b157/oserversp2010-kb2687453-fullfile-x64-pt-br.exe",
+    "extractedInternalPath": null,
+    "sha256": "5F04364B49D61551BA566D6C7957C66357D8B73F26528176978F2621125C5B01",
+    "articleUrl": "https://www.microsoft.com/pt-br/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1046
+    ],
+    "cultureCodes": [
+      "pt-BR"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-pt-pt",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Portuguese (Portugal))",
+    "description": "SharePoint Server 2010 x64 installation media (Portuguese (Portugal), pt-PT)",
+    "downloadFileName": "SharePointServer_pt-pt.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      2070
+    ],
+    "cultureCodes": [
+      "pt-PT"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-pt-pt-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Portuguese (Portugal))",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Portuguese (Portugal), KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-pt-pt.exe",
+    "downloadFileSizeBytes": 458283776,
+    "fileSizeDisplay": "437.05 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/b/d/dbd50564-ec63-4fe5-8040-041175c4d3cb/oserversp2010-kb2687453-fullfile-x64-pt-pt.exe",
+    "extractedInternalPath": null,
+    "sha256": "EFE822B95967F3FC3FAEEBAF22E1267AA3684C42F76E2C6E00E23BC7272782AA",
+    "articleUrl": "https://www.microsoft.com/pt-pt/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      2070
+    ],
+    "cultureCodes": [
+      "pt-PT"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-ru-ru",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Russian)",
+    "description": "SharePoint Server 2010 x64 installation media (Russian, ru-RU)",
+    "downloadFileName": "SharePointServer_ru-ru.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1049
+    ],
+    "cultureCodes": [
+      "ru-RU"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-ru-ru-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Russian)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Russian, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-ru-ru.exe",
+    "downloadFileSizeBytes": 458430240,
+    "fileSizeDisplay": "437.19 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/0/a/00a22667-0645-4e90-8363-b2e8abc650b7/oserversp2010-kb2687453-fullfile-x64-ru-ru.exe",
+    "extractedInternalPath": null,
+    "sha256": "656B73AD6461040773E4E7A7DAE4B4B9A381DA89C682DD6DBBDB494B53583DFD",
+    "articleUrl": "https://www.microsoft.com/ru-ru/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1049
+    ],
+    "cultureCodes": [
+      "ru-RU"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-sv-se",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Swedish)",
+    "description": "SharePoint Server 2010 x64 installation media (Swedish, sv-SE)",
+    "downloadFileName": "SharePointServer_sv-se.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1053
+    ],
+    "cultureCodes": [
+      "sv-SE"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-sv-se-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Swedish)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Swedish, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-sv-se.exe",
+    "downloadFileSizeBytes": 458082760,
+    "fileSizeDisplay": "436.86 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/9/f/d9fa746d-99a4-4ad0-bfa8-3e8d4ddee8df/oserversp2010-kb2687453-fullfile-x64-sv-se.exe",
+    "extractedInternalPath": null,
+    "sha256": "0C052A3CA065E0227D64E4D89933B57EEDAEE84A1343007BCAB0333133C846E3",
+    "articleUrl": "https://www.microsoft.com/sv-se/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1053
+    ],
+    "cultureCodes": [
+      "sv-SE"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-th-th",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Thai)",
+    "description": "SharePoint Server 2010 x64 installation media (Thai, th-TH)",
+    "downloadFileName": "SharePointServer_th-th.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1054
+    ],
+    "cultureCodes": [
+      "th-TH"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-th-th-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Thai)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Thai, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-th-th.exe",
+    "downloadFileSizeBytes": 458365088,
+    "fileSizeDisplay": "437.13 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/6/8/c/68c7ddc4-02ea-44f5-bc8d-b3c9488eb1f7/oserversp2010-kb2687453-fullfile-x64-th-th.exe",
+    "extractedInternalPath": null,
+    "sha256": "E97FC7650DA21BC080F25488525AD458F2AD6D241A8233174C4684035D800EBE",
+    "articleUrl": "https://www.microsoft.com/th-th/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1054
+    ],
+    "cultureCodes": [
+      "th-TH"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-tr-tr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Turkish)",
+    "description": "SharePoint Server 2010 x64 installation media (Turkish, tr-TR)",
+    "downloadFileName": "SharePointServer_tr-tr.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1055
+    ],
+    "cultureCodes": [
+      "tr-TR"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-tr-tr-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Turkish)",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Turkish, KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-tr-tr.exe",
+    "downloadFileSizeBytes": 458196696,
+    "fileSizeDisplay": "436.97 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/a/2/4/a2498724-cc0f-45c6-8bd7-ed236a8ac471/oserversp2010-kb2687453-fullfile-x64-tr-tr.exe",
+    "extractedInternalPath": null,
+    "sha256": "7E93281D0710276FAF46857417440F12786B5CE2D622D3E630571C09A83C9B99",
+    "articleUrl": "https://www.microsoft.com/tr-tr/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1055
+    ],
+    "cultureCodes": [
+      "tr-TR"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-zh-cn",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Chinese (Simplified))",
+    "description": "SharePoint Server 2010 x64 installation media (Chinese (Simplified), zh-CN)",
+    "downloadFileName": "SharePointServer_zh-cn.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      2052
+    ],
+    "cultureCodes": [
+      "zh-CN"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-zh-cn-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Chinese (Simplified))",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Chinese (Simplified), KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-zh-cn.exe",
+    "downloadFileSizeBytes": 457942200,
+    "fileSizeDisplay": "436.73 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/b/5/2b563f63-06c7-45b3-a82a-31531e71ed76/oserversp2010-kb2687453-fullfile-x64-zh-cn.exe",
+    "extractedInternalPath": null,
+    "sha256": "4C63121F88717EDC86CBA8AB476A7E97F90FD04FDC9B1DA13E068524134B8DE5",
+    "articleUrl": "https://www.microsoft.com/zh-cn/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      2052
+    ],
+    "cultureCodes": [
+      "zh-CN"
+    ]
+  },
+  {
+    "id": "sps2010-rtm-zh-tw",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "14.0.4763.1000",
+    "displayName": "SharePoint Server 2010 Core (Chinese (Traditional))",
+    "description": "SharePoint Server 2010 x64 installation media (Chinese (Traditional), zh-TW)",
+    "downloadFileName": "SharePointServer_zh-tw.exe",
+    "downloadFileSizeBytes": 587745856,
+    "fileSizeDisplay": "560.52 MB",
+    "unpackedSizeBytes": 838860800,
+    "unpackedSizeMb": 800.0,
+    "unpackedSizeDisplay": "800.00 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/9/4c9aa003-7724-4175-88b5-b390a8ea9648/SharePointServer.exe",
+    "extractedInternalPath": null,
+    "sha256": "F79F370B11B209EB91B8F7EA7CDAFC7A51D3578B39802C706EBDF2822427F670",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=16631",
+    "sharepointLcid": [
+      1028
+    ],
+    "cultureCodes": [
+      "zh-TW"
+    ]
+  },
+  {
+    "id": "sps2010-sp2-zh-tw-kb2687453",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2010 Core & SP2",
+    "categoryOrder": 3,
+    "kb": "KB2687453",
+    "build": "14.0.7015.1000",
+    "displayName": "SharePoint Server 2010 Service Pack 2 (Chinese (Traditional))",
+    "description": "Service Pack 2 update for SharePoint Server 2010 (Chinese (Traditional), KB2687453)",
+    "downloadFileName": "oserversp2010-kb2687453-fullfile-x64-zh-tw.exe",
+    "downloadFileSizeBytes": 457987560,
+    "fileSizeDisplay": "436.77 MB",
+    "unpackedSizeBytes": 524288000,
+    "unpackedSizeMb": 500.0,
+    "unpackedSizeDisplay": "500.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/9/4/294fc782-6404-4358-8dd4-051927302bb6/oserversp2010-kb2687453-fullfile-x64-zh-tw.exe",
+    "extractedInternalPath": null,
+    "sha256": "E4E4C23FBF1828A36648522E2A70F1723A72A73E65D09F916F6383DF9C761329",
+    "articleUrl": "https://www.microsoft.com/zh-tw/download/details.aspx?id=39672",
+    "sharepointLcid": [
+      1028
+    ],
+    "cultureCodes": [
+      "zh-TW"
+    ]
+  },
+  {
+    "id": "sps2010-lp-en-us-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack English SP2 (Server 2010)",
+    "description": "English Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (en-US)",
+    "downloadFileName": "ServerLanguagePack_SP2_en-us.exe",
+    "downloadFileSizeBytes": 228244832,
+    "fileSizeDisplay": "217.67 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/1/7/f/17f6bb3b-662f-4555-9760-db44d3b3f6a4/ServerLanguagePack_SP2_en-us.exe",
+    "extractedInternalPath": null,
+    "sha256": "24F78A8C17B58B2B5B9276D88E70453658A482BDB98E57799322CD77CB0155A6",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1033
+    ],
+    "cultureCodes": [
+      "en-US"
+    ]
+  },
+  {
+    "id": "sps2010-lp-pl-pl-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Polish SP2 (Server 2010)",
+    "description": "Polish Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (pl-PL)",
+    "downloadFileName": "ServerLanguagePack_SP2_pl-pl.exe",
+    "downloadFileSizeBytes": 232559320,
+    "fileSizeDisplay": "221.79 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/b/f/1/bf1f45f4-44a8-453d-882d-03bac1f6a0b5/ServerLanguagePack_SP2_pl-pl.exe",
+    "extractedInternalPath": null,
+    "sha256": "FE4B014A496924D8BC4C593829176EAF7879B1F01D6C1517A901CF95C88132F6",
+    "articleUrl": "https://www.microsoft.com/pl-pl/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1045
+    ],
+    "cultureCodes": [
+      "pl-PL"
+    ]
+  },
+  {
+    "id": "sps2010-lp-ar-sa-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Arabic SP2 (Server 2010)",
+    "description": "Arabic Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (ar-SA)",
+    "downloadFileName": "ServerLanguagePack_SP2_ar-sa.exe",
+    "downloadFileSizeBytes": 249634440,
+    "fileSizeDisplay": "238.07 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/a/6/c/a6c2fae9-58a4-410d-81e0-682e8cbf3d18/ServerLanguagePack_SP2_ar-sa.exe",
+    "extractedInternalPath": null,
+    "sha256": "C41573030C200745D43F14D1E896F412EA84376D81C17FBDB8EB0AD26C980BF9",
+    "articleUrl": "https://www.microsoft.com/ar-sa/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1025
+    ],
+    "cultureCodes": [
+      "ar-SA"
+    ]
+  },
+  {
+    "id": "sps2010-lp-az-latn-az-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Azerbaijani (Latin) SP2 (Server 2010)",
+    "description": "Azerbaijani (Latin) Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (az-Latn-AZ)",
+    "downloadFileName": "ServerLanguagePack_SP2_az-latn-az.exe",
+    "downloadFileSizeBytes": 60662440,
+    "fileSizeDisplay": "57.85 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/a/4/8a471f56-158b-4208-af82-da5c4477b503/ServerLanguagePack_SP2_az-latn-az.exe",
+    "extractedInternalPath": null,
+    "sha256": "B5D8A0B46C2983DDDC47C484123B40E116EB8178E0CD0DE2AC0E23BDFEBA5EF2",
+    "articleUrl": "https://www.microsoft.com/az-latn-az/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1068
+    ],
+    "cultureCodes": [
+      "az-Latn-AZ"
+    ]
+  },
+  {
+    "id": "sps2010-lp-bs-latn-ba-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Bosnian (Latin) SP2 (Server 2010)",
+    "description": "Bosnian (Latin) Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (bs-Latn-BA)",
+    "downloadFileName": "ServerLanguagePack_SP2_bs-latn-ba.exe",
+    "downloadFileSizeBytes": 58478208,
+    "fileSizeDisplay": "55.77 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/9/a/89a2cd79-1b14-439c-9ecb-191d050b0b02/ServerLanguagePack_SP2_bs-latn-ba.exe",
+    "extractedInternalPath": null,
+    "sha256": "5FB6DB3E9A8A483BDD7EB09ED029B7B8B0884AD199CC31D52EB18C148D5C483C",
+    "articleUrl": "https://www.microsoft.com/bs-latn-ba/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      5146
+    ],
+    "cultureCodes": [
+      "bs-Latn-BA"
+    ]
+  },
+  {
+    "id": "sps2010-lp-bg-bg-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Bulgarian SP2 (Server 2010)",
+    "description": "Bulgarian Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (bg-BG)",
+    "downloadFileName": "ServerLanguagePack_SP2_bg-bg.exe",
+    "downloadFileSizeBytes": 219649600,
+    "fileSizeDisplay": "209.47 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/9/1/c/91cffa84-3a8c-4b2b-bd1f-af77073c832d/ServerLanguagePack_SP2_bg-bg.exe",
+    "extractedInternalPath": null,
+    "sha256": "8CA1DAB947EFE915994C3CDBB199A67E5AE9282115EC7EA02ECA01050EA1CC93",
+    "articleUrl": "https://www.microsoft.com/bg-bg/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1026
+    ],
+    "cultureCodes": [
+      "bg-BG"
+    ]
+  },
+  {
+    "id": "sps2010-lp-ca-es-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Catalan SP2 (Server 2010)",
+    "description": "Catalan Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (ca-ES)",
+    "downloadFileName": "ServerLanguagePack_SP2_ca-es.exe",
+    "downloadFileSizeBytes": 197843344,
+    "fileSizeDisplay": "188.68 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/7/b/07b06744-859a-40cf-84bb-4c8113f9fb75/ServerLanguagePack_SP2_ca-es.exe",
+    "extractedInternalPath": null,
+    "sha256": "F598413E8DB7A66AB79EE02B7B6289F0B7D6C6330F1AD4C78F1811A7C1FA7E29",
+    "articleUrl": "https://www.microsoft.com/ca-es/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1027
+    ],
+    "cultureCodes": [
+      "ca-ES"
+    ]
+  },
+  {
+    "id": "sps2010-lp-cs-cz-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Czech SP2 (Server 2010)",
+    "description": "Czech Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (cs-CZ)",
+    "downloadFileName": "ServerLanguagePack_SP2_cs-cz.exe",
+    "downloadFileSizeBytes": 239458328,
+    "fileSizeDisplay": "228.37 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/b/6/7b67b8fc-81c6-446a-9681-897c0888d592/ServerLanguagePack_SP2_cs-cz.exe",
+    "extractedInternalPath": null,
+    "sha256": "6650FFC9CFB3DFA6F26BFED3E6062A7AA4AA47498DBCAEB81253B97EC1C572D0",
+    "articleUrl": "https://www.microsoft.com/cs-cz/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1029
+    ],
+    "cultureCodes": [
+      "cs-CZ"
+    ]
+  },
+  {
+    "id": "sps2010-lp-cy-gb-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Welsh SP2 (Server 2010)",
+    "description": "Welsh Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (cy-GB)",
+    "downloadFileName": "ServerLanguagePack_SP2_cy-gb.exe",
+    "downloadFileSizeBytes": 62096920,
+    "fileSizeDisplay": "59.22 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/b/b/5/bb56aea4-beb9-4cfc-b438-6099649a25db/ServerLanguagePack_SP2_cy-gb.exe",
+    "extractedInternalPath": null,
+    "sha256": "97BEDE69876A0D123ACF4B0E7CF0FC101F78E51D50F14DF8195E8671651A9D11",
+    "articleUrl": "https://www.microsoft.com/cy-gb/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1106
+    ],
+    "cultureCodes": [
+      "cy-GB"
+    ]
+  },
+  {
+    "id": "sps2010-lp-da-dk-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Danish SP2 (Server 2010)",
+    "description": "Danish Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (da-DK)",
+    "downloadFileName": "ServerLanguagePack_SP2_da-dk.exe",
+    "downloadFileSizeBytes": 246478248,
+    "fileSizeDisplay": "235.06 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c/d/7/cd76dd3e-95e4-4504-93cf-f7cd6d8b7cf5/ServerLanguagePack_SP2_da-dk.exe",
+    "extractedInternalPath": null,
+    "sha256": "1E18E1037157B222EADA4BD57C306EB5CD6FC35D0D7566FD352892A47C6A5AF4",
+    "articleUrl": "https://www.microsoft.com/da-dk/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1030
+    ],
+    "cultureCodes": [
+      "da-DK"
+    ]
+  },
+  {
+    "id": "sps2010-lp-de-de-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack German SP2 (Server 2010)",
+    "description": "German Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (de-DE)",
+    "downloadFileName": "ServerLanguagePack_SP2_de-de.exe",
+    "downloadFileSizeBytes": 262754024,
+    "fileSizeDisplay": "250.58 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/3/8/738597d9-2817-46d7-8f70-7fbbee73abcf/ServerLanguagePack_SP2_de-de.exe",
+    "extractedInternalPath": null,
+    "sha256": "1E73C9EC7EE74703FBC5BCBBC26535CC2E1470D739B1146EB4655970438CB40A",
+    "articleUrl": "https://www.microsoft.com/de-de/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1031
+    ],
+    "cultureCodes": [
+      "de-DE"
+    ]
+  },
+  {
+    "id": "sps2010-lp-el-gr-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Greek SP2 (Server 2010)",
+    "description": "Greek Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (el-GR)",
+    "downloadFileName": "ServerLanguagePack_SP2_el-gr.exe",
+    "downloadFileSizeBytes": 225886304,
+    "fileSizeDisplay": "215.42 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/5/f/0/5f03cc80-d10a-43d5-aa1d-e84c6c077e2c/ServerLanguagePack_SP2_el-gr.exe",
+    "extractedInternalPath": null,
+    "sha256": "F2E9451E105E2FB7A540C1535BAE8790C5CE70E2E4F8CAA0A71790D70886121A",
+    "articleUrl": "https://www.microsoft.com/el-gr/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1032
+    ],
+    "cultureCodes": [
+      "el-GR"
+    ]
+  },
+  {
+    "id": "sps2010-lp-es-es-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Spanish SP2 (Server 2010)",
+    "description": "Spanish Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (es-ES)",
+    "downloadFileName": "ServerLanguagePack_SP2_es-es.exe",
+    "downloadFileSizeBytes": 250757024,
+    "fileSizeDisplay": "239.14 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/d/5/0d547ea0-c094-4d06-be15-f5111a1d4642/ServerLanguagePack_SP2_es-es.exe",
+    "extractedInternalPath": null,
+    "sha256": "3958D32AA2F9793F878CC80422C3D9483AA438EB3F8ACA80AA73F0049E1E3986",
+    "articleUrl": "https://www.microsoft.com/es-es/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      3082
+    ],
+    "cultureCodes": [
+      "es-ES"
+    ]
+  },
+  {
+    "id": "sps2010-lp-et-ee-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Estonian SP2 (Server 2010)",
+    "description": "Estonian Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (et-EE)",
+    "downloadFileName": "ServerLanguagePack_SP2_et-ee.exe",
+    "downloadFileSizeBytes": 226221224,
+    "fileSizeDisplay": "215.74 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/4/6/446ddd4d-dc67-4663-b7c5-ccfa79316703/ServerLanguagePack_SP2_et-ee.exe",
+    "extractedInternalPath": null,
+    "sha256": "7BFD38468D92EFD6B3D4390DD076EB93DFAE6D0E3E55D016174ECFFF2E117D12",
+    "articleUrl": "https://www.microsoft.com/et-ee/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1061
+    ],
+    "cultureCodes": [
+      "et-EE"
+    ]
+  },
+  {
+    "id": "sps2010-lp-fi-fi-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Finnish SP2 (Server 2010)",
+    "description": "Finnish Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (fi-FI)",
+    "downloadFileName": "ServerLanguagePack_SP2_fi-fi.exe",
+    "downloadFileSizeBytes": 238274320,
+    "fileSizeDisplay": "227.24 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/1/1/6/116c7960-6dfb-468e-bbcb-15e8706783f3/ServerLanguagePack_SP2_fi-fi.exe",
+    "extractedInternalPath": null,
+    "sha256": "DD221405E091DD70E58F6BAF7366ECA04FB648C9FF070077B6FCD774ED2D6336",
+    "articleUrl": "https://www.microsoft.com/fi-fi/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1035
+    ],
+    "cultureCodes": [
+      "fi-FI"
+    ]
+  },
+  {
+    "id": "sps2010-lp-fr-fr-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack French SP2 (Server 2010)",
+    "description": "French Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (fr-FR)",
+    "downloadFileName": "ServerLanguagePack_SP2_fr-fr.exe",
+    "downloadFileSizeBytes": 253000336,
+    "fileSizeDisplay": "241.28 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/0/b/80b8db8f-d863-4dd9-98e0-a3698510ef13/ServerLanguagePack_SP2_fr-fr.exe",
+    "extractedInternalPath": null,
+    "sha256": "9B4C53246DBADAD4D24FFBAFF498AE9C40CCEF6534EDCC9AC231B2158FAE3840",
+    "articleUrl": "https://www.microsoft.com/fr-fr/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1036
+    ],
+    "cultureCodes": [
+      "fr-FR"
+    ]
+  },
+  {
+    "id": "sps2010-lp-ga-ie-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Irish (Ireland) SP2 (Server 2010)",
+    "description": "Irish (Ireland) Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (ga-IE)",
+    "downloadFileName": "ServerLanguagePack_SP2_ga-ie.exe",
+    "downloadFileSizeBytes": 63594168,
+    "fileSizeDisplay": "60.65 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/5/8/2584d78d-dbb7-4f41-8ddc-574edd217f4d/ServerLanguagePack_SP2_ga-ie.exe",
+    "extractedInternalPath": null,
+    "sha256": "5DAD1FE2D4697DE6AD1F96C14064E667E623C7E582F8FF6F1CFB1006C152FDC2",
+    "articleUrl": "https://www.microsoft.com/ga-ie/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      2108
+    ],
+    "cultureCodes": [
+      "ga-IE"
+    ]
+  },
+  {
+    "id": "sps2010-lp-he-il-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Hebrew SP2 (Server 2010)",
+    "description": "Hebrew Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (he-IL)",
+    "downloadFileName": "ServerLanguagePack_SP2_he-il.exe",
+    "downloadFileSizeBytes": 239635040,
+    "fileSizeDisplay": "228.53 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/1/0/d10a5ec6-6c6b-4c4b-9ff1-a662b397e850/ServerLanguagePack_SP2_he-il.exe",
+    "extractedInternalPath": null,
+    "sha256": "EF46EFBE7F4724F3D811F6AD7BE07FCD9170C85CA01C585F7A4BC4F158EE80C3",
+    "articleUrl": "https://www.microsoft.com/he-il/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1037
+    ],
+    "cultureCodes": [
+      "he-IL"
+    ]
+  },
+  {
+    "id": "sps2010-lp-hr-hr-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Croatian SP2 (Server 2010)",
+    "description": "Croatian Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (hr-HR)",
+    "downloadFileName": "ServerLanguagePack_SP2_hr-hr.exe",
+    "downloadFileSizeBytes": 248184648,
+    "fileSizeDisplay": "236.69 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/b/6/b/b6b2439c-eb60-4361-ab83-71cb6b890ade/ServerLanguagePack_SP2_hr-hr.exe",
+    "extractedInternalPath": null,
+    "sha256": "34CFD79F7D3B9BF23C766FDB5A44FEED0EBFD169DF691005A38AF74307EF7CD8",
+    "articleUrl": "https://www.microsoft.com/hr-hr/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1050
+    ],
+    "cultureCodes": [
+      "hr-HR"
+    ]
+  },
+  {
+    "id": "sps2010-lp-hu-hu-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Hungarian SP2 (Server 2010)",
+    "description": "Hungarian Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (hu-HU)",
+    "downloadFileName": "ServerLanguagePack_SP2_hu-hu.exe",
+    "downloadFileSizeBytes": 223842296,
+    "fileSizeDisplay": "213.47 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/d/b/fdb09771-d7ff-4123-a66d-2f0a58687e90/ServerLanguagePack_SP2_hu-hu.exe",
+    "extractedInternalPath": null,
+    "sha256": "8A1D512C74DAECD82F0F0827789020DA93DE59A317D4B1F2B5BC93B0A15CC4CF",
+    "articleUrl": "https://www.microsoft.com/hu-hu/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1038
+    ],
+    "cultureCodes": [
+      "hu-HU"
+    ]
+  },
+  {
+    "id": "sps2010-lp-id-id-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Indonesian SP2 (Server 2010)",
+    "description": "Indonesian Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (id-ID)",
+    "downloadFileName": "ServerLanguagePack_SP2_id-id.exe",
+    "downloadFileSizeBytes": 58291456,
+    "fileSizeDisplay": "55.59 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c/8/3/c835d871-3a5d-4d9c-901c-409023405f23/ServerLanguagePack_SP2_id-id.exe",
+    "extractedInternalPath": null,
+    "sha256": "C828E9883BD76792D196DFDCC76EFE67011E87ECB25D57171ED409E3DA513C28",
+    "articleUrl": "https://www.microsoft.com/id-id/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1057
+    ],
+    "cultureCodes": [
+      "id-ID"
+    ]
+  },
+  {
+    "id": "sps2010-lp-it-it-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Italian SP2 (Server 2010)",
+    "description": "Italian Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (it-IT)",
+    "downloadFileName": "ServerLanguagePack_SP2_it-it.exe",
+    "downloadFileSizeBytes": 240976896,
+    "fileSizeDisplay": "229.81 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/a/8/4/a843e91b-7aee-47b4-a144-49f525debd9d/ServerLanguagePack_SP2_it-it.exe",
+    "extractedInternalPath": null,
+    "sha256": "0CBABE317C9B04015040A7B99DF2C5A3606AB20CB72B3E3C7C474E4203EC7310",
+    "articleUrl": "https://www.microsoft.com/it-it/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1040
+    ],
+    "cultureCodes": [
+      "it-IT"
+    ]
+  },
+  {
+    "id": "sps2010-lp-ja-jp-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Japanese SP2 (Server 2010)",
+    "description": "Japanese Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (ja-JP)",
+    "downloadFileName": "ServerLanguagePack_SP2_ja-jp.exe",
+    "downloadFileSizeBytes": 289265696,
+    "fileSizeDisplay": "275.87 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/9/4/d/94dda001-2059-4f02-8810-8662c1098f8d/ServerLanguagePack_SP2_ja-jp.exe",
+    "extractedInternalPath": null,
+    "sha256": "83518992300C412990A2599707165C32074FA0314AA02A18EF52EEED9D1B8FE6",
+    "articleUrl": "https://www.microsoft.com/ja-jp/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1041
+    ],
+    "cultureCodes": [
+      "ja-JP"
+    ]
+  },
+  {
+    "id": "sps2010-lp-kk-kz-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Kazakh SP2 (Server 2010)",
+    "description": "Kazakh Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (kk-KZ)",
+    "downloadFileName": "ServerLanguagePack_SP2_kk-kz.exe",
+    "downloadFileSizeBytes": 221064936,
+    "fileSizeDisplay": "210.82 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/c/d/fcd57dcd-2bfb-4638-94a3-583ad688cb4d/ServerLanguagePack_SP2_kk-kz.exe",
+    "extractedInternalPath": null,
+    "sha256": "0E901C663CD8A907F61BA32E8FBD84B86BE1E12D8C9731DF639B15B0931059B5",
+    "articleUrl": "https://www.microsoft.com/kk-kz/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1087
+    ],
+    "cultureCodes": [
+      "kk-KZ"
+    ]
+  },
+  {
+    "id": "sps2010-lp-ko-kr-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Korean SP2 (Server 2010)",
+    "description": "Korean Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (ko-KR)",
+    "downloadFileName": "ServerLanguagePack_SP2_ko-kr.exe",
+    "downloadFileSizeBytes": 305742208,
+    "fileSizeDisplay": "291.58 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/b/9/d/b9db186a-8126-49a9-afa8-c6d63f12aa40/ServerLanguagePack_SP2_ko-kr.exe",
+    "extractedInternalPath": null,
+    "sha256": "195793B68C95F0A865C1A9F011B0AF14401BA4370B37C7608964A5FE3E4649E2",
+    "articleUrl": "https://www.microsoft.com/ko-kr/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1042
+    ],
+    "cultureCodes": [
+      "ko-KR"
+    ]
+  },
+  {
+    "id": "sps2010-lp-lt-lt-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Lithuanian SP2 (Server 2010)",
+    "description": "Lithuanian Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (lt-LT)",
+    "downloadFileName": "ServerLanguagePack_SP2_lt-lt.exe",
+    "downloadFileSizeBytes": 234448792,
+    "fileSizeDisplay": "223.59 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/e/e/e/eee0f34f-94d1-4202-b0d0-213c93e20536/ServerLanguagePack_SP2_lt-lt.exe",
+    "extractedInternalPath": null,
+    "sha256": "85CA719A85B33002F40DE2D9AC8DC39884994D321E2D9D25997309F939323893",
+    "articleUrl": "https://www.microsoft.com/lt-lt/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1063
+    ],
+    "cultureCodes": [
+      "lt-LT"
+    ]
+  },
+  {
+    "id": "sps2010-lp-lv-lv-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Latvian SP2 (Server 2010)",
+    "description": "Latvian Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (lv-LV)",
+    "downloadFileName": "ServerLanguagePack_SP2_lv-lv.exe",
+    "downloadFileSizeBytes": 219006784,
+    "fileSizeDisplay": "208.86 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/e/d/3edd2930-7bec-4490-b917-7a49cba7c5e5/ServerLanguagePack_SP2_lv-lv.exe",
+    "extractedInternalPath": null,
+    "sha256": "2722DE08E3DB10C07FE71BB28B5503D06679C42B1D381E89469784BB8869C414",
+    "articleUrl": "https://www.microsoft.com/lv-lv/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1062
+    ],
+    "cultureCodes": [
+      "lv-LV"
+    ]
+  },
+  {
+    "id": "sps2010-lp-nb-no-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Norwegian (Bokmål) SP2 (Server 2010)",
+    "description": "Norwegian (Bokmål) Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (nb-NO)",
+    "downloadFileName": "ServerLanguagePack_SP2_nb-no.exe",
+    "downloadFileSizeBytes": 242048664,
+    "fileSizeDisplay": "230.84 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/5/9/d596fb84-8ed3-44a4-88d1-fdd4798e226a/ServerLanguagePack_SP2_nb-no.exe",
+    "extractedInternalPath": null,
+    "sha256": "867E72366DBF7ED1A581D9B278A1111A6C02E2B32382205518D92DDAF495C98D",
+    "articleUrl": "https://www.microsoft.com/nb-no/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1044
+    ],
+    "cultureCodes": [
+      "nb-NO"
+    ]
+  },
+  {
+    "id": "sps2010-lp-nl-nl-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Dutch SP2 (Server 2010)",
+    "description": "Dutch Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (nl-NL)",
+    "downloadFileName": "ServerLanguagePack_SP2_nl-nl.exe",
+    "downloadFileSizeBytes": 231067912,
+    "fileSizeDisplay": "220.36 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/8/c/d8c7212b-6dfe-439d-b7d6-efb35d66041e/ServerLanguagePack_SP2_nl-nl.exe",
+    "extractedInternalPath": null,
+    "sha256": "CA79E6CCAF640C32DAB3C720CD2F608B7F4470962A4BE1FC73C9388F0514E7B3",
+    "articleUrl": "https://www.microsoft.com/nl-nl/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1043
+    ],
+    "cultureCodes": [
+      "nl-NL"
+    ]
+  },
+  {
+    "id": "sps2010-lp-prs-af-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Dari SP2 (Server 2010)",
+    "description": "Dari Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (prs-AF)",
+    "downloadFileName": "ServerLanguagePack_SP2_prs-af.exe",
+    "downloadFileSizeBytes": 54532096,
+    "fileSizeDisplay": "52.01 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/6/f/36f1e0ff-fb76-4581-acfe-b9b8859c56d7/ServerLanguagePack_SP2_prs-af.exe",
+    "extractedInternalPath": null,
+    "sha256": "1882BC451BBB1C7FF0018A6C3B7FFFE543B5BDD9348F134BBA7A04A74E2F9E0F",
+    "articleUrl": "https://www.microsoft.com/prs-af/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1164
+    ],
+    "cultureCodes": [
+      "prs-AF"
+    ]
+  },
+  {
+    "id": "sps2010-lp-pt-br-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Portuguese (Brazil) SP2 (Server 2010)",
+    "description": "Portuguese (Brazil) Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (pt-BR)",
+    "downloadFileName": "ServerLanguagePack_SP2_pt-br.exe",
+    "downloadFileSizeBytes": 238486064,
+    "fileSizeDisplay": "227.44 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/6/9/f/69f59a23-c22f-4b22-9d72-790e84f6070e/ServerLanguagePack_SP2_pt-br.exe",
+    "extractedInternalPath": null,
+    "sha256": "6F54B8483D44C5D7C14E6724D57C7DB0DAD2686E600C7315A691BA657CE2DBEE",
+    "articleUrl": "https://www.microsoft.com/pt-br/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1046
+    ],
+    "cultureCodes": [
+      "pt-BR"
+    ]
+  },
+  {
+    "id": "sps2010-lp-pt-pt-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Portuguese (Portugal) SP2 (Server 2010)",
+    "description": "Portuguese (Portugal) Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (pt-PT)",
+    "downloadFileName": "ServerLanguagePack_SP2_pt-pt.exe",
+    "downloadFileSizeBytes": 229346776,
+    "fileSizeDisplay": "218.72 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/e/f/0ef8f011-89a6-43ae-bd52-090918750432/ServerLanguagePack_SP2_pt-pt.exe",
+    "extractedInternalPath": null,
+    "sha256": "7C079AF308DF69BD0B1BD1AE4CBA77042E8F4A733FBE30E1C12BF20BBBB751B4",
+    "articleUrl": "https://www.microsoft.com/pt-pt/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      2070
+    ],
+    "cultureCodes": [
+      "pt-PT"
+    ]
+  },
+  {
+    "id": "sps2010-lp-ro-ro-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Romanian SP2 (Server 2010)",
+    "description": "Romanian Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (ro-RO)",
+    "downloadFileName": "ServerLanguagePack_SP2_ro-ro.exe",
+    "downloadFileSizeBytes": 219126544,
+    "fileSizeDisplay": "208.98 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/8/0/880a4c0e-25ca-43b5-84ef-a788fa462ab2/ServerLanguagePack_SP2_ro-ro.exe",
+    "extractedInternalPath": null,
+    "sha256": "0432D6834F4D8A447C3A21211B0B5FEB74507C7A3D3790913825F0B8D5911859",
+    "articleUrl": "https://www.microsoft.com/ro-ro/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1048
+    ],
+    "cultureCodes": [
+      "ro-RO"
+    ]
+  },
+  {
+    "id": "sps2010-lp-ru-ru-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Russian SP2 (Server 2010)",
+    "description": "Russian Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (ru-RU)",
+    "downloadFileName": "ServerLanguagePack_SP2_ru-ru.exe",
+    "downloadFileSizeBytes": 249680880,
+    "fileSizeDisplay": "238.11 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/6/d/26d339a3-0304-4b66-8062-98bdc0e0d413/ServerLanguagePack_SP2_ru-ru.exe",
+    "extractedInternalPath": null,
+    "sha256": "1583276C3E9E680EB27F4DD895EECBAD5308F5D175B916E5C981D898DACF5E80",
+    "articleUrl": "https://www.microsoft.com/ru-ru/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1049
+    ],
+    "cultureCodes": [
+      "ru-RU"
+    ]
+  },
+  {
+    "id": "sps2010-lp-sk-sk-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Slovak SP2 (Server 2010)",
+    "description": "Slovak Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (sk-SK)",
+    "downloadFileName": "ServerLanguagePack_SP2_sk-sk.exe",
+    "downloadFileSizeBytes": 245545224,
+    "fileSizeDisplay": "234.17 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/e/7/0e7a8426-7797-48f9-b396-aa96add1d899/ServerLanguagePack_SP2_sk-sk.exe",
+    "extractedInternalPath": null,
+    "sha256": "FF8C7724CD641C75EB2F3E994CE483B76D7609C07F80D188AF934CE3EB935528",
+    "articleUrl": "https://www.microsoft.com/sk-sk/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1051
+    ],
+    "cultureCodes": [
+      "sk-SK"
+    ]
+  },
+  {
+    "id": "sps2010-lp-sl-si-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Slovenian SP2 (Server 2010)",
+    "description": "Slovenian Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (sl-SI)",
+    "downloadFileName": "ServerLanguagePack_SP2_sl-si.exe",
+    "downloadFileSizeBytes": 244448184,
+    "fileSizeDisplay": "233.12 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/3/5/035fd96f-04b1-4461-b8e9-6492654c8549/ServerLanguagePack_SP2_sl-si.exe",
+    "extractedInternalPath": null,
+    "sha256": "6D28D05644407E4B2043C4F43B19CBBDD2BDB58308481F0A3A17344B32ACA0DF",
+    "articleUrl": "https://www.microsoft.com/sl-si/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1060
+    ],
+    "cultureCodes": [
+      "sl-SI"
+    ]
+  },
+  {
+    "id": "sps2010-lp-sr-cyrl-cs-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Serbian (Cyrillic) SP2 (Server 2010)",
+    "description": "Serbian (Cyrillic) Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (sr-Cyrl-CS)",
+    "downloadFileName": "ServerLanguagePack_SP2_sr-cyrl-cs.exe",
+    "downloadFileSizeBytes": 55558392,
+    "fileSizeDisplay": "52.98 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/1/4/d/14d42b59-3964-448b-8842-7503ff0d0e48/ServerLanguagePack_SP2_sr-cyrl-cs.exe",
+    "extractedInternalPath": null,
+    "sha256": "93D9D8A1771D14018DEA57312FF090364D0B5A5799165F87274930DA8D1C7344",
+    "articleUrl": "https://www.microsoft.com/sr-cyrl-rs/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      3098
+    ],
+    "cultureCodes": [
+      "sr-Cyrl-CS"
+    ]
+  },
+  {
+    "id": "sps2010-lp-sr-latn-cs-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Serbian (Latin) SP2 (Server 2010)",
+    "description": "Serbian (Latin) Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (sr-Latn-CS)",
+    "downloadFileName": "ServerLanguagePack_SP2_sr-latn-cs.exe",
+    "downloadFileSizeBytes": 226699024,
+    "fileSizeDisplay": "216.20 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/d/2/fd2b1ba8-9841-46f9-a4a7-b97294554249/ServerLanguagePack_SP2_sr-latn-cs.exe",
+    "extractedInternalPath": null,
+    "sha256": "F93CFB882689E935C8D6A5BA47A5BAA01F86602AAA01D61FC4E32DAF0F1EE2D9",
+    "articleUrl": "https://www.microsoft.com/sr-latn-rs/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      2074
+    ],
+    "cultureCodes": [
+      "sr-Latn-CS"
+    ]
+  },
+  {
+    "id": "sps2010-lp-sv-se-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Swedish SP2 (Server 2010)",
+    "description": "Swedish Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (sv-SE)",
+    "downloadFileName": "ServerLanguagePack_SP2_sv-se.exe",
+    "downloadFileSizeBytes": 232002648,
+    "fileSizeDisplay": "221.25 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/5/2/9/5296bcc9-f0ed-461f-9e22-8a816dec75c8/ServerLanguagePack_SP2_sv-se.exe",
+    "extractedInternalPath": null,
+    "sha256": "C46039D4C80CB17BDC5BC4A233F3E69B22396EF965027FA4ACF1BD7B34F6EF3B",
+    "articleUrl": "https://www.microsoft.com/sv-se/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1053
+    ],
+    "cultureCodes": [
+      "sv-SE"
+    ]
+  },
+  {
+    "id": "sps2010-lp-th-th-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Thai SP2 (Server 2010)",
+    "description": "Thai Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (th-TH)",
+    "downloadFileName": "ServerLanguagePack_SP2_th-th.exe",
+    "downloadFileSizeBytes": 220005936,
+    "fileSizeDisplay": "209.81 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/e/e/a/eea4dc8b-4979-44c5-af5e-e326da04661c/ServerLanguagePack_SP2_th-th.exe",
+    "extractedInternalPath": null,
+    "sha256": "425451E8F6B94A1FF7A82D0639A10D843074BA9C4B12BC5500F23134011D8495",
+    "articleUrl": "https://www.microsoft.com/th-th/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1054
+    ],
+    "cultureCodes": [
+      "th-TH"
+    ]
+  },
+  {
+    "id": "sps2010-lp-tr-tr-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Turkish SP2 (Server 2010)",
+    "description": "Turkish Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (tr-TR)",
+    "downloadFileName": "ServerLanguagePack_SP2_tr-tr.exe",
+    "downloadFileSizeBytes": 227289392,
+    "fileSizeDisplay": "216.76 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/1/1/2118af0d-a747-486e-a5bb-6b35e5588247/ServerLanguagePack_SP2_tr-tr.exe",
+    "extractedInternalPath": null,
+    "sha256": "49ECB08C2CA723FA0FBBE7FDB6F7E83841A49F2A27F5D31BA35A35EBA655AA6F",
+    "articleUrl": "https://www.microsoft.com/tr-tr/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1055
+    ],
+    "cultureCodes": [
+      "tr-TR"
+    ]
+  },
+  {
+    "id": "sps2010-lp-uk-ua-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Ukrainian SP2 (Server 2010)",
+    "description": "Ukrainian Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (uk-UA)",
+    "downloadFileName": "ServerLanguagePack_SP2_uk-ua.exe",
+    "downloadFileSizeBytes": 226292352,
+    "fileSizeDisplay": "215.81 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/5/9/d/59dec052-7e29-4f40-a27a-9aa94a8aaa1a/ServerLanguagePack_SP2_uk-ua.exe",
+    "extractedInternalPath": null,
+    "sha256": "5284FEFAE99DE1502233485BA96512F8C17E2D4272551769D2CCBB46D1004474",
+    "articleUrl": "https://www.microsoft.com/uk-ua/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1058
+    ],
+    "cultureCodes": [
+      "uk-UA"
+    ]
+  },
+  {
+    "id": "sps2010-lp-vi-vn-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Vietnamese SP2 (Server 2010)",
+    "description": "Vietnamese Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (vi-VN)",
+    "downloadFileName": "ServerLanguagePack_SP2_vi-vn.exe",
+    "downloadFileSizeBytes": 61202960,
+    "fileSizeDisplay": "58.37 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c/0/5/c05f440e-0888-4169-bfb4-703df539fd53/ServerLanguagePack_SP2_vi-vn.exe",
+    "extractedInternalPath": null,
+    "sha256": "652F66D5B1DB463E841D1202E6782A6DE246F0810AE4840C61C370A8969AB7AD",
+    "articleUrl": "https://www.microsoft.com/vi-vn/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1066
+    ],
+    "cultureCodes": [
+      "vi-VN"
+    ]
+  },
+  {
+    "id": "sps2010-lp-zh-cn-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Chinese (Simplified) SP2 (Server 2010)",
+    "description": "Chinese (Simplified) Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (zh-CN)",
+    "downloadFileName": "ServerLanguagePack_SP2_zh-cn.exe",
+    "downloadFileSizeBytes": 406556600,
+    "fileSizeDisplay": "387.72 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/f/c/dfcc90ee-fc55-4ec3-8618-7a2ed0b6f20f/ServerLanguagePack_SP2_zh-cn.exe",
+    "extractedInternalPath": null,
+    "sha256": "CBC91EAB4D9F177D9AB7B7006571536D650B80A4B9A1A750E0DAE1FDFF700C7D",
+    "articleUrl": "https://www.microsoft.com/zh-cn/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      2052
+    ],
+    "cultureCodes": [
+      "zh-CN"
+    ]
+  },
+  {
+    "id": "sps2010-lp-zh-tw-sp2",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB2687462",
+    "build": "14.0.7015.1000",
+    "displayName": "Server Language Pack Chinese (Traditional) SP2 (Server 2010)",
+    "description": "Chinese (Traditional) Server Language Pack with integrated Service Pack 2 for SharePoint Server 2010 (zh-TW)",
+    "downloadFileName": "ServerLanguagePack_SP2_zh-tw.exe",
+    "downloadFileSizeBytes": 274279256,
+    "fileSizeDisplay": "261.57 MB",
+    "unpackedSizeBytes": 367001600,
+    "unpackedSizeMb": 350.0,
+    "unpackedSizeDisplay": "350.00 MB",
+    "installedSizeBytes": 524288000,
+    "installedSizeMb": 500.0,
+    "installedSizeDisplay": "500.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/5/d/e/5de5b04d-da7e-41dd-8bb5-fe7bf02630b8/ServerLanguagePack_SP2_zh-tw.exe",
+    "extractedInternalPath": null,
+    "sha256": "6D1FAB9F93838C09159EBCF1C942129BD33609A4399B5D992158FE4941ECBF79",
+    "articleUrl": "https://www.microsoft.com/zh-tw/download/details.aspx?id=3411",
+    "sharepointLcid": [
+      1028
+    ],
+    "cultureCodes": [
+      "zh-TW"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-ar-sa",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Arabic (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Arabic MUI (wssmui-ar-sa.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-ar-sa_c08b66f4024111dea6d34f3308f41f479260b675.cab",
+    "downloadFileSizeBytes": 1538144,
+    "fileSizeDisplay": "1.47 MB",
+    "unpackedSizeBytes": 3076288,
+    "unpackedSizeMb": 2.93,
+    "unpackedSizeDisplay": "2.93 MB",
+    "installedSizeBytes": 4614432,
+    "installedSizeMb": 4.4,
+    "installedSizeDisplay": "4.40 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-ar-sa_c08b66f4024111dea6d34f3308f41f479260b675.cab",
+    "extractedInternalPath": "wssmui-ar-sa.msp",
+    "sha256": "93314C2CAE7B99A5DD1643B7F8B48A130DBAD00E220C6A5615DB36F58F8B810C",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1025
+    ],
+    "cultureCodes": [
+      "ar-SA"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-az-latn-az",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Azerbaijani (Latin) (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Azerbaijani (Latin) MUI (wssmui-az-latn-az.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-az-latn-az_ffae2d27e1288901e25d74441f716f2a342d1a62.cab",
+    "downloadFileSizeBytes": 974916,
+    "fileSizeDisplay": "0.93 MB",
+    "unpackedSizeBytes": 1949832,
+    "unpackedSizeMb": 1.86,
+    "unpackedSizeDisplay": "1.86 MB",
+    "installedSizeBytes": 2924748,
+    "installedSizeMb": 2.79,
+    "installedSizeDisplay": "2.79 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-az-latn-az_ffae2d27e1288901e25d74441f716f2a342d1a62.cab",
+    "extractedInternalPath": "wssmui-az-latn-az.msp",
+    "sha256": "AC54375254B8F6BC44A26036AC0BF739F85315536461DF8621B54F7CEB61C03D",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1068
+    ],
+    "cultureCodes": [
+      "az-Latn-AZ"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-bs-latn-ba",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Bosnian (Latin) (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Bosnian (Latin) MUI (wssmui-bs-latn-ba.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-bs-latn-ba_c7cdf8a5228cf0e775993c685661dba5f92ceaf3.cab",
+    "downloadFileSizeBytes": 1749720,
+    "fileSizeDisplay": "1.67 MB",
+    "unpackedSizeBytes": 1949832,
+    "unpackedSizeMb": 1.86,
+    "unpackedSizeDisplay": "1.86 MB",
+    "installedSizeBytes": 2924748,
+    "installedSizeMb": 2.79,
+    "installedSizeDisplay": "2.79 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-bs-latn-ba_c7cdf8a5228cf0e775993c685661dba5f92ceaf3.cab",
+    "extractedInternalPath": "wssmui-az-latn-az.msp",
+    "sha256": "34D0CCB7650158B7FF343CBEBECB924A55B797B7EA759D9761266167642ADCC6",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      5146
+    ],
+    "cultureCodes": [
+      "bs-Latn-BA"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-bg-bg",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Bulgarian (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Bulgarian MUI (wssmui-bg-bg.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-bg-bg_084f228aa5cd467eb71e7ddf79e06646dee56b47.cab",
+    "downloadFileSizeBytes": 1575402,
+    "fileSizeDisplay": "1.50 MB",
+    "unpackedSizeBytes": 3150804,
+    "unpackedSizeMb": 3.0,
+    "unpackedSizeDisplay": "3.00 MB",
+    "installedSizeBytes": 4726206,
+    "installedSizeMb": 4.51,
+    "installedSizeDisplay": "4.51 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-bg-bg_084f228aa5cd467eb71e7ddf79e06646dee56b47.cab",
+    "extractedInternalPath": "wssmui-bg-bg.msp",
+    "sha256": "F4C2B86514042321526F4F0CA473E7E711DD073012C674C95B569DF92BE4E0FC",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1026
+    ],
+    "cultureCodes": [
+      "bg-BG"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-ca-es",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Catalan (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Catalan MUI (wssmui-ca-es.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-ca-es_b2f170bacd21388bf15d0432d0f52466ae5d55ee.cab",
+    "downloadFileSizeBytes": 1508796,
+    "fileSizeDisplay": "1.44 MB",
+    "unpackedSizeBytes": 3017592,
+    "unpackedSizeMb": 2.88,
+    "unpackedSizeDisplay": "2.88 MB",
+    "installedSizeBytes": 4526388,
+    "installedSizeMb": 4.32,
+    "installedSizeDisplay": "4.32 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-ca-es_b2f170bacd21388bf15d0432d0f52466ae5d55ee.cab",
+    "extractedInternalPath": "wssmui-ca-es.msp",
+    "sha256": "26C475F809A4DFC5BDC3084EEED6AD99BA4A1C757C7AB65023C25B51E9876938",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1027
+    ],
+    "cultureCodes": [
+      "ca-ES"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-cs-cz",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Czech (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Czech MUI (wssmui-cs-cz.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-cs-cz_348e93f7db783480cd56b668bf2b9b297abb1022.cab",
+    "downloadFileSizeBytes": 1523250,
+    "fileSizeDisplay": "1.45 MB",
+    "unpackedSizeBytes": 3046500,
+    "unpackedSizeMb": 2.91,
+    "unpackedSizeDisplay": "2.91 MB",
+    "installedSizeBytes": 4569750,
+    "installedSizeMb": 4.36,
+    "installedSizeDisplay": "4.36 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-cs-cz_348e93f7db783480cd56b668bf2b9b297abb1022.cab",
+    "extractedInternalPath": "wssmui-cs-cz.msp",
+    "sha256": "337A958B91D4DD9EAAE1DFCAAAA6A27D9304A649474945613C9192247149EF44",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1029
+    ],
+    "cultureCodes": [
+      "cs-CZ"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-cy-gb",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Welsh (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Welsh MUI (wssmui-cy-gb.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-cy-gb_e69fa9a3b6899a4d536c649f1aef0e9c8430fb64.cab",
+    "downloadFileSizeBytes": 1735992,
+    "fileSizeDisplay": "1.66 MB",
+    "unpackedSizeBytes": 3471984,
+    "unpackedSizeMb": 3.31,
+    "unpackedSizeDisplay": "3.31 MB",
+    "installedSizeBytes": 5207976,
+    "installedSizeMb": 4.97,
+    "installedSizeDisplay": "4.97 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-cy-gb_e69fa9a3b6899a4d536c649f1aef0e9c8430fb64.cab",
+    "extractedInternalPath": "wssmui-cy-gb.msp",
+    "sha256": "FEF5A2D71A76267C8F4BD189898610DD1D27579C074A1F1156595E034D4A2668",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1106
+    ],
+    "cultureCodes": [
+      "cy-GB"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-da-dk",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Danish (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Danish MUI (wssmui-da-dk.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-da-dk_f81ca8a46c333ceb8025a2c7f56f2e1728a780fa.cab",
+    "downloadFileSizeBytes": 1497020,
+    "fileSizeDisplay": "1.43 MB",
+    "unpackedSizeBytes": 2994040,
+    "unpackedSizeMb": 2.86,
+    "unpackedSizeDisplay": "2.86 MB",
+    "installedSizeBytes": 4491060,
+    "installedSizeMb": 4.28,
+    "installedSizeDisplay": "4.28 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-da-dk_f81ca8a46c333ceb8025a2c7f56f2e1728a780fa.cab",
+    "extractedInternalPath": "wssmui-da-dk.msp",
+    "sha256": "9728B2527A75BC8C7B8F7470EA6A6ED6E298E70F65843AFA652CBB67229F65AE",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1030
+    ],
+    "cultureCodes": [
+      "da-DK"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-de-de",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update German (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 German MUI (wssmui-de-de.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-de-de_9bf4a8278511780f4543cc43add4c12d669ad7aa.cab",
+    "downloadFileSizeBytes": 1530100,
+    "fileSizeDisplay": "1.46 MB",
+    "unpackedSizeBytes": 3060200,
+    "unpackedSizeMb": 2.92,
+    "unpackedSizeDisplay": "2.92 MB",
+    "installedSizeBytes": 4590300,
+    "installedSizeMb": 4.38,
+    "installedSizeDisplay": "4.38 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-de-de_9bf4a8278511780f4543cc43add4c12d669ad7aa.cab",
+    "extractedInternalPath": "wssmui-de-de.msp",
+    "sha256": "71877FF3386461658B541A4DB9D407B5C5254F863FAB24F41FC783EC99598064",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1031
+    ],
+    "cultureCodes": [
+      "de-DE"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-el-gr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Greek (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Greek MUI (wssmui-el-gr.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-el-gr_db0e8c33af28424883bc5a5127e317ef9385bad0.cab",
+    "downloadFileSizeBytes": 1750062,
+    "fileSizeDisplay": "1.67 MB",
+    "unpackedSizeBytes": 3500124,
+    "unpackedSizeMb": 3.34,
+    "unpackedSizeDisplay": "3.34 MB",
+    "installedSizeBytes": 5250186,
+    "installedSizeMb": 5.01,
+    "installedSizeDisplay": "5.01 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-el-gr_db0e8c33af28424883bc5a5127e317ef9385bad0.cab",
+    "extractedInternalPath": "wssmui-el-gr.msp",
+    "sha256": "E0689AFC11C8ADBBB68DC6A6079960A26329A2B932E949774DE8E39FBD13BA05",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1032
+    ],
+    "cultureCodes": [
+      "el-GR"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-en-us",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update English (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 English MUI (wssmui-en-us.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-en-us_440c199c4f96517c72133e3e8e16af1c788e5c2f.cab",
+    "downloadFileSizeBytes": 1167878,
+    "fileSizeDisplay": "1.11 MB",
+    "unpackedSizeBytes": 2335756,
+    "unpackedSizeMb": 2.23,
+    "unpackedSizeDisplay": "2.23 MB",
+    "installedSizeBytes": 3503634,
+    "installedSizeMb": 3.34,
+    "installedSizeDisplay": "3.34 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-en-us_440c199c4f96517c72133e3e8e16af1c788e5c2f.cab",
+    "extractedInternalPath": "wssmui-en-us.msp",
+    "sha256": "C77911FEDCEEF7817FFFCCFA60A1D5D4382BC18BDE897EC3848F576D3B50B944",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1033
+    ],
+    "cultureCodes": [
+      "en-US"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-es-es",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Spanish (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Spanish MUI (wssmui-es-es.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-es-es_6a593866f90cdb4fc7492bb3d74bd4ed435cc606.cab",
+    "downloadFileSizeBytes": 1505654,
+    "fileSizeDisplay": "1.44 MB",
+    "unpackedSizeBytes": 3011308,
+    "unpackedSizeMb": 2.87,
+    "unpackedSizeDisplay": "2.87 MB",
+    "installedSizeBytes": 4516962,
+    "installedSizeMb": 4.31,
+    "installedSizeDisplay": "4.31 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-es-es_6a593866f90cdb4fc7492bb3d74bd4ed435cc606.cab",
+    "extractedInternalPath": "wssmui-es-es.msp",
+    "sha256": "C3FAAFC8CC10DC6CAF1E34ED1982AF41D8FD381EE1B6D80EFDC25320EF6607B1",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      3082
+    ],
+    "cultureCodes": [
+      "es-ES"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-et-ee",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Estonian (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Estonian MUI (wssmui-et-ee.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-et-ee_b17d4b61e82e704b26578ea627dd8174d8d4a5e2.cab",
+    "downloadFileSizeBytes": 1496732,
+    "fileSizeDisplay": "1.43 MB",
+    "unpackedSizeBytes": 2993464,
+    "unpackedSizeMb": 2.85,
+    "unpackedSizeDisplay": "2.85 MB",
+    "installedSizeBytes": 4490196,
+    "installedSizeMb": 4.28,
+    "installedSizeDisplay": "4.28 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-et-ee_b17d4b61e82e704b26578ea627dd8174d8d4a5e2.cab",
+    "extractedInternalPath": "wssmui-et-ee.msp",
+    "sha256": "9B491F4D0BEEF47D65848FBC954422B1166BBC5E6F29AD6092EDFC2EF9FDEA29",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1061
+    ],
+    "cultureCodes": [
+      "et-EE"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-fi-fi",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Finnish (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Finnish MUI (wssmui-fi-fi.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-fi-fi_096bae0525288f6f0703efa333a8f3c7b9d18bf0.cab",
+    "downloadFileSizeBytes": 1504716,
+    "fileSizeDisplay": "1.44 MB",
+    "unpackedSizeBytes": 3009432,
+    "unpackedSizeMb": 2.87,
+    "unpackedSizeDisplay": "2.87 MB",
+    "installedSizeBytes": 4514148,
+    "installedSizeMb": 4.31,
+    "installedSizeDisplay": "4.31 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-fi-fi_096bae0525288f6f0703efa333a8f3c7b9d18bf0.cab",
+    "extractedInternalPath": "wssmui-fi-fi.msp",
+    "sha256": "145E38C22749B20B537C418B3D50D01565956461DA131653DFB1906EF7D97F25",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1035
+    ],
+    "cultureCodes": [
+      "fi-FI"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-fr-fr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update French (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 French MUI (wssmui-fr-fr.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-fr-fr_6c9d1542d582d890fdc399f8177b8fb1b2d7d548.cab",
+    "downloadFileSizeBytes": 1520496,
+    "fileSizeDisplay": "1.45 MB",
+    "unpackedSizeBytes": 3040992,
+    "unpackedSizeMb": 2.9,
+    "unpackedSizeDisplay": "2.90 MB",
+    "installedSizeBytes": 4561488,
+    "installedSizeMb": 4.35,
+    "installedSizeDisplay": "4.35 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-fr-fr_6c9d1542d582d890fdc399f8177b8fb1b2d7d548.cab",
+    "extractedInternalPath": "wssmui-fr-fr.msp",
+    "sha256": "1266FCDAA3D8C78129A583D1E649A3B4DD2E1385D470463B36D0D64B8459E26B",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1036
+    ],
+    "cultureCodes": [
+      "fr-FR"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-ga-ie",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Irish (Ireland) (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Irish (Ireland) MUI (wssmui-ga-ie.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-ga-ie_5a1407f5d2bc9fe63681a7aed59ef04af61d384b.cab",
+    "downloadFileSizeBytes": 1760090,
+    "fileSizeDisplay": "1.68 MB",
+    "unpackedSizeBytes": 3520180,
+    "unpackedSizeMb": 3.36,
+    "unpackedSizeDisplay": "3.36 MB",
+    "installedSizeBytes": 5280270,
+    "installedSizeMb": 5.04,
+    "installedSizeDisplay": "5.04 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-ga-ie_5a1407f5d2bc9fe63681a7aed59ef04af61d384b.cab",
+    "extractedInternalPath": "wssmui-ga-ie.msp",
+    "sha256": "B03742317D199D0E5F9E942624DFB4E63B97FB40EF44F4E7312F82A455F16E20",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      2108
+    ],
+    "cultureCodes": [
+      "ga-IE"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-he-il",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Hebrew (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Hebrew MUI (wssmui-he-il.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-he-il_9a1a53602f535d480ef374d71d42d521abf27f37.cab",
+    "downloadFileSizeBytes": 1516280,
+    "fileSizeDisplay": "1.45 MB",
+    "unpackedSizeBytes": 3032560,
+    "unpackedSizeMb": 2.89,
+    "unpackedSizeDisplay": "2.89 MB",
+    "installedSizeBytes": 4548840,
+    "installedSizeMb": 4.34,
+    "installedSizeDisplay": "4.34 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-he-il_9a1a53602f535d480ef374d71d42d521abf27f37.cab",
+    "extractedInternalPath": "wssmui-he-il.msp",
+    "sha256": "0110887B7AFC11DEA95C692F9C5ED64F8618969D73C8024E1AF32762F991CE9C",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1037
+    ],
+    "cultureCodes": [
+      "he-IL"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-hr-hr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Croatian (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Croatian MUI (wssmui-hr-hr.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-hr-hr_68051f6952c73e61c83d1518813020350d795ce8.cab",
+    "downloadFileSizeBytes": 1515040,
+    "fileSizeDisplay": "1.44 MB",
+    "unpackedSizeBytes": 3030080,
+    "unpackedSizeMb": 2.89,
+    "unpackedSizeDisplay": "2.89 MB",
+    "installedSizeBytes": 4545120,
+    "installedSizeMb": 4.33,
+    "installedSizeDisplay": "4.33 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-hr-hr_68051f6952c73e61c83d1518813020350d795ce8.cab",
+    "extractedInternalPath": "wssmui-hr-hr.msp",
+    "sha256": "243DE5D01F8E7CD30665AC423E5CEFE82FC9631C03D5272CCF71E211B4D491BB",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1050
+    ],
+    "cultureCodes": [
+      "hr-HR"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-hu-hu",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Hungarian (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Hungarian MUI (wssmui-hu-hu.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-hu-hu_180d4654a94d43e4e1de7216f4350b3ae477644b.cab",
+    "downloadFileSizeBytes": 1654842,
+    "fileSizeDisplay": "1.58 MB",
+    "unpackedSizeBytes": 3309684,
+    "unpackedSizeMb": 3.16,
+    "unpackedSizeDisplay": "3.16 MB",
+    "installedSizeBytes": 4964526,
+    "installedSizeMb": 4.73,
+    "installedSizeDisplay": "4.73 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-hu-hu_180d4654a94d43e4e1de7216f4350b3ae477644b.cab",
+    "extractedInternalPath": "wssmui-hu-hu.msp",
+    "sha256": "85F4CD34F38DC960D657BD6058C4BC4BC108B97EB549B4E92F93007F5F24A0A5",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1038
+    ],
+    "cultureCodes": [
+      "hu-HU"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-id-id",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Indonesian (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Indonesian MUI (wssmui-id-id.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-id-id_4f3920ef8f1538197fe7808862b39cc54e678f09.cab",
+    "downloadFileSizeBytes": 1719214,
+    "fileSizeDisplay": "1.64 MB",
+    "unpackedSizeBytes": 3438428,
+    "unpackedSizeMb": 3.28,
+    "unpackedSizeDisplay": "3.28 MB",
+    "installedSizeBytes": 5157642,
+    "installedSizeMb": 4.92,
+    "installedSizeDisplay": "4.92 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-id-id_4f3920ef8f1538197fe7808862b39cc54e678f09.cab",
+    "extractedInternalPath": "wssmui-id-id.msp",
+    "sha256": "5E31AF3C5090F576F0989C10566E18DBD4DCB0F9EB3416F00321D2EBD54723C9",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1057
+    ],
+    "cultureCodes": [
+      "id-ID"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-it-it",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Italian (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Italian MUI (wssmui-it-it.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-it-it_a6702e300f5683b077f7c8026cbff26d21daa3cb.cab",
+    "downloadFileSizeBytes": 1495640,
+    "fileSizeDisplay": "1.43 MB",
+    "unpackedSizeBytes": 2991280,
+    "unpackedSizeMb": 2.85,
+    "unpackedSizeDisplay": "2.85 MB",
+    "installedSizeBytes": 4486920,
+    "installedSizeMb": 4.28,
+    "installedSizeDisplay": "4.28 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-it-it_a6702e300f5683b077f7c8026cbff26d21daa3cb.cab",
+    "extractedInternalPath": "wssmui-it-it.msp",
+    "sha256": "F800DB86CE869942B6B8BB22F004A41ABD78D7AB090E5A338E43600783AEB40C",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1040
+    ],
+    "cultureCodes": [
+      "it-IT"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-ja-jp",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Japanese (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Japanese MUI (wssmui-ja-jp.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-ja-jp_3b1c6f068fbb85829ef80ca9db749bf5a118d842.cab",
+    "downloadFileSizeBytes": 1526156,
+    "fileSizeDisplay": "1.46 MB",
+    "unpackedSizeBytes": 3052312,
+    "unpackedSizeMb": 2.91,
+    "unpackedSizeDisplay": "2.91 MB",
+    "installedSizeBytes": 4578468,
+    "installedSizeMb": 4.37,
+    "installedSizeDisplay": "4.37 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-ja-jp_3b1c6f068fbb85829ef80ca9db749bf5a118d842.cab",
+    "extractedInternalPath": "wssmui-ja-jp.msp",
+    "sha256": "F73E70496D503FDFA89DE5711E3C07ED28C7F9752AAF37CFFB3A4C18EF390213",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1041
+    ],
+    "cultureCodes": [
+      "ja-JP"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-kk-kz",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Kazakh (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Kazakh MUI (wssmui-kk-kz.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-kk-kz_16bb8433e73d00f116c0ffd95c9ad38f6a75b407.cab",
+    "downloadFileSizeBytes": 1567204,
+    "fileSizeDisplay": "1.49 MB",
+    "unpackedSizeBytes": 3134408,
+    "unpackedSizeMb": 2.99,
+    "unpackedSizeDisplay": "2.99 MB",
+    "installedSizeBytes": 4701612,
+    "installedSizeMb": 4.48,
+    "installedSizeDisplay": "4.48 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-kk-kz_16bb8433e73d00f116c0ffd95c9ad38f6a75b407.cab",
+    "extractedInternalPath": "wssmui-kk-kz.msp",
+    "sha256": "5438CAD2E7A7DAC26FA72C4446A30CCC6886DAE58B3142855C4345CAB669C953",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1087
+    ],
+    "cultureCodes": [
+      "kk-KZ"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-ko-kr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Korean (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Korean MUI (wssmui-ko-kr.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-ko-kr_2bd1adc5db95547c9f0d17bd90a3aeb856132306.cab",
+    "downloadFileSizeBytes": 1494978,
+    "fileSizeDisplay": "1.43 MB",
+    "unpackedSizeBytes": 2989956,
+    "unpackedSizeMb": 2.85,
+    "unpackedSizeDisplay": "2.85 MB",
+    "installedSizeBytes": 4484934,
+    "installedSizeMb": 4.28,
+    "installedSizeDisplay": "4.28 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-ko-kr_2bd1adc5db95547c9f0d17bd90a3aeb856132306.cab",
+    "extractedInternalPath": "wssmui-ko-kr.msp",
+    "sha256": "FCD38AC2F6765B60043D6DEF238D2DD6069F384544B5DAC8E636A123F16506A2",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1042
+    ],
+    "cultureCodes": [
+      "ko-KR"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-lt-lt",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Lithuanian (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Lithuanian MUI (wssmui-lt-lt.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-lt-lt_af4aa1b5596c5dbf030c3df95f6b2ddd350a7458.cab",
+    "downloadFileSizeBytes": 1517950,
+    "fileSizeDisplay": "1.45 MB",
+    "unpackedSizeBytes": 3035900,
+    "unpackedSizeMb": 2.9,
+    "unpackedSizeDisplay": "2.90 MB",
+    "installedSizeBytes": 4553850,
+    "installedSizeMb": 4.34,
+    "installedSizeDisplay": "4.34 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-lt-lt_af4aa1b5596c5dbf030c3df95f6b2ddd350a7458.cab",
+    "extractedInternalPath": "wssmui-lt-lt.msp",
+    "sha256": "0C51675BB96C1F4031F7B8C30A2B62A8B720123225391C6F1DFE3C54C7EF252C",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1063
+    ],
+    "cultureCodes": [
+      "lt-LT"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-lv-lv",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Latvian (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Latvian MUI (wssmui-lv-lv.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-lv-lv_7175c03f8900f2b555115b04751b274969164333.cab",
+    "downloadFileSizeBytes": 1620792,
+    "fileSizeDisplay": "1.55 MB",
+    "unpackedSizeBytes": 3241584,
+    "unpackedSizeMb": 3.09,
+    "unpackedSizeDisplay": "3.09 MB",
+    "installedSizeBytes": 4862376,
+    "installedSizeMb": 4.64,
+    "installedSizeDisplay": "4.64 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-lv-lv_7175c03f8900f2b555115b04751b274969164333.cab",
+    "extractedInternalPath": "wssmui-lv-lv.msp",
+    "sha256": "2AB95FBA140603771A33270740E632291B3EA24D179E9AFFA10EF7CD54985514",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1062
+    ],
+    "cultureCodes": [
+      "lv-LV"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-nb-no",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Norwegian (Bokmål) (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Norwegian (Bokmål) MUI (wssmui-nb-no.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-nb-no_044a8dd542ff0f346941e223b5a1454448dc462e.cab",
+    "downloadFileSizeBytes": 1494608,
+    "fileSizeDisplay": "1.43 MB",
+    "unpackedSizeBytes": 2989216,
+    "unpackedSizeMb": 2.85,
+    "unpackedSizeDisplay": "2.85 MB",
+    "installedSizeBytes": 4483824,
+    "installedSizeMb": 4.28,
+    "installedSizeDisplay": "4.28 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-nb-no_044a8dd542ff0f346941e223b5a1454448dc462e.cab",
+    "extractedInternalPath": "wssmui-nb-no.msp",
+    "sha256": "7E7D0FF2461BE7658DD74FBB2C57C0D89D5989D315931C88C953C4B2383551F0",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1044
+    ],
+    "cultureCodes": [
+      "nb-NO"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-nl-nl",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Dutch (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Dutch MUI (wssmui-nl-nl.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-nl-nl_1257bb27d3e8b8b49bad73ed49f39163fc03822c.cab",
+    "downloadFileSizeBytes": 1615694,
+    "fileSizeDisplay": "1.54 MB",
+    "unpackedSizeBytes": 3231388,
+    "unpackedSizeMb": 3.08,
+    "unpackedSizeDisplay": "3.08 MB",
+    "installedSizeBytes": 4847082,
+    "installedSizeMb": 4.62,
+    "installedSizeDisplay": "4.62 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-nl-nl_1257bb27d3e8b8b49bad73ed49f39163fc03822c.cab",
+    "extractedInternalPath": "wssmui-nl-nl.msp",
+    "sha256": "6B5BEC066B200FF463924D24A2489014BE510EA3CB84E7BE837763EFA34E489F",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1043
+    ],
+    "cultureCodes": [
+      "nl-NL"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-pl-pl",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Polish (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Polish MUI (wssmui-pl-pl.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-pl-pl_e290cbc29d6b0bd8aab92b78d39b2d9a80d40fc0.cab",
+    "downloadFileSizeBytes": 1531730,
+    "fileSizeDisplay": "1.46 MB",
+    "unpackedSizeBytes": 3063460,
+    "unpackedSizeMb": 2.92,
+    "unpackedSizeDisplay": "2.92 MB",
+    "installedSizeBytes": 4595190,
+    "installedSizeMb": 4.38,
+    "installedSizeDisplay": "4.38 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-pl-pl_e290cbc29d6b0bd8aab92b78d39b2d9a80d40fc0.cab",
+    "extractedInternalPath": "wssmui-pl-pl.msp",
+    "sha256": "A0881DA95E6DA8319453C9FFE9B22C52F15EB8DF8CED795D48441695E4970FCA",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1045
+    ],
+    "cultureCodes": [
+      "pl-PL"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-prs-af",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Dari (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Dari MUI (wssmui-prs-af.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-prs-af_5c72058fbeba051c71c3474e89ad65db557de377.cab",
+    "downloadFileSizeBytes": 1388860,
+    "fileSizeDisplay": "1.32 MB",
+    "unpackedSizeBytes": 2777720,
+    "unpackedSizeMb": 2.65,
+    "unpackedSizeDisplay": "2.65 MB",
+    "installedSizeBytes": 4166580,
+    "installedSizeMb": 3.97,
+    "installedSizeDisplay": "3.97 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-prs-af_5c72058fbeba051c71c3474e89ad65db557de377.cab",
+    "extractedInternalPath": "wssmui-prs-af.msp",
+    "sha256": "AB2871D6DF29F130BBC0D69A43C866A2B0AD3202C3680EBD9C79A7A1E11A2A25",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1164
+    ],
+    "cultureCodes": [
+      "prs-AF"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-pt-br",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Portuguese (Brazil) (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Portuguese (Brazil) MUI (wssmui-pt-br.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-pt-br_5d32cfd858b8c4046af027e17437a956c5719f78.cab",
+    "downloadFileSizeBytes": 1507838,
+    "fileSizeDisplay": "1.44 MB",
+    "unpackedSizeBytes": 3015676,
+    "unpackedSizeMb": 2.88,
+    "unpackedSizeDisplay": "2.88 MB",
+    "installedSizeBytes": 4523514,
+    "installedSizeMb": 4.31,
+    "installedSizeDisplay": "4.31 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-pt-br_5d32cfd858b8c4046af027e17437a956c5719f78.cab",
+    "extractedInternalPath": "wssmui-pt-br.msp",
+    "sha256": "56DEC2816B76BE8FACF27B54A8A74E1C7A46109C3C9C6CF46DB4488A0D5CAE02",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1046
+    ],
+    "cultureCodes": [
+      "pt-BR"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-pt-pt",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Portuguese (Portugal) (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Portuguese (Portugal) MUI (wssmui-pt-pt.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-pt-pt_21733ead55b82b7c840cd06337f3f7e9a666addd.cab",
+    "downloadFileSizeBytes": 1507152,
+    "fileSizeDisplay": "1.44 MB",
+    "unpackedSizeBytes": 3014304,
+    "unpackedSizeMb": 2.87,
+    "unpackedSizeDisplay": "2.87 MB",
+    "installedSizeBytes": 4521456,
+    "installedSizeMb": 4.31,
+    "installedSizeDisplay": "4.31 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-pt-pt_21733ead55b82b7c840cd06337f3f7e9a666addd.cab",
+    "extractedInternalPath": "wssmui-pt-pt.msp",
+    "sha256": "6307D5A9A493335085B7E9BE6541BC489BC7881C360E8E1D749B1DBDCAB98027",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      2070
+    ],
+    "cultureCodes": [
+      "pt-PT"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-ro-ro",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Romanian (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Romanian MUI (wssmui-ro-ro.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-ro-ro_b4014b6de7a32a280b5d2b286e242075a160b26f.cab",
+    "downloadFileSizeBytes": 1627464,
+    "fileSizeDisplay": "1.55 MB",
+    "unpackedSizeBytes": 3254928,
+    "unpackedSizeMb": 3.1,
+    "unpackedSizeDisplay": "3.10 MB",
+    "installedSizeBytes": 4882392,
+    "installedSizeMb": 4.66,
+    "installedSizeDisplay": "4.66 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-ro-ro_b4014b6de7a32a280b5d2b286e242075a160b26f.cab",
+    "extractedInternalPath": "wssmui-ro-ro.msp",
+    "sha256": "DD2DB67E5166D7C0E893363C869AC9591BB8B55C46ED4DD12E6E38A7F4F2D6CB",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1048
+    ],
+    "cultureCodes": [
+      "ro-RO"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-ru-ru",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Russian (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Russian MUI (wssmui-ru-ru.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-ru-ru_573eeb36ada71adf11dec97d75601ff7733d0f6a.cab",
+    "downloadFileSizeBytes": 1588646,
+    "fileSizeDisplay": "1.52 MB",
+    "unpackedSizeBytes": 3177292,
+    "unpackedSizeMb": 3.03,
+    "unpackedSizeDisplay": "3.03 MB",
+    "installedSizeBytes": 4765938,
+    "installedSizeMb": 4.55,
+    "installedSizeDisplay": "4.55 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-ru-ru_573eeb36ada71adf11dec97d75601ff7733d0f6a.cab",
+    "extractedInternalPath": "wssmui-ru-ru.msp",
+    "sha256": "94BA549B504708BB6AA206385882FB908A243F3A3D6469A0FE46D365ECDDF593",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1049
+    ],
+    "cultureCodes": [
+      "ru-RU"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-sk-sk",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Slovak (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Slovak MUI (wssmui-sk-sk.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-sk-sk_7579d2c34604c71c9bc6ea7910f2e43d310ecc92.cab",
+    "downloadFileSizeBytes": 1530788,
+    "fileSizeDisplay": "1.46 MB",
+    "unpackedSizeBytes": 3061576,
+    "unpackedSizeMb": 2.92,
+    "unpackedSizeDisplay": "2.92 MB",
+    "installedSizeBytes": 4592364,
+    "installedSizeMb": 4.38,
+    "installedSizeDisplay": "4.38 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-sk-sk_7579d2c34604c71c9bc6ea7910f2e43d310ecc92.cab",
+    "extractedInternalPath": "wssmui-sk-sk.msp",
+    "sha256": "55F6A22A3531EED78F8C48DCAB727F4A26D34E65DD2D123E5A359A98E12D90A0",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1051
+    ],
+    "cultureCodes": [
+      "sk-SK"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-sl-si",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Slovenian (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Slovenian MUI (wssmui-sl-si.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-sl-si_e766bfcc2116afe11737ea2c707672aabf183a5f.cab",
+    "downloadFileSizeBytes": 1510396,
+    "fileSizeDisplay": "1.44 MB",
+    "unpackedSizeBytes": 3020792,
+    "unpackedSizeMb": 2.88,
+    "unpackedSizeDisplay": "2.88 MB",
+    "installedSizeBytes": 4531188,
+    "installedSizeMb": 4.32,
+    "installedSizeDisplay": "4.32 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-sl-si_e766bfcc2116afe11737ea2c707672aabf183a5f.cab",
+    "extractedInternalPath": "wssmui-sl-si.msp",
+    "sha256": "13E0A291E427F6AE6F40E8729E7F9143C0515E7DF8E3E1BB3740E5DBFAF3ABD9",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1060
+    ],
+    "cultureCodes": [
+      "sl-SI"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-sr-cyrl-cs",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Serbian (Cyrillic) (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Serbian (Cyrillic) MUI (wssmui-sr-cyrl-cs.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-sr-cyrl-cs_a3fe341385f5580f486069a579c1df8a18e766db.cab",
+    "downloadFileSizeBytes": 1541458,
+    "fileSizeDisplay": "1.47 MB",
+    "unpackedSizeBytes": 3082916,
+    "unpackedSizeMb": 2.94,
+    "unpackedSizeDisplay": "2.94 MB",
+    "installedSizeBytes": 4624374,
+    "installedSizeMb": 4.41,
+    "installedSizeDisplay": "4.41 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-sr-cyrl-cs_a3fe341385f5580f486069a579c1df8a18e766db.cab",
+    "extractedInternalPath": "wssmui-sr-cyrl-cs.msp",
+    "sha256": "3B775C345DFE161469C28FC3CBE666D058D88BB2CA430BD487DABFA18FBDAEE7",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      3098
+    ],
+    "cultureCodes": [
+      "sr-Cyrl-CS"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-sr-latn-cs",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Serbian (Latin) (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Serbian (Latin) MUI (wssmui-sr-latn-cs.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-sr-latn-cs_a35c45a3a294857bc5ae26b24c1f10557b0a7800.cab",
+    "downloadFileSizeBytes": 1516646,
+    "fileSizeDisplay": "1.45 MB",
+    "unpackedSizeBytes": 3033292,
+    "unpackedSizeMb": 2.89,
+    "unpackedSizeDisplay": "2.89 MB",
+    "installedSizeBytes": 4549938,
+    "installedSizeMb": 4.34,
+    "installedSizeDisplay": "4.34 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-sr-latn-cs_a35c45a3a294857bc5ae26b24c1f10557b0a7800.cab",
+    "extractedInternalPath": "wssmui-sr-latn-cs.msp",
+    "sha256": "E621EB261DDC05BD0CC5BA8D741AA8A18BD58270DA56373777AC79C969961614",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      2074
+    ],
+    "cultureCodes": [
+      "sr-Latn-CS"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-sv-se",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Swedish (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Swedish MUI (wssmui-sv-se.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-sv-se_f39042d894131281fb232c81ef2caac21e612f5a.cab",
+    "downloadFileSizeBytes": 1494216,
+    "fileSizeDisplay": "1.42 MB",
+    "unpackedSizeBytes": 2988432,
+    "unpackedSizeMb": 2.85,
+    "unpackedSizeDisplay": "2.85 MB",
+    "installedSizeBytes": 4482648,
+    "installedSizeMb": 4.27,
+    "installedSizeDisplay": "4.27 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-sv-se_f39042d894131281fb232c81ef2caac21e612f5a.cab",
+    "extractedInternalPath": "wssmui-sv-se.msp",
+    "sha256": "17F519A7AAFB63521C47DA75DFDA89379C610D978DA7EA9D9BA1E59FF2A276E8",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1053
+    ],
+    "cultureCodes": [
+      "sv-SE"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-th-th",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Thai (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Thai MUI (wssmui-th-th.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-th-th_4ac424b80530a785cc327fb8bc41d35b85feddcb.cab",
+    "downloadFileSizeBytes": 1565022,
+    "fileSizeDisplay": "1.49 MB",
+    "unpackedSizeBytes": 3130044,
+    "unpackedSizeMb": 2.99,
+    "unpackedSizeDisplay": "2.99 MB",
+    "installedSizeBytes": 4695066,
+    "installedSizeMb": 4.48,
+    "installedSizeDisplay": "4.48 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-th-th_4ac424b80530a785cc327fb8bc41d35b85feddcb.cab",
+    "extractedInternalPath": "wssmui-th-th.msp",
+    "sha256": "DA57E33261DFEA69BDA95AA1390832DBA02C0CEB54199669B096888204D3DB17",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1054
+    ],
+    "cultureCodes": [
+      "th-TH"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-tr-tr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Turkish (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Turkish MUI (wssmui-tr-tr.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-tr-tr_6a2c3798282abfb74c9ce47c5ed89a9247e54399.cab",
+    "downloadFileSizeBytes": 1504238,
+    "fileSizeDisplay": "1.43 MB",
+    "unpackedSizeBytes": 3008476,
+    "unpackedSizeMb": 2.87,
+    "unpackedSizeDisplay": "2.87 MB",
+    "installedSizeBytes": 4512714,
+    "installedSizeMb": 4.3,
+    "installedSizeDisplay": "4.30 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-tr-tr_6a2c3798282abfb74c9ce47c5ed89a9247e54399.cab",
+    "extractedInternalPath": "wssmui-tr-tr.msp",
+    "sha256": "83C35770B9FC5AA1A49067B04D660E3EE9F2E41726BDD430F0B611EC27872F62",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1055
+    ],
+    "cultureCodes": [
+      "tr-TR"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-uk-ua",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Ukrainian (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Ukrainian MUI (wssmui-uk-ua.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-uk-ua_8cb172c86a7766586d945eb2be5ea9285f23e3e0.cab",
+    "downloadFileSizeBytes": 1578650,
+    "fileSizeDisplay": "1.51 MB",
+    "unpackedSizeBytes": 3157300,
+    "unpackedSizeMb": 3.01,
+    "unpackedSizeDisplay": "3.01 MB",
+    "installedSizeBytes": 4735950,
+    "installedSizeMb": 4.52,
+    "installedSizeDisplay": "4.52 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-uk-ua_8cb172c86a7766586d945eb2be5ea9285f23e3e0.cab",
+    "extractedInternalPath": "wssmui-uk-ua.msp",
+    "sha256": "4032F02656FB41F1191D255DF62E39889886299D7A4E79F64C34C2BB48C29FC9",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1058
+    ],
+    "cultureCodes": [
+      "uk-UA"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-vi-vn",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Vietnamese (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Vietnamese MUI (wssmui-vi-vn.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-vi-vn_d9232a32b9ba5416173f4033bae0ebbb1cfff5a0.cab",
+    "downloadFileSizeBytes": 1767212,
+    "fileSizeDisplay": "1.69 MB",
+    "unpackedSizeBytes": 3534424,
+    "unpackedSizeMb": 3.37,
+    "unpackedSizeDisplay": "3.37 MB",
+    "installedSizeBytes": 5301636,
+    "installedSizeMb": 5.06,
+    "installedSizeDisplay": "5.06 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-vi-vn_d9232a32b9ba5416173f4033bae0ebbb1cfff5a0.cab",
+    "extractedInternalPath": "wssmui-vi-vn.msp",
+    "sha256": "B5CE824E6CD6B44CEDCF6C374D1325E94C53B3547C0E9F24285E6D124CAB9259",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1066
+    ],
+    "cultureCodes": [
+      "vi-VN"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-zh-cn",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Chinese (Simplified) (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Chinese (Simplified) MUI (wssmui-zh-cn.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-zh-cn_15af37b16c80a245ae95cb96ea5e03f856ac4dd2.cab",
+    "downloadFileSizeBytes": 1492014,
+    "fileSizeDisplay": "1.42 MB",
+    "unpackedSizeBytes": 2984028,
+    "unpackedSizeMb": 2.85,
+    "unpackedSizeDisplay": "2.85 MB",
+    "installedSizeBytes": 4476042,
+    "installedSizeMb": 4.27,
+    "installedSizeDisplay": "4.27 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-zh-cn_15af37b16c80a245ae95cb96ea5e03f856ac4dd2.cab",
+    "extractedInternalPath": "wssmui-zh-cn.msp",
+    "sha256": "E485EE71C1AADA88FBE98DBBC82638D5F06AED8355F5B734DCFB37F81DE9F956",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      2052
+    ],
+    "cultureCodes": [
+      "zh-CN"
+    ]
+  },
+  {
+    "id": "sps2010-kb4504709-mui-zh-tw",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2010 Language Packs (SP2)",
+    "categoryOrder": 4,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "Language Pack Security Update Chinese (Traditional) (April 2021 MUI)",
+    "description": "April 2021 Security Update for SharePoint 2010 Chinese (Traditional) MUI (wssmui-zh-tw.msp in CAB, KB4504709)",
+    "downloadFileName": "wssmui-zh-tw_9d19cc4e05377cf8eb2c57e395c9e0bb5244e3c6.cab",
+    "downloadFileSizeBytes": 1484958,
+    "fileSizeDisplay": "1.42 MB",
+    "unpackedSizeBytes": 2969916,
+    "unpackedSizeMb": 2.83,
+    "unpackedSizeDisplay": "2.83 MB",
+    "installedSizeBytes": 4454874,
+    "installedSizeMb": 4.25,
+    "installedSizeDisplay": "4.25 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wssmui-zh-tw_9d19cc4e05377cf8eb2c57e395c9e0bb5244e3c6.cab",
+    "extractedInternalPath": "wssmui-zh-tw.msp",
+    "sha256": "F0EB922FF1D710938EE56A882029B5DA5D37CE9B2B756F82806B0ABE229247C8",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      1028
+    ],
+    "cultureCodes": [
+      "zh-TW"
+    ]
+  },
+  {
+    "id": "sps2010-wss-cu-april2021-kb4504709",
+    "category": "sharepoint_cu",
+    "categoryName": "SharePoint Server 2010 Cumulative & Security Updates",
+    "categoryOrder": 5,
+    "kb": "KB4504709",
+    "build": "14.0.7268.5000",
+    "displayName": "SharePoint Foundation 2010 Final Security Update (April 2021)",
+    "description": "Final April 2021 Security Update for SharePoint Foundation 2010 Core (wss-x-none.msp in CAB, KB4504709)",
+    "downloadFileName": "wss-x-none_8c51fadea6fa124b96495e652c5545e2e16195a5.cab",
+    "downloadFileSizeBytes": 32718910,
+    "fileSizeDisplay": "31.20 MB",
+    "unpackedSizeBytes": 68157440,
+    "unpackedSizeMb": 65.0,
+    "unpackedSizeDisplay": "65.00 MB",
+    "installedSizeBytes": 125829120,
+    "installedSizeMb": 120.0,
+    "installedSizeDisplay": "120.00 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wss-x-none_8c51fadea6fa124b96495e652c5545e2e16195a5.cab",
+    "extractedInternalPath": "wss-x-none.msp",
+    "sha256": "E53548F67C3B7DE253002197C084A15A064B386FD43C77AA684451EDA2548CF5",
+    "articleUrl": "https://support.microsoft.com/help/4504709",
+    "sharepointLcid": [
+      "universal"
+    ],
+    "cultureCodes": [
+      "universal"
+    ]
+  },
+  {
+    "id": "sps2010-cu-april2021-kb4504701",
+    "category": "sharepoint_cu",
+    "categoryName": "SharePoint Server 2010 Cumulative & Security Updates",
+    "categoryOrder": 5,
+    "kb": "KB4504701",
+    "build": "14.0.7268.5000",
+    "displayName": "SharePoint Server 2010 Final Security Update (April 2021 - Word Services)",
+    "description": "Final April 2021 Security Update for SharePoint Server 2010 Word Automation Services (wdsrv-x-none.msp in CAB, KB4504701)",
+    "downloadFileName": "wdsrv-x-none_de207356ddea2351db86f3effcfdd1d85f57edcb.cab",
+    "downloadFileSizeBytes": 38980216,
+    "fileSizeDisplay": "37.17 MB",
+    "unpackedSizeBytes": 73400320,
+    "unpackedSizeMb": 70.0,
+    "unpackedSizeDisplay": "70.00 MB",
+    "installedSizeBytes": 136314880,
+    "installedSizeMb": 130.0,
+    "installedSizeDisplay": "130.00 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2021/03/wdsrv-x-none_de207356ddea2351db86f3effcfdd1d85f57edcb.cab",
+    "extractedInternalPath": "wdsrv-x-none.msp",
+    "sha256": "49FF9E8FB3C095E638C227ED68236CBD9AED5BEBAF2A0F6042B7B655C3C52A99",
+    "articleUrl": "https://support.microsoft.com/help/4504701",
+    "sharepointLcid": [
+      "universal"
+    ],
+    "cultureCodes": [
+      "universal"
+    ]
+  },
+  {
+    "id": "sps2010-cu-nov2020-kb4486736",
+    "category": "sharepoint_cu",
+    "categoryName": "SharePoint Server 2010 Cumulative & Security Updates",
+    "categoryOrder": 5,
+    "kb": "KB4486736",
+    "build": "14.0.7261.5000",
+    "displayName": "SharePoint Server 2010 Security Update (Excel Services KB4486736)",
+    "description": "Security Update for SharePoint Server 2010 Excel Services (xlsrvwfe-x-none.msp in CAB, KB4486736)",
+    "downloadFileName": "xlsrvwfe-x-none_964bc2d0e0c55f2802ca4df7ec0abf9909e85ed2.cab",
+    "downloadFileSizeBytes": 6118794,
+    "fileSizeDisplay": "5.84 MB",
+    "unpackedSizeBytes": 15728640,
+    "unpackedSizeMb": 15.0,
+    "unpackedSizeDisplay": "15.00 MB",
+    "downloadUrl": "https://catalog.s.download.windowsupdate.com/d/msdownload/update/software/secu/2020/12/xlsrvwfe-x-none_964bc2d0e0c55f2802ca4df7ec0abf9909e85ed2.cab",
+    "extractedInternalPath": "xlsrvwfe-x-none.msp",
+    "sha256": "401C969EC21E28CEDEFF9A572515261376276E0415FF0D742A5D785384E0442F",
+    "articleUrl": "https://support.microsoft.com/help/4486736",
+    "sharepointLcid": [
+      "universal"
+    ],
+    "cultureCodes": [
+      "universal"
+    ]
+  }
+]

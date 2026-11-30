@@ -1,0 +1,27 @@
+<Configuration>
+    <Package Id="sts">
+        <Setting Id="LAUNCHEDBYSETUPEXE" Value="YES" />
+    </Package>
+    <Package Id="sserver">
+        <Setting Id="LAUNCHEDBYSETUPEXE" Value="YES" />
+    </Package>
+    <Package Id="PplWfe">
+        <Setting Id="SERVICEDOMAIN.2DBD5FFD_AAA6_4300_A0F3_AD05AE0862C5" Value="NT AUTHORITY" />
+        <Setting Id="SERVICEACCOUNT.2DBD5FFD_AAA6_4300_A0F3_AD05AE0862C5" Value="System" />
+    </Package>
+    <PIDKEY Value="VK7BD-VBKWR-6FHD9-Q3HM9-6PKMX" />
+
+    <Setting Id="SERVERROLE" Value="SINGLESERVER" />
+    <Setting Id="USINGUIINSTALLMODE" Value="1" />
+    <Setting Id="SETUPTYPE" Value="CLEAN_INSTALL" />
+    <Setting Id="AllowWindowsClientInstall" Value="True" />
+
+    <Display Level="basic" CompletionNotice="no" AcceptEula="yes" />
+
+    <INSTALLLOCATION Value="C:\Program Files\Microsoft Office Servers" />
+    <DATAPATH Value="C:\Program Files\Microsoft Office Servers\14.0\Data" />
+    <Setting Id="DATADIR" Value="C:\Program Files\Microsoft Office Servers\14.0\Data" />
+    <Logging Type="verbose" Path="%TEMP%" Template="SharePoint_SPS2010_standalone_Setup_*.log" />
+    <Setting Id="SETUPCALLED" Value="1" />
+    <Setting Id="SETUP_REBOOT" Value="Never" />
+</Configuration>

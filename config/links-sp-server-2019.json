@@ -1,0 +1,2235 @@
+[
+  {
+    "id": "sps2019-rtm-en-us",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (English)",
+    "description": "Full SharePoint Server 2019 installation media (en-us)",
+    "downloadFileName": "officeserver2019.img",
+    "downloadFileSizeBytes": 3872045056,
+    "fileSizeDisplay": "3,692.67 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c/b/a/cba01793-1c8a-4671-be0d-38c9e5bbd0e9/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": "4266D29ADFE7E5B5F5C6298325721E495361961D5B4978E3A46AE6657E601C5A",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1033
+    ],
+    "cultureCodes": [
+      "en-US"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-pl-pl",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Polish)",
+    "description": "Full SharePoint Server 2019 installation media (pl-PL)",
+    "downloadFileName": "officeserver2019_pl-pl.img",
+    "downloadFileSizeBytes": 3881310208,
+    "fileSizeDisplay": "3,701.51 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/8/0/780bf916-18ae-43ea-951f-321287e0f790/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": "36CAAD5D4FEACF7EB4D8E9BA973C2F6F7A197B20FEF2F447E4EA90B0F8359E00",
+    "articleUrl": "https://www.microsoft.com/pl-pl/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1045
+    ],
+    "cultureCodes": [
+      "pl-PL"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-ar-sa",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Arabic)",
+    "description": "Full SharePoint Server 2019 installation media (ar-SA)",
+    "downloadFileName": "officeserver2019_ar-sa.img",
+    "downloadFileSizeBytes": 3883716608,
+    "fileSizeDisplay": "3,703.80 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/e/f/0/ef081506-8e24-462a-b370-cb2270ff00e7/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/ar-sa/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1025
+    ],
+    "cultureCodes": [
+      "ar-SA"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-cs-cz",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Czech)",
+    "description": "Full SharePoint Server 2019 installation media (cs-CZ)",
+    "downloadFileName": "officeserver2019_cs-cz.img",
+    "downloadFileSizeBytes": 3883075584,
+    "fileSizeDisplay": "3,703.19 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/b/1/a/b1a6877c-9a58-4427-a01a-3157033d2e1c/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/cs-cz/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1029
+    ],
+    "cultureCodes": [
+      "cs-CZ"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-da-dk",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Danish)",
+    "description": "Full SharePoint Server 2019 installation media (da-DK)",
+    "downloadFileName": "officeserver2019_da-dk.img",
+    "downloadFileSizeBytes": 3882465280,
+    "fileSizeDisplay": "3,702.61 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/6/a/26ae9a65-b174-4710-9a2e-1fae39bd6714/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/da-dk/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1030
+    ],
+    "cultureCodes": [
+      "da-DK"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-de-de",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (German)",
+    "description": "Full SharePoint Server 2019 installation media (de-DE)",
+    "downloadFileName": "officeserver2019_de-de.img",
+    "downloadFileSizeBytes": 3880331264,
+    "fileSizeDisplay": "3,700.57 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/7/1/4718f6f7-d0f4-4a68-9764-2dab86a1dd86/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/de-de/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1031
+    ],
+    "cultureCodes": [
+      "de-DE"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-el-gr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Greek)",
+    "description": "Full SharePoint Server 2019 installation media (el-GR)",
+    "downloadFileName": "officeserver2019_el-gr.img",
+    "downloadFileSizeBytes": 3889606656,
+    "fileSizeDisplay": "3,709.42 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/0/5/f05f3034-ff88-4187-b548-a81bb29984d7/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/el-gr/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1032
+    ],
+    "cultureCodes": [
+      "el-GR"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-es-es",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Spanish)",
+    "description": "Full SharePoint Server 2019 installation media (es-ES)",
+    "downloadFileName": "officeserver2019_es-es.img",
+    "downloadFileSizeBytes": 3885756416,
+    "fileSizeDisplay": "3,705.75 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/f/e/0fef0575-0ce1-4b07-9ee0-f68a7259f8b4/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/es-es/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      3082
+    ],
+    "cultureCodes": [
+      "es-ES"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-fi-fi",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Finnish)",
+    "description": "Full SharePoint Server 2019 installation media (fi-FI)",
+    "downloadFileName": "officeserver2019_fi-fi.img",
+    "downloadFileSizeBytes": 3882995712,
+    "fileSizeDisplay": "3,703.11 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/b/a/f/bafff827-9b0a-491d-adeb-6486b143284f/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/fi-fi/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1035
+    ],
+    "cultureCodes": [
+      "fi-FI"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-fr-fr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (French)",
+    "description": "Full SharePoint Server 2019 installation media (fr-FR)",
+    "downloadFileName": "officeserver2019_fr-fr.img",
+    "downloadFileSizeBytes": 3878959104,
+    "fileSizeDisplay": "3,699.26 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/8/9/4895f9d5-f51f-4bb7-a3aa-e9b246dcc454/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/fr-fr/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1036
+    ],
+    "cultureCodes": [
+      "fr-FR"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-he-il",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Hebrew)",
+    "description": "Full SharePoint Server 2019 installation media (he-IL)",
+    "downloadFileName": "officeserver2019_he-il.img",
+    "downloadFileSizeBytes": 3882770432,
+    "fileSizeDisplay": "3,702.90 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c/b/5/cb5265df-e162-44e0-ae7d-098623c05315/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/he-il/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1037
+    ],
+    "cultureCodes": [
+      "he-IL"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-hu-hu",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Hungarian)",
+    "description": "Full SharePoint Server 2019 installation media (hu-HU)",
+    "downloadFileName": "officeserver2019_hu-hu.img",
+    "downloadFileSizeBytes": 3881633792,
+    "fileSizeDisplay": "3,701.81 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/1/e/f/1efb5c98-07f3-4c60-8f74-2733f03ebd2e/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/hu-hu/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1038
+    ],
+    "cultureCodes": [
+      "hu-HU"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-it-it",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Italian)",
+    "description": "Full SharePoint Server 2019 installation media (it-IT)",
+    "downloadFileName": "officeserver2019_it-it.img",
+    "downloadFileSizeBytes": 3877838848,
+    "fileSizeDisplay": "3,698.20 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/6/3/76377936-1d68-45aa-b9ca-7e683c18e32a/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/it-it/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1040
+    ],
+    "cultureCodes": [
+      "it-IT"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-ja-jp",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Japanese)",
+    "description": "Full SharePoint Server 2019 installation media (ja-JP)",
+    "downloadFileName": "officeserver2019_ja-jp.img",
+    "downloadFileSizeBytes": 3924486144,
+    "fileSizeDisplay": "3,742.68 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/b/0/7b0e97a2-0180-4a28-bd1a-e90cd8e1400e/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/ja-jp/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1041
+    ],
+    "cultureCodes": [
+      "ja-JP"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-ko-kr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Korean)",
+    "description": "Full SharePoint Server 2019 installation media (ko-KR)",
+    "downloadFileName": "officeserver2019_ko-kr.img",
+    "downloadFileSizeBytes": 3957362688,
+    "fileSizeDisplay": "3,774.04 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/3/9/f39be6c6-448d-4ced-9dcd-36ddc364f127/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/ko-kr/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1042
+    ],
+    "cultureCodes": [
+      "ko-KR"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-nb-no",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Norwegian (Bokmål))",
+    "description": "Full SharePoint Server 2019 installation media (nb-NO)",
+    "downloadFileName": "officeserver2019_nb-no.img",
+    "downloadFileSizeBytes": 3882321920,
+    "fileSizeDisplay": "3,702.47 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/6/8/c/68cbc6e0-6a1f-44a5-b087-f002f287edae/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/nb-no/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1044
+    ],
+    "cultureCodes": [
+      "nb-NO"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-nl-nl",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Dutch)",
+    "description": "Full SharePoint Server 2019 installation media (nl-NL)",
+    "downloadFileName": "officeserver2019_nl-nl.img",
+    "downloadFileSizeBytes": 3880179712,
+    "fileSizeDisplay": "3,700.43 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/6/4/f6409000-e5a0-4d55-a019-02c22eed3284/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/nl-nl/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1043
+    ],
+    "cultureCodes": [
+      "nl-NL"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-pt-br",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Portuguese (Brazil))",
+    "description": "Full SharePoint Server 2019 installation media (pt-BR)",
+    "downloadFileName": "officeserver2019_pt-br.img",
+    "downloadFileSizeBytes": 3877179392,
+    "fileSizeDisplay": "3,697.57 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/b/0/7/b073a2a2-d864-417c-99d5-7390e682ad66/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/pt-br/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1046
+    ],
+    "cultureCodes": [
+      "pt-BR"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-pt-pt",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Portuguese (Portugal))",
+    "description": "Full SharePoint Server 2019 installation media (pt-PT)",
+    "downloadFileName": "officeserver2019_pt-pt.img",
+    "downloadFileSizeBytes": 3880802304,
+    "fileSizeDisplay": "3,701.02 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/a/2/7a250624-2d2f-49a5-a737-727626f1cec7/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/pt-pt/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      2070
+    ],
+    "cultureCodes": [
+      "pt-PT"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-ru-ru",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Russian)",
+    "description": "Full SharePoint Server 2019 installation media (ru-RU)",
+    "downloadFileName": "officeserver2019_ru-ru.img",
+    "downloadFileSizeBytes": 3884783616,
+    "fileSizeDisplay": "3,704.82 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/1/2/b/12b44b5f-d218-4025-bd1b-f91a5c391ea1/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/ru-ru/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1049
+    ],
+    "cultureCodes": [
+      "ru-RU"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-sv-se",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Swedish)",
+    "description": "Full SharePoint Server 2019 installation media (sv-SE)",
+    "downloadFileName": "officeserver2019_sv-se.img",
+    "downloadFileSizeBytes": 3879137280,
+    "fileSizeDisplay": "3,699.43 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/4/6/046fb238-4d30-4a98-8d0b-c34e14e8a08c/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/sv-se/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1053
+    ],
+    "cultureCodes": [
+      "sv-SE"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-th-th",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Thai)",
+    "description": "Full SharePoint Server 2019 installation media (th-TH)",
+    "downloadFileName": "officeserver2019_th-th.img",
+    "downloadFileSizeBytes": 3889500160,
+    "fileSizeDisplay": "3,709.32 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/c/0/7c0cb1b5-c0d1-4287-9aa6-24a30ee4b335/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/th-th/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1054
+    ],
+    "cultureCodes": [
+      "th-TH"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-tr-tr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Turkish)",
+    "description": "Full SharePoint Server 2019 installation media (tr-TR)",
+    "downloadFileName": "officeserver2019_tr-tr.img",
+    "downloadFileSizeBytes": 3879272448,
+    "fileSizeDisplay": "3,699.56 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/6/8/b/68b7aa6f-08e6-4cc9-a3e5-ec6760e19656/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/tr-tr/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1055
+    ],
+    "cultureCodes": [
+      "tr-TR"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-zh-cn",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Chinese (Simplified))",
+    "description": "Full SharePoint Server 2019 installation media (zh-CN)",
+    "downloadFileName": "officeserver2019_zh-cn.img",
+    "downloadFileSizeBytes": 4012724224,
+    "fileSizeDisplay": "3,826.83 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/e/c/decd0002-85fb-4c43-8701-433c789dd9f3/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/zh-cn/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      2052
+    ],
+    "cultureCodes": [
+      "zh-CN"
+    ]
+  },
+  {
+    "id": "sps2019-rtm-zh-tw",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2019 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "SharePoint Server 2019 RTM (Chinese (Traditional))",
+    "description": "Full SharePoint Server 2019 installation media (zh-TW)",
+    "downloadFileName": "officeserver2019_zh-tw.img",
+    "downloadFileSizeBytes": 3906981888,
+    "fileSizeDisplay": "3,725.99 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/4/0/840fde29-2d0a-4615-8aa4-92f72c53d2ea/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/zh-tw/download/details.aspx?id=57462",
+    "sharepointLcid": [
+      1028
+    ],
+    "cultureCodes": [
+      "zh-TW"
+    ]
+  },
+  {
+    "id": "sps2019-lp-en-us",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack English SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (en-us)",
+    "downloadFileName": "serverlanguagepack2019_en-us.exe",
+    "downloadFileSizeBytes": 77245888,
+    "fileSizeDisplay": "73.67 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/5/0/250CF23F-12A3-4C43-89C7-CF9C84C6A488/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "21A5FB667E00EBA1BC8E1370B4F08F5DF733FCF850D1B1AA19658A5A50F39994",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1033
+    ],
+    "cultureCodes": [
+      "en-US"
+    ]
+  },
+  {
+    "id": "sps2019-lp-pl-pl",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Polish SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (pl-pl)",
+    "downloadFileName": "serverlanguagepack2019_pl-pl.exe",
+    "downloadFileSizeBytes": 80374600,
+    "fileSizeDisplay": "76.65 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/B/A/6/BA64C1B5-0CFD-4925-84BA-2A1C24FCE21F/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "47C5A2DAFF605833A539BF03F97215C25E9D136E32398758787D09A9A009F5A4",
+    "articleUrl": "https://www.microsoft.com/pl-pl/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1045
+    ],
+    "cultureCodes": [
+      "pl-PL"
+    ]
+  },
+  {
+    "id": "sps2019-lp-ar-sa",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Arabic SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (ar-sa)",
+    "downloadFileName": "serverlanguagepack2019_ar-sa.exe",
+    "downloadFileSizeBytes": 80350760,
+    "fileSizeDisplay": "76.63 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c/6/e/c6ef8f98-0c74-4513-8b14-d7198b079db8/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "A3F4D2E5A077BC9071B0B8718CAEDDBD8B07C51B974EBE23A501925F038D0F39",
+    "articleUrl": "https://www.microsoft.com/ar-sa/download/details.aspx?id=57463",
+    "sharepointLcid": [
+      1025
+    ],
+    "cultureCodes": [
+      "ar-SA"
+    ]
+  },
+  {
+    "id": "sps2019-lp-bg-bg",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Bulgarian SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (bg-bg)",
+    "downloadFileName": "serverlanguagepack2019_bg-bg.exe",
+    "downloadFileSizeBytes": 80180792,
+    "fileSizeDisplay": "76.47 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/D/D/8/DD8B63A5-59BD-4BC1-9F06-F9491854E016/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "B73AD6011F84528C1F8B18E88E5476E18AEC8332488B959CA401B3839A0930EF",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1026
+    ],
+    "cultureCodes": [
+      "bg-BG"
+    ]
+  },
+  {
+    "id": "sps2019-lp-ca-es",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Catalan SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (ca-es)",
+    "downloadFileName": "serverlanguagepack2019_ca-es.exe",
+    "downloadFileSizeBytes": 71068384,
+    "fileSizeDisplay": "67.78 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/A/8/4/A8404491-B074-4FC8-B3E7-1476FC26AC0A/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "45286555C700C5800EF00DCEF8C358CD961554CA1703F1710977F301C658A423",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1027
+    ],
+    "cultureCodes": [
+      "ca-ES"
+    ]
+  },
+  {
+    "id": "sps2019-lp-zh-tw",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Chinese (Traditional) SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (zh-tw)",
+    "downloadFileName": "serverlanguagepack2019_zh-tw.exe",
+    "downloadFileSizeBytes": 101752824,
+    "fileSizeDisplay": "97.04 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/B/1/2B1F91E3-F5B1-4C38-A51B-6B98D2A3189A/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "F71BCCF832A01C6D5CBC3EF4AE183ACE423D06C5D17868C18C465EFCE73973B9",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1028
+    ],
+    "cultureCodes": [
+      "zh-TW"
+    ]
+  },
+  {
+    "id": "sps2019-lp-cs-cz",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Czech SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (cs-cz)",
+    "downloadFileName": "serverlanguagepack2019_cs-cz.exe",
+    "downloadFileSizeBytes": 81864160,
+    "fileSizeDisplay": "78.07 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/A/1/7A19FD50-00AD-4719-A866-A53293F7BF22/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "BC29D8E690855E5DDD7CCB73DE0FCFC29C09919F298627718F09A797BD16A88C",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1029
+    ],
+    "cultureCodes": [
+      "cs-CZ"
+    ]
+  },
+  {
+    "id": "sps2019-lp-da-dk",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Danish SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (da-dk)",
+    "downloadFileName": "serverlanguagepack2019_da-dk.exe",
+    "downloadFileSizeBytes": 81895032,
+    "fileSizeDisplay": "78.10 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/E/8/E/E8E46EFE-7063-435E-93B7-E111EBD6AFC3/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "880110AD2DB1B3A49CD813DFC02ADB4D217BC0E390873D6EE121A65AEDB7A0A4",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1030
+    ],
+    "cultureCodes": [
+      "da-DK"
+    ]
+  },
+  {
+    "id": "sps2019-lp-de-de",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack German SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (de-de)",
+    "downloadFileName": "serverlanguagepack2019_de-de.exe",
+    "downloadFileSizeBytes": 82234456,
+    "fileSizeDisplay": "78.42 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/D/2/7/D272C058-6B37-4FE3-8D17-3D66E9D94322/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "4E3BF03DFD608E8090917D7164275FC437C7C482FC2CA4B6A8DA9D9A3A7869EE",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1031
+    ],
+    "cultureCodes": [
+      "de-DE"
+    ]
+  },
+  {
+    "id": "sps2019-lp-el-gr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Greek SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (el-gr)",
+    "downloadFileName": "serverlanguagepack2019_el-gr.exe",
+    "downloadFileSizeBytes": 81231536,
+    "fileSizeDisplay": "77.47 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/B/6/4B6BD1B8-76CA-4DF1-AE33-EF29C1AF6A74/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "DA3637369A0AB49B85766C1D0CF356EA669FB09333A3CE8F65C84EC69C37490A",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1032
+    ],
+    "cultureCodes": [
+      "el-GR"
+    ]
+  },
+  {
+    "id": "sps2019-lp-fi-fi",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Finnish SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (fi-fi)",
+    "downloadFileName": "serverlanguagepack2019_fi-fi.exe",
+    "downloadFileSizeBytes": 82648552,
+    "fileSizeDisplay": "78.82 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/C/0/4/C045D36A-26F3-46AB-9E02-0BF82857A6B0/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "BD42B4B13F9A0A84833973AC0194F587966F73A0129E46CBA1B6BAE60FABA4C0",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1035
+    ],
+    "cultureCodes": [
+      "fi-FI"
+    ]
+  },
+  {
+    "id": "sps2019-lp-fr-fr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack French SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (fr-fr)",
+    "downloadFileName": "serverlanguagepack2019_fr-fr.exe",
+    "downloadFileSizeBytes": 80209456,
+    "fileSizeDisplay": "76.49 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/3/1/831576DC-5443-4DD5-A2C2-0AE8E6D2E2FB/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "6813BBDEE4F0E75211A480458EE7807EB4C8E09DBA1011AE5BB81D35DDBC37BE",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1036
+    ],
+    "cultureCodes": [
+      "fr-FR"
+    ]
+  },
+  {
+    "id": "sps2019-lp-he-il",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Hebrew SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (he-il)",
+    "downloadFileName": "serverlanguagepack2019_he-il.exe",
+    "downloadFileSizeBytes": 81678984,
+    "fileSizeDisplay": "77.90 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/B/6/9/B6916C5C-899B-4CA0-8198-998A71E5989D/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "870DEA5201CEB5FD9BBB3C65730F5554D87E1897314A76DE8B1EC4950019C122",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1037
+    ],
+    "cultureCodes": [
+      "he-IL"
+    ]
+  },
+  {
+    "id": "sps2019-lp-hu-hu",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Hungarian SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (hu-hu)",
+    "downloadFileName": "serverlanguagepack2019_hu-hu.exe",
+    "downloadFileSizeBytes": 80464344,
+    "fileSizeDisplay": "76.74 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/E/B/5/EB5C8B4D-47F1-4CB9-A202-434CB58F144A/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "E3D3087BFCFB58036BB1D8171DA831DACDB1854725BF4B4E9339EC9C970120B4",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1038
+    ],
+    "cultureCodes": [
+      "hu-HU"
+    ]
+  },
+  {
+    "id": "sps2019-lp-it-it",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Italian SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (it-it)",
+    "downloadFileName": "serverlanguagepack2019_it-it.exe",
+    "downloadFileSizeBytes": 80145032,
+    "fileSizeDisplay": "76.43 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/C/A/7/CA7208E6-ECF4-41AE-95CD-F5B426CE4E0A/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "4F35AE689727054DF9B604AF74A1D4ABB0D3BEE1833573DB4B6C1BE6AC0FDC61",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1040
+    ],
+    "cultureCodes": [
+      "it-IT"
+    ]
+  },
+  {
+    "id": "sps2019-lp-ja-jp",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Japanese SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (ja-jp)",
+    "downloadFileName": "serverlanguagepack2019_ja-jp.exe",
+    "downloadFileSizeBytes": 105778976,
+    "fileSizeDisplay": "100.88 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/0/C/00C505A9-7ED6-4009-AB47-FE4C450FCBA4/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "3E2B76DDA18BB37FC677DE9A92840DCC07E59F3A85D40FDE667F1723A610FEFD",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1041
+    ],
+    "cultureCodes": [
+      "ja-JP"
+    ]
+  },
+  {
+    "id": "sps2019-lp-ko-kr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Korean SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (ko-kr)",
+    "downloadFileName": "serverlanguagepack2019_ko-kr.exe",
+    "downloadFileSizeBytes": 116155496,
+    "fileSizeDisplay": "110.77 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/F/3/2/F32543DB-D196-4439-A073-E35E29CBF34E/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "2B90D87609F71DFE032E6B1DEAEE2AA870F22C5CF73EFFAC8B3FEFBF7140AF7C",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1042
+    ],
+    "cultureCodes": [
+      "ko-KR"
+    ]
+  },
+  {
+    "id": "sps2019-lp-nl-nl",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Dutch SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (nl-nl)",
+    "downloadFileName": "serverlanguagepack2019_nl-nl.exe",
+    "downloadFileSizeBytes": 80021520,
+    "fileSizeDisplay": "76.31 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/1/6/3163ABD7-33D9-45E2-AC41-0072423B4630/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "683DCA824193F783247FAB6D7F2B47B75FDF813661DAF92229EC91013878F79A",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1043
+    ],
+    "cultureCodes": [
+      "nl-NL"
+    ]
+  },
+  {
+    "id": "sps2019-lp-nb-no",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Norwegian (Bokmål) SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (nb-no)",
+    "downloadFileName": "serverlanguagepack2019_nb-no.exe",
+    "downloadFileSizeBytes": 82094432,
+    "fileSizeDisplay": "78.29 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/F/4/2F459949-5ADA-47B2-9B99-F7E7C32BD665/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "B29ECE352C48861EA6BEFD3374E41EC20F13FBCB6FB45E519B036145BD35A955",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1044
+    ],
+    "cultureCodes": [
+      "nb-NO"
+    ]
+  },
+  {
+    "id": "sps2019-lp-pt-br",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Portuguese (Brazil) SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (pt-br)",
+    "downloadFileName": "serverlanguagepack2019_pt-br.exe",
+    "downloadFileSizeBytes": 80436632,
+    "fileSizeDisplay": "76.71 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/5/8/8/58892C61-151E-44C6-A713-1FE9C672A078/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "9D144C8AEB3E9E29C5925558671F3AD299AC9B49EFF20F5017923705FF016C4F",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1046
+    ],
+    "cultureCodes": [
+      "pt-BR"
+    ]
+  },
+  {
+    "id": "sps2019-lp-ro-ro",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Romanian SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (ro-ro)",
+    "downloadFileName": "serverlanguagepack2019_ro-ro.exe",
+    "downloadFileSizeBytes": 78652536,
+    "fileSizeDisplay": "75.01 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/0/C/20C58BCA-7058-4DB5-B0B7-88746BF17114/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "A264FF41C5FA07791F2DECD1BFD738D246DAD5DFD285164CD57601016264E6F1",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1048
+    ],
+    "cultureCodes": [
+      "ro-RO"
+    ]
+  },
+  {
+    "id": "sps2019-lp-ru-ru",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Russian SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (ru-ru)",
+    "downloadFileName": "serverlanguagepack2019_ru-ru.exe",
+    "downloadFileSizeBytes": 81327592,
+    "fileSizeDisplay": "77.56 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/D/2/2D26D459-E94F-4EAE-AD85-83FE1E4E359F/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "CE9BFC1776C32DC47EC955584611277A9E34E1A85CC039229AE15EBBC5DA8370",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1049
+    ],
+    "cultureCodes": [
+      "ru-RU"
+    ]
+  },
+  {
+    "id": "sps2019-lp-hr-hr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Croatian SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (hr-hr)",
+    "downloadFileName": "serverlanguagepack2019_hr-hr.exe",
+    "downloadFileSizeBytes": 84474272,
+    "fileSizeDisplay": "80.56 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/D/1/8D10956E-3DE9-4A13-9FAF-BAFB8AA166D4/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "9A48B297C0CCE7E04B4B52FD627A654ABE12D2E58E14847299275E0EC1117D81",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1050
+    ],
+    "cultureCodes": [
+      "hr-HR"
+    ]
+  },
+  {
+    "id": "sps2019-lp-sk-sk",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Slovak SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (sk-sk)",
+    "downloadFileName": "serverlanguagepack2019_sk-sk.exe",
+    "downloadFileSizeBytes": 84625440,
+    "fileSizeDisplay": "80.71 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/4/B/44BA3E40-A00D-4E07-9896-E958F0C5B359/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "1F2BC6174039A7B0F04CF864DEC10B250F3A19D97626AF297505741356879A54",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1051
+    ],
+    "cultureCodes": [
+      "sk-SK"
+    ]
+  },
+  {
+    "id": "sps2019-lp-sv-se",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Swedish SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (sv-se)",
+    "downloadFileName": "serverlanguagepack2019_sv-se.exe",
+    "downloadFileSizeBytes": 79983760,
+    "fileSizeDisplay": "76.28 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/9/9/A/99A220D2-5FD0-4F48-9E29-F4C94287D1BA/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "5B53C3F1D81CD455D2F20265DF03685B634D20ABE991308C19FE2C1CD68E50A5",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1053
+    ],
+    "cultureCodes": [
+      "sv-SE"
+    ]
+  },
+  {
+    "id": "sps2019-lp-th-th",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Thai SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (th-th)",
+    "downloadFileName": "serverlanguagepack2019_th-th.exe",
+    "downloadFileSizeBytes": 80230960,
+    "fileSizeDisplay": "76.51 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/E/B/F/EBFF8D04-43F2-4BA1-8D43-6C0A578EF88C/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "3D1953DCDA72AA07583EDF74FD79F61740D6D34583EA3860678311EE4CF8885F",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1054
+    ],
+    "cultureCodes": [
+      "th-TH"
+    ]
+  },
+  {
+    "id": "sps2019-lp-tr-tr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Turkish SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (tr-tr)",
+    "downloadFileName": "serverlanguagepack2019_tr-tr.exe",
+    "downloadFileSizeBytes": 79253448,
+    "fileSizeDisplay": "75.58 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/D/4/2D4F6C23-D0D4-4C2B-A0C9-46468B236365/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "066468C37ABB563F15AAE1BD234942CE7342E5102B00A8D50803089EBE120374",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1055
+    ],
+    "cultureCodes": [
+      "tr-TR"
+    ]
+  },
+  {
+    "id": "sps2019-lp-id-id",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Indonesian SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (id-id)",
+    "downloadFileName": "serverlanguagepack2019_id-id.exe",
+    "downloadFileSizeBytes": 80823592,
+    "fileSizeDisplay": "77.08 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/C/3/4/C3470855-E517-4B9E-9307-D621DA3FAE71/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "154CC4C578E8B2D0CF4E80AB2D4228DC2C1E131C2C65567EE047E550F88B0679",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1057
+    ],
+    "cultureCodes": [
+      "id-ID"
+    ]
+  },
+  {
+    "id": "sps2019-lp-uk-ua",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Ukrainian SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (uk-ua)",
+    "downloadFileName": "serverlanguagepack2019_uk-ua.exe",
+    "downloadFileSizeBytes": 81100984,
+    "fileSizeDisplay": "77.34 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/A/2/B/A2BEE02A-75D3-4688-97AC-89FE9455A57F/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "AC0445600A659691B4B331E9A1379956BE8924D5B6FD7C767DA64EEDCC862CF1",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1058
+    ],
+    "cultureCodes": [
+      "uk-UA"
+    ]
+  },
+  {
+    "id": "sps2019-lp-sl-si",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Slovenian SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (sl-si)",
+    "downloadFileName": "serverlanguagepack2019_sl-si.exe",
+    "downloadFileSizeBytes": 83376696,
+    "fileSizeDisplay": "79.51 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/7/9/479E29E1-9DDF-4A9F-B9CC-5806F4B3C4B0/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "2BF5E9EDE665BE49EB5CB284C8BB213B559F32EBF4BD47D92DA3AED8590177C4",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1060
+    ],
+    "cultureCodes": [
+      "sl-SI"
+    ]
+  },
+  {
+    "id": "sps2019-lp-et-ee",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Estonian SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (et-ee)",
+    "downloadFileName": "serverlanguagepack2019_et-ee.exe",
+    "downloadFileSizeBytes": 81188136,
+    "fileSizeDisplay": "77.43 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/5/A/0/5A0A36F2-CDAD-41B3-BF1A-43F0255AFF18/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "53B895324AD5820692318989CCC373F5769D58BA41B79ECD6237750B1BB9A6C5",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1061
+    ],
+    "cultureCodes": [
+      "et-EE"
+    ]
+  },
+  {
+    "id": "sps2019-lp-lv-lv",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Latvian SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (lv-lv)",
+    "downloadFileName": "serverlanguagepack2019_lv-lv.exe",
+    "downloadFileSizeBytes": 79880984,
+    "fileSizeDisplay": "76.18 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/A/0/7A068433-08E7-4845-800E-68D83E7A6F2F/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "AFFFD8B7CA55A21F32C2F6E50E01069E4BDC073156942B747E38BB4077FD1ADF",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1062
+    ],
+    "cultureCodes": [
+      "lv-LV"
+    ]
+  },
+  {
+    "id": "sps2019-lp-lt-lt",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Lithuanian SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (lt-lt)",
+    "downloadFileName": "serverlanguagepack2019_lt-lt.exe",
+    "downloadFileSizeBytes": 83047088,
+    "fileSizeDisplay": "79.20 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/C/4/1/C4122129-682F-4131-ACF6-A9006E120CD2/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "6996A673D7F662844112A38D0851ADD2631B61A343964EC116BF31947C033D2B",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1063
+    ],
+    "cultureCodes": [
+      "lt-LT"
+    ]
+  },
+  {
+    "id": "sps2019-lp-vi-vn",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Vietnamese SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (vi-vn)",
+    "downloadFileName": "serverlanguagepack2019_vi-vn.exe",
+    "downloadFileSizeBytes": 74804368,
+    "fileSizeDisplay": "71.34 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/B/9/8B9148A1-E29E-48BE-8036-71BD19D23B09/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "3D5601BA1C31853E5E18EDF88DF0E36C48F7B963721B15A16946367CA7203C96",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1066
+    ],
+    "cultureCodes": [
+      "vi-VN"
+    ]
+  },
+  {
+    "id": "sps2019-lp-az-latn-az",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Azerbaijani (Latin) SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (az-latn-az)",
+    "downloadFileName": "serverlanguagepack2019_az-latn-az.exe",
+    "downloadFileSizeBytes": 59352704,
+    "fileSizeDisplay": "56.60 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/D/6/4/D64A6203-2BB1-43AA-9EA6-365EE5A37E2F/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "A8AEF16F40FA30A54414DA9B240654F6AA0AD2C289E7BD43D623DA7900EB481A",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1068
+    ],
+    "cultureCodes": [
+      "az-Latn-AZ"
+    ]
+  },
+  {
+    "id": "sps2019-lp-eu-es",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Basque SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (eu-es)",
+    "downloadFileName": "serverlanguagepack2019_eu-es.exe",
+    "downloadFileSizeBytes": 70055360,
+    "fileSizeDisplay": "66.81 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/E/E/0EE224C1-060B-427C-B8BE-4D2D0454F145/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "BB7A44764AA30785829FE077990F5B9B4957EF836BB3C2517B8365C0F4A0C061",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1069
+    ],
+    "cultureCodes": [
+      "eu-ES"
+    ]
+  },
+  {
+    "id": "sps2019-lp-mk-mk",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Macedonian (North Macedonia) SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (mk-mk)",
+    "downloadFileName": "serverlanguagepack2019_mk-mk.exe",
+    "downloadFileSizeBytes": 60231192,
+    "fileSizeDisplay": "57.44 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/F/6/8F64F058-54E2-4AE6-877C-E0EC7779B813/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "FA302A5C5C355895E81C6C498F22163F90D68DD9A9A6FD4FA192818F322A0C7F",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1071
+    ],
+    "cultureCodes": [
+      "mk-MK"
+    ]
+  },
+  {
+    "id": "sps2019-lp-hi-in",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Hindi SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (hi-in)",
+    "downloadFileName": "serverlanguagepack2019_hi-in.exe",
+    "downloadFileSizeBytes": 90388568,
+    "fileSizeDisplay": "86.20 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/B/E/2BE645B3-5ECB-4609-9C2C-437ACFA2D8D6/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "E9A9DC74B77F8AE34BBB6BF0B7203906078A9F29FA0F131D4ABFC7BDD46AB890",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1081
+    ],
+    "cultureCodes": [
+      "hi-IN"
+    ]
+  },
+  {
+    "id": "sps2019-lp-ms-my",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Malay (Malaysia) SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (ms-my)",
+    "downloadFileName": "serverlanguagepack2019_ms-my.exe",
+    "downloadFileSizeBytes": 76329960,
+    "fileSizeDisplay": "72.79 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/7/7/7779575E-720C-4845-9934-080786E3862B/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "B4B6384921D4BCDEE378105E3B940858E62B71CFE284733BE2417A3E86588EB2",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1086
+    ],
+    "cultureCodes": [
+      "ms-MY"
+    ]
+  },
+  {
+    "id": "sps2019-lp-kk-kz",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Kazakh SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (kk-kz)",
+    "downloadFileName": "serverlanguagepack2019_kk-kz.exe",
+    "downloadFileSizeBytes": 79969768,
+    "fileSizeDisplay": "76.27 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/5/4/C/54CE5A58-1C80-4531-83D2-DB5E5A68AF0D/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "D26A316AF383FA668920CA2E4C21C5E9FC93B1A3CE2E3A7F6A60DDF1CADD723F",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1087
+    ],
+    "cultureCodes": [
+      "kk-KZ"
+    ]
+  },
+  {
+    "id": "sps2019-lp-cy-gb",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Welsh SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (cy-gb)",
+    "downloadFileName": "serverlanguagepack2019_cy-gb.exe",
+    "downloadFileSizeBytes": 59646448,
+    "fileSizeDisplay": "56.88 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/C/E/0CEC25EE-65AF-46F1-8229-DB1B75B7F7BE/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "1957F3C7B254484CF05CC4481D0D03100D3CDAAF53938354DD8378C7309889AE",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1106
+    ],
+    "cultureCodes": [
+      "cy-GB"
+    ]
+  },
+  {
+    "id": "sps2019-lp-gl-es",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Galician SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (gl-es)",
+    "downloadFileName": "serverlanguagepack2019_gl-es.exe",
+    "downloadFileSizeBytes": 69874416,
+    "fileSizeDisplay": "66.64 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/7/A/37A556F1-4500-459F-9537-8728C073A80B/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "258D06F743A1C6A9DC58AE453EEB031B5F020FBACE50B5D389D968B6EA8B1393",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1110
+    ],
+    "cultureCodes": [
+      "gl-ES"
+    ]
+  },
+  {
+    "id": "sps2019-lp-prs-af",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Dari SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (prs-af)",
+    "downloadFileName": "serverlanguagepack2019_prs-af.exe",
+    "downloadFileSizeBytes": 58763648,
+    "fileSizeDisplay": "56.04 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/D/5/3D55F187-E6E6-4379-905D-2642274DC9C1/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "C88EE3950041601DC37A1FE9DB87371DFA8B5BB2BAA67298103BE4692F150A19",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1164
+    ],
+    "cultureCodes": [
+      "prs-AF"
+    ]
+  },
+  {
+    "id": "sps2019-lp-zh-cn",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Chinese (Simplified) SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (zh-cn)",
+    "downloadFileName": "serverlanguagepack2019_zh-cn.exe",
+    "downloadFileSizeBytes": 167746776,
+    "fileSizeDisplay": "159.98 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/B/5/E/B5E5D3EE-09D5-4B17-B46B-61BFA4D5D4AB/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "76C6D3291D6061A342A37DF04141C8A81C45FFFD5D225CBB17B696D17BA0ABDA",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      2052
+    ],
+    "cultureCodes": [
+      "zh-CN"
+    ]
+  },
+  {
+    "id": "sps2019-lp-pt-pt",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Portuguese (Portugal) SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (pt-pt)",
+    "downloadFileName": "serverlanguagepack2019_pt-pt.exe",
+    "downloadFileSizeBytes": 80339376,
+    "fileSizeDisplay": "76.62 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/B/8/7/B87D7170-DF0F-4465-9C69-B256FE5629C4/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "4CFC95A77D4FACC8C2A6ECE1C898D99642D0ECA876D3142565A7D9E94A38EB28",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      2070
+    ],
+    "cultureCodes": [
+      "pt-PT"
+    ]
+  },
+  {
+    "id": "sps2019-lp-ga-ie",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Irish (Ireland) SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (ga-ie)",
+    "downloadFileName": "serverlanguagepack2019_ga-ie.exe",
+    "downloadFileSizeBytes": 60311224,
+    "fileSizeDisplay": "57.52 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/6/B/8/6B8E249F-0CC0-43CD-A4D7-7CE18BE4F48B/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "B39EA8F930BF16A6C45BED5CC5C523CDEC1A1CD2D7CAC909F8723DF258BECDB9",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      2108
+    ],
+    "cultureCodes": [
+      "ga-IE"
+    ]
+  },
+  {
+    "id": "sps2019-lp-es-es",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Spanish SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (es-es)",
+    "downloadFileName": "serverlanguagepack2019_es-es.exe",
+    "downloadFileSizeBytes": 84522864,
+    "fileSizeDisplay": "80.61 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/D/D/2DD5500B-2B38-4B82-8768-6DE961B12CFB/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "E2154B5961E71003095AEB51E161ED4C834231F07849669B4734C69A95709D87",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      3082
+    ],
+    "cultureCodes": [
+      "es-ES"
+    ]
+  },
+  {
+    "id": "sps2019-lp-sr-latn-cs",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Serbian (Latin) SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (sr-latn-cs)",
+    "downloadFileName": "serverlanguagepack2019_sr-latn-cs.exe",
+    "downloadFileSizeBytes": 82255576,
+    "fileSizeDisplay": "78.45 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/6/D/1/6D19E89E-2327-4503-96F4-72D37305A582/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "9D391088DC60B61A2E3560FA9BC540DA7E93566776A13333689E4F1A17453624",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      9242
+    ],
+    "cultureCodes": [
+      "sr-Latn-CS"
+    ]
+  },
+  {
+    "id": "sps2019-lp-sr-cyrl-cs",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Serbian (Cyrillic) SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (sr-cyrl-cs)",
+    "downloadFileName": "serverlanguagepack2019_sr-cyrl-cs.exe",
+    "downloadFileSizeBytes": 76776728,
+    "fileSizeDisplay": "73.22 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/1/9/7/197FB946-39E7-4C3A-A7BE-EA4E3EAE345E/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "BB2D474061F1D10A96CAE750755CFBAEA1779EEF76525C5E1C222621DEE65C61",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      10266
+    ],
+    "cultureCodes": [
+      "sr-Cyrl-CS"
+    ]
+  },
+  {
+    "id": "sps2019-lp-bs-latn-ba",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2019 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.10337.12109",
+    "displayName": "Language Pack Bosnian (Latin) SharePoint Server 2019",
+    "description": "Official SharePoint Server 2019 Language Pack self-extracting installer (bs-Latn-BA)",
+    "downloadFileName": "serverlanguagepack2019_bs-latn-ba.exe",
+    "downloadFileSizeBytes": 60011064,
+    "fileSizeDisplay": "57.23 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/8/2/3828EDA1-BB1C-4FAA-8E6A-9CACF8954EBC/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "589F3A690F734126E39894D5D522EBC84D6B50047F84A3BD72AB03189A8132DD",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      5146
+    ],
+    "cultureCodes": [
+      "bs-Latn-BA"
+    ]
+  },
+  {
+    "id": "sps2019-cu-aug2026-kb5002894",
+    "category": "sharepoint_cu",
+    "categoryName": "SharePoint Server 2019 Cumulative Updates",
+    "categoryOrder": 5,
+    "kb": "KB5002894",
+    "build": "16.0.10417.20198",
+    "displayName": "SharePoint Server 2019 CU — August 2026 Language-Independent (KB5002894)",
+    "description": "August 2026 Cumulative Update (sts2019) for SharePoint Server 2019 (16.0.10417.20198, KB5002894)",
+    "downloadFileName": "sts2019-kb5002894-fullfile-x64-glb.exe",
+    "downloadFileSizeBytes": 472692696,
+    "fileSizeDisplay": "450.79 MB",
+    "unpackedSizeBytes": 0,
+    "unpackedSizeMb": 0.0,
+    "unpackedSizeDisplay": "0 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7a1b289c-be2d-4366-a251-f04c0c72a1e2/sts2019-kb5002894-fullfile-x64-glb.exe",
+    "extractedInternalPath": null,
+    "sha256": "D6843AFB7FD10620B709DA795BD753CD109320700A354151826F60F30853D80C",
+    "articleUrl": "https://support.microsoft.com/help/5002894",
+    "sharepointLcid": [
+      "universal"
+    ],
+    "cultureCodes": [
+      "universal"
+    ]
+  },
+  {
+    "id": "sps2019-cu-loc-aug2026-kb5002896",
+    "category": "sharepoint_cu",
+    "categoryName": "SharePoint Server 2019 Cumulative Updates",
+    "categoryOrder": 5,
+    "kb": "KB5002896",
+    "build": "16.0.10417.20198",
+    "displayName": "SharePoint Server 2019 Language Pack CU — August 2026 MUI/Loc (KB5002896)",
+    "description": "August 2026 Language-Dependent Cumulative Update (wssloc2019) for SharePoint Server 2019 Language Packs (16.0.10417.20198, KB5002896)",
+    "downloadFileName": "wssloc2019-kb5002896-fullfile-x64-glb.exe",
+    "downloadFileSizeBytes": 987406744,
+    "fileSizeDisplay": "941.67 MB",
+    "unpackedSizeBytes": 0,
+    "unpackedSizeMb": 0.0,
+    "unpackedSizeDisplay": "0 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/93a81cec-6a3b-4834-b690-e976a49142f1/wssloc2019-kb5002896-fullfile-x64-glb.exe",
+    "extractedInternalPath": null,
+    "sha256": "5E68CC9D949B76C7B9B2D5C583A87B1C29A792F3A8810AE8DEB68C2EDC68B70C",
+    "articleUrl": "https://support.microsoft.com/help/5002896",
+    "sharepointLcid": [
+      "universal"
+    ],
+    "cultureCodes": [
+      "universal"
+    ]
+  }
+]

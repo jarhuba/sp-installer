@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <!-- Central Administration Home (/default.aspx) -> Application Management -->
+  <CustomAction
+      Id="SPF2013CA_Default_ServicesHub"
+      GroupId="CA_Applications"
+      Location="Microsoft.SharePoint.Administration.Default"
+      Sequence="35"
+      Title="Foundation Service Applications (Search, Usage, Subscription)"
+      Description="Provision and monitor Search, Usage and Health Data Collection, and Subscription Settings via GUI on SharePoint Foundation 2013.">
+    <UrlAction Url="/_admin/SPF2013CA/FoundationServicesHub.aspx" />
+  </CustomAction>
+
+  <!-- Application Management (/applications.aspx) -> Service Applications -->
+  <CustomAction
+      Id="SPF2013CA_Apps_ServicesHub"
+      GroupId="ServiceApplications"
+      Location="Microsoft.SharePoint.Administration.Applications"
+      Sequence="15"
+      Title="Foundation Service Applications Hub"
+      Description="Overview and GUI provisioning for Search, Usage and Health, and Subscription Settings Service Applications.">
+    <UrlAction Url="/_admin/SPF2013CA/FoundationServicesHub.aspx" />
+  </CustomAction>
+
+  <CustomAction
+      Id="SPF2013CA_Apps_NewSearch"
+      GroupId="ServiceApplications"
+      Location="Microsoft.SharePoint.Administration.Applications"
+      Sequence="16"
+      Title="Create Search Service Application (Foundation)"
+      Description="Create a Search Service Application with Proxy and single-server 6-component default topology on SharePoint Foundation 2013.">
+    <UrlAction Url="/_admin/SPF2013CA/NewSearchServiceApp.aspx" />
+  </CustomAction>
+
+  <CustomAction
+      Id="SPF2013CA_Apps_NewUsage"
+      GroupId="ServiceApplications"
+      Location="Microsoft.SharePoint.Administration.Applications"
+      Sequence="17"
+      Title="Create Usage and Health Data Collection Service"
+      Description="Provision the Usage and Health Data Collection Service Application and database via GUI.">
+    <UrlAction Url="/_admin/SPF2013CA/NewUsageServiceApp.aspx" />
+  </CustomAction>
+
+  <CustomAction
+      Id="SPF2013CA_Apps_NewSubscription"
+      GroupId="ServiceApplications"
+      Location="Microsoft.SharePoint.Administration.Applications"
+      Sequence="18"
+      Title="Create Subscription Settings Service Application"
+      Description="Provision the Microsoft SharePoint Foundation Subscription Settings Service Application and Proxy via GUI.">
+    <UrlAction Url="/_admin/SPF2013CA/NewSubscriptionSettingsApp.aspx" />
+  </CustomAction>
+
+  <!-- Manage Service Applications (/_admin/ServiceApplications.aspx) Ribbon -> Create Group -->
+  <CustomAction
+      Id="SPF2013CA_Ribbon_SvcApp_NewFoundation"
+      Location="CommandUI.Ribbon">
+    <CommandUIExtension>
+      <CommandUIDefinitions>
+        <CommandUIDefinition Location="Ribbon.SvcApp.Create.Controls._children">
+          <FlyoutAnchor
+              Id="Ribbon.SvcApp.Create.SPF2013New"
+              Sequence="30"
+              Command="SPF2013CA_NewFoundationMenu"
+              LabelText="New (Foundation)"
+              Alt="Create Foundation Service Application"
+              ToolTipTitle="New Foundation Service Application"
+              ToolTipDescription="Provision Search, Usage and Health Data Collection, or Subscription Settings Service Applications directly from Central Administration."
+              Image16by16="/_layouts/15/$Resources:core,Language;/images/formatmap16x16.png?rev=23"
+              Image16by16Top="-163"
+              Image16by16Left="-127"
+              Image32by32="/_layouts/15/$Resources:core,Language;/images/formatmap32x32.png?rev=23"
+              Image32by32Top="-443"
+              Image32by32Left="-35"
+              TemplateAlias="o1">
+            <Menu Id="Ribbon.SvcApp.Create.SPF2013New.Menu">
+              <MenuSection Id="Ribbon.SvcApp.Create.SPF2013New.Menu.Provision" Title="Provision Service Application" Sequence="10" DisplayMode="Menu16">
+                <Controls Id="Ribbon.SvcApp.Create.SPF2013New.Menu.Provision.Controls">
+                  <Button
+                      Id="Ribbon.SvcApp.Create.SPF2013New.Search"
+                      Sequence="10"
+                      Command="SPF2013CA_CreateSearch"
+                      LabelText="Search Service Application"
+                      ToolTipTitle="Search Service Application"
+                      ToolTipDescription="Create a Search Service Application and initialize its single-server 6-component topology." />
+                  <Button
+                      Id="Ribbon.SvcApp.Create.SPF2013New.Usage"
+                      Sequence="20"
+                      Command="SPF2013CA_CreateUsage"
+                      LabelText="Usage and Health Data Collection"
+                      ToolTipTitle="Usage and Health Data Collection"
+                      ToolTipDescription="Create the Usage and Health Data Collection Service Application and logging database." />
+                  <Button
+                      Id="Ribbon.SvcApp.Create.SPF2013New.Subscription"
+                      Sequence="30"
+                      Command="SPF2013CA_CreateSubscription"
+                      LabelText="Subscription Settings Service"
+                      ToolTipTitle="Subscription Settings Service"
+                      ToolTipDescription="Create the Subscription Settings Service Application and Proxy required for SharePoint Apps." />
+                </Controls>
+              </MenuSection>
+              <MenuSection Id="Ribbon.SvcApp.Create.SPF2013New.Menu.Overview" Title="Overview" Sequence="20" DisplayMode="Menu16">
+                <Controls Id="Ribbon.SvcApp.Create.SPF2013New.Menu.Overview.Controls">
+                  <Button
+                      Id="Ribbon.SvcApp.Create.SPF2013New.Hub"
+                      Sequence="10"
+                      Command="SPF2013CA_OpenHub"
+                      LabelText="Foundation Services Hub"
+                      ToolTipTitle="Foundation Services Hub"
+                      ToolTipDescription="Open status overview and quick management links for all Foundation service applications." />
+                </Controls>
+              </MenuSection>
+            </Menu>
+          </FlyoutAnchor>
+        </CommandUIDefinition>
+      </CommandUIDefinitions>
+      <CommandUIHandlers>
+        <CommandUIHandler Command="SPF2013CA_NewFoundationMenu" CommandAction="javascript:void(0);" EnabledScript="javascript:true;" />
+        <CommandUIHandler Command="SPF2013CA_CreateSearch" CommandAction="javascript:window.location='/_admin/SPF2013CA/NewSearchServiceApp.aspx';" EnabledScript="javascript:true;" />
+        <CommandUIHandler Command="SPF2013CA_CreateUsage" CommandAction="javascript:window.location='/_admin/SPF2013CA/NewUsageServiceApp.aspx';" EnabledScript="javascript:true;" />
+        <CommandUIHandler Command="SPF2013CA_CreateSubscription" CommandAction="javascript:window.location='/_admin/SPF2013CA/NewSubscriptionSettingsApp.aspx';" EnabledScript="javascript:true;" />
+        <CommandUIHandler Command="SPF2013CA_OpenHub" CommandAction="javascript:window.location='/_admin/SPF2013CA/FoundationServicesHub.aspx';" EnabledScript="javascript:true;" />
+      </CommandUIHandlers>
+    </CommandUIExtension>
+  </CustomAction>
+</Elements>

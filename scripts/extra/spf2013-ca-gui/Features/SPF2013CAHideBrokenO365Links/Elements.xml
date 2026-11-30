@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <HideCustomAction
+      Id="SPF2013CA_Hide_Default_CloudStorage"
+      HideActionId="CA_SPO_CloudStorage"
+      GroupId="CA_SPO"
+      Location="Microsoft.SharePoint.Administration.Default" />
+  <HideCustomAction
+      Id="SPF2013CA_Hide_O365_CloudStorage"
+      HideActionId="CA_SPO_CloudStorage"
+      GroupId="CA_SPO"
+      Location="Microsoft.SharePoint.Administration.Office365Configuration" />
+  <HideCustomAction
+      Id="SPF2013CA_Hide_Default_Yammer"
+      HideActionId="CA_SPO_Yammer"
+      GroupId="CA_SPO"
+      Location="Microsoft.SharePoint.Administration.Default" />
+  <HideCustomAction
+      Id="SPF2013CA_Hide_O365_Yammer"
+      HideActionId="CA_SPO_Yammer"
+      GroupId="CA_SPO"
+      Location="Microsoft.SharePoint.Administration.Office365Configuration" />
+</Elements>

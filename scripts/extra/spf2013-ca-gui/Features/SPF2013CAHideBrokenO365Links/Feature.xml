@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Feature xmlns="http://schemas.microsoft.com/sharepoint/"
+         Id="8A7D4F12-6B3E-4E2A-9D1C-5F8B2E4A1030"
+         Title="SharePoint Foundation 2013 Hide Broken Office 365 Links"
+         Description="Hides the OsrvLinks Cloud Storage and Yammer links in Central Administration that throw NullReferenceException on SharePoint Foundation 2013 (due to the stub UserProfiles assembly)."
+         Scope="Web"
+         Version="1.0.0.0"
+         Hidden="FALSE">
+  <ElementManifests>
+    <ElementManifest Location="Elements.xml" />
+  </ElementManifests>
+</Feature>

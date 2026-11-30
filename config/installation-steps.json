@@ -1,0 +1,6339 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Installation steps catalog for SharePoint Unified Installer. Defines step IDs, categories, versions/builds, requirementChain dependencies and ordering overrides, target SharePoint editions, target Windows OS/builds, installation modes, restart behavior (dynamic restart rows are generated at runtime and not stored statically), and XML configuration file mappings.",
+  "validStatuses": [
+    "UNPREPARED",
+    "READY TO APPLY",
+    "IN PROGRESS",
+    "BLOCKED",
+    "APPLIED",
+    "APPLIED BY SYSTEM",
+    "FAIL"
+  ],
+  "validRestartModes": [
+    "DETECT AFTER INSTALL",
+    "FORCE SKIP until NEXT",
+    "FORCE RESTART",
+    "FORCED RESTART"
+  ],
+  "steps": [
+    {
+      "id": "enable-netfx35",
+      "name": "Enable .NET Framework 3.5 Features (SxS)",
+      "descriptionPl": "Włącza funkcję systemową .NET Framework 3.5 (wersje 2.0/3.0/3.5) w trybie offline z lokalnych źródeł SxS (DISM). Wymagane m.in. przez Windows Identity Foundation 3.5, komponenty IIS/SQL oraz starsze moduły SharePoint.",
+      "descriptionEn": "Enables the .NET Framework 3.5 OS feature (2.0/3.0/3.5) completely offline from local SxS media via DISM. Required by Windows Identity Foundation 3.5, IIS/SQL components, and legacy SharePoint modules.",
+      "category": "os_roles",
+      "categoryOrder": 10,
+      "versionBuild": "3.5.30729.4926 (SxS)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [],
+        "orderBefore": [],
+        "orderAfter": [],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": []
+    },
+    {
+      "id": "role-was",
+      "name": "Windows Process Activation Service (WAS: Process Model, .NET Env, Config APIs)",
+      "descriptionPl": "Instaluje usługę Windows Process Activation Service (WAS: Process Model, środowisko .NET i interfejsy konfiguracji). Stanowi fundament Windows zarządzający procesami roboczymi IIS (w3wp.exe) oraz aktywacją usług WCF.",
+      "descriptionEn": "Installs Windows Process Activation Service (WAS: Process Model, .NET Environment, and Configuration APIs). Forms the Windows foundation that manages IIS worker processes (w3wp.exe) and WCF service activation.",
+      "category": "os_roles",
+      "categoryOrder": 10,
+      "versionBuild": "WAS / Process Model / .NET Env / Config APIs [{os}]",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "enable-netfx35"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "enable-netfx35"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "versionBuildByEdition": {
+        "SPSSE": "WAS / Process Model / Config APIs [{os}]"
+      }
+    },
+    {
+      "id": "role-iis-core",
+      "name": "Web Server (IIS) - Core, Common HTTP Features & Compression (Static/Dynamic)",
+      "descriptionPl": "Instaluje rdzeń serwera WWW IIS (Internet Information Services), podstawowe funkcje HTTP (treści statyczne, błędy, przekierowania) oraz kompresję statyczną i dynamiczną. Umożliwia udostępnianie witryn SharePoint i Centralnej Administracji przez HTTP/HTTPS.",
+      "descriptionEn": "Installs the IIS Web Server core, Common HTTP Features (static content, errors, redirection), and static/dynamic compression. Enables serving SharePoint sites and Central Administration over HTTP/HTTPS.",
+      "category": "os_roles",
+      "categoryOrder": 10,
+      "versionBuild": "IIS Core / Common HTTP / Compression [{os}]",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-was"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "role-was"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": []
+    },
+    {
+      "id": "role-iis-appdev",
+      "name": "Web Server (IIS) - Application Development (ASP.NET, .NET Extensibility, ISAPI)",
+      "descriptionPl": "Instaluje moduły programistyczne IIS: obsługę ASP.NET, rozszerzalność .NET oraz filtry i rozszerzenia ISAPI. Pozwalają serwerowi IIS wykonywać kod aplikacji webowych i stron ASPX platformy SharePoint.",
+      "descriptionEn": "Installs IIS Application Development features: ASP.NET, .NET Extensibility, and ISAPI filters/extensions. Enables IIS to execute SharePoint web applications and ASPX pages.",
+      "category": "os_roles",
+      "categoryOrder": 10,
+      "versionBuild": "ASP.NET 3.5 & 4.5+ / .NET Ext / ISAPI [{edition} / {os}]",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-iis-core"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "role-iis-core"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "versionBuildByEdition": {
+        "SPF2010": "ASP.NET 3.5 / .NET Ext 3.5 / ISAPI [SPF2010 / {os}]",
+        "SPS2010": "ASP.NET 3.5 / .NET Ext 3.5 / ISAPI [SPS2010 / {os}]",
+        "SPF2013": "ASP.NET 3.5 & 4.5+ / .NET Ext / ISAPI [SPF2013 / {os}]",
+        "SPS2013": "ASP.NET 3.5 & 4.5+ / .NET Ext / ISAPI [SPS2013 / {os}]",
+        "SPS2016": "ASP.NET 3.5 & 4.5+ / .NET Ext / ISAPI [SPS2016 / {os}]",
+        "SPS2019": "ASP.NET 3.5 & 4.5+ / .NET Ext / ISAPI [SPS2019 / {os}]",
+        "SPSSE": "ASP.NET 4.5+ / .NET Ext 4.5+ / ISAPI [SPSSE / {os}]"
+      }
+    },
+    {
+      "id": "role-iis-health-sec",
+      "name": "Web Server (IIS) - Security, Authentication & HTTP Health/Diagnostics",
+      "descriptionPl": "Instaluje moduły bezpieczeństwa i uwierzytelniania IIS (Windows, Basic, Digest, certyfikaty klienta, filtrowanie żądań) oraz logowanie i diagnostykę HTTP. Zapewnia kontrolę dostępu do witryn SharePoint i rejestrowanie żądań.",
+      "descriptionEn": "Installs IIS Security & Authentication modules (Windows, Basic, Digest, client certificates, request filtering) plus HTTP logging and tracing. Provides SharePoint access control and request diagnostics.",
+      "category": "os_roles",
+      "categoryOrder": 10,
+      "versionBuild": "Windows/Basic/Digest/Cert Auth, Logging, Tracing [{os}]",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-iis-appdev"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "role-iis-appdev"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": []
+    },
+    {
+      "id": "role-iis-mgmt",
+      "name": "Web Server (IIS) - Management Tools & IIS 6 Compatibility (Metabase, WMI)",
+      "descriptionPl": "Instaluje narzędzia zarządzania IIS (konsolę Menedżera IIS, skrypty) oraz warstwę zgodności z IIS 6 (Metabase, WMI). Zgodność z IIS 6 jest bezpośrednio wymagana przez instalator SharePoint i PSConfig do tworzenia witryn.",
+      "descriptionEn": "Installs IIS Management Tools (IIS Manager console, scripting) and IIS 6 Compatibility (Metabase, WMI). IIS 6 Compatibility is directly required by SharePoint Setup and PSConfig when provisioning sites.",
+      "category": "os_roles",
+      "categoryOrder": 10,
+      "versionBuild": "IIS Console / IIS 6 Metabase / WMI / Scripting [{os}]",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-iis-health-sec"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "role-iis-health-sec"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "versionBuildByEdition": {
+        "SPSSE": "IIS Management Tools (Console / Scripting) [{os}]"
+      }
+    },
+    {
+      "id": "role-wcf-activation",
+      "name": "WCF Activation Services (.NET 3.5 & 4.5+: HTTP, TCP, Named Pipes)",
+      "descriptionPl": "Włącza usługi aktywacji Windows Communication Foundation (WCF) dla protokołów HTTP, TCP i Named Pipes. SharePoint intensywnie korzysta z WCF do wewnętrznej komunikacji między aplikacjami usługowymi farmy (Search, MMS, STS, UPS).",
+      "descriptionEn": "Enables Windows Communication Foundation (WCF) Activation for HTTP, TCP, and Named Pipes. SharePoint relies heavily on WCF for internal communication between farm service applications (Search, MMS, STS, UPS).",
+      "category": "os_roles",
+      "categoryOrder": 10,
+      "versionBuild": "WCF 3.5 & 4.5+ (HTTP / TCP / Named Pipes) [{edition} / {os}]",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-iis-mgmt"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "role-iis-mgmt"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "versionBuildByEdition": {
+        "SPF2010": "WCF 3.5 (HTTP / Non-HTTP Activation) [SPF2010 / {os}]",
+        "SPS2010": "WCF 3.5 (HTTP / Non-HTTP Activation) [SPS2010 / {os}]",
+        "SPF2013": "WCF 3.5 & 4.5+ (HTTP / TCP / Named Pipes) [SPF2013 / {os}]",
+        "SPS2013": "WCF 3.5 & 4.5+ (HTTP / TCP / Named Pipes) [SPS2013 / {os}]",
+        "SPS2016": "WCF 3.5 & 4.5+ (HTTP / TCP / Named Pipes) [SPS2016 / {os}]",
+        "SPS2019": "WCF 3.5 & 4.5+ (HTTP / TCP / Named Pipes) [SPS2019 / {os}]",
+        "SPSSE": "WCF 4.5+ (HTTP / TCP / Named Pipes) [SPSSE / {os}]"
+      }
+    },
+    {
+      "id": "role-app-server",
+      "name": "Application Server Role (Application-Server: .NET 4.5, WAS, Web, TCP/Named Pipes)",
+      "descriptionPl": "Instaluje rolę Serwera Aplikacji (Application-Server) na Windows Server 2012 R2 (wsparcie .NET 4.5, WAS, serwera WWW i udostępniania portów TCP). Rola wymagana przez instalator SharePoint na WS2012 R2.",
+      "descriptionEn": "Installs the Application Server role on Windows Server 2012 R2 (.NET 4.5, WAS, Web Server support, TCP port sharing). Required by SharePoint prerequisites on WS2012 R2 (superseded by standalone features in newer OS versions).",
+      "category": "os_roles",
+      "categoryOrder": 10,
+      "versionBuild": "Application-Server (.NET 4.5 / WAS / Web / TCP) [WS2012R2]",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-wcf-activation"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "role-wcf-activation"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": []
+    },
+    {
+      "id": "role-wif",
+      "name": "Windows Identity Foundation 3.5 (WIF - Claims to Windows Token Service)",
+      "descriptionPl": "Włącza funkcję Windows Identity Foundation 3.5 (WIF), zapewniającą uwierzytelnianie oparte na oświadczeniach (Claims) oraz usługę Claims to Windows Token Service (c2WTS). Niezbędna do logowania użytkowników i delegacji Kerberos w SharePoint.",
+      "descriptionEn": "Enables Windows Identity Foundation 3.5 (WIF), providing Claims-based authentication and the Claims to Windows Token Service (c2WTS). Required for SharePoint user sign-in and Kerberos delegation.",
+      "category": "os_roles",
+      "categoryOrder": 10,
+      "versionBuild": "Windows-Identity-Foundation (3.5) [{edition} / {os}]",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-wcf-activation"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "role-wcf-activation",
+          "role-app-server"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCED RESTART",
+      "configFile": []
+    },
+    {
+      "id": "role-media-foundation",
+      "name": "Server Media Foundation (Audio/Video Media Pipeline)",
+      "descriptionPl": "Instaluje funkcję Server Media Foundation odpowiedzialną za obsługę strumieni audio/wideo i kodeków multimedialnych. Wymagana przez instalator SharePoint 2013–2019 m.in. do obsługi bibliotek zasobów multimedialnych (nieużywana w SP SE).",
+      "descriptionEn": "Installs the Server Media Foundation feature for audio/video streaming and multimedia codecs. Required by SharePoint 2013–2019 Setup for media asset libraries (not required in SharePoint SE).",
+      "category": "os_roles",
+      "categoryOrder": 10,
+      "versionBuild": "Server-Media-Foundation [{edition} / {os}]",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-wif"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "role-wif"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCED RESTART",
+      "configFile": []
+    },
+    {
+      "id": "role-adds-dns",
+      "name": "Active Directory Domain Services (AD DS), DNS Server & RSAT Management Roles",
+      "descriptionPl": "Instaluje role Active Directory Domain Services (AD DS), Serwer DNS oraz narzędzia administracyjne RSAT (moduł PowerShell AD). Przygotowuje system w Trybie 3 (Farma jednoserwerowa) do promocji na lokalny kontroler domeny.",
+      "descriptionEn": "Installs Active Directory Domain Services (AD DS), DNS Server, and RSAT management tools (AD PowerShell module). Prepares the server in Mode 3 (Single-Server Farm) for promotion to a local Domain Controller.",
+      "category": "os_roles",
+      "categoryOrder": 10,
+      "versionBuild": "AD-Domain-Services / DNS / RSAT",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-wcf-activation",
+          "role-wif"
+        ],
+        "orderBefore": [
+          "install-adds-environment"
+        ],
+        "orderAfter": [
+          "role-wcf-activation",
+          "role-wif",
+          "role-media-foundation"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025"
+      ],
+      "applyToMode": [
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "kb5030329",
+      "name": "Install Servicing Stack Update (KB5030329)",
+      "descriptionPl": "Aktualizacja stosu obsługi (Servicing Stack Update — SSU) dla Windows Server 2012 R2. Aktualizuje mechanizm instalacji poprawek Windows (CBS/DISM), dzięki czemu kolejne pakiety zbiorcze instalują się bez błędów.",
+      "descriptionEn": "Servicing Stack Update (SSU) for Windows Server 2012 R2. Updates the Windows servicing engine (CBS/DISM) so subsequent security rollups and cumulative updates install reliably.",
+      "category": "windows_updates_2012r2",
+      "categoryOrder": 20,
+      "versionBuild": "6.3.9600.21614 (KB5030329)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-wif"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "role-wif",
+          "role-media-foundation",
+          "role-adds-dns"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB5030329",
+      "appliedBySystemBuilds": {
+        "WS2012R2": 21614
+      }
+    },
+    {
+      "id": "kb2999226",
+      "name": "Install Universal C Runtime Update (KB2999226)",
+      "descriptionPl": "Aktualizacja Universal C Runtime (UCRT) dla Windows Server 2012 R2 i Windows 8.1. Dostarcza biblioteki uruchomieniowe języka C wymagane przez nowsze komponenty Windows, SQL Server oraz Visual C++ 2015+.",
+      "descriptionEn": "Universal C Runtime (UCRT) update for Windows Server 2012 R2 and Windows 8.1. Provides core C runtime libraries required by modern Windows components, SQL Server, and Visual C++ 2015+ runtimes.",
+      "category": "windows_updates_2012r2",
+      "categoryOrder": 20,
+      "versionBuild": "10.0.10240.16390 (KB2999226)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb5030329",
+          "kb5018922"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb5030329",
+          "kb5018922"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WIN81"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB2999226",
+      "categoryBySystem": {
+        "WS2012R2": "windows_updates_2012r2",
+        "WIN81": "windows_client_win81"
+      },
+      "appliedBySystemBuilds": {
+        "WS2012R2": 17936,
+        "WIN81": 17936
+      }
+    },
+    {
+      "id": "kb3063843",
+      "name": "Install Windows Server 2012 R2 Update (KB3063843)",
+      "descriptionPl": "Poprawka systemowa dla Windows Server 2012 R2 usuwająca wyciek pamięci i wyczerpywanie rejestracji Windows Notification Facility (WNF). Zapobiega degradacji wydajności i niestabilności długo działających usług serwerowych.",
+      "descriptionEn": "Windows Server 2012 R2 reliability update fixing a memory leak and handle exhaustion in Windows Notification Facility (WNF) state registrations. Prevents instability on long-running server workloads.",
+      "category": "windows_updates_2012r2",
+      "categoryOrder": 20,
+      "versionBuild": "6.3.9600.17828 (KB3063843)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb2999226"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb2999226"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB3063843",
+      "appliedBySystemBuilds": {
+        "WS2012R2": 17828
+      }
+    },
+    {
+      "id": "kb3137728",
+      "name": "Install Windows Server 2012 R2 Update (KB3137728)",
+      "descriptionPl": "Poprawka niezawodności interfejsu Volume Shadow Copy Service (VSS) oraz klastra na Windows Server 2012 R2. Zwiększa stabilność migawek i kopii zapasowych baz SQL Server oraz SharePoint.",
+      "descriptionEn": "Reliability update for the Volume Shadow Copy Service (VSS) API and clustering on Windows Server 2012 R2. Improves stability of SQL Server and SharePoint snapshot/backup operations.",
+      "category": "windows_updates_2012r2",
+      "categoryOrder": 20,
+      "versionBuild": "6.3.9600.18229 (KB3137728)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb3063843"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb3063843"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB3137728",
+      "appliedBySystemBuilds": {
+        "WS2012R2": 18229
+      }
+    },
+    {
+      "id": "kb3172614",
+      "name": "Install July 2016 Update Rollup (KB3172614)",
+      "descriptionPl": "Pakiet zbiorczy aktualizacji z lipca 2016 r. dla Windows Server 2012 R2 (poprawki WCF, IIS, Kerberos i stosu sieciowego). Wprowadza kluczowe poprawki stabilności wymagane przed instalacją SharePoint i .NET 4.8.",
+      "descriptionEn": "July 2016 Update Rollup for Windows Server 2012 R2 containing WCF, IIS, Kerberos, and networking stability fixes. Provides key OS reliability updates prior to SharePoint and .NET 4.8 installation.",
+      "category": "windows_updates_2012r2",
+      "categoryOrder": 20,
+      "versionBuild": "6.3.9600.18408 (KB3172614)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb3137728"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb3137728"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB3172614",
+      "appliedBySystemBuilds": {
+        "WS2012R2": 18408
+      }
+    },
+    {
+      "id": "kb3179574",
+      "name": "Install Windows Server 2012 R2 Update (KB3179574)",
+      "descriptionPl": "Pakiet zbiorczy aktualizacji z sierpnia 2016 r. dla Windows Server 2012 R2. Poprawia działanie środowiska .NET CLR (AppDomain), diagnostyki oraz ogólną stabilność usług systemowych.",
+      "descriptionEn": "August 2016 Update Rollup for Windows Server 2012 R2 fixing .NET CLR AppDomain behavior, diagnostics, and general Windows service stability.",
+      "category": "windows_updates_2012r2",
+      "categoryOrder": 20,
+      "versionBuild": "6.3.9600.18423 (KB3179574)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb3172614"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb3172614"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB3179574",
+      "appliedBySystemBuilds": {
+        "WS2012R2": 18423
+      }
+    },
+    {
+      "id": "kb5012170",
+      "name": "Install Security Update for Secure Boot DBX (KB5012170)",
+      "descriptionPl": "Aktualizacja zabezpieczeń bazy unieważnień rozruchu UEFI Secure Boot DBX dla Windows Server 2012 R2. Blokuje znane podatne programy rozruchowe przed załadowaniem systemu operacyjnego.",
+      "descriptionEn": "Security update for the UEFI Secure Boot DBX revocation database on Windows Server 2012 R2. Blocks known vulnerable bootloaders from executing during system startup.",
+      "category": "windows_updates_2012r2",
+      "categoryOrder": 20,
+      "versionBuild": "6.3.9600.20520 (KB5012170)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb3179574"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb3179574"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB5012170",
+      "appliedBySystemBuilds": {
+        "WS2012R2": 20520
+      }
+    },
+    {
+      "id": "kb5031419",
+      "name": "Install Security Monthly Quality Rollup (KB5031419)",
+      "descriptionPl": "Końcowy miesięczny pakiet zbiorczy zabezpieczeń i jakości (Security Monthly Quality Rollup) dla Windows Server 2012 R2. Wdraża skumulowane poprawki bezpieczeństwa jądra, IIS, SMB, Kerberos i usług systemu.",
+      "descriptionEn": "Final Security Monthly Quality Rollup for Windows Server 2012 R2. Installs cumulative security and reliability patches across the OS kernel, IIS, SMB, Kerberos, and core Windows services.",
+      "category": "windows_updates_2012r2",
+      "categoryOrder": 20,
+      "versionBuild": "6.3.9600.21620 (KB5031419)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb5012170"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb5012170"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB5031419",
+      "appliedBySystemBuilds": {
+        "WS2012R2": 21620
+      }
+    },
+    {
+      "id": "kb5029915",
+      "name": "Install .NET Framework 3.5 Security and Quality Rollup (KB5029915)",
+      "descriptionPl": "Pakiet zbiorczy zabezpieczeń i jakości dla .NET Framework 3.5 na Windows Server 2012 R2. Łata podatności i błędy środowiska .NET 3.5 używanego przez WIF 3.5 oraz starsze komponenty SharePoint.",
+      "descriptionEn": "Security and Quality Rollup for .NET Framework 3.5 on Windows Server 2012 R2. Patches security vulnerabilities and runtime bugs in .NET 3.5 used by WIF 3.5 and legacy SharePoint components.",
+      "category": "windows_updates_2012r2",
+      "categoryOrder": 20,
+      "versionBuild": "2.0.50727.8974 (KB5029915)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb5031419"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb5031419"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB5029915"
+    },
+    {
+      "id": "kb5131083",
+      "name": "Install 2026-11 Servicing Stack Update for Windows Server 2016 (KB5131083)",
+      "descriptionPl": "Aktualizacja stosu obsługi (SSU, 2026-11) dla Windows Server 2016 — aktualizuje silnik serwisowania Windows (CBS). Instalowana przed pakietem zbiorczym, aby zapewnić bezbłędne wdrożenie najnowszej poprawki CU.",
+      "descriptionEn": "2026-11 Servicing Stack Update (SSU) for Windows Server 2016 that updates the Windows servicing engine (CBS). Must be applied before the latest Cumulative Update for reliable installation.",
+      "category": "windows_updates_2016",
+      "categoryOrder": 20,
+      "versionBuild": "10.0.14393.9685 (KB5131083)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-wif"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "role-wif",
+          "role-media-foundation",
+          "role-adds-dns"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2016"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB5131083",
+      "appliedBySystemBuilds": {
+        "WS2016": 9685
+      }
+    },
+    {
+      "id": "kb5131291",
+      "name": "Install 2026-11 Cumulative Update for Windows Server 2016 (KB5131291)",
+      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2026-11) dla Windows Server 2016. Instaluje wszystkie skumulowane poprawki zabezpieczeń i jakości dla jądra Windows, IIS, AD DS, Kerberos i sieci.",
+      "descriptionEn": "2026-11 Cumulative Update for Windows Server 2016. Installs all cumulative security and quality fixes for the Windows kernel, IIS, AD DS, Kerberos, and networking.",
+      "category": "windows_updates_2016",
+      "categoryOrder": 20,
+      "versionBuild": "10.0.14393.9688 (KB5131291)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb5131083"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb5131083"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2016"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCED RESTART",
+      "configFile": [],
+      "hotfixId": "KB5131291",
+      "appliedBySystemBuilds": {
+        "WS2016": 9688
+      }
+    },
+    {
+      "id": "kb5005112",
+      "name": "Install Bridge Servicing Stack Update for Windows Server 2019 (KB5005112)",
+      "descriptionPl": "Pomostowa aktualizacja stosu obsługi (Bridge SSU) dla Windows Server 2019. Wymagany krok pośredni umożliwiający starszym obrazom WS2019 zainstalowanie współczesnych pakietów zbiorczych (LCU).",
+      "descriptionEn": "Bridge Servicing Stack Update (SSU) for Windows Server 2019. Mandatory prerequisite step allowing fresh WS2019 images to install modern Latest Cumulative Updates (LCU).",
+      "category": "windows_updates_2019",
+      "categoryOrder": 20,
+      "versionBuild": "10.0.17763.2145 (KB5005112)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-wcf-activation",
+          "role-wif"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "role-wcf-activation",
+          "role-wif",
+          "role-media-foundation",
+          "role-adds-dns"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2019"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB5005112",
+      "appliedBySystemBuilds": {
+        "WS2019": 2145
+      }
+    },
+    {
+      "id": "kb5136490",
+      "name": "Install 2026-11 Cumulative Update for Windows Server 2019 (KB5136490)",
+      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2026-11) dla Windows Server 2019. Wdraża wszystkie skumulowane poprawki zabezpieczeń i stabilności dla jądra systemu, IIS, Kerberos oraz Active Directory.",
+      "descriptionEn": "2026-11 Cumulative Update for Windows Server 2019. Applies all cumulative security and reliability improvements across the OS kernel, IIS, Kerberos, and Active Directory.",
+      "category": "windows_updates_2019",
+      "categoryOrder": 20,
+      "versionBuild": "10.0.17763.9488 (KB5136490)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb5005112"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb5005112"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2019"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCED RESTART",
+      "configFile": [],
+      "hotfixId": "KB5136490",
+      "appliedBySystemBuilds": {
+        "WS2019": 9488
+      }
+    },
+    {
+      "id": "kb974405",
+      "name": "Install Windows Identity Foundation for Windows 7 SP1 x64 (KB974405)",
+      "descriptionPl": "Instaluje Windows Identity Foundation (WIF) dla Windows 7 SP1 x64 (odpowiednik roli WIF z Windows Server). Zapewnia obsługę uwierzytelniania opartego na oświadczeniach (Claims) wymaganego przez SharePoint 2010/2013.",
+      "descriptionEn": "Installs Windows Identity Foundation (WIF) for Windows 7 SP1 x64 (the client equivalent of the Server WIF feature). Provides Claims-based authentication required by SharePoint 2010/2013.",
+      "category": "windows_client_win7sp1",
+      "categoryOrder": 20,
+      "versionBuild": "6.1.7600.16385 (KB974405)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-wcf-activation"
+        ],
+        "orderBefore": [
+          "prereq-identity"
+        ],
+        "orderAfter": [
+          "role-wcf-activation"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WIN7SP1"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB974405"
+    },
+    {
+      "id": "kb976462",
+      "name": "Install WCF Data Services Hotfix for Windows 7 SP1 x64 (KB976462)",
+      "descriptionPl": "Poprawka WCF Data Services dla Windows 7 SP1 x64 wymagana przez SharePoint 2010. Umożliwia poprawne działanie usług danych REST/OData (ListData.svc) w deweloperskich instalacjach na Windows 7.",
+      "descriptionEn": "WCF Data Services hotfix for Windows 7 SP1 x64 required by SharePoint 2010. Enables proper operation of REST/OData data services (ListData.svc) on Windows 7 development installations.",
+      "category": "windows_client_win7sp1",
+      "categoryOrder": 20,
+      "versionBuild": "6.1.7600.20591 (KB976462)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb974405"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb974405"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010"
+      ],
+      "applyToSystem": [
+        "WIN7SP1"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB976462"
+    },
+    {
+      "id": "kb4490628",
+      "name": "Install 2019-03 Bridge Servicing Stack Update for Windows 7 SP1 x64 (KB4490628)",
+      "descriptionPl": "Pomostowa aktualizacja stosu obsługi (Bridge SSU, 2019-03) dla Windows 7 SP1 x64. Wymagany krok wstępny przed instalacją obsługi podpisów SHA-2 oraz końcowych pakietów zbiorczych.",
+      "descriptionEn": "2019-03 Bridge Servicing Stack Update (SSU) for Windows 7 SP1 x64. Required prerequisite before installing SHA-2 code signing support and later rollups.",
+      "category": "windows_client_win7sp1",
+      "categoryOrder": 20,
+      "versionBuild": "6.1.7601.24383 (KB4490628)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb974405"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb974405",
+          "kb976462"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WIN7SP1"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB4490628",
+      "appliedBySystemBuilds": {
+        "WIN7SP1": 24383
+      }
+    },
+    {
+      "id": "kb4474419",
+      "name": "Install 2019-09 SHA-2 Code Signing Support Update for Windows 7 SP1 x64 (KB4474419)",
+      "descriptionPl": "Aktualizacja dodająca obsługę podpisów cyfrowych SHA-2 w Windows 7 SP1 x64. Bez niej system nie potrafi zweryfikować podpisów nowszych instalatorów, sterowników ani poprawek wydanych po 2019 roku.",
+      "descriptionEn": "Adds SHA-2 code signing support to Windows 7 SP1 x64. Without it, Windows 7 cannot verify digital signatures on modern installers, drivers, or updates released after 2019.",
+      "category": "windows_client_win7sp1",
+      "categoryOrder": 20,
+      "versionBuild": "6.1.7601.24520 (KB4474419)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb4490628"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb4490628"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WIN7SP1"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCED RESTART",
+      "configFile": [],
+      "hotfixId": "KB4474419",
+      "appliedBySystemBuilds": {
+        "WIN7SP1": 24520
+      }
+    },
+    {
+      "id": "kb4536952",
+      "name": "Install 2020-01 Servicing Stack Update for Windows 7 SP1 x64 (KB4536952)",
+      "descriptionPl": "Aktualizacja stosu obsługi (SSU, 2020-01) dla Windows 7 SP1 x64. Aktualizuje mechanizm instalatora poprawek Windows (CBS) przed wdrożeniem ostatniego pakietu zbiorczego.",
+      "descriptionEn": "2020-01 Servicing Stack Update (SSU) for Windows 7 SP1 x64. Updates the Windows servicing stack (CBS) prior to installing the final security rollup.",
+      "category": "windows_client_win7sp1",
+      "categoryOrder": 20,
+      "versionBuild": "6.1.7601.24542 (KB4536952)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb4474419"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb4474419"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WIN7SP1"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB4536952",
+      "appliedBySystemBuilds": {
+        "WIN7SP1": 24542
+      }
+    },
+    {
+      "id": "kb4534310",
+      "name": "Install 2020-01 Security Monthly Quality Rollup for Windows 7 SP1 x64 (KB4534310)",
+      "descriptionPl": "Końcowy publiczny pakiet zbiorczy zabezpieczeń i jakości (2020-01) dla Windows 7 SP1 x64. Doprowadza system do ostatniego dostępnego poziomu poprawek bezpieczeństwa i stabilności.",
+      "descriptionEn": "Final public Security Monthly Quality Rollup (2020-01) for Windows 7 SP1 x64. Brings the OS to its final public security and stability patch level.",
+      "category": "windows_client_win7sp1",
+      "categoryOrder": 20,
+      "versionBuild": "6.1.7601.24545 (KB4534310)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb4536952"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb4536952"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WIN7SP1"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB4534310",
+      "appliedBySystemBuilds": {
+        "WIN7SP1": 24545
+      }
+    },
+    {
+      "id": "kb4532945",
+      "name": "Install 2020-01 Security and Quality Rollup for .NET Framework 3.5.1 (KB4532945)",
+      "descriptionPl": "Pakiet zbiorczy zabezpieczeń i jakości (2020-01) dla .NET Framework 3.5.1 w Windows 7 SP1 x64. Łata podatności i błędy środowiska .NET 3.5.1 przed instalacją SharePoint.",
+      "descriptionEn": "2020-01 Security and Quality Rollup for .NET Framework 3.5.1 on Windows 7 SP1 x64. Patches vulnerabilities and runtime issues in .NET 3.5.1 prior to SharePoint setup.",
+      "category": "windows_client_win7sp1",
+      "categoryOrder": 20,
+      "versionBuild": "2.0.50727.8813 (KB4532945)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb4534310"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb4534310"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WIN7SP1"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCED RESTART",
+      "configFile": [],
+      "hotfixId": "KB4532945"
+    },
+    {
+      "id": "kb5018922",
+      "name": "Install 2022-10 Servicing Stack Update for Windows 8.1 x64 (KB5018922)",
+      "descriptionPl": "Aktualizacja stosu obsługi (SSU, 2022-10) dla Windows 8.1 x64. Aktualizuje komponenty serwisowania Windows przed instalacją końcowego pakietu zbiorczego.",
+      "descriptionEn": "2022-10 Servicing Stack Update (SSU) for Windows 8.1 x64. Updates Windows servicing components before applying the final security rollup.",
+      "category": "windows_client_win81",
+      "categoryOrder": 20,
+      "versionBuild": "6.3.9600.20623 (KB5018922)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-wif"
+        ],
+        "orderBefore": [
+          "kb2999226"
+        ],
+        "orderAfter": [
+          "role-wif"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WIN81"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB5018922",
+      "appliedBySystemBuilds": {
+        "WIN81": 20623
+      }
+    },
+    {
+      "id": "kb5022352",
+      "name": "Install 2023-01 Security Monthly Quality Rollup for Windows 8.1 x64 (KB5022352)",
+      "descriptionPl": "Końcowy pakiet zbiorczy zabezpieczeń i jakości (2023-01) dla Windows 8.1 x64. Zawiera skumulowane poprawki bezpieczeństwa i stabilności systemu operacyjnego.",
+      "descriptionEn": "Final Security Monthly Quality Rollup (2023-01) for Windows 8.1 x64. Applies cumulative security and stability fixes across the operating system.",
+      "category": "windows_client_win81",
+      "categoryOrder": 20,
+      "versionBuild": "6.3.9600.20773 (KB5022352)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb5018922",
+          "kb2999226"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb2999226"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WIN81"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB5022352",
+      "appliedBySystemBuilds": {
+        "WIN81": 20773
+      }
+    },
+    {
+      "id": "kb5020862",
+      "name": "Install 2022-12 Security and Quality Rollup for .NET Framework 3.5 on Win 8.1 (KB5020862)",
+      "descriptionPl": "Pakiet zbiorczy zabezpieczeń i jakości (2022-12) dla .NET Framework 3.5 w Windows 8.1 x64. Łata środowisko uruchomieniowe .NET 3.5 używane przez komponenty SharePoint.",
+      "descriptionEn": "2022-12 Security and Quality Rollup for .NET Framework 3.5 on Windows 8.1 x64. Patches the .NET 3.5 runtime required by SharePoint components.",
+      "category": "windows_client_win81",
+      "categoryOrder": 20,
+      "versionBuild": "2.0.50727.8968 (KB5020862)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb5022352"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb5022352"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WIN81"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCED RESTART",
+      "configFile": [],
+      "hotfixId": "KB5020862"
+    },
+    {
+      "id": "install-netfx48",
+      "name": "Install Microsoft .NET Framework 4.8",
+      "descriptionPl": "Instaluje środowisko uruchomieniowe Microsoft .NET Framework 4.8 w trybie offline. Zapewnia pełną obsługę TLS 1.2, nowoczesne API dla PowerShell/SSMS/SQL Server oraz wymagane środowisko CLR dla SharePoint.",
+      "descriptionEn": "Installs the Microsoft .NET Framework 4.8 runtime offline. Provides full TLS 1.2 support, modern APIs for PowerShell/SSMS/SQL Server, and the updated CLR required by SharePoint.",
+      "category": "windows_updates_2012r2",
+      "categoryOrder": 20,
+      "versionBuild": "4.8.03761 (KB4486105)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-wif",
+          "role-wcf-activation"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb5029915",
+          "kb5131291",
+          "kb5136490",
+          "kb4532945",
+          "kb5020862"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WIN7SP1",
+        "WIN81"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCED RESTART",
+      "configFile": [],
+      "hotfixId": "KB4486105",
+      "categoryBySystem": {
+        "WS2012R2": "windows_updates_2012r2",
+        "WS2016": "windows_updates_2016",
+        "WS2019": "windows_updates_2019",
+        "WIN7SP1": "windows_client_win7sp1",
+        "WIN81": "windows_client_win81"
+      }
+    },
+    {
+      "id": "kb3191564",
+      "name": "Install Windows Management Framework 5.1 (KB3191564)",
+      "descriptionPl": "Instaluje Windows Management Framework 5.1 (PowerShell 5.1) na Windows Server 2012 R2 i Windows 8.1. Zapewnia współczesny silnik PowerShell oraz niezawodne działanie skryptów instalatora i administracji farmą.",
+      "descriptionEn": "Installs Windows Management Framework 5.1 (PowerShell 5.1) on Windows Server 2012 R2 and Windows 8.1. Provides the modern PowerShell engine required by installer automation and farm management scripts.",
+      "category": "windows_updates_2012r2",
+      "categoryOrder": 20,
+      "versionBuild": "5.1.14409.1005 (KB3191564)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "install-netfx48"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "install-netfx48"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WIN81"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB3191564",
+      "categoryBySystem": {
+        "WS2012R2": "windows_updates_2012r2",
+        "WIN81": "windows_client_win81"
+      }
+    },
+    {
+      "id": "kb5031003",
+      "name": "Install .NET Framework 4.8 Security and Quality Rollup (KB5031003)",
+      "descriptionPl": "Końcowy pakiet zbiorczy zabezpieczeń i jakości dla .NET Framework 4.8 na Windows Server 2012 R2. Wprowadza skumulowane poprawki bezpieczeństwa i stabilności CLR/ASP.NET.",
+      "descriptionEn": "Final Security and Quality Rollup for .NET Framework 4.8 on Windows Server 2012 R2. Applies cumulative CLR and ASP.NET security and reliability patches.",
+      "category": "windows_updates_2012r2",
+      "categoryOrder": 20,
+      "versionBuild": "4.8.4682.0 (KB5031003)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "install-netfx48",
+          "kb3191564"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb3191564"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCED RESTART",
+      "configFile": [],
+      "hotfixId": "KB5031003"
+    },
+    {
+      "id": "kb5127684",
+      "name": "Install 2026-10 Cumulative Update for .NET Framework 4.8 on WS2016 (KB5127684)",
+      "descriptionPl": "Pakiet zbiorczy (2026-10) dla .NET Framework 4.8 na Windows Server 2016. Aktualizuje środowisko .NET 4.8 i ASP.NET o najnowsze poprawki bezpieczeństwa i stabilności.",
+      "descriptionEn": "2026-10 Cumulative Update for .NET Framework 4.8 on Windows Server 2016. Updates the .NET 4.8 and ASP.NET runtimes with the latest security and reliability fixes.",
+      "category": "windows_updates_2016",
+      "categoryOrder": 20,
+      "versionBuild": "4.8.4811.0 (KB5127684)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "install-netfx48",
+          "kb5131291"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "install-netfx48",
+          "kb5131291"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2016"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "hotfixId": "KB5127684"
+    },
+    {
+      "id": "kb5127685",
+      "name": "Install 2026-10 Cumulative Update for .NET Framework 3.5 & 4.8 on WS2019 (KB5127685 / KB5128923)",
+      "descriptionPl": "Pakiet zbiorczy (2026-10) dla .NET Framework 3.5 i 4.8 na Windows Server 2019. Dostarcza skumulowane poprawki zabezpieczeń i jakości dla obu środowisk .NET używanych przez SharePoint.",
+      "descriptionEn": "2026-10 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2019. Delivers cumulative security and quality fixes for both .NET runtimes used by SharePoint.",
+      "category": "windows_updates_2019",
+      "categoryOrder": 20,
+      "versionBuild": "4.8.4811.0 (KB5127685 / KB5128923)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "install-netfx48",
+          "kb5136490"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "install-netfx48",
+          "kb5136490"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2019"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "hotfixId": "KB5127685"
+    },
+    {
+      "id": "kb4532941",
+      "name": "Install 2020-01 Security and Quality Rollup for .NET Framework 4.8 on Win 7 SP1 (KB4532941)",
+      "descriptionPl": "Pakiet zbiorczy zabezpieczeń i jakości (2020-01) dla .NET Framework 4.8 na Windows 7 SP1 x64. Łata podatności i poprawia stabilność środowiska .NET 4.8.",
+      "descriptionEn": "2020-01 Security and Quality Rollup for .NET Framework 4.8 on Windows 7 SP1 x64. Patches security issues and improves .NET 4.8 runtime stability.",
+      "category": "windows_client_win7sp1",
+      "categoryOrder": 20,
+      "versionBuild": "4.8.4121.0 (KB4532941)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "install-netfx48",
+          "kb4534310"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "install-netfx48"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WIN7SP1"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "hotfixId": "KB4532941"
+    },
+    {
+      "id": "kb5020878",
+      "name": "Install 2022-12 Security and Quality Rollup for .NET Framework 4.8 on Win 8.1 (KB5020878)",
+      "descriptionPl": "Pakiet zbiorczy zabezpieczeń i jakości (2022-12) dla .NET Framework 4.8 na Windows 8.1 x64. Aktualizuje środowisko .NET 4.8 o końcowe poprawki bezpieczeństwa i jakości.",
+      "descriptionEn": "2022-12 Security and Quality Rollup for .NET Framework 4.8 on Windows 8.1 x64. Applies final security and quality fixes to the .NET 4.8 runtime.",
+      "category": "windows_client_win81",
+      "categoryOrder": 20,
+      "versionBuild": "4.8.4590.0 (KB5020878)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "install-netfx48",
+          "kb3191564"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb3191564"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WIN81"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCED RESTART",
+      "configFile": [],
+      "hotfixId": "KB5020878"
+    },
+    {
+      "id": "kb5136487",
+      "name": "Install 2026-11 Cumulative Update for Windows Server 2022 21H2 (KB5136487)",
+      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2026-11) dla Windows Server 2022 (21H2). Instaluje skumulowane poprawki zabezpieczeń i stabilności jądra Windows, IIS, Kerberos oraz Active Directory.",
+      "descriptionEn": "2026-11 Cumulative Update for Windows Server 2022 (21H2). Installs cumulative security and reliability patches across the Windows kernel, IIS, Kerberos, and Active Directory.",
+      "category": "windows_updates_2022",
+      "categoryOrder": 20,
+      "versionBuild": "10.0.20348.5873 (KB5136487)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-wcf-activation",
+          "role-wif"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "role-wcf-activation",
+          "role-wif",
+          "role-media-foundation",
+          "role-adds-dns"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2022"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB5136487",
+      "appliedBySystemBuilds": {
+        "WS2022": 5873
+      }
+    },
+    {
+      "id": "kb5127687",
+      "name": "Install 2026-10 Cumulative Update for .NET Framework 3.5 & 4.8 on WS2022 (KB5127687)",
+      "descriptionPl": "Pakiet zbiorczy (2026-10) dla .NET Framework 3.5 i 4.8 na Windows Server 2022. Aktualizuje oba środowiska uruchomieniowe .NET o bieżące poprawki bezpieczeństwa i stabilności ASP.NET/CLR.",
+      "descriptionEn": "2026-10 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2022. Updates both .NET runtimes with current ASP.NET and CLR security and stability patches.",
+      "category": "windows_updates_2022",
+      "categoryOrder": 20,
+      "versionBuild": "4.8.4811.0 (KB5127687)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb5136487"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb5136487"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2022"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCED RESTART",
+      "configFile": [],
+      "hotfixId": "KB5127687"
+    },
+    {
+      "id": "kb5066791",
+      "name": "Install 2025-10 Cumulative Update for Windows 10 Version 22H2 x64 (KB5066791)",
+      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2025-10) dla Windows 10 22H2 x64. Doprowadza system kliencki Windows 10 do aktualnego poziomu poprawek bezpieczeństwa i niezawodności.",
+      "descriptionEn": "2025-10 Cumulative Update for Windows 10 Version 22H2 x64. Brings the Windows 10 client OS to its latest security and reliability patch level.",
+      "category": "windows_client_win10",
+      "categoryOrder": 20,
+      "versionBuild": "10.0.19045.6456 (KB5066791)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-wif"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "role-wif"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WIN10"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB5066791",
+      "appliedBySystemBuilds": {
+        "WIN10": 6456
+      }
+    },
+    {
+      "id": "kb5066135",
+      "name": "Install 2025-10 Cumulative Update for .NET Framework 3.5 & 4.8 on Win 10 22H2 (KB5066135)",
+      "descriptionPl": "Pakiet zbiorczy (2025-10) dla .NET Framework 3.5 i 4.8 na Windows 10 22H2 x64. Wprowadza skumulowane poprawki zabezpieczeń i jakości dla środowisk uruchomieniowych .NET.",
+      "descriptionEn": "2025-10 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows 10 22H2 x64. Delivers cumulative security and quality fixes for the .NET runtimes.",
+      "category": "windows_client_win10",
+      "categoryOrder": 20,
+      "versionBuild": "4.8.9310.0 (KB5066135)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb5066791"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb5066791"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WIN10"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCED RESTART",
+      "configFile": [],
+      "hotfixId": "KB5066135"
+    },
+    {
+      "id": "kb5043080",
+      "name": "Install 2024-09 Checkpoint Cumulative Update for 24H2 x64 (KB5043080)",
+      "descriptionPl": "Punkt kontrolny pakietu zbiorczego (Checkpoint Cumulative Update, 2024-09) dla gałęzi 24H2 (WS2025 / Windows 11). Wymagany punkt bazowy umożliwiający instalację późniejszych pakietów zbiorczych.",
+      "descriptionEn": "2024-09 Checkpoint Cumulative Update for Windows 24H2 (WS2025 / Windows 11). Mandatory baseline checkpoint required before installing subsequent 24H2 cumulative updates.",
+      "category": "windows_updates_2025",
+      "categoryOrder": 20,
+      "versionBuild": "10.0.26100.1742 (KB5043080)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-wcf-activation",
+          "role-wif"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "role-wcf-activation",
+          "role-wif",
+          "role-adds-dns"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2025",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "hotfixId": "KB5043080",
+      "categoryBySystem": {
+        "WS2025": "windows_updates_2025",
+        "WIN11": "windows_client_win11"
+      },
+      "appliedBySystemBuilds": {
+        "WS2025": 1742,
+        "WIN11": 1742
+      }
+    },
+    {
+      "id": "kb5136489",
+      "name": "Install 2026-11 Cumulative Update for Windows Server 2025 24H2 (KB5136489)",
+      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2026-11) dla Windows Server 2025 (24H2). Instaluje skumulowane poprawki zabezpieczeń, stabilności IIS, AD DS i jądra systemu.",
+      "descriptionEn": "2026-11 Cumulative Update for Windows Server 2025 (24H2). Installs cumulative security and quality patches across IIS, AD DS, networking, and the OS kernel.",
+      "category": "windows_updates_2025",
+      "categoryOrder": 20,
+      "versionBuild": "10.0.26100.33828 (KB5136489)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-wif",
+          "kb5043080"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb5043080",
+          "role-adds-dns"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2025"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB5136489",
+      "appliedBySystemBuilds": {
+        "WS2025": 33828
+      }
+    },
+    {
+      "id": "kb5132061",
+      "name": "Install 2026-11 Cumulative Update for Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2026-11) dla Windows 11 (24H2 / 25H2) x64. Wdraża skumulowane poprawki zabezpieczeń i stabilności systemu klienckiego.",
+      "descriptionEn": "2026-11 Cumulative Update for Windows 11 (24H2 / 25H2) x64. Applies cumulative security and reliability improvements to the client OS.",
+      "category": "windows_client_win11",
+      "categoryOrder": 20,
+      "versionBuild": "10.0.26100.9974 (KB5132061)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-wif",
+          "kb5043080"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb5043080"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "hotfixId": "KB5132061",
+      "appliedBySystemBuilds": {
+        "WIN11": 9974
+      }
+    },
+    {
+      "id": "kb5127690",
+      "name": "Install 2026-10 Cumulative Update for .NET Framework 3.5 & 4.8.1 on 24H2 (KB5127690)",
+      "descriptionPl": "Pakiet zbiorczy (2026-10) dla .NET Framework 3.5 i 4.8.1 na Windows Server 2025 / Windows 11 24H2. Aktualizuje oba środowiska .NET o bieżące poprawki bezpieczeństwa i jakości.",
+      "descriptionEn": "2026-10 Cumulative Update for .NET Framework 3.5 & 4.8.1 on Windows Server 2025 / Windows 11 24H2. Updates both .NET runtimes with current security and reliability patches.",
+      "category": "windows_updates_2025",
+      "categoryOrder": 20,
+      "versionBuild": "4.8.9363.0 (KB5127690)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "kb5136489",
+          "kb5132061"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "kb5136489",
+          "kb5132061"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2025",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCED RESTART",
+      "configFile": [],
+      "hotfixId": "KB5127690",
+      "categoryBySystem": {
+        "WS2025": "windows_updates_2025",
+        "WIN11": "windows_client_win11"
+      }
+    },
+    {
+      "id": "prep-7zip",
+      "name": "Unpack 7-Zip 26.03 Archive Utility",
+      "descriptionPl": "Rozpakowuje przenośny archiwizator 7-Zip (7z.exe) do folderu roboczego InstallersUnpacked\\7zip. Kolejne kroki przygotowawcze wykorzystują go do szybkiego wypakowywania obrazów ISO, pakietów EXE i archiwów CAB.",
+      "descriptionEn": "Unpacks the portable 7-Zip archive utility (7z.exe) into InstallersUnpacked\\7zip. Subsequent preparation steps rely on it to extract ISO images, self-extracting EXE packages, and CAB archives.",
+      "category": "prep_extract",
+      "categoryOrder": 25,
+      "versionBuild": "26.03 (InstallersUnpacked\\7zip\\7z.exe)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [],
+        "orderBefore": [
+          "prep-sqlncli",
+          "prep-sync",
+          "prep-filterpack-2010",
+          "prep-msipc",
+          "prep-sql-installer",
+          "prep-sp-core",
+          "prep-sp-sp1-mark2",
+          "prep-wsssetup",
+          "prep-svrsetup",
+          "prep-lp-{culture}",
+          "prep-lp-sp1-mark2-{culture}",
+          "prep-proofing-cabs",
+          "prep-sp2010-cu-cabs",
+          "prep-ulsviewer"
+        ],
+        "orderAfter": [],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prereq-sqlncli-2008r2",
+      "name": "Install Microsoft SQL Server 2008 R2 SP3 Native Client with TLS 1.2",
+      "descriptionPl": "Instaluje sterownik Microsoft SQL Server 2008 R2 SP3 Native Client z łatką obsługi TLS 1.2 (KB4057113). Wymagany przez SharePoint 2010 do bezpiecznej komunikacji z bazami danych SQL Server.",
+      "descriptionEn": "Installs Microsoft SQL Server 2008 R2 SP3 Native Client with TLS 1.2 support (KB4057113). Required by SharePoint 2010 to communicate securely with SQL Server databases.",
+      "category": "prereq-SP_2010",
+      "categoryOrder": 30,
+      "versionBuild": "10.53.6560.0 (KB4057113)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-sqlncli",
+          "role-wcf-activation",
+          "role-wif",
+          "kb976462"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prep-sqlncli",
+          "role-wcf-activation",
+          "role-wif",
+          "kb976462"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prereq-sqlclr-2008r2",
+      "name": "Install Microsoft SQL Server 2008 R2 SP3 System CLR Types",
+      "descriptionPl": "Instaluje bibliotekę SQL Server 2008 R2 SP3 System CLR Types (typy geograficzne, geometryczne i hierarchiczne SQL). Wymagany składnik wstępny dla komponentów raportowych i analitycznych SharePoint 2010.",
+      "descriptionEn": "Installs SQL Server 2008 R2 SP3 System CLR Types (SQL geometry, geography, and hierarchyid data types). Required prerequisite for SharePoint 2010 reporting and BI components.",
+      "category": "prereq-SP_2010",
+      "categoryOrder": 30,
+      "versionBuild": "10.53.6000.34 (SQLSysClrTypes)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prereq-sqlncli-2008r2"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prereq-sqlncli-2008r2"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prereq-adomd-2008r2",
+      "name": "Install Microsoft SQL Server 2008 R2 SP3 ADOMD.NET",
+      "descriptionPl": "Instaluje dostawcę danych ADOMD.NET (SQL Server 2008 R2 SP3) do zapytań analitycznych OLAP/MDX. Wymagany składnik wstępny dla usług analitycznych i BI w SharePoint 2010.",
+      "descriptionEn": "Installs the SQL Server 2008 R2 SP3 ADOMD.NET data provider for OLAP/MDX analytical queries. Required prerequisite for SharePoint 2010 BI and analysis services.",
+      "category": "prereq-SP_2010",
+      "categoryOrder": 30,
+      "versionBuild": "10.53.6000.34 (ADOMD.NET)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prereq-sqlclr-2008r2"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prereq-sqlclr-2008r2"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prep-sqlncli",
+      "name": "Unpack SQL Server 2012 Native Client (sqlncli.msi)",
+      "descriptionPl": "Wypakowuje lub kopiuje pakiet instalacyjny sqlncli.msi (SQL Server Native Client) do folderu przygotowania plików wstępnych. Przygotowuje sterownik SQL do cichej instalacji w kolejnym kroku.",
+      "descriptionEn": "Extracts or stages the SQL Server Native Client installer (sqlncli.msi) into the prerequisites working folder so the next step can install it silently.",
+      "category": "prep_extract",
+      "categoryOrder": 29,
+      "versionBuild": "11.0.2100.60 ({spFolder}\\prerequisiteinstallerfiles)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-7zip"
+        ],
+        "orderBefore": [
+          "prereq-sqlncli",
+          "prereq-sqlncli-2008r2"
+        ],
+        "orderAfter": [
+          "prep-7zip"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "versionBuildByEdition": {
+        "SPF2010": "10.53.6560.0 (KB4057113 -> InstallersUnpacked\\sqlncli_2008r2.msi)",
+        "SPS2010": "10.53.6560.0 (KB4057113 -> InstallersUnpacked\\sqlncli_2008r2.msi)",
+        "SPF2013": "11.4.7507.2 (KB4583465 -> InstallersUnpacked\\sqlncli.msi)",
+        "SPS2013": "11.4.7507.2 (KB4583465 -> InstallersUnpacked\\sqlncli.msi)",
+        "SPS2016": "11.4.7507.2 (KB4583465 -> InstallersUnpacked\\sqlncli.msi)",
+        "SPS2019": "11.4.7507.2 (KB4583465 -> InstallersUnpacked\\sqlncli.msi)"
+      }
+    },
+    {
+      "id": "prereq-sqlncli",
+      "name": "Install Microsoft SQL Server 2012 SP4 Native Client",
+      "descriptionPl": "Instaluje sterownik Microsoft SQL Server 2012 SP4 Native Client (z obsługą TLS 1.2, KB4583465). Wymagany przez instalator RTM SharePoint 2013–2019 (w SP 2016/2019 po aktualizacjach od XI 2022 można go usunąć; w SP SE nie jest już używany).",
+      "descriptionEn": "Installs Microsoft SQL Server 2012 SP4 Native Client (with TLS 1.2 support, KB4583465). Required by SharePoint 2013–2019 RTM Setup (removable on SP 2016/2019 after Nov 2022 PU; no longer used in SharePoint SE).",
+      "category": "prereq-SP_2013",
+      "categoryOrder": 30,
+      "versionBuild": "11.4.7507.2 (KB4583465)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-sqlncli",
+          "role-wif"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prep-sqlncli"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "categoryByEdition": {
+        "SPF2013": "prereq-SP_2013",
+        "SPS2013": "prereq-SP_2013",
+        "SPS2016": "prereq-SP_2016",
+        "SPS2019": "prereq-SP_2019"
+      }
+    },
+    {
+      "id": "prereq-odbc11",
+      "name": "Install Microsoft ODBC Driver 11 for SQL Server",
+      "descriptionPl": "Instaluje sterownik Microsoft ODBC Driver 11 for SQL Server. Wymagany składnik wstępny SharePoint Server 2016 zapewniający obsługę połączeń ODBC z bazą danych SQL.",
+      "descriptionEn": "Installs Microsoft ODBC Driver 11 for SQL Server. Required prerequisite for SharePoint Server 2016 providing native ODBC connectivity to SQL Server.",
+      "category": "prereq-SP_2016",
+      "categoryOrder": 30,
+      "versionBuild": "11.0.2270.0 (ODBC 11)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prereq-sqlncli"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prereq-sqlncli"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPS2016"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prep-sync",
+      "name": "Unpack Microsoft Sync Framework Runtime v1.0 SP1 (Synchronization.msi)",
+      "descriptionPl": "Rozpakowuje lub kopiuje instalator Synchronization.msi (Microsoft Sync Framework Runtime v1.0 SP1) do folderu plików wstępnych. Przygotowuje pakiet do bezobsługowej instalacji w kolejnym kroku.",
+      "descriptionEn": "Extracts or stages Synchronization.msi (Microsoft Sync Framework Runtime v1.0 SP1) into the prerequisites folder for unattended installation in the next step.",
+      "category": "prep_extract",
+      "categoryOrder": 29,
+      "versionBuild": "1.0.2121.0 ({spFolder}\\prerequisiteinstallerfiles)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-7zip"
+        ],
+        "orderBefore": [
+          "prereq-sync"
+        ],
+        "orderAfter": [
+          "prep-7zip",
+          "prereq-adomd-2008r2",
+          "prereq-sqlncli",
+          "prereq-odbc11"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prereq-sync",
+      "name": "Install Microsoft Sync Framework Runtime v1.0 SP1 (x64)",
+      "descriptionPl": "Instaluje środowisko Microsoft Sync Framework Runtime v1.0 SP1 (x64). Wymagane przez SharePoint do mechanizmów synchronizacji danych, list offline oraz profili użytkowników.",
+      "descriptionEn": "Installs Microsoft Sync Framework Runtime v1.0 SP1 (x64). Required by SharePoint for data synchronization services, offline lists, and user profile synchronization.",
+      "category": "prereq-SP_2013",
+      "categoryOrder": 30,
+      "versionBuild": "1.0.3010.0",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-sync"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prep-sync"
+        ],
+        "triggersAfter": [
+          "kb3126434"
+        ]
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "categoryByEdition": {
+        "SPF2010": "prereq-SP_2010",
+        "SPS2010": "prereq-SP_2010",
+        "SPF2013": "prereq-SP_2013",
+        "SPS2013": "prereq-SP_2013",
+        "SPS2016": "prereq-SP_2016",
+        "SPS2019": "prereq-SP_2019"
+      }
+    },
+    {
+      "id": "kb3126434",
+      "name": "Install Microsoft Sync Framework 1.0 Hotfix for Windows Server 2012 R2 (KB3126434)",
+      "descriptionPl": "Poprawka zabezpieczeń Microsoft Sync Framework 1.0 (MS16-009) dla Windows Server 2012 R2. Instalowana bezpośrednio po Sync Framework w celu załatania podatności i poprawy stabilności synchronizacji.",
+      "descriptionEn": "Security update for Microsoft Sync Framework 1.0 (MS16-009) on Windows Server 2012 R2. Installed right after Sync Framework to patch security vulnerabilities and stabilize sync components.",
+      "category": "windows_updates_2012r2",
+      "categoryOrder": 30,
+      "versionBuild": "6.3.9600.18185 (KB3126434)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prereq-sync"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prereq-sync"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016"
+      ],
+      "applyToSystem": [
+        "WS2012R2"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "hotfixId": "KB3126434"
+    },
+    {
+      "id": "prep-filterpack-2010",
+      "name": "Unpack Microsoft Filter Pack 2.0 (FilterPack.msi)",
+      "descriptionPl": "Rozpakowuje instalator Microsoft Filter Pack 2.0 (FilterPack.msi) do folderu plików wstępnych. Przygotowuje zestaw filtrów indeksowania dokumentów do instalacji w SharePoint 2010.",
+      "descriptionEn": "Extracts Microsoft Filter Pack 2.0 (FilterPack.msi) into the prerequisites folder to prepare Office document indexing filters for SharePoint 2010 installation.",
+      "category": "prep_extract",
+      "categoryOrder": 30,
+      "versionBuild": "2.0.1000 ({spFolder}\\prerequisiteinstallerfiles\\FilterPack.msi)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-7zip"
+        ],
+        "orderBefore": [
+          "prereq-filterpack-2010"
+        ],
+        "orderAfter": [
+          "prep-7zip",
+          "prereq-sync",
+          "kb3126434"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prereq-filterpack-2010",
+      "name": "Install Microsoft Filter Pack 2.0 (x64)",
+      "descriptionPl": "Instaluje pakiet Microsoft Filter Pack 2.0 (x64) zawierający filtry IFilter dla formatów Office (DOCX, XLSX, PPTX, MSG, ZIP). Umożliwia wyszukiwarce SharePoint 2010 indeksowanie zawartości dokumentów.",
+      "descriptionEn": "Installs Microsoft Filter Pack 2.0 (x64) providing IFilter parsers for Office document formats (DOCX, XLSX, PPTX, MSG, ZIP). Enables SharePoint 2010 Search to index file contents.",
+      "category": "prereq-SP_2010",
+      "categoryOrder": 30,
+      "versionBuild": "14.0.4763.1000 (FilterPack)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-filterpack-2010",
+          "prereq-sync"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prep-filterpack-2010"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prereq-mschart",
+      "name": "Install Microsoft Chart Controls for Microsoft .NET Framework 3.5",
+      "descriptionPl": "Instaluje kontrolki wykresów Microsoft Chart Controls dla .NET Framework 3.5. Wymagany składnik wstępny SharePoint 2010 wykorzystywany do generowania wykresów w raportach i składnikach Web Part.",
+      "descriptionEn": "Installs Microsoft Chart Controls for .NET Framework 3.5. Required SharePoint 2010 prerequisite used to render charts in reports and Chart Web Parts.",
+      "category": "prereq-SP_2010",
+      "categoryOrder": 30,
+      "versionBuild": "3.5.30729.0 (MSChart)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prereq-filterpack-2010"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prereq-filterpack-2010"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prereq-speech-2010",
+      "name": "Install Microsoft Server Speech Platform Runtime (x64)",
+      "descriptionPl": "Instaluje środowisko uruchomieniowe Microsoft Server Speech Platform Runtime (x64). Wymagany składnik wstępny SharePoint 2010 używany przez usługi przetwarzania i rozpoznawania mowy.",
+      "descriptionEn": "Installs Microsoft Server Speech Platform Runtime (x64). Required SharePoint 2010 prerequisite supporting speech recognition and audio processing features.",
+      "category": "prereq-SP_2010",
+      "categoryOrder": 30,
+      "versionBuild": "10.2.7300.97 (Speech)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prereq-mschart"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prereq-mschart"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prereq-identity",
+      "name": "Install Windows Identity Extensions (Microsoft.IdentityModel.Extensions)",
+      "descriptionPl": "Instaluje bibliotekę Windows Identity Extensions (Microsoft.IdentityModel.Extensions). Rozszerza uwierzytelnianie Claims i OAuth w SharePoint 2013–2019 o obsługę tokenów bezpieczeństwa (w SP SE wbudowane).",
+      "descriptionEn": "Installs Windows Identity Extensions (Microsoft.IdentityModel.Extensions). Extends Claims and OAuth authentication in SharePoint 2013–2019 (built into SharePoint SE).",
+      "category": "prereq-SP_2013",
+      "categoryOrder": 30,
+      "versionBuild": "2.0.1459.0",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prereq-sync"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prereq-sync",
+          "kb3126434"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "categoryByEdition": {
+        "SPF2013": "prereq-SP_2013",
+        "SPS2013": "prereq-SP_2013",
+        "SPS2016": "prereq-SP_2016",
+        "SPS2019": "prereq-SP_2019"
+      }
+    },
+    {
+      "id": "prep-msipc",
+      "name": "Unpack Windows Azure AD Rights Management Client (setup_msipc.msi)",
+      "descriptionPl": "Rozpakowuje instalator klienta Azure AD Rights Management (setup_msipc.msi) do folderu plików wstępnych. Przygotowuje pakiet ochrony praw do informacji do cichej instalacji w kolejnym kroku.",
+      "descriptionEn": "Extracts the Azure AD Rights Management Client installer (setup_msipc.msi) into the prerequisites folder for silent installation in the next step.",
+      "category": "prep_extract",
+      "categoryOrder": 30,
+      "versionBuild": "1.0.2004.0 ({spFolder}\\prerequisiteinstallerfiles\\setup_msipc.msi)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-7zip"
+        ],
+        "orderBefore": [
+          "prereq-msipc"
+        ],
+        "orderAfter": [
+          "prep-7zip",
+          "prereq-identity"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prereq-msipc",
+      "name": "Install Windows Azure AD Rights Management Client 2.1 (MSIPC)",
+      "descriptionPl": "Instaluje klienta Windows Azure AD Rights Management 2.1 (MSIPC / AD RMS). Zapewnia obsługę ochrony praw do informacji (IRM) dla bibliotek dokumentów w SharePoint 2013–2019 (w SP SE wbudowane).",
+      "descriptionEn": "Installs Windows Azure AD Rights Management Client 2.1 (MSIPC / AD RMS). Enables Information Rights Management (IRM) for document libraries in SharePoint 2013–2019 (built into SharePoint SE).",
+      "category": "prereq-SP_2013",
+      "categoryOrder": 30,
+      "versionBuild": "2.1.2079.0",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-msipc",
+          "prereq-identity"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prep-msipc"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "categoryByEdition": {
+        "SPF2013": "prereq-SP_2013",
+        "SPS2013": "prereq-SP_2013",
+        "SPS2016": "prereq-SP_2016",
+        "SPS2019": "prereq-SP_2019"
+      }
+    },
+    {
+      "id": "prereq-wcf50",
+      "name": "Install Microsoft WCF Data Services 5.0 for OData V3",
+      "descriptionPl": "Instaluje Microsoft WCF Data Services 5.0 (obsługa protokołu OData v3). Wymagany składnik wstępny SharePoint 2013 udostępniający interfejsy REST API (_api) do komunikacji z witrynami i listami.",
+      "descriptionEn": "Installs Microsoft WCF Data Services 5.0 (OData v3 support). Required SharePoint 2013 prerequisite powering REST API (_api) endpoints for sites, lists, and apps.",
+      "category": "prereq-SP_2013",
+      "categoryOrder": 30,
+      "versionBuild": "5.0.51212.0",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prereq-msipc"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prereq-msipc"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prereq-wcf56",
+      "name": "Install Microsoft WCF Data Services 5.6",
+      "descriptionPl": "Instaluje Microsoft WCF Data Services 5.6 (zaktualizowany silnik OData v3). Wymagane przez SharePoint 2013–2019 do niezawodnego działania punktów końcowych REST API i usług aplikacji (w SP SE wbudowane).",
+      "descriptionEn": "Installs Microsoft WCF Data Services 5.6 (updated OData v3 runtime). Required by SharePoint 2013–2019 for REST API endpoints and service applications (built into SharePoint SE).",
+      "category": "prereq-SP_2013",
+      "categoryOrder": 30,
+      "versionBuild": "5.6.61587.0",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prereq-msipc"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prereq-msipc",
+          "prereq-wcf50"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "categoryByEdition": {
+        "SPF2013": "prereq-SP_2013",
+        "SPS2013": "prereq-SP_2013",
+        "SPS2016": "prereq-SP_2016",
+        "SPS2019": "prereq-SP_2019"
+      }
+    },
+    {
+      "id": "prereq-appfabric",
+      "name": "Install Windows Server AppFabric 1.1 for Windows Server",
+      "descriptionPl": "Instaluje Windows Server AppFabric 1.1 — zewnętrzny silnik rozproszonej pamięci podręcznej (Distributed Cache) wymagany przez SharePoint 2013–2019 (w SharePoint SE technologia cache jest zintegrowana z produktem).",
+      "descriptionEn": "Installs Windows Server AppFabric 1.1, the external Distributed Cache engine required by SharePoint 2013–2019 (integrated directly into SharePoint SE).",
+      "category": "prereq-SP_2013",
+      "categoryOrder": 30,
+      "versionBuild": "1.1.2106.32",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prereq-wcf56"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prereq-wcf56"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "categoryByEdition": {
+        "SPF2013": "prereq-SP_2013",
+        "SPS2013": "prereq-SP_2013",
+        "SPS2016": "prereq-SP_2016",
+        "SPS2019": "prereq-SP_2019"
+      }
+    },
+    {
+      "id": "prereq-appfabric-cu1",
+      "name": "Install Cumulative Update Package 1 for Microsoft AppFabric 1.1 (KB2671763)",
+      "descriptionPl": "Instaluje pakiet Cumulative Update 1 dla AppFabric 1.1 (KB2671763). Wymagana aktualizacja pośrednia dla SharePoint 2013 eliminująca błędy wersji bazowej AppFabric przed wgraniem CU7.",
+      "descriptionEn": "Installs Cumulative Update 1 for AppFabric 1.1 (KB2671763). Required baseline update for SharePoint 2013 fixing early AppFabric defects before applying CU7.",
+      "category": "prereq-SP_2013",
+      "categoryOrder": 30,
+      "versionBuild": "1.1.2106.32 (KB2671763)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prereq-appfabric"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prereq-appfabric"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": []
+    },
+    {
+      "id": "prereq-appfabric-cu7",
+      "name": "Install Cumulative Update Package 7 for Microsoft AppFabric 1.1 (KB3092423)",
+      "descriptionPl": "Instaluje pakiet Cumulative Update 7 dla AppFabric 1.1 (KB3092423). Najnowszy pakiet zbiorczy Microsoft dla AppFabric — naprawia wycieki pamięci, zawieszanie się Distributed Cache i błędy klastra.",
+      "descriptionEn": "Installs Cumulative Update 7 for AppFabric 1.1 (KB3092423). Latest Microsoft rollup for AppFabric fixing memory leaks, Distributed Cache hangs, and cluster reliability issues.",
+      "category": "prereq-SP_2013",
+      "categoryOrder": 30,
+      "versionBuild": "1.1.2106.60 (KB3092423)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prereq-appfabric"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prereq-appfabric",
+          "prereq-appfabric-cu1"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [],
+      "categoryByEdition": {
+        "SPF2013": "prereq-SP_2013",
+        "SPS2013": "prereq-SP_2013",
+        "SPS2016": "prereq-SP_2016",
+        "SPS2019": "prereq-SP_2019"
+      }
+    },
+    {
+      "id": "prereq-appfabric-hf",
+      "name": "Install AppFabric 1.1 .NET 4.6+ Garbage Collection Hotfix (KB3199763)",
+      "descriptionPl": "Instaluje poprawkę Garbage Collection dla AppFabric 1.1 pod .NET 4.6+ (KB3199763). Zapobiega awariom i zacinaniu się usługi Distributed Cache na serwerach z zainstalowanym .NET Framework 4.6/4.8.",
+      "descriptionEn": "Installs the AppFabric 1.1 .NET 4.6+ Garbage Collection hotfix (KB3199763). Prevents crashes and stalls in the Distributed Cache service when running on .NET Framework 4.6 or 4.8.",
+      "category": "prereq-SP_2013",
+      "categoryOrder": 30,
+      "versionBuild": "1.1.2106.62 (KB3199763)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prereq-appfabric-cu7"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prereq-appfabric-cu7"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCED RESTART",
+      "configFile": [],
+      "categoryByEdition": {
+        "SPF2013": "prereq-SP_2013",
+        "SPS2013": "prereq-SP_2013",
+        "SPS2016": "prereq-SP_2016",
+        "SPS2019": "prereq-SP_2019"
+      }
+    },
+    {
+      "id": "prereq-vcredist2012",
+      "name": "Install Visual C++ Redistributable for Visual Studio 2012 Update 4 (x64)",
+      "descriptionPl": "Instaluje biblioteki uruchomieniowe Microsoft Visual C++ 2012 Update 4 (x64). Wymagane przez natywne komponenty C++ (m.in. indeksowanie i wyszukiwanie) w SharePoint Server 2016 i 2019.",
+      "descriptionEn": "Installs Microsoft Visual C++ 2012 Update 4 Redistributable (x64). Required by native C++ components (including search and indexing engines) in SharePoint Server 2016 and 2019.",
+      "category": "prereq-SP_2016",
+      "categoryOrder": 30,
+      "versionBuild": "11.0.61030.0 (VC++ 2012)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prereq-appfabric-hf"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prereq-appfabric-hf"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "categoryByEdition": {
+        "SPS2016": "prereq-SP_2016",
+        "SPS2019": "prereq-SP_2019"
+      }
+    },
+    {
+      "id": "prereq-vcredist-v14",
+      "name": "Install Visual C++ v14 Redistributable (2015-2026, x64)",
+      "descriptionPl": "Instaluje najnowsze, jednolite biblioteki uruchomieniowe Microsoft Visual C++ v14 (2015–2026, x64 — 14.52.37029.0). W pełni zgodny wstecznie pakiet zastępujący przestarzałe VC++ 2015/2017/2019/2022 dla SharePoint Server 2016, 2019 oraz SE (z aktualnymi poprawkami bezpieczeństwa i bez konfliktów z SQL Server).",
+      "descriptionEn": "Installs the latest unified Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37029.0). Fully backward-compatible v14 runtime replacing legacy VC++ 2015/2017/2019/2022 for SharePoint Server 2016, 2019, and SE with current security fixes and no SQL Server conflicts.",
+      "category": "prereq-SP_SE",
+      "categoryOrder": 30,
+      "versionBuild": "14.52.37029.0 (VC++ v14)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prereq-vcredist2012",
+          "role-wcf-activation"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prereq-vcredist2012",
+          "role-wcf-activation",
+          "role-adds-dns",
+          "install-netfx48",
+          "kb5127685",
+          "kb5127687",
+          "kb5127690"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "categoryByEdition": {
+        "SPS2016": "prereq-SP_2016",
+        "SPS2019": "prereq-SP_2019",
+        "SPSSE": "prereq-SP_SE"
+      }
+    },
+    {
+      "id": "install-adds-environment",
+      "name": "Configure Active Directory Forest, KDS Root Key, Managed Accounts & SPNs",
+      "descriptionPl": "Konfiguruje środowisko Active Directory w Trybie 3: promuje serwer na kontroler nowego lasu AD DS + DNS, tworzy klucz główny KDS (dla gMSA), zakłada jednostki OU i dedykowane konta usługowe SharePoint/SQL oraz rejestruje wpisy Kerberos SPN.",
+      "descriptionEn": "Configures the Mode 3 Active Directory environment: promotes this host to a new AD DS + DNS forest Domain Controller, creates the KDS root key (for gMSA), creates SharePoint/SQL OUs and service accounts, and registers Kerberos SPNs.",
+      "category": "os_roles",
+      "categoryOrder": 41,
+      "versionBuild": "AD Forest / KDS / Accounts / SPNs",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "role-adds-dns"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "role-adds-dns"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025"
+      ],
+      "applyToMode": [
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prep-sql-installer",
+      "name": "Unpack SQL Server Installation Media (2017 / 2022 / 2025)",
+      "descriptionPl": "Wypakowuje pobrany instalator lub obraz ISO silnika Microsoft SQL Server do folderu roboczego InstallersUnpacked, przygotowując pliki do nienadzorowanej instalacji lokalnej instancji SHAREPOINT.",
+      "descriptionEn": "Extracts the downloaded Microsoft SQL Server setup media or ISO into InstallersUnpacked, preparing the files for unattended installation of the local SHAREPOINT instance.",
+      "category": "prep_extract",
+      "categoryOrder": 44,
+      "versionBuild": "SQL 2017 / 2022 / 2025 (InstallersUnpacked\\SQL*_x64_ENU)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-7zip"
+        ],
+        "orderBefore": [
+          "sql-install"
+        ],
+        "orderAfter": [
+          "prep-7zip"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "sql-install",
+      "name": "Install Microsoft SQL Server (SHAREPOINT Instance)",
+      "descriptionPl": "Wykonuje nienadzorowaną instalację lokalnej instancji Microsoft SQL Server (SHAREPOINT) wg wygenerowanego pliku SETUP.INI (sortowanie Latin1_General_CI_AS_KS_WS, TCP/IP, dedykowane konta usługowe i opcjonalnie SQL Agent).",
+      "descriptionEn": "Runs an unattended installation of the local Microsoft SQL Server instance (SHAREPOINT) using the generated SETUP.INI (Latin1_General_CI_AS_KS_WS collation, TCP/IP enabled, configured service accounts, and optional SQL Agent).",
+      "category": "sql_server",
+      "categoryOrder": 45,
+      "versionBuild": "SQL 2017 / 2022 / 2025",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-sql-installer"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prep-sql-installer"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCE SKIP until NEXT",
+      "configFile": [
+        {
+          "path": "config/sql/sql-express-win7-standalone.ini",
+          "applyToSharePoint": [
+            "SPF2010",
+            "SPF2013"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WIN7SP1"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sql/sql-express-ws2012r2-standalone.ini",
+          "applyToSharePoint": [
+            "SPF2010",
+            "SPF2013"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WIN81",
+            "WS2012R2"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sql/sql-express-ws2012r2-singleserverfarm.ini",
+          "applyToSharePoint": [
+            "SPF2010",
+            "SPF2013"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN81",
+            "WS2012R2"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sql/sql-express-ws2016plus-standalone.ini",
+          "applyToSharePoint": [
+            "SPF2010",
+            "SPF2013"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WIN10",
+            "WS2016"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sql/sql-express-ws2016plus-singleserverfarm.ini",
+          "applyToSharePoint": [
+            "SPF2010",
+            "SPF2013"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN10",
+            "WS2016"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sql/sql-express-ws2019plus-standalone.ini",
+          "applyToSharePoint": [
+            "SPF2010",
+            "SPF2013"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WIN11",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sql/sql-express-ws2019plus-singleserverfarm.ini",
+          "applyToSharePoint": [
+            "SPF2010",
+            "SPF2013"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN11",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sql/sql-full-win7.ini",
+          "applyToSharePoint": [
+            "SPS2010",
+            "SPS2013"
+          ],
+          "applyToMode": [
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN7SP1"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/sql-full-winclient.ini",
+          "applyToSharePoint": [
+            "SPS2010",
+            "SPS2013",
+            "SPS2016",
+            "SPS2019",
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN81"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/sql-full-ws2012r2-standalone.ini",
+          "applyToSharePoint": [
+            "SPS2010",
+            "SPS2013",
+            "SPS2016",
+            "SPS2019",
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WS2012R2"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/sql-full-ws2012r2-singleserverfarm.ini",
+          "applyToSharePoint": [
+            "SPS2010",
+            "SPS2013",
+            "SPS2016",
+            "SPS2019",
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/sql-full-ws2016plus-standalone.ini",
+          "applyToSharePoint": [
+            "SPS2010",
+            "SPS2013",
+            "SPS2016",
+            "SPS2019",
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WIN10",
+            "WS2016"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/sql-full-ws2016plus-singleserverfarm.ini",
+          "applyToSharePoint": [
+            "SPS2010",
+            "SPS2013",
+            "SPS2016",
+            "SPS2019",
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN10",
+            "WS2016"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/sql-full-ws2019plus-standalone.ini",
+          "applyToSharePoint": [
+            "SPS2010",
+            "SPS2013",
+            "SPS2016",
+            "SPS2019",
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WIN11",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/sql-full-ws2019plus-singleserverfarm.ini",
+          "applyToSharePoint": [
+            "SPS2010",
+            "SPS2013",
+            "SPS2016",
+            "SPS2019",
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN11",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "any"
+        }
+      ]
+    },
+    {
+      "id": "sql-cu-update",
+      "name": "Install SQL Server Cumulative Update (CU)",
+      "descriptionPl": "Instaluje najnowszą poprawkę zbiorczą Cumulative Update (CU) dla lokalnej instancji Microsoft SQL Server (SHAREPOINT). Eliminuje znane błędy silnika bazy, podatności bezpieczeństwa oraz problemy zgodności z TLS 1.2.",
+      "descriptionEn": "Installs the latest Cumulative Update (CU) for the local Microsoft SQL Server instance (SHAREPOINT). Patches database engine bugs, security vulnerabilities, and modern Windows/TLS 1.2 compatibility issues.",
+      "category": "sql_server",
+      "categoryOrder": 45,
+      "versionBuild": "SQL 2017 / 2022 / 2025 CU",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "sql-install"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "sql-install"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "FORCED RESTART",
+      "configFile": []
+    },
+    {
+      "id": "sql-optimize",
+      "name": "Optimize SQL Server Instance (MAXDOP 1, Memory, Model DB, Permissions)",
+      "descriptionPl": "Uruchamia skrypt optymalizacyjny T-SQL (sqlcmd) wg wytycznych Microsoft dla SharePoint: ustawia MAXDOP = 1, limit pamięci RAM, poziom zgodności bazy model (oraz opcjonalnie Legacy CE) i nadaje loginy oraz role kontom SharePoint.",
+      "descriptionEn": "Runs T-SQL optimization (sqlcmd) following Microsoft SharePoint best practices: sets MAXDOP = 1, max server memory, model DB compatibility level (and Legacy CE when required), and grants SharePoint SQL logins and roles.",
+      "category": "sql_server",
+      "categoryOrder": 45,
+      "versionBuild": "T-SQL / SQLCMD",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "sql-install"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "sql-cu-update"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [
+        {
+          "path": "config/sql/opt-sp2010-express.sql",
+          "applyToSharePoint": [
+            "SPF2010"
+          ],
+          "applyToMode": [
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sql/opt-sp2010-full.sql",
+          "applyToSharePoint": [
+            "SPS2010"
+          ],
+          "applyToMode": [
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/opt-sp2013-express.sql",
+          "applyToSharePoint": [
+            "SPF2013"
+          ],
+          "applyToMode": [
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sql/opt-sp2013-sql2025-express-standalone.sql",
+          "applyToSharePoint": [
+            "SPF2013"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WIN11",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sql/opt-sp2013-sql2025-express-singleserverfarm.sql",
+          "applyToSharePoint": [
+            "SPF2013"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN11",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sql/opt-sp2013-full.sql",
+          "applyToSharePoint": [
+            "SPS2013"
+          ],
+          "applyToMode": [
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/opt-sp2013-sql2025-full-standalone.sql",
+          "applyToSharePoint": [
+            "SPS2013"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WIN11",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/opt-sp2013-sql2025-full-singleserverfarm.sql",
+          "applyToSharePoint": [
+            "SPS2013"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN11",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/opt-sps2016-full.sql",
+          "applyToSharePoint": [
+            "SPS2016"
+          ],
+          "applyToMode": [
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/opt-sps2016-sql2025-full-standalone.sql",
+          "applyToSharePoint": [
+            "SPS2016"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WIN11",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/opt-sps2016-sql2025-full-singleserverfarm.sql",
+          "applyToSharePoint": [
+            "SPS2016"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN11",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/opt-sps2019-full.sql",
+          "applyToSharePoint": [
+            "SPS2019",
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/opt-sps2019-sql2025-full-standalone.sql",
+          "applyToSharePoint": [
+            "SPS2019"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WIN11",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/opt-sps2019-sql2025-full-singleserverfarm.sql",
+          "applyToSharePoint": [
+            "SPS2019"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN11",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/opt-spsse-sql2025-full-standalone.sql",
+          "applyToSharePoint": [
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WIN11",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "any"
+        },
+        {
+          "path": "config/sql/opt-spsse-sql2025-full-singleserverfarm.sql",
+          "applyToSharePoint": [
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN11",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "any"
+        }
+      ]
+    },
+    {
+      "id": "sql-standalone-reg-spoof",
+      "name": "Configure Stand-alone SQL Registry Compatibility Bridge (dbwrap.exe)",
+      "descriptionPl": "Tymczasowo podstawia numer wersji SQL Server w rejestrze (mostek zgodności dla dbwrap.exe w Trybie 2 Stand-alone), aby instalator SharePoint 2010/2013 zaakceptował nowoczesny SQL Server 2017/2022/2025 zamiast przestarzałego SQL 2008 R2.",
+      "descriptionEn": "Temporarily sets a compatibility SQL Server version in the registry (dbwrap.exe bridge for Mode 2 Stand-alone) so SharePoint 2010/2013 Setup accepts modern SQL Server 2017/2022/2025 instead of legacy SQL 2008 R2.",
+      "category": "sql_server",
+      "categoryOrder": 45,
+      "versionBuild": "SQL 2017/2022/2025 -> 10.50.6000.34 (dbwrap.exe)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "sql-install",
+          "sql-optimize"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "sql-optimize"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "standalone"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "sql-alias-config",
+      "name": "Configure SQL Server Cliconfg TCP/IP Alias & Database Permissions",
+      "descriptionPl": "Konfiguruje 64-bitowy i 32-bitowy alias klienta SQL Server (cliconfg / TCP/IP DBMSSOCN, np. sql-single-server-farm -> localhost\\SHAREPOINT) oraz weryfikuje uprawnienia kont farmy w SQL. Ułatwia przyszłą migrację baz bez przebudowy farmy.",
+      "descriptionEn": "Configures 64-bit and 32-bit SQL Server Client Aliases (cliconfg / TCP/IP DBMSSOCN, e.g. sql-single-server-farm -> localhost\\SHAREPOINT) and verifies farm SQL permissions, allowing future DB migrations without rebuilding the farm.",
+      "category": "sql_server",
+      "categoryOrder": 45,
+      "versionBuild": "DBMSSOCN (TCP/IP)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [],
+        "orderBefore": [],
+        "orderAfter": [],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prep-sp-core",
+      "name": "Unpack SharePoint Core Installation Media ({baseCulture})",
+      "descriptionPl": "Rozpakowuje główny instalator binarny (ISO/EXE) bazowego języka SharePoint ({baseCulture}) do folderu roboczego, przygotowując pliki do zintegrowania poprawek (slipstreaming) i instalacji.",
+      "descriptionEn": "Extracts the primary SharePoint core installation media (ISO/EXE) for base language {baseCulture} into the working folder, preparing it for update slipstreaming and setup.",
+      "category": "prep_extract",
+      "categoryOrder": 49,
+      "versionBuild": "15.0.4569.1506 ({baseCulture} -> {spFolder})",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-7zip"
+        ],
+        "orderBefore": [
+          "prep-sp-sp1-mark2",
+          "prep-wsssetup",
+          "prep-svrsetup",
+          "sp-install"
+        ],
+        "orderAfter": [
+          "prep-7zip"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "versionBuildByEdition": {
+        "SPF2010": "14.0.7015.1000 ({baseCulture} -> {spFolder})",
+        "SPS2010": "14.0.4763.1000 ({baseCulture} -> {spFolder})",
+        "SPF2013": "15.0.4569.1506 ({baseCulture} -> {spFolder})",
+        "SPS2013": "15.0.4569.1506 ({baseCulture} -> {spFolder})",
+        "SPS2016": "16.0.4351.1000 ({baseCulture} -> {spFolder})",
+        "SPS2019": "16.0.10337.12109 ({baseCulture} -> {spFolder})",
+        "SPSSE": "16.0.14326.20450 ({baseCulture} -> {spFolder})"
+      }
+    },
+    {
+      "id": "prep-sp-sp1-mark2",
+      "name": "Extract & Slipstream SharePoint SP1 Mark 2 / SP2 Updates into updates Folder ({baseCulture})",
+      "descriptionPl": "Wypakowuje pakiet Service Pack (SP1 Mark 2 dla SP 2013 lub SP2 dla SP 2010) dla języka {baseCulture} do podkatalogu updates instalatora (slipstreaming), dzięki czemu Service Pack instaluje się automatycznie razem z plikami bazowymi.",
+      "descriptionEn": "Extracts the SharePoint Service Pack (SP1 Mark 2 for SP 2013 or SP2 for SP 2010) for {baseCulture} into the setup updates folder (slipstreaming) so it installs automatically with the core binaries.",
+      "category": "prep_extract",
+      "categoryOrder": 49,
+      "versionBuild": "15.0.4571.1502 (KB2880551 -> {spFolder}\\{baseCulture}\\updates)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-7zip",
+          "prep-sp-core"
+        ],
+        "orderBefore": [
+          "prep-wsssetup",
+          "prep-svrsetup",
+          "sp-install"
+        ],
+        "orderAfter": [
+          "prep-7zip",
+          "prep-sp-core"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "versionBuildByEdition": {
+        "SPS2010": "14.0.7015.1000 (KB2687453 -> {spFolder}\\{baseCulture}\\updates)",
+        "SPF2013": "15.0.4571.1502 (KB2880551 -> {spFolder}\\{baseCulture}\\updates)",
+        "SPS2013": "15.0.4571.1502 (KB2880552 -> {spFolder}\\{baseCulture}\\updates)"
+      }
+    },
+    {
+      "id": "prep-wsssetup",
+      "name": "Extract & Copy WSSSetup Engine (wsssetup.dll - KB3087184) for SharePoint Foundation 2013",
+      "descriptionPl": "Wypakowuje z poprawki KB3087184 zaktualizowany silnik instalatora wsssetup.dll dla SharePoint Foundation 2013 ({baseCulture}) i kopiuje go do folderu updates. Naprawia blokadę instalatora SPF 2013 na Windows Server 2016–2025.",
+      "descriptionEn": "Extracts the updated wsssetup.dll setup engine from KB3087184 for SharePoint Foundation 2013 ({baseCulture}) and copies it into updates. Fixes SPF 2013 Setup compatibility on Windows Server 2016–2025.",
+      "category": "prep_extract",
+      "categoryOrder": 49,
+      "versionBuild": "15.0.4709.1000 (KB3087184 -> {spFolder}\\{baseCulture}\\updates\\wsssetup.dll)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-7zip",
+          "prep-sp-core",
+          "prep-sp-sp1-mark2"
+        ],
+        "orderBefore": [
+          "sp-install"
+        ],
+        "orderAfter": [
+          "prep-7zip",
+          "prep-sp-core",
+          "prep-sp-sp1-mark2"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2013"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prep-svrsetup",
+      "name": "Extract & Copy SVRSetup Engine (svrsetup.dll - KB3087184) for SharePoint Server 2013",
+      "descriptionPl": "Wypakowuje z poprawki KB3087184 zaktualizowany silnik instalatora svrsetup.dll dla SharePoint Server 2013 ({baseCulture}) i kopiuje go do folderu updates. Naprawia blokadę instalatora SPS 2013 na Windows Server 2016–2025.",
+      "descriptionEn": "Extracts the updated svrsetup.dll setup engine from KB3087184 for SharePoint Server 2013 ({baseCulture}) and copies it into updates. Fixes SPS 2013 Setup compatibility on Windows Server 2016–2025.",
+      "category": "prep_extract",
+      "categoryOrder": 49,
+      "versionBuild": "15.0.4709.1000 (KB3087184 -> {spFolder}\\{baseCulture}\\updates\\svrsetup.dll)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-7zip",
+          "prep-sp-core",
+          "prep-sp-sp1-mark2"
+        ],
+        "orderBefore": [
+          "sp-install"
+        ],
+        "orderAfter": [
+          "prep-7zip",
+          "prep-sp-core",
+          "prep-sp-sp1-mark2"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "sp-install",
+      "name": "Install Microsoft SharePoint Core Binaries",
+      "descriptionPl": "Instaluje główne pliki binarne Microsoft SharePoint ({baseCulture}) na podstawie pliku odpowiedzi XML (config.xml), klucza produktu i wybranych ścieżek dyskowych — bez uruchamiania jeszcze kreatora konfiguracji farmy.",
+      "descriptionEn": "Installs Microsoft SharePoint core binaries ({baseCulture}) unattended using the XML answer file (config.xml), product key, and target paths, without running the Farm Configuration Wizard yet.",
+      "category": "sharepoint_core",
+      "categoryOrder": 50,
+      "versionBuild": "15.0.4571.1502 ({baseCulture}, KB2880551)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-sp-core",
+          "prep-sp-sp1-mark2",
+          "prep-wsssetup",
+          "prep-svrsetup",
+          "enable-netfx35",
+          "role-was",
+          "role-iis-core",
+          "role-iis-appdev",
+          "role-iis-health-sec",
+          "role-iis-mgmt",
+          "role-wcf-activation",
+          "role-app-server",
+          "role-wif",
+          "role-media-foundation",
+          "prereq-sqlncli-2008r2",
+          "prereq-sqlclr-2008r2",
+          "prereq-adomd-2008r2",
+          "prereq-filterpack-2010",
+          "prereq-mschart",
+          "prereq-speech-2010",
+          "prereq-sqlncli",
+          "prereq-odbc11",
+          "prereq-sync",
+          "kb3126434",
+          "prereq-identity",
+          "prereq-msipc",
+          "prereq-wcf50",
+          "prereq-wcf56",
+          "prereq-appfabric",
+          "prereq-appfabric-cu1",
+          "prereq-appfabric-cu7",
+          "prereq-appfabric-hf",
+          "prereq-vcredist2012",
+          "prereq-vcredist-v14"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prep-sp-core",
+          "prep-sp-sp1-mark2",
+          "prep-wsssetup",
+          "prep-svrsetup"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [
+        {
+          "path": "config/spf-2010/spf-2010-complete.xml",
+          "applyToSharePoint": [
+            "SPF2010"
+          ],
+          "applyToMode": [
+            "complete"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/spf-2010/spf-2010-singleserverfarm.xml",
+          "applyToSharePoint": [
+            "SPF2010"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/spf-2010/spf-2010-singleserverfarm-winclient.xml",
+          "applyToSharePoint": [
+            "SPF2010"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/spf-2010/spf-2010-standalone.xml",
+          "applyToSharePoint": [
+            "SPF2010"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/spf-2010/spf-2010-standalone-winclient.xml",
+          "applyToSharePoint": [
+            "SPF2010"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sps-2010/sps-2010-complete-enterprise.xml",
+          "applyToSharePoint": [
+            "SPS2010"
+          ],
+          "applyToMode": [
+            "complete"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-2010/sps-2010-complete-standard.xml",
+          "applyToSharePoint": [
+            "SPS2010"
+          ],
+          "applyToMode": [
+            "complete"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/sps-2010/sps-2010-singleserverfarm-enterprise.xml",
+          "applyToSharePoint": [
+            "SPS2010"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-2010/sps-2010-singleserverfarm-standard.xml",
+          "applyToSharePoint": [
+            "SPS2010"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/sps-2010/sps-2010-singleserverfarm-winclient-enterprise.xml",
+          "applyToSharePoint": [
+            "SPS2010"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-2010/sps-2010-singleserverfarm-winclient-standard.xml",
+          "applyToSharePoint": [
+            "SPS2010"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/sps-2010/sps-2010-standalone-enterprise.xml",
+          "applyToSharePoint": [
+            "SPS2010"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-2010/sps-2010-standalone-standard.xml",
+          "applyToSharePoint": [
+            "SPS2010"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/sps-2010/sps-2010-standalone-winclient-enterprise.xml",
+          "applyToSharePoint": [
+            "SPS2010"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-2010/sps-2010-standalone-winclient-standard.xml",
+          "applyToSharePoint": [
+            "SPS2010"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/spf-2013/spf-2013-complete.xml",
+          "applyToSharePoint": [
+            "SPF2013"
+          ],
+          "applyToMode": [
+            "complete"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/spf-2013/spf-2013-singleserverfarm.xml",
+          "applyToSharePoint": [
+            "SPF2013"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/spf-2013/spf-2013-standalone.xml",
+          "applyToSharePoint": [
+            "SPF2013"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sps-2013/sps-2013-complete-enterprise.xml",
+          "applyToSharePoint": [
+            "SPS2013"
+          ],
+          "applyToMode": [
+            "complete"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-2013/sps-2013-complete-standard.xml",
+          "applyToSharePoint": [
+            "SPS2013"
+          ],
+          "applyToMode": [
+            "complete"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/sps-2013/sps-2013-singleserverfarm-enterprise.xml",
+          "applyToSharePoint": [
+            "SPS2013"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-2013/sps-2013-singleserverfarm-standard.xml",
+          "applyToSharePoint": [
+            "SPS2013"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/sps-2013/sps-2013-standalone-enterprise.xml",
+          "applyToSharePoint": [
+            "SPS2013"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-2013/sps-2013-standalone-standard.xml",
+          "applyToSharePoint": [
+            "SPS2013"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/sps-2016/sps-2016-complete-enterprise.xml",
+          "applyToSharePoint": [
+            "SPS2016"
+          ],
+          "applyToMode": [
+            "complete"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-2016/sps-2016-complete-standard.xml",
+          "applyToSharePoint": [
+            "SPS2016"
+          ],
+          "applyToMode": [
+            "complete"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/sps-2016/sps-2016-singleserverfarm-enterprise.xml",
+          "applyToSharePoint": [
+            "SPS2016"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-2016/sps-2016-singleserverfarm-standard.xml",
+          "applyToSharePoint": [
+            "SPS2016"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/sps-2016/sps-2016-standalone-enterprise.xml",
+          "applyToSharePoint": [
+            "SPS2016"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-2016/sps-2016-standalone-standard.xml",
+          "applyToSharePoint": [
+            "SPS2016"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/sps-2019/sps-2019-complete-enterprise.xml",
+          "applyToSharePoint": [
+            "SPS2019"
+          ],
+          "applyToMode": [
+            "complete"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-2019/sps-2019-complete-standard.xml",
+          "applyToSharePoint": [
+            "SPS2019"
+          ],
+          "applyToMode": [
+            "complete"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/sps-2019/sps-2019-singleserverfarm-enterprise.xml",
+          "applyToSharePoint": [
+            "SPS2019"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-2019/sps-2019-singleserverfarm-standard.xml",
+          "applyToSharePoint": [
+            "SPS2019"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/sps-2019/sps-2019-standalone-enterprise.xml",
+          "applyToSharePoint": [
+            "SPS2019"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-2019/sps-2019-standalone-standard.xml",
+          "applyToSharePoint": [
+            "SPS2019"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/sps-se/sps-se-complete-enterprise.xml",
+          "applyToSharePoint": [
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "complete"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-se/sps-se-complete-standard.xml",
+          "applyToSharePoint": [
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "complete"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/sps-se/sps-se-singleserverfarm-enterprise.xml",
+          "applyToSharePoint": [
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-se/sps-se-singleserverfarm-standard.xml",
+          "applyToSharePoint": [
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "standard"
+        },
+        {
+          "path": "config/sps-se/sps-se-standalone-enterprise.xml",
+          "applyToSharePoint": [
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "enterprise"
+        },
+        {
+          "path": "config/sps-se/sps-se-standalone-standard.xml",
+          "applyToSharePoint": [
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "standalone"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "standard"
+        }
+      ],
+      "versionBuildByEdition": {
+        "SPF2010": "14.0.7015.1000 ({baseCulture}, KB2687464)",
+        "SPS2010": "14.0.7015.1000 ({baseCulture}, KB2687453)",
+        "SPF2013": "15.0.4571.1502 ({baseCulture}, KB2880551)",
+        "SPS2013": "15.0.4571.1502 ({baseCulture}, KB2880552)",
+        "SPS2016": "16.0.4351.1000 ({baseCulture}, RTM)",
+        "SPS2019": "16.0.10337.12109 ({baseCulture}, RTM)",
+        "SPSSE": "16.0.14326.20450 ({baseCulture}, RTM)"
+      }
+    },
+    {
+      "id": "prep-lp-{culture}",
+      "name": "Unpack SharePoint Language Pack ({cultureUpper})",
+      "descriptionPl": "Rozpakowuje instalator dodatkowego pakietu językowego SharePoint Language Pack ({cultureUpper}) do folderu roboczego, przygotowując go do integracji poprawek i cichej instalacji.",
+      "descriptionEn": "Extracts the SharePoint Language Pack installer ({cultureUpper}) into the working folder, preparing it for SP slipstreaming and silent installation.",
+      "category": "prep_extract",
+      "categoryOrder": 54,
+      "versionBuild": "15.0.4569.1506 ({cultureUpper} -> InstallersUnpacked)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-7zip"
+        ],
+        "orderBefore": [
+          "prep-lp-sp1-mark2-{culture}",
+          "lp-install-{culture}"
+        ],
+        "orderAfter": [
+          "prep-7zip",
+          "sp-install"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "selected",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "versionBuildByEdition": {
+        "SPF2010": "14.0.7015.1000 (InstallersUnpacked\\spf2010_lpk_sp2_x64_{culture})",
+        "SPS2010": "14.0.7015.1000 (InstallersUnpacked\\sps2010_lpk_sp2_x64_{culture})",
+        "SPF2013": "15.0.4569.1506 (InstallersUnpacked\\spf_lpk_sp1_x64_{culture})",
+        "SPS2013": "15.0.4569.1506 (InstallersUnpacked\\svr_lpk_sp1_x64_{culture})",
+        "SPS2016": "16.0.4351.1000 (InstallersUnpacked\\sps2016_lpk_x64_{culture})",
+        "SPS2019": "16.0.10337.12109 (InstallersUnpacked\\sps2019_lpk_x64_{culture})",
+        "SPSSE": "16.0.14326.20450 (InstallersUnpacked\\spsse_lpk_x64_{culture})"
+      }
+    },
+    {
+      "id": "prep-lp-sp1-mark2-{culture}",
+      "name": "Extract & Slipstream Language Pack SP1 Mark 2 into updates Folder ({cultureUpper})",
+      "descriptionPl": "Wypakowuje poprawkę SP1 Mark 2 dla pakietu językowego {cultureUpper} i umieszcza ją w jego podkatalogu updates (slipstreaming), aby pakiet językowy od razu zainstalował się na poziomie SP1 Mark 2.",
+      "descriptionEn": "Extracts the Language Pack SP1 Mark 2 update for {cultureUpper} into its updates folder (slipstreaming) so the language pack installs directly at the SP1 Mark 2 build level.",
+      "category": "prep_extract",
+      "categoryOrder": 54,
+      "versionBuild": "15.0.4571.1502 (KB2880555 -> spf_lpk_sp1_x64_{culture}\\updates)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-7zip",
+          "prep-lp-{culture}"
+        ],
+        "orderBefore": [
+          "lp-install-{culture}"
+        ],
+        "orderAfter": [
+          "prep-7zip",
+          "prep-lp-{culture}"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "selected",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "versionBuildByEdition": {
+        "SPF2013": "15.0.4571.1502 (KB2880555 -> spf_lpk_sp1_x64_{culture}\\updates)",
+        "SPS2013": "15.0.4571.1502 (KB2880554 -> svr_lpk_sp1_x64_{culture}\\updates)"
+      }
+    },
+    {
+      "id": "lp-install-{culture}",
+      "name": "Install SharePoint Language Pack ({cultureUpper})",
+      "descriptionPl": "Instaluje dodatkowy pakiet językowy SharePoint Language Pack ({cultureUpper}). Umożliwia tworzenie witryn w tym języku oraz przełączanie języka interfejsu użytkownika (MUI) i Centralnej Administracji.",
+      "descriptionEn": "Installs the SharePoint Language Pack for {cultureUpper}. Enables creating site collections in this language and switching user/Central Administration interface languages (MUI).",
+      "category": "sharepoint_language_packs",
+      "categoryOrder": 55,
+      "versionBuild": "15.0.4571.1502 (KB2880555)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "sp-install",
+          "prep-lp-{culture}",
+          "prep-lp-sp1-mark2-{culture}"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prep-lp-{culture}",
+          "prep-lp-sp1-mark2-{culture}"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "selected",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [
+        {
+          "path": "config/spf-2010/spf-2010-langpack.xml",
+          "applyToSharePoint": [
+            "SPF2010"
+          ],
+          "applyToMode": [
+            "complete",
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/spf-2010/spf-2010-langpack-winclient.xml",
+          "applyToSharePoint": [
+            "SPF2010"
+          ],
+          "applyToMode": [
+            "complete",
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sps-2010/sps-2010-langpack.xml",
+          "applyToSharePoint": [
+            "SPS2010"
+          ],
+          "applyToMode": [
+            "complete",
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sps-2010/sps-2010-langpack-winclient.xml",
+          "applyToSharePoint": [
+            "SPS2010"
+          ],
+          "applyToMode": [
+            "complete",
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/spf-2013/spf-2013-langpack.xml",
+          "applyToSharePoint": [
+            "SPF2013"
+          ],
+          "applyToMode": [
+            "complete",
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sps-2013/sps-2013-langpack.xml",
+          "applyToSharePoint": [
+            "SPS2013"
+          ],
+          "applyToMode": [
+            "complete",
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sps-2016/sps-2016-langpack.xml",
+          "applyToSharePoint": [
+            "SPS2016"
+          ],
+          "applyToMode": [
+            "complete",
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sps-2019/sps-2019-langpack.xml",
+          "applyToSharePoint": [
+            "SPS2019"
+          ],
+          "applyToMode": [
+            "complete",
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "none"
+        },
+        {
+          "path": "config/sps-se/sps-se-langpack.xml",
+          "applyToSharePoint": [
+            "SPSSE"
+          ],
+          "applyToMode": [
+            "complete",
+            "standalone",
+            "singleserverfarm"
+          ],
+          "applyToSystem": [
+            "WS2012R2",
+            "WS2016",
+            "WS2019",
+            "WS2022",
+            "WS2025",
+            "WIN7SP1",
+            "WIN81",
+            "WIN10",
+            "WIN11"
+          ],
+          "keyTier": "none"
+        }
+      ],
+      "versionBuildByEdition": {
+        "SPF2010": "14.0.7015.1000 (KB2687463)",
+        "SPS2010": "14.0.7015.1000 (KB2687462)",
+        "SPF2013": "15.0.4571.1502 (KB2880555)",
+        "SPS2013": "15.0.4571.1502 (KB2880554)",
+        "SPS2016": "16.0.4351.1000 (Server 2016 LP)",
+        "SPS2019": "16.0.10337.12109 (Server 2019 LP)",
+        "SPSSE": "16.0.14326.20450 (Server SE LP)"
+      }
+    },
+    {
+      "id": "sql-standalone-reg-restore",
+      "name": "Restore SQL Server Native Registry Version after Stand-alone Setup",
+      "descriptionPl": "Przywraca oryginalny numer wersji SQL Server w rejestrze Windows po zakończeniu instalacji SharePoint w Trybie 2 (Stand-alone), cofając tymczasowy wpis mostka zgodności (sql-standalone-reg-spoof).",
+      "descriptionEn": "Restores the original native SQL Server version string in the Windows registry after Mode 2 (Stand-alone) SharePoint installation completes, reverting the temporary compatibility bridge.",
+      "category": "sql_server",
+      "categoryOrder": 56,
+      "versionBuild": "10.50.6000.34 -> Native SQL Version",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "sql-standalone-reg-spoof",
+          "sp-install"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "sp-install"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "standalone"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prep-proofing-cabs",
+      "name": "Unpack Office Proofing Tools 2013 CABs (KB2920730)",
+      "descriptionPl": "Rozpakowuje archiwa CAB aktualizacji Office Proofing Tools 2013 (KB2920730) do folderu roboczego, przygotowując słowniki i moduły analizy językowej do instalacji.",
+      "descriptionEn": "Extracts Office Proofing Tools 2013 (KB2920730) CAB archives into the working folder to stage language dictionaries and word-breaker packages for installation.",
+      "category": "prep_extract",
+      "categoryOrder": 57,
+      "versionBuild": "15.0.4693.1000 (InstallersUnpacked\\KB2920730_cabs)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-7zip"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prep-7zip",
+          "sp-install",
+          "sql-standalone-reg-restore"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "proofing-kb2920730-{culture}",
+      "name": "Install Office Proofing Tools Update KB2920730 ({culture})",
+      "descriptionPl": "Instaluje narzędzia sprawdzania pisowni i analizy językowej Office Proofing Tools 2013 (KB2920730) dla języka {culture}. Poprawia dzielenie wyrazów (word breakers), odmianę i trafność wyszukiwania SharePoint w tym języku.",
+      "descriptionEn": "Installs Office Proofing Tools 2013 update (KB2920730) for {culture}. Improves word breakers, stemmers, spell-checking, and SharePoint Search relevance for this language.",
+      "category": "proofing_tools",
+      "categoryOrder": 58,
+      "versionBuild": "15.0.4693.1000 (KB2920730)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "sp-install",
+          "prep-proofing-cabs"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prep-proofing-cabs"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2013",
+        "SPS2013"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "proofing",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prep-sp2010-cu-cabs",
+      "name": "Unpack SharePoint 2010 Cumulative Update CAB Packages",
+      "descriptionPl": "Rozpakowuje archiwa CAB pakietu zbiorczego Cumulative Update (CU) dla SharePoint 2010 do folderu roboczego, przygotowując pliki aktualizacji do wdrożenia.",
+      "descriptionEn": "Extracts SharePoint 2010 Cumulative Update (CU) CAB packages into the working folder to stage them for installation.",
+      "category": "prep_extract",
+      "categoryOrder": 59,
+      "versionBuild": "14.0.7268.5000 (InstallersUnpacked\\SP2010_CU_cabs)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-7zip"
+        ],
+        "orderBefore": [
+          "sp-cu-update"
+        ],
+        "orderAfter": [
+          "prep-7zip"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "sp-cu-update",
+      "name": "Install SharePoint Cumulative Update (CU)",
+      "descriptionPl": "Instaluje docelową poprawkę zbiorczą SharePoint Cumulative Update (CU / PU). Wgrywa skumulowane łatki bezpieczeństwa, poprawki błędów oraz zgodność z nowszym Windows i SQL Server przed uruchomieniem PSConfig.",
+      "descriptionEn": "Installs the target SharePoint Cumulative Update (CU / PU). Applies cumulative security patches, bug fixes, and Windows/SQL compatibility updates prior to running PSConfig.",
+      "category": "sharepoint_cu",
+      "categoryOrder": 60,
+      "versionBuild": "15.0.5545.1000 (KB5002379)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "sp-install",
+          "prep-sp2010-cu-cabs"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "sp-install",
+          "prep-sp2010-cu-cabs"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "versionBuildByEdition": {
+        "SPF2010": "14.0.7268.5000 (KB4504709)",
+        "SPS2010": "14.0.7268.5000 (KB4504709 / KB4504701)",
+        "SPF2013": "15.0.5545.1000 (KB5002379)",
+        "SPS2013": "15.0.5545.1000 (KB5002381)",
+        "SPS2016": "16.0.5565.1001 (KB5002905 / KB5002906)",
+        "SPS2019": "16.0.10417.20198 (KB5002894 / KB5002896)",
+        "SPSSE": "16.0.20326.20278 (KB5002945)"
+      }
+    },
+    {
+      "id": "env-shortcuts-psprofile",
+      "name": "Configure TLS 1.2, PowerShell Snap-in Profile & Administrative Shortcuts",
+      "descriptionPl": "Konfiguruje wymuszenie protokołu TLS 1.2 w rejestrze (.NET / Schannel), dodaje profil PowerShell automatycznie ładujący przystawkę Microsoft.SharePoint.PowerShell oraz tworzy skróty administracyjne na pulpicie i w menu Start.",
+      "descriptionEn": "Configures TLS 1.2 enforcement in the registry (.NET / Schannel), sets up a PowerShell profile that auto-loads Microsoft.SharePoint.PowerShell, and creates administrative shortcuts on the Desktop and Start Menu.",
+      "category": "env_config",
+      "categoryOrder": 85,
+      "versionBuild": "TLS 1.2 / PSProfile",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "sp-install"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "sp-cu-update"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "sp-workgroup-sddl-fix",
+      "name": "Apply Windows 2016+ Workgroup SDDL Fix for Search Analytics UNC Share",
+      "descriptionPl": "Stosuje poprawkę uprawnień SDDL dla udziału sieciowego Search Analytics na Windows Server 2016+ i Windows 10/11 w grupie roboczej (Tryb 2 Stand-alone). Zapobiega błędom PSConfig i wyszukiwania bez domeny AD.",
+      "descriptionEn": "Applies the Workgroup SDDL permission fix for the Search Analytics UNC share on Windows Server 2016+ and Windows 10/11 in Mode 2 (Stand-alone), preventing PSConfig and Search failures without AD.",
+      "category": "env_config",
+      "categoryOrder": 88,
+      "versionBuild": "SDDL G:DU / Analytics UNC Share [{os}]",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "sp-install"
+        ],
+        "orderBefore": [
+          "psconfig"
+        ],
+        "orderAfter": [
+          "sp-install",
+          "env-shortcuts-psprofile"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "standalone"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "psconfig",
+      "name": "Run SharePoint Products Configuration Wizard (PSConfig)",
+      "descriptionPl": "Uruchamia Kreator Konfiguracji Produktów SharePoint (PSConfig / okno konfiguracji): zakłada bazę konfiguracyjną (SharePoint_Config) i bazę Centralnej Administracji w SQL Server, rejestruje usługi farmy i buduje witrynę Centralnej Administracji.",
+      "descriptionEn": "Runs the SharePoint Products Configuration Wizard (PSConfig / configuration window): creates SharePoint_Config and Central Admin databases in SQL Server, registers farm services, secures resources, and provisions Central Administration.",
+      "category": "env_config",
+      "categoryOrder": 90,
+      "versionBuild": "15.0.5545.1000 (PSConfig)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "sp-install",
+          "sql-install",
+          "sql-alias-config",
+          "sp-workgroup-sddl-fix"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "sp-cu-update",
+          "env-shortcuts-psprofile",
+          "sp-workgroup-sddl-fix"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": [],
+      "versionBuildByEdition": {
+        "SPF2010": "14.0.7268.5000 (PSConfig)",
+        "SPS2010": "14.0.7268.5000 (PSConfig)",
+        "SPF2013": "15.0.5545.1000 (PSConfig)",
+        "SPS2013": "15.0.5545.1000 (PSConfig)",
+        "SPS2016": "16.0.5565.1001 (PSConfig)",
+        "SPS2019": "16.0.10417.20198 (PSConfig)",
+        "SPSSE": "16.0.20326.20278 (PSConfig)"
+      }
+    },
+    {
+      "id": "sp-postconfig-verify-and-site",
+      "name": "Verify SharePoint Services, Event Log Health & Launch Sample Site (Invoke-SPPostConfigVerifyAndSite.ps1)",
+      "descriptionPl": "Weryfikuje po konfiguracji działanie kluczowych usług SharePoint (SPAdminV4, SPTimerV4, IIS), sprawdza dziennik zdarzeń Windows pod kątem błędów oraz tworzy i otwiera przykładową witrynę główną (port 80) wraz z Centralną Administracją.",
+      "descriptionEn": "Verifies post-configuration health of core SharePoint services (SPAdminV4, SPTimerV4, IIS), checks Windows Event Logs for errors, and provisions/launches the sample root web site (port 80) alongside Central Administration.",
+      "category": "env_config",
+      "categoryOrder": 95,
+      "versionBuild": "SPAdminV4 / IIS / evalprovision (Port 80 + CA)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "psconfig"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "psconfig"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "ssms-install",
+      "name": "Install Microsoft SQL Server Management Studio (SSMS 18.12.1 / 20.2.1)",
+      "descriptionPl": "Instaluje środowisko graficzne Microsoft SQL Server Management Studio (automatycznie SSMS 18.12.1 na Win 7 SP1 / Win 8.1 / WS2012 R2 lub SSMS 20.2.1 na Win 10/11 i WS2016–2025). Opcjonalne narzędzie administracyjne do zarządzania SQL Server, bazami SharePoint i zapytaniami T-SQL.",
+      "descriptionEn": "Installs Microsoft SQL Server Management Studio (automatically selects SSMS 18.12.1 on Win 7 SP1 / Win 8.1 / WS2012 R2 or SSMS 20.2.1 on Win 10/11 & WS2016–2025). Optional GUI administration tool for SQL Server, SharePoint databases, and T-SQL queries.",
+      "category": "sql_server",
+      "categoryOrder": 96,
+      "versionBuild": "20.2.37.0 (SSMS 20.2.1)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [],
+        "orderBefore": [],
+        "orderAfter": [
+          "sp-postconfig-verify-and-site"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "prep-ulsviewer",
+      "name": "Unpack Microsoft ULS Viewer Diagnostic Tool (ulsviewer.exe)",
+      "descriptionPl": "Rozpakowuje przenośne narzędzie diagnostyczne Microsoft ULS Viewer (ulsviewer.exe) do folderu roboczego, przygotowując je do skopiowania do Program Files.",
+      "descriptionEn": "Extracts the portable Microsoft ULS Viewer diagnostic tool (ulsviewer.exe) into the working folder, preparing it for installation into Program Files.",
+      "category": "prep_extract",
+      "categoryOrder": 97,
+      "versionBuild": "16.0.3129.1000 (InstallersUnpacked\\ulsviewer.exe)",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-7zip"
+        ],
+        "orderBefore": [
+          "ulsviewer-install"
+        ],
+        "orderAfter": [
+          "prep-7zip",
+          "sp-postconfig-verify-and-site",
+          "ssms-install"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    },
+    {
+      "id": "ulsviewer-install",
+      "name": "Install Microsoft ULS Viewer & Desktop Shortcut",
+      "descriptionPl": "Kopiuje narzędzie Microsoft ULS Viewer do C:\\Program Files\\ULSViewer i tworzy skrót na pulpicie. Opcjonalne narzędzie diagnostyczne do podglądu na żywo i filtrowania logów SharePoint (ULS) po Correlation ID.",
+      "descriptionEn": "Installs Microsoft ULS Viewer to C:\\Program Files\\ULSViewer and creates a Desktop shortcut. Optional diagnostic tool for live monitoring and filtering SharePoint ULS logs by Correlation ID.",
+      "category": "diagnostic_tools",
+      "categoryOrder": 98,
+      "versionBuild": "16.0.3129.1000",
+      "status": "UNPREPARED",
+      "requirementChain": {
+        "requires": [
+          "prep-ulsviewer"
+        ],
+        "orderBefore": [],
+        "orderAfter": [
+          "prep-ulsviewer",
+          "sp-postconfig-verify-and-site",
+          "ssms-install"
+        ],
+        "triggersAfter": []
+      },
+      "applyToSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "applyToSystem": [
+        "WS2012R2",
+        "WS2016",
+        "WS2019",
+        "WS2022",
+        "WS2025",
+        "WIN7SP1",
+        "WIN81",
+        "WIN10",
+        "WIN11"
+      ],
+      "applyToMode": [
+        "complete",
+        "standalone",
+        "singleserverfarm"
+      ],
+      "applyToLanguage": "all",
+      "restart": "DETECT AFTER INSTALL",
+      "configFile": []
+    }
+  ]
+}

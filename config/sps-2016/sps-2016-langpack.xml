@@ -1,0 +1,10 @@
+<Configuration>
+    <Setting Id="OSERVERLPK" Value="1" />
+    <Setting Id="USINGUIINSTALLMODE" Value="0" />
+    <Display Level="none" CompletionNotice="no" AcceptEula="yes" />
+    <Logging Type="verbose" Path="%temp%" Template="SharePoint 2016 Products Language Pack Setup(*).log" />
+
+    <!-- Prevent automatic launch of PSConfigUI wizard or reboot after Language Pack installation -->
+    <Setting Id="SETUPCALLED" Value="1" />
+    <Setting Id="SETUP_REBOOT" Value="Never" />
+</Configuration>

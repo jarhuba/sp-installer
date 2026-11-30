@@ -1,0 +1,2235 @@
+[
+  {
+    "id": "sps2016-rtm-en-us",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (English)",
+    "description": "Full SharePoint Server 2016 installation media (en-us)",
+    "downloadFileName": "officeserver2016.img",
+    "downloadFileSizeBytes": 3227725824,
+    "fileSizeDisplay": "3,078.20 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/0/4/004ee264-7043-45bf-99e3-3f74ecae13e5/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": "480802AD1373687EC80881B8CFA9F9174D60F63982E4854860D8C4085768F372",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1033
+    ],
+    "cultureCodes": [
+      "en-US"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-pl-pl",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Polish)",
+    "description": "Full SharePoint Server 2016 installation media (pl-PL)",
+    "downloadFileName": "officeserver2016_pl-pl.img",
+    "downloadFileSizeBytes": 3236124672,
+    "fileSizeDisplay": "3,086.21 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/f/c/ffc2c1ce-1f2f-4b7e-a83b-8605c76b9427/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": "B0955130371630D200E5889DF6ECFE0B6C753770C57C9E54A03E01F87C2631DB",
+    "articleUrl": "https://www.microsoft.com/pl-pl/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1045
+    ],
+    "cultureCodes": [
+      "pl-PL"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-ar-sa",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Arabic)",
+    "description": "Full SharePoint Server 2016 installation media (ar-SA)",
+    "downloadFileName": "officeserver2016_ar-sa.img",
+    "downloadFileSizeBytes": 3239309312,
+    "fileSizeDisplay": "3,089.25 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/b/b/f/bbf9c255-6aef-4922-9679-bd21119ed574/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/ar-sa/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1025
+    ],
+    "cultureCodes": [
+      "ar-SA"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-cs-cz",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Czech)",
+    "description": "Full SharePoint Server 2016 installation media (cs-CZ)",
+    "downloadFileName": "officeserver2016_cs-cz.img",
+    "downloadFileSizeBytes": 3237595136,
+    "fileSizeDisplay": "3,087.61 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/9/a/6/9a64ff50-63a9-4cfa-8362-7b9aeaf97153/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/cs-cz/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1029
+    ],
+    "cultureCodes": [
+      "cs-CZ"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-da-dk",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Danish)",
+    "description": "Full SharePoint Server 2016 installation media (da-DK)",
+    "downloadFileName": "officeserver2016_da-dk.img",
+    "downloadFileSizeBytes": 3237011456,
+    "fileSizeDisplay": "3,087.05 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/1/6/3/163994bb-ea45-4e06-990b-5ebca9515609/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/da-dk/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1030
+    ],
+    "cultureCodes": [
+      "da-DK"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-de-de",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (German)",
+    "description": "Full SharePoint Server 2016 installation media (de-DE)",
+    "downloadFileName": "officeserver2016_de-de.img",
+    "downloadFileSizeBytes": 3239157760,
+    "fileSizeDisplay": "3,089.10 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/9/6/5/965b0218-cc21-43db-92d9-55a3286b7586/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/de-de/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1031
+    ],
+    "cultureCodes": [
+      "de-DE"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-el-gr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Greek)",
+    "description": "Full SharePoint Server 2016 installation media (el-GR)",
+    "downloadFileName": "officeserver2016_el-gr.img",
+    "downloadFileSizeBytes": 3243300864,
+    "fileSizeDisplay": "3,093.05 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/d/8/0d893e7e-b59a-4e94-88fb-44c1fc5e8b95/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/el-gr/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1032
+    ],
+    "cultureCodes": [
+      "el-GR"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-es-es",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Spanish)",
+    "description": "Full SharePoint Server 2016 installation media (es-ES)",
+    "downloadFileName": "officeserver2016_es-es.img",
+    "downloadFileSizeBytes": 3242971136,
+    "fileSizeDisplay": "3,092.74 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/e/a/dead593d-6c96-47f6-a92b-f6a690fff136/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/es-es/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      3082
+    ],
+    "cultureCodes": [
+      "es-ES"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-fi-fi",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Finnish)",
+    "description": "Full SharePoint Server 2016 installation media (fi-FI)",
+    "downloadFileName": "officeserver2016_fi-fi.img",
+    "downloadFileSizeBytes": 3237548032,
+    "fileSizeDisplay": "3,087.57 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/e/4ceb0975-1d28-4232-88da-07db6dc30647/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/fi-fi/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1035
+    ],
+    "cultureCodes": [
+      "fi-FI"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-fr-fr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (French)",
+    "description": "Full SharePoint Server 2016 installation media (fr-FR)",
+    "downloadFileName": "officeserver2016_fr-fr.img",
+    "downloadFileSizeBytes": 3237765120,
+    "fileSizeDisplay": "3,087.77 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/6/c/b/6cb5ec05-0c5e-4f05-91dc-d429a6f4d82f/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/fr-fr/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1036
+    ],
+    "cultureCodes": [
+      "fr-FR"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-he-il",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Hebrew)",
+    "description": "Full SharePoint Server 2016 installation media (he-IL)",
+    "downloadFileName": "officeserver2016_he-il.img",
+    "downloadFileSizeBytes": 3238053888,
+    "fileSizeDisplay": "3,088.05 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/c/2/8c25fec2-4c08-49af-ad9d-42dda051fa39/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/he-il/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1037
+    ],
+    "cultureCodes": [
+      "he-IL"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-hu-hu",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Hungarian)",
+    "description": "Full SharePoint Server 2016 installation media (hu-HU)",
+    "downloadFileName": "officeserver2016_hu-hu.img",
+    "downloadFileSizeBytes": 3236487168,
+    "fileSizeDisplay": "3,086.55 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/5/7/3/573a008f-9b87-43e2-af38-1a95b1de733a/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/hu-hu/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1038
+    ],
+    "cultureCodes": [
+      "hu-HU"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-it-it",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Italian)",
+    "description": "Full SharePoint Server 2016 installation media (it-IT)",
+    "downloadFileName": "officeserver2016_it-it.img",
+    "downloadFileSizeBytes": 3236775936,
+    "fileSizeDisplay": "3,086.83 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/2/2/42235d7d-7c07-425f-9117-a78f3d21374a/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/it-it/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1040
+    ],
+    "cultureCodes": [
+      "it-IT"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-ja-jp",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Japanese)",
+    "description": "Full SharePoint Server 2016 installation media (ja-JP)",
+    "downloadFileName": "officeserver2016_ja-jp.img",
+    "downloadFileSizeBytes": 3284676608,
+    "fileSizeDisplay": "3,132.51 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/5/b/5/5b565ca2-4896-4566-8542-a631d4b844ab/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/ja-jp/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1041
+    ],
+    "cultureCodes": [
+      "ja-JP"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-ko-kr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Korean)",
+    "description": "Full SharePoint Server 2016 installation media (ko-KR)",
+    "downloadFileName": "officeserver2016_ko-kr.img",
+    "downloadFileSizeBytes": 3319558144,
+    "fileSizeDisplay": "3,165.78 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/c/1/4c1e245a-5cc0-47f0-bd05-47c25e0359f8/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/ko-kr/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1042
+    ],
+    "cultureCodes": [
+      "ko-KR"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-nb-no",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Norwegian (Bokmål))",
+    "description": "Full SharePoint Server 2016 installation media (nb-NO)",
+    "downloadFileName": "officeserver2016_nb-no.img",
+    "downloadFileSizeBytes": 3236620288,
+    "fileSizeDisplay": "3,086.68 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c/5/b/c5b75e94-0bf9-44a9-8bcd-fc028c949496/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/nb-no/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1044
+    ],
+    "cultureCodes": [
+      "nb-NO"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-nl-nl",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Dutch)",
+    "description": "Full SharePoint Server 2016 installation media (nl-NL)",
+    "downloadFileName": "officeserver2016_nl-nl.img",
+    "downloadFileSizeBytes": 3235174400,
+    "fileSizeDisplay": "3,085.30 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/b/e/7/be7cd2e9-6ea6-4ca2-987f-ebf264c1a651/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/nl-nl/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1043
+    ],
+    "cultureCodes": [
+      "nl-NL"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-pt-br",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Portuguese (Brazil))",
+    "description": "Full SharePoint Server 2016 installation media (pt-BR)",
+    "downloadFileName": "officeserver2016_pt-br.img",
+    "downloadFileSizeBytes": 3236384768,
+    "fileSizeDisplay": "3,086.46 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/1/b/e/1bec1397-bc7a-4e99-b579-eb0a935cacc7/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/pt-br/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1046
+    ],
+    "cultureCodes": [
+      "pt-BR"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-pt-pt",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Portuguese (Portugal))",
+    "description": "Full SharePoint Server 2016 installation media (pt-PT)",
+    "downloadFileName": "officeserver2016_pt-pt.img",
+    "downloadFileSizeBytes": 3235762176,
+    "fileSizeDisplay": "3,085.86 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/7/4/07468806-0a82-426f-b13d-b69ef25dad23/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/pt-pt/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      2070
+    ],
+    "cultureCodes": [
+      "pt-PT"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-ru-ru",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Russian)",
+    "description": "Full SharePoint Server 2016 installation media (ru-RU)",
+    "downloadFileName": "officeserver2016_ru-ru.img",
+    "downloadFileSizeBytes": 3243239424,
+    "fileSizeDisplay": "3,092.99 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/d/4/8d4512a3-ef82-474c-9611-882548b38066/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/ru-ru/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1049
+    ],
+    "cultureCodes": [
+      "ru-RU"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-sv-se",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Swedish)",
+    "description": "Full SharePoint Server 2016 installation media (sv-SE)",
+    "downloadFileName": "officeserver2016_sv-se.img",
+    "downloadFileSizeBytes": 3234408448,
+    "fileSizeDisplay": "3,084.57 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/b/0/0b0775f7-4289-44c3-88dd-39957115fab7/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/sv-se/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1053
+    ],
+    "cultureCodes": [
+      "sv-SE"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-th-th",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Thai)",
+    "description": "Full SharePoint Server 2016 installation media (th-TH)",
+    "downloadFileName": "officeserver2016_th-th.img",
+    "downloadFileSizeBytes": 3243534336,
+    "fileSizeDisplay": "3,093.28 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/e/1/5/e1551fb3-9907-4bc9-827a-2a18521c9055/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/th-th/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1054
+    ],
+    "cultureCodes": [
+      "th-TH"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-tr-tr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Turkish)",
+    "description": "Full SharePoint Server 2016 installation media (tr-TR)",
+    "downloadFileName": "officeserver2016_tr-tr.img",
+    "downloadFileSizeBytes": 3234430976,
+    "fileSizeDisplay": "3,084.59 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/e/0/8/e08a1070-ab41-4e7c-814b-8e80b09edc7b/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/tr-tr/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1055
+    ],
+    "cultureCodes": [
+      "tr-TR"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-zh-cn",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Chinese (Simplified))",
+    "description": "Full SharePoint Server 2016 installation media (zh-CN)",
+    "downloadFileName": "officeserver2016_zh-cn.img",
+    "downloadFileSizeBytes": 3375892480,
+    "fileSizeDisplay": "3,219.50 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/2/5/725c537e-4be0-4de8-9965-4146229c1580/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/zh-cn/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      2052
+    ],
+    "cultureCodes": [
+      "zh-CN"
+    ]
+  },
+  {
+    "id": "sps2016-rtm-zh-tw",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server 2016 Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "SharePoint Server 2016 RTM (Chinese (Traditional))",
+    "description": "Full SharePoint Server 2016 installation media (zh-TW)",
+    "downloadFileName": "officeserver2016_zh-tw.img",
+    "downloadFileSizeBytes": 3270006784,
+    "fileSizeDisplay": "3,118.52 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/a/8/3/a83a97e0-2016-493c-ab95-b2cee0457bdb/officeserver.img",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/zh-tw/download/details.aspx?id=51493",
+    "sharepointLcid": [
+      1028
+    ],
+    "cultureCodes": [
+      "zh-TW"
+    ]
+  },
+  {
+    "id": "sps2016-lp-en-us",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack English SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (en-us)",
+    "downloadFileName": "serverlanguagepack2016_en-us.exe",
+    "downloadFileSizeBytes": 60896216,
+    "fileSizeDisplay": "58.08 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/9/F/8/9F86F455-3912-4873-A891-8C007CDBB66A/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "71FB2316B21E976DBA5DEAA7760016BECA13BB4F0E121DABF5393B205B72AE98",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1033
+    ],
+    "cultureCodes": [
+      "en-US"
+    ]
+  },
+  {
+    "id": "sps2016-lp-pl-pl",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Polish SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (pl-pl)",
+    "downloadFileName": "serverlanguagepack2016_pl-pl.exe",
+    "downloadFileSizeBytes": 63512152,
+    "fileSizeDisplay": "60.57 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/1/5/815F32DD-D203-49FE-882B-11AA29A60321/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "0A5E8FB196100D88F8CA427EC8B0F203A6D8EF21D017CD987A9A92F52B41DED5",
+    "articleUrl": "https://www.microsoft.com/pl-pl/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1045
+    ],
+    "cultureCodes": [
+      "pl-PL"
+    ]
+  },
+  {
+    "id": "sps2016-lp-ar-sa",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Arabic SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (ar-sa)",
+    "downloadFileName": "serverlanguagepack2016_ar-sa.exe",
+    "downloadFileSizeBytes": 63796904,
+    "fileSizeDisplay": "60.84 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/6/b/8/6b8f0067-800e-43f6-8b4f-d2c18a188654/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "1F20EB5176E5C70979021302B84B784137D5D8C4EB1ACD5ABAF668D9FAA197C0",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1025
+    ],
+    "cultureCodes": [
+      "ar-SA"
+    ]
+  },
+  {
+    "id": "sps2016-lp-bg-bg",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Bulgarian SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (bg-bg)",
+    "downloadFileName": "serverlanguagepack2016_bg-bg.exe",
+    "downloadFileSizeBytes": 63247192,
+    "fileSizeDisplay": "60.32 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/7/8/278D3306-5E23-4336-BF18-158B5F31BAE9/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "2826EF0E584421B70AE468E07BDBE312DF3A4284F1D0BD5EEF0F2ED233ACFC26",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1026
+    ],
+    "cultureCodes": [
+      "bg-BG"
+    ]
+  },
+  {
+    "id": "sps2016-lp-ca-es",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Catalan SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (ca-es)",
+    "downloadFileName": "serverlanguagepack2016_ca-es.exe",
+    "downloadFileSizeBytes": 59073360,
+    "fileSizeDisplay": "56.34 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/A/D/0/AD0932FD-DC4D-47DE-9AC4-6D8337563108/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "4374C710542E5B03563CDFF836A01A6F279EB2856A73AFFFBB0B631428BC78FA",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1027
+    ],
+    "cultureCodes": [
+      "ca-ES"
+    ]
+  },
+  {
+    "id": "sps2016-lp-zh-tw",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Chinese (Traditional) SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (zh-tw)",
+    "downloadFileName": "serverlanguagepack2016_zh-tw.exe",
+    "downloadFileSizeBytes": 85497264,
+    "fileSizeDisplay": "81.54 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/A/F/8AF83102-6635-4DDE-997B-7850D171962D/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "649B74A9702DB3FE7EE0767FFE2E94CD5D77C58BA5EED6EE695DFE16FE036FCD",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1028
+    ],
+    "cultureCodes": [
+      "zh-TW"
+    ]
+  },
+  {
+    "id": "sps2016-lp-cs-cz",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Czech SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (cs-cz)",
+    "downloadFileName": "serverlanguagepack2016_cs-cz.exe",
+    "downloadFileSizeBytes": 64750720,
+    "fileSizeDisplay": "61.75 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/D/2/7/D27C63AC-DF54-45D4-8DB3-267E93BA28C3/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "5B5DB0FA0034FCB57975C4316746C4E1AC877CDCE9D7606FB42EB2A1208F2230",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1029
+    ],
+    "cultureCodes": [
+      "cs-CZ"
+    ]
+  },
+  {
+    "id": "sps2016-lp-da-dk",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Danish SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (da-dk)",
+    "downloadFileName": "serverlanguagepack2016_da-dk.exe",
+    "downloadFileSizeBytes": 64799640,
+    "fileSizeDisplay": "61.80 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/E/A/5/EA599F2F-93A1-4311-B189-3F35870D886B/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "19FE177D3F0A334455C8B98CE34C9711B0D68E2A7AA4DF6397BB6A10B074D4C2",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1030
+    ],
+    "cultureCodes": [
+      "da-DK"
+    ]
+  },
+  {
+    "id": "sps2016-lp-de-de",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack German SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (de-de)",
+    "downloadFileName": "serverlanguagepack2016_de-de.exe",
+    "downloadFileSizeBytes": 65289560,
+    "fileSizeDisplay": "62.26 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/6/6/C/66C2575A-E8B0-461E-A7A7-48C7100EAF7F/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "0116C5AAD86BA8CF6FF0C5DB151B558D971F8EB24FC81FD7ABBBC876538950CE",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1031
+    ],
+    "cultureCodes": [
+      "de-DE"
+    ]
+  },
+  {
+    "id": "sps2016-lp-el-gr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Greek SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (el-gr)",
+    "downloadFileName": "serverlanguagepack2016_el-gr.exe",
+    "downloadFileSizeBytes": 64173784,
+    "fileSizeDisplay": "61.20 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/6/5/9/65996356-4F1A-4979-BC72-D8F95D4D7823/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "C7206253CE886EC5A480F80223C1B4501022B3A3880B4B9644A439E0654DAB8E",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1032
+    ],
+    "cultureCodes": [
+      "el-GR"
+    ]
+  },
+  {
+    "id": "sps2016-lp-fi-fi",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Finnish SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (fi-fi)",
+    "downloadFileName": "serverlanguagepack2016_fi-fi.exe",
+    "downloadFileSizeBytes": 65511280,
+    "fileSizeDisplay": "62.48 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/A/6/4/A64BA4CE-F646-400D-963E-BFD5C575EB35/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "0A9331CDD6E12DEDEB1EC099F6ED293B78DE3C307537131F8FFABEE075527709",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1035
+    ],
+    "cultureCodes": [
+      "fi-FI"
+    ]
+  },
+  {
+    "id": "sps2016-lp-fr-fr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack French SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (fr-fr)",
+    "downloadFileName": "serverlanguagepack2016_fr-fr.exe",
+    "downloadFileSizeBytes": 63413160,
+    "fileSizeDisplay": "60.48 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/9/A/D/9ADBFA1E-C83D-4833-AD35-32970A981A83/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "2DFCA9D811085844D4F4B59D3F1F0A33E8646CAAB8BC4419A41BABA8DED8081B",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1036
+    ],
+    "cultureCodes": [
+      "fr-FR"
+    ]
+  },
+  {
+    "id": "sps2016-lp-he-il",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Hebrew SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (he-il)",
+    "downloadFileName": "serverlanguagepack2016_he-il.exe",
+    "downloadFileSizeBytes": 64873304,
+    "fileSizeDisplay": "61.87 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/6/E/5/6E58A30C-AC89-41C1-88A9-8CF31501D28E/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "F7D596BF2609E2429EB01E5FF4BA5A54C28E81F07FE36A66CA76C7BFDA19D578",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1037
+    ],
+    "cultureCodes": [
+      "he-IL"
+    ]
+  },
+  {
+    "id": "sps2016-lp-hu-hu",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Hungarian SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (hu-hu)",
+    "downloadFileName": "serverlanguagepack2016_hu-hu.exe",
+    "downloadFileSizeBytes": 63552736,
+    "fileSizeDisplay": "60.61 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/E/5/3E502880-774A-45B5-9947-9DE2A9C0BBE8/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "E0284854325E2DA9E3346A158010BC94460175C100C2D9904A57A49C3C06E065",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1038
+    ],
+    "cultureCodes": [
+      "hu-HU"
+    ]
+  },
+  {
+    "id": "sps2016-lp-it-it",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Italian SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (it-it)",
+    "downloadFileName": "serverlanguagepack2016_it-it.exe",
+    "downloadFileSizeBytes": 63267024,
+    "fileSizeDisplay": "60.34 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/9/1/891F0DDA-578F-4181-ADDA-F5F71B90CCB2/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "877FB9F6B07B07D97A0FE721E5B29054C19F75C365D6E335C7F7DFC54B8E6CF8",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1040
+    ],
+    "cultureCodes": [
+      "it-IT"
+    ]
+  },
+  {
+    "id": "sps2016-lp-ja-jp",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Japanese SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (ja-jp)",
+    "downloadFileName": "serverlanguagepack2016_ja-jp.exe",
+    "downloadFileSizeBytes": 89357496,
+    "fileSizeDisplay": "85.22 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/5/4/1/54160F97-2890-4BEE-8B1C-9FCD14B1E69C/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "A0A6ABB4426D9E6E0B83EB2FB91F7A360AB9C9AD0C37FF4D53F5570564C7B768",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1041
+    ],
+    "cultureCodes": [
+      "ja-JP"
+    ]
+  },
+  {
+    "id": "sps2016-lp-ko-kr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Korean SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (ko-kr)",
+    "downloadFileName": "serverlanguagepack2016_ko-kr.exe",
+    "downloadFileSizeBytes": 100466800,
+    "fileSizeDisplay": "95.81 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/5/F/35F3654D-DAF7-4E06-A5EA-3C803CFA3CDB/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "C9C9C33F784718FB1E64053E6EAB3D7B3ED881268A61BEEFD741975D8768EA45",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1042
+    ],
+    "cultureCodes": [
+      "ko-KR"
+    ]
+  },
+  {
+    "id": "sps2016-lp-nl-nl",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Dutch SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (nl-nl)",
+    "downloadFileName": "serverlanguagepack2016_nl-nl.exe",
+    "downloadFileSizeBytes": 63183024,
+    "fileSizeDisplay": "60.26 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/1/E/01EE44A5-45FC-4FA5-9A97-BCDCDB483CC2/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "EDCFE3EEF7C7F054F29F72E987117B83411CA154244D9A501EA9F20F246A3756",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1043
+    ],
+    "cultureCodes": [
+      "nl-NL"
+    ]
+  },
+  {
+    "id": "sps2016-lp-nb-no",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Norwegian (Bokmål) SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (nb-no)",
+    "downloadFileName": "serverlanguagepack2016_nb-no.exe",
+    "downloadFileSizeBytes": 64661424,
+    "fileSizeDisplay": "61.67 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/5/4/354FBC6F-BAF4-4720-BE15-16515B7C3DC2/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "28CF4E79B91AC971F1DF7C39020CFA2235BF696FB585B541283DC911751766A4",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1044
+    ],
+    "cultureCodes": [
+      "nb-NO"
+    ]
+  },
+  {
+    "id": "sps2016-lp-pt-br",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Portuguese (Brazil) SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (pt-br)",
+    "downloadFileName": "serverlanguagepack2016_pt-br.exe",
+    "downloadFileSizeBytes": 63685736,
+    "fileSizeDisplay": "60.74 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/D/B/2/DB291472-AA7D-4897-A51D-DF5199EDEDD3/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "363896216012DD98EF8FF2A31A49E1BF67D48624E90C1FE1AFEC53F34BFBCEEF",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1046
+    ],
+    "cultureCodes": [
+      "pt-BR"
+    ]
+  },
+  {
+    "id": "sps2016-lp-ro-ro",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Romanian SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (ro-ro)",
+    "downloadFileName": "serverlanguagepack2016_ro-ro.exe",
+    "downloadFileSizeBytes": 61873536,
+    "fileSizeDisplay": "59.01 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/A/6/2A6FAF0D-65C3-4217-AD43-40DBC06437FC/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "97A4517F1BA6B29F0001BDFDF4B4FDA034872399077F07B9ABEE09F16DC747DD",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1048
+    ],
+    "cultureCodes": [
+      "ro-RO"
+    ]
+  },
+  {
+    "id": "sps2016-lp-ru-ru",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Russian SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (ru-ru)",
+    "downloadFileName": "serverlanguagepack2016_ru-ru.exe",
+    "downloadFileSizeBytes": 64401952,
+    "fileSizeDisplay": "61.42 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/B/8/3/B83B335A-9E02-4F7F-8DE6-1B47F0700579/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "4191CAB78967413CE35EDE398F7A17CD838C1873A32B3966DCE6B4E9A73044C1",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1049
+    ],
+    "cultureCodes": [
+      "ru-RU"
+    ]
+  },
+  {
+    "id": "sps2016-lp-hr-hr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Croatian SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (hr-hr)",
+    "downloadFileName": "serverlanguagepack2016_hr-hr.exe",
+    "downloadFileSizeBytes": 66679920,
+    "fileSizeDisplay": "63.59 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/F/5/6/F567DF67-D26F-4A8E-B309-B79954B10D11/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "D5E66BD5532FF7DB8F3C6C2AC14D49C06A0DADFE2A6F4EEA22AF3E4570C26D21",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1050
+    ],
+    "cultureCodes": [
+      "hr-HR"
+    ]
+  },
+  {
+    "id": "sps2016-lp-sk-sk",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Slovak SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (sk-sk)",
+    "downloadFileName": "serverlanguagepack2016_sk-sk.exe",
+    "downloadFileSizeBytes": 67232792,
+    "fileSizeDisplay": "64.12 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/9/F/E/9FEAEC75-7130-4CEE-8AA1-89AF8F643CE1/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "3603008EB1DDDB7FF45A4F33BCE62CA5904033748D66194B693037C0A58CE55F",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1051
+    ],
+    "cultureCodes": [
+      "sk-SK"
+    ]
+  },
+  {
+    "id": "sps2016-lp-sv-se",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Swedish SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (sv-se)",
+    "downloadFileName": "serverlanguagepack2016_sv-se.exe",
+    "downloadFileSizeBytes": 63194704,
+    "fileSizeDisplay": "60.27 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/B/4/F/B4FAAB83-EA58-4400-ACE9-D05EFEAE6427/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "D365B5E853971123F339588FBD254A88EBDDC3707EC75E6002EBB8E299E240BF",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1053
+    ],
+    "cultureCodes": [
+      "sv-SE"
+    ]
+  },
+  {
+    "id": "sps2016-lp-th-th",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Thai SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (th-th)",
+    "downloadFileName": "serverlanguagepack2016_th-th.exe",
+    "downloadFileSizeBytes": 63426744,
+    "fileSizeDisplay": "60.49 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/6/1/2611DB20-DE54-4BC1-A7A4-58336CD2A55B/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "7E5B25B43264859B863C8465919C777C79E5953CC6C8D73C937F3A02B6459CF4",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1054
+    ],
+    "cultureCodes": [
+      "th-TH"
+    ]
+  },
+  {
+    "id": "sps2016-lp-tr-tr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Turkish SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (tr-tr)",
+    "downloadFileName": "serverlanguagepack2016_tr-tr.exe",
+    "downloadFileSizeBytes": 62491736,
+    "fileSizeDisplay": "59.60 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/9/4/4/944C61C9-1D77-4783-8ED9-2EF7E872089F/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "2C2E5FE4DB8BD89CF1CB91BC0B536EB45D75DBB361A5B6D9106F991E967F39CF",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1055
+    ],
+    "cultureCodes": [
+      "tr-TR"
+    ]
+  },
+  {
+    "id": "sps2016-lp-id-id",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Indonesian SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (id-id)",
+    "downloadFileName": "serverlanguagepack2016_id-id.exe",
+    "downloadFileSizeBytes": 64087872,
+    "fileSizeDisplay": "61.12 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/B/A/4BA8D681-5BD8-48D6-AC7D-A3A83C64096F/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "F5AF3A8AAB5707CC707C87E75925BE9F861DF0EAEDFF6A9F5B9D58CF8ECE4CB6",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1057
+    ],
+    "cultureCodes": [
+      "id-ID"
+    ]
+  },
+  {
+    "id": "sps2016-lp-uk-ua",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Ukrainian SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (uk-ua)",
+    "downloadFileName": "serverlanguagepack2016_uk-ua.exe",
+    "downloadFileSizeBytes": 64107088,
+    "fileSizeDisplay": "61.14 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/5/D/8/5D87B3FC-1438-4F2B-85EE-398F485A836A/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "1E678D9700A4F88F1FECD00AE3139EEB0761300B83B7E2B89D205236659633DB",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1058
+    ],
+    "cultureCodes": [
+      "uk-UA"
+    ]
+  },
+  {
+    "id": "sps2016-lp-sl-si",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Slovenian SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (sl-si)",
+    "downloadFileName": "serverlanguagepack2016_sl-si.exe",
+    "downloadFileSizeBytes": 65841280,
+    "fileSizeDisplay": "62.79 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/B/8/8B88B12B-BE08-4151-BF2A-D52F7CB48A83/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "09B2CFBAF93965C417F698E7D849EE1C6EE6484168D706F25EF433079EA3250D",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1060
+    ],
+    "cultureCodes": [
+      "sl-SI"
+    ]
+  },
+  {
+    "id": "sps2016-lp-et-ee",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Estonian SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (et-ee)",
+    "downloadFileName": "serverlanguagepack2016_et-ee.exe",
+    "downloadFileSizeBytes": 64034544,
+    "fileSizeDisplay": "61.07 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/E/E/9/EE90AF53-135A-433C-8ECC-5622A34AA4C7/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "A9280C5A61A0CD4C4171CF3FED0B92E3155EBB78CF0E58F7B66EB09AEA989DE3",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1061
+    ],
+    "cultureCodes": [
+      "et-EE"
+    ]
+  },
+  {
+    "id": "sps2016-lp-lv-lv",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Latvian SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (lv-lv)",
+    "downloadFileName": "serverlanguagepack2016_lv-lv.exe",
+    "downloadFileSizeBytes": 63022248,
+    "fileSizeDisplay": "60.10 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/D/C/7/DC789F8F-E7A0-4B98-BD16-46210AF153FD/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "5C5B275BF038C8A84ADC1E9524C88A54768EAF633417C97D45B4A44B67CE9107",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1062
+    ],
+    "cultureCodes": [
+      "lv-LV"
+    ]
+  },
+  {
+    "id": "sps2016-lp-lt-lt",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Lithuanian SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (lt-lt)",
+    "downloadFileName": "serverlanguagepack2016_lt-lt.exe",
+    "downloadFileSizeBytes": 65923824,
+    "fileSizeDisplay": "62.87 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/D/A/8/DA8C6182-44F4-4B18-B0CF-CD25C8CC43DD/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "E06A58A34174223B44EA6C8E4EAAA56297C383052CB0C816593CDEC95A2F27B4",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1063
+    ],
+    "cultureCodes": [
+      "lt-LT"
+    ]
+  },
+  {
+    "id": "sps2016-lp-vi-vn",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Vietnamese SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (vi-vn)",
+    "downloadFileName": "serverlanguagepack2016_vi-vn.exe",
+    "downloadFileSizeBytes": 58077384,
+    "fileSizeDisplay": "55.39 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/A/F/1/AF126D6C-D258-42C9-81FB-44931CAD6517/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "043F54DF5E70C581E0B3766BEF7EEFFC8CEE2541EB4422C87963CA1B62F2C2AA",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1066
+    ],
+    "cultureCodes": [
+      "vi-VN"
+    ]
+  },
+  {
+    "id": "sps2016-lp-az-latn-az",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Azerbaijani (Latin) SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (az-latn-az)",
+    "downloadFileName": "serverlanguagepack2016_az-latn-az.exe",
+    "downloadFileSizeBytes": 42620176,
+    "fileSizeDisplay": "40.65 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/1/7/41789DDA-ABDD-45D2-AAB9-79025E69166B/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "498FF9BC74044DE4EA8FDB64C6AC2794C1C56D7B01BCE3F00E06E726F013808B",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1068
+    ],
+    "cultureCodes": [
+      "az-Latn-AZ"
+    ]
+  },
+  {
+    "id": "sps2016-lp-eu-es",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Basque SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (eu-es)",
+    "downloadFileName": "serverlanguagepack2016_eu-es.exe",
+    "downloadFileSizeBytes": 58154304,
+    "fileSizeDisplay": "55.46 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/9/6/496F88E0-5864-4112-9357-0FD44078BE04/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "CBA595BCD680EEA077CC64BE3940E4969F738DCD82DBEDA8D11E28A9F9B0DC94",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1069
+    ],
+    "cultureCodes": [
+      "eu-ES"
+    ]
+  },
+  {
+    "id": "sps2016-lp-mk-mk",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Macedonian (North Macedonia) SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (mk-mk)",
+    "downloadFileName": "serverlanguagepack2016_mk-mk.exe",
+    "downloadFileSizeBytes": 43574624,
+    "fileSizeDisplay": "41.56 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/5/0/8507D442-820C-4CE0-8E85-1023E38171A6/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "9CDFB4E8F79DF889EEDCDE9307DBB9926C5865DD64DF5079DED60B2E5B7292FF",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1071
+    ],
+    "cultureCodes": [
+      "mk-MK"
+    ]
+  },
+  {
+    "id": "sps2016-lp-hi-in",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Hindi SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (hi-in)",
+    "downloadFileName": "serverlanguagepack2016_hi-in.exe",
+    "downloadFileSizeBytes": 71624800,
+    "fileSizeDisplay": "68.31 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/6/D/46D0EFE6-142A-45EB-B078-3937763E64E4/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "5A8845DAB775C96501C2DBA91C3B6AF76D27335F753940C93DB1C9589D8753E4",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1081
+    ],
+    "cultureCodes": [
+      "hi-IN"
+    ]
+  },
+  {
+    "id": "sps2016-lp-ms-my",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Malay (Malaysia) SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (ms-my)",
+    "downloadFileName": "serverlanguagepack2016_ms-my.exe",
+    "downloadFileSizeBytes": 59347864,
+    "fileSizeDisplay": "56.60 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/9/8/2/982EEA97-C44A-49F7-A3E9-4EB322C7C383/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "A341C0A541BD67F70C5EB13EAB5479CE9EB80817A46EF202BFC7EB1146FA1753",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1086
+    ],
+    "cultureCodes": [
+      "ms-MY"
+    ]
+  },
+  {
+    "id": "sps2016-lp-kk-kz",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Kazakh SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (kk-kz)",
+    "downloadFileName": "serverlanguagepack2016_kk-kz.exe",
+    "downloadFileSizeBytes": 63065928,
+    "fileSizeDisplay": "60.14 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/9/D/6/9D68A9BB-015E-4D77-A797-896BBDA445BD/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "BC06FE9986088DE9D6A8653D2518343CE5403C17071E50DBEA2551D0DCFC9653",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1087
+    ],
+    "cultureCodes": [
+      "kk-KZ"
+    ]
+  },
+  {
+    "id": "sps2016-lp-cy-gb",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Welsh SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (cy-gb)",
+    "downloadFileName": "serverlanguagepack2016_cy-gb.exe",
+    "downloadFileSizeBytes": 43097336,
+    "fileSizeDisplay": "41.10 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/E/3/9/E39F0CC2-6AB2-4761-9E38-28AE4ACA8D4D/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "D50A8B86A171B11CA048D9465EE6FB83E5CC26E9C5452E535B023A4385B5659C",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1106
+    ],
+    "cultureCodes": [
+      "cy-GB"
+    ]
+  },
+  {
+    "id": "sps2016-lp-gl-es",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Galician SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (gl-es)",
+    "downloadFileName": "serverlanguagepack2016_gl-es.exe",
+    "downloadFileSizeBytes": 57960872,
+    "fileSizeDisplay": "55.28 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/F/3/0/F304B0BA-2F5E-4BD7-8647-74BF9AB35674/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "ED9B2A1B2E3881BC6CCD787C911621C01041843CAA5902FDD5A83413093052F4",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1110
+    ],
+    "cultureCodes": [
+      "gl-ES"
+    ]
+  },
+  {
+    "id": "sps2016-lp-prs-af",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Dari SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (prs-af)",
+    "downloadFileName": "serverlanguagepack2016_prs-af.exe",
+    "downloadFileSizeBytes": 47135224,
+    "fileSizeDisplay": "44.95 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/7/7/277DCF64-E71D-4809-8A2E-5DDD2532096E/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "7D1A9044D5857F7D8411DA8A00167A865D67B6B7508AC6727ED2234FAB91EA6D",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1164
+    ],
+    "cultureCodes": [
+      "prs-AF"
+    ]
+  },
+  {
+    "id": "sps2016-lp-zh-cn",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Chinese (Simplified) SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (zh-cn)",
+    "downloadFileName": "serverlanguagepack2016_zh-cn.exe",
+    "downloadFileSizeBytes": 151514152,
+    "fileSizeDisplay": "144.50 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/5/A/B/5AB31ED6-E638-4C5C-AB0D-ADD7235DC0E2/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "8DFA762D34F1B3452F25DF74E75784E6EF0F7DBBD82F1DC79A376941D209532E",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      2052
+    ],
+    "cultureCodes": [
+      "zh-CN"
+    ]
+  },
+  {
+    "id": "sps2016-lp-pt-pt",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Portuguese (Portugal) SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (pt-pt)",
+    "downloadFileName": "serverlanguagepack2016_pt-pt.exe",
+    "downloadFileSizeBytes": 63525584,
+    "fileSizeDisplay": "60.58 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/D/9/8D9D8B6E-57D8-4557-B19E-C90E88A98B5A/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "037EFBA4222C0D6F37F1C435E14F27CD7C5AB32864026C2D5F23558C7CA7CF97",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      2070
+    ],
+    "cultureCodes": [
+      "pt-PT"
+    ]
+  },
+  {
+    "id": "sps2016-lp-ga-ie",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Irish (Ireland) SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (ga-ie)",
+    "downloadFileName": "serverlanguagepack2016_ga-ie.exe",
+    "downloadFileSizeBytes": 43720312,
+    "fileSizeDisplay": "41.69 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/5/3/353265F6-6212-408F-8166-7FF0645A17B4/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "F8E7BE9DA6A1328851CB53F276F4ABC62C06EBA0DF44AF38EC146459C1AF614F",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      2108
+    ],
+    "cultureCodes": [
+      "ga-IE"
+    ]
+  },
+  {
+    "id": "sps2016-lp-es-es",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Spanish SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (es-es)",
+    "downloadFileName": "serverlanguagepack2016_es-es.exe",
+    "downloadFileSizeBytes": 66959784,
+    "fileSizeDisplay": "63.86 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/A/F/3AF9783E-5CA7-45EA-8CF8-1958D3F5C4FC/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "14DB16C5594A6F8DE625790A1F4ADCDE34451787F60A22F106F51B56FC5C8194",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      3082
+    ],
+    "cultureCodes": [
+      "es-ES"
+    ]
+  },
+  {
+    "id": "sps2016-lp-sr-latn-cs",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Serbian (Latin) SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (sr-latn-cs)",
+    "downloadFileName": "serverlanguagepack2016_sr-latn-cs.exe",
+    "downloadFileSizeBytes": 64925760,
+    "fileSizeDisplay": "61.92 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/3/A/43AD5822-545F-4494-B7B5-4EC19C751B65/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "81EADAFCB86F45D0DCF811F9DDD5A92326577D03DB0B38E95B3373E75B58DE74",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      9242
+    ],
+    "cultureCodes": [
+      "sr-Latn-CS"
+    ]
+  },
+  {
+    "id": "sps2016-lp-sr-cyrl-cs",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Serbian (Cyrillic) SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (sr-cyrl-cs)",
+    "downloadFileName": "serverlanguagepack2016_sr-cyrl-cs.exe",
+    "downloadFileSizeBytes": 60084104,
+    "fileSizeDisplay": "57.30 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/E/B/E/EBE3F635-70FE-409A-845E-573D106D4D11/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "BAFFFDA759A008AB104C1605AFC8C9E25464EBB7D6859E0E3AB2E441A32125CB",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      10266
+    ],
+    "cultureCodes": [
+      "sr-Cyrl-CS"
+    ]
+  },
+  {
+    "id": "sps2016-lp-bs-latn-ba",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server 2016 Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.4351.1000",
+    "displayName": "Language Pack Bosnian (Latin) SharePoint Server 2016",
+    "description": "Official SharePoint Server 2016 Language Pack self-extracting installer (bs-Latn-BA)",
+    "downloadFileName": "serverlanguagepack2016_bs-latn-ba.exe",
+    "downloadFileSizeBytes": 48078736,
+    "fileSizeDisplay": "45.85 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/A/6/F/A6FF6F31-D76D-43F1-BD31-DF594EAE0B53/serverlanguagepack.exe",
+    "extractedInternalPath": null,
+    "sha256": "E65498B5B337F1AD6AF07C9E740E69A1605C545D9A59E6015BAFD87159D2ECE2",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      5146
+    ],
+    "cultureCodes": [
+      "bs-Latn-BA"
+    ]
+  },
+  {
+    "id": "sps2016-cu-aug2026-kb5002905",
+    "category": "sharepoint_cu",
+    "categoryName": "SharePoint Server 2016 Cumulative Updates",
+    "categoryOrder": 5,
+    "kb": "KB5002905",
+    "build": "16.0.5565.1001",
+    "displayName": "SharePoint Enterprise Server 2016 CU — August 2026 Language-Independent (KB5002905)",
+    "description": "August 2026 Cumulative Update (sts2016) for SharePoint Enterprise Server 2016 (16.0.5565.1001, KB5002905)",
+    "downloadFileName": "sts2016-kb5002905-fullfile-x64-glb.exe",
+    "downloadFileSizeBytes": 837336856,
+    "fileSizeDisplay": "798.55 MB",
+    "unpackedSizeBytes": 0,
+    "unpackedSizeMb": 0.0,
+    "unpackedSizeDisplay": "0 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2ad75a51-6bfa-42ce-96e0-523dc59502d0/sts2016-kb5002905-fullfile-x64-glb.exe",
+    "extractedInternalPath": null,
+    "sha256": "E931F4FE6C4CB8CE98F530753C3D8D31DD5A2D887E9D4EA5B45124EFC26395CE",
+    "articleUrl": "https://support.microsoft.com/help/5002905",
+    "sharepointLcid": [
+      "universal"
+    ],
+    "cultureCodes": [
+      "universal"
+    ]
+  },
+  {
+    "id": "sps2016-cu-loc-aug2026-kb5002906",
+    "category": "sharepoint_cu",
+    "categoryName": "SharePoint Server 2016 Cumulative Updates",
+    "categoryOrder": 5,
+    "kb": "KB5002906",
+    "build": "16.0.5565.1001",
+    "displayName": "SharePoint Enterprise Server 2016 Language Pack CU — August 2026 MUI/Loc (KB5002906)",
+    "description": "August 2026 Language-Dependent Cumulative Update (wssloc2016) for SharePoint Server 2016 Language Packs (16.0.5565.1001, KB5002906)",
+    "downloadFileName": "wssloc2016-kb5002906-fullfile-x64-glb.exe",
+    "downloadFileSizeBytes": 604811304,
+    "fileSizeDisplay": "576.79 MB",
+    "unpackedSizeBytes": 0,
+    "unpackedSizeMb": 0.0,
+    "unpackedSizeDisplay": "0 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c0985eab-60d5-4f4b-85ec-7ad2501a4755/wssloc2016-kb5002906-fullfile-x64-glb.exe",
+    "extractedInternalPath": null,
+    "sha256": "92740A4EA39EF91F38971F01783BCF0AE64AEA678B8EC85BA3B413193D3F7CD6",
+    "articleUrl": "https://support.microsoft.com/help/5002906",
+    "sharepointLcid": [
+      "universal"
+    ],
+    "cultureCodes": [
+      "universal"
+    ]
+  }
+]

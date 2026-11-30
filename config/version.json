@@ -1,0 +1,5 @@
+{
+  "version": "3.0.6",
+  "releaseDate": "2026-11-25",
+  "description": "20-VM end-to-end regression hardening (WS2012R2-WS2025, SPF2010/SPF2013, Mode 2 Stand-alone & Mode 3 Single-Server Farm with SQL gMSA, Kerberos, and 20 Language Packs): fix WS2012R2 DC KdsSvc KB4294429 gMSA deadlock & SQL boot dependencies, WS2025 PS 2.0 WinSxS provisioning, WS2022/2025 CBS FOD reboot drain, SMB read-only .exe local staging, AD OU/KDS/SPN/Kerberos/IIS applicationHost.config provisioning, language pack state persistence, and DISM CAB-wrapped MSU fallback"
+}

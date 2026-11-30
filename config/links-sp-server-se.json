@@ -1,0 +1,2177 @@
+[
+  {
+    "id": "spsse-rtm-en-us",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (English)",
+    "description": "Full SharePoint Server Subscription Edition installation media (en-us)",
+    "downloadFileName": "officeserverSE.iso",
+    "downloadFileSizeBytes": 1476198400,
+    "fileSizeDisplay": "1,407.81 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/f/5/3f5f8a7e-462b-41ff-a5b2-04bdf5821ceb/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": "C576B847C573234B68FC602A0318F5794D7A61D8149EB6AE537AF04470B7FC05",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1033
+    ],
+    "cultureCodes": [
+      "en-US"
+    ]
+  },
+  {
+    "id": "spsse-rtm-pl-pl",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Polish)",
+    "description": "Full SharePoint Server Subscription Edition installation media (pl-PL)",
+    "downloadFileName": "officeserverSE_pl-pl.iso",
+    "downloadFileSizeBytes": 1482477568,
+    "fileSizeDisplay": "1,413.80 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/a/c/dac05aa7-9dc7-412b-9428-9ea73d6510b6/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": "1DE6FF02921B7FF9807479D5D6353E91CBF2E9426B72313BA50E78A3F39BC9EA",
+    "articleUrl": "https://www.microsoft.com/pl-pl/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1045
+    ],
+    "cultureCodes": [
+      "pl-PL"
+    ]
+  },
+  {
+    "id": "spsse-rtm-ar-sa",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Arabic)",
+    "description": "Full SharePoint Server Subscription Edition installation media (ar-SA)",
+    "downloadFileName": "officeserverSE_ar-sa.iso",
+    "downloadFileSizeBytes": 1481271296,
+    "fileSizeDisplay": "1,412.65 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/9/9/499b8560-bc89-4b4b-b3a7-d3d16a0b5a5b/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/ar-sa/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1025
+    ],
+    "cultureCodes": [
+      "ar-SA"
+    ]
+  },
+  {
+    "id": "spsse-rtm-cs-cz",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Czech)",
+    "description": "Full SharePoint Server Subscription Edition installation media (cs-CZ)",
+    "downloadFileName": "officeserverSE_cs-cz.iso",
+    "downloadFileSizeBytes": 1485109248,
+    "fileSizeDisplay": "1,416.31 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c/6/9/c69fb64c-3f5b-479a-b821-d1784cb19538/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/cs-cz/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1029
+    ],
+    "cultureCodes": [
+      "cs-CZ"
+    ]
+  },
+  {
+    "id": "spsse-rtm-da-dk",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Danish)",
+    "description": "Full SharePoint Server Subscription Edition installation media (da-DK)",
+    "downloadFileName": "officeserverSE_da-dk.iso",
+    "downloadFileSizeBytes": 1485293568,
+    "fileSizeDisplay": "1,416.49 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/6/b/06b6fc44-eefb-4af9-89bf-8036f560843a/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/da-dk/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1030
+    ],
+    "cultureCodes": [
+      "da-DK"
+    ]
+  },
+  {
+    "id": "spsse-rtm-de-de",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (German)",
+    "description": "Full SharePoint Server Subscription Edition installation media (de-DE)",
+    "downloadFileName": "officeserverSE_de-de.iso",
+    "downloadFileSizeBytes": 1484271616,
+    "fileSizeDisplay": "1,415.51 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/5/3/053218aa-1ca1-4919-8576-ebf5f7667a58/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/de-de/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1031
+    ],
+    "cultureCodes": [
+      "de-DE"
+    ]
+  },
+  {
+    "id": "spsse-rtm-el-gr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Greek)",
+    "description": "Full SharePoint Server Subscription Edition installation media (el-GR)",
+    "downloadFileName": "officeserverSE_el-gr.iso",
+    "downloadFileSizeBytes": 1483220992,
+    "fileSizeDisplay": "1,414.51 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/6/8/f681b2d9-8a1b-4bfd-94b2-b72dfc849e1d/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/el-gr/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1032
+    ],
+    "cultureCodes": [
+      "el-GR"
+    ]
+  },
+  {
+    "id": "spsse-rtm-es-es",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Spanish)",
+    "description": "Full SharePoint Server Subscription Edition installation media (es-ES)",
+    "downloadFileName": "officeserverSE_es-es.iso",
+    "downloadFileSizeBytes": 1490448384,
+    "fileSizeDisplay": "1,421.40 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c/9/e/c9e92b7c-c71f-4311-bf4b-fbd4c95f7501/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/es-es/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      3082
+    ],
+    "cultureCodes": [
+      "es-ES"
+    ]
+  },
+  {
+    "id": "spsse-rtm-fi-fi",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Finnish)",
+    "description": "Full SharePoint Server Subscription Edition installation media (fi-FI)",
+    "downloadFileName": "officeserverSE_fi-fi.iso",
+    "downloadFileSizeBytes": 1485991936,
+    "fileSizeDisplay": "1,417.15 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/8/2/0822486f-0254-4df0-8861-3d2fca0df076/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/fi-fi/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1035
+    ],
+    "cultureCodes": [
+      "fi-FI"
+    ]
+  },
+  {
+    "id": "spsse-rtm-fr-fr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (French)",
+    "description": "Full SharePoint Server Subscription Edition installation media (fr-FR)",
+    "downloadFileName": "officeserverSE_fr-fr.iso",
+    "downloadFileSizeBytes": 1482334208,
+    "fileSizeDisplay": "1,413.66 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/5/f/f5f51cd2-8070-4c98-a591-a60a717307b3/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/fr-fr/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1036
+    ],
+    "cultureCodes": [
+      "fr-FR"
+    ]
+  },
+  {
+    "id": "spsse-rtm-he-il",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Hebrew)",
+    "description": "Full SharePoint Server Subscription Edition installation media (he-IL)",
+    "downloadFileName": "officeserverSE_he-il.iso",
+    "downloadFileSizeBytes": 1484474368,
+    "fileSizeDisplay": "1,415.71 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/b/d/1/bd1f2d38-2840-47e5-88be-d5790b5577d6/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/he-il/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1037
+    ],
+    "cultureCodes": [
+      "he-IL"
+    ]
+  },
+  {
+    "id": "spsse-rtm-hu-hu",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Hungarian)",
+    "description": "Full SharePoint Server Subscription Edition installation media (hu-HU)",
+    "downloadFileName": "officeserverSE_hu-hu.iso",
+    "downloadFileSizeBytes": 1482573824,
+    "fileSizeDisplay": "1,413.89 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/5/3/35395c52-a4cf-4dab-816a-f92675b12b94/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/hu-hu/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1038
+    ],
+    "cultureCodes": [
+      "hu-HU"
+    ]
+  },
+  {
+    "id": "spsse-rtm-it-it",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Italian)",
+    "description": "Full SharePoint Server Subscription Edition installation media (it-IT)",
+    "downloadFileName": "officeserverSE_it-it.iso",
+    "downloadFileSizeBytes": 1482405888,
+    "fileSizeDisplay": "1,413.73 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/6/a/4/6a4240b2-3bb9-4190-9333-b1a50b304044/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/it-it/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1040
+    ],
+    "cultureCodes": [
+      "it-IT"
+    ]
+  },
+  {
+    "id": "spsse-rtm-ja-jp",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Japanese)",
+    "description": "Full SharePoint Server Subscription Edition installation media (ja-JP)",
+    "downloadFileName": "officeserverSE_ja-jp.iso",
+    "downloadFileSizeBytes": 1506140160,
+    "fileSizeDisplay": "1,436.37 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/a/6/f/a6f44431-875c-46a2-9216-ad33b5d5eba3/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/ja-jp/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1041
+    ],
+    "cultureCodes": [
+      "ja-JP"
+    ]
+  },
+  {
+    "id": "spsse-rtm-ko-kr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Korean)",
+    "description": "Full SharePoint Server Subscription Edition installation media (ko-KR)",
+    "downloadFileName": "officeserverSE_ko-kr.iso",
+    "downloadFileSizeBytes": 1517846528,
+    "fileSizeDisplay": "1,447.53 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/1/3/d/13d445cc-7be1-4984-903b-67d65822f135/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/ko-kr/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1042
+    ],
+    "cultureCodes": [
+      "ko-KR"
+    ]
+  },
+  {
+    "id": "spsse-rtm-nb-no",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Norwegian (Bokmål))",
+    "description": "Full SharePoint Server Subscription Edition installation media (nb-NO)",
+    "downloadFileName": "officeserverSE_nb-no.iso",
+    "downloadFileSizeBytes": 1485398016,
+    "fileSizeDisplay": "1,416.59 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/9/7/7/9777f113-192e-4e46-94c7-29c3e0e17d35/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/nb-no/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1044
+    ],
+    "cultureCodes": [
+      "nb-NO"
+    ]
+  },
+  {
+    "id": "spsse-rtm-nl-nl",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Dutch)",
+    "description": "Full SharePoint Server Subscription Edition installation media (nl-NL)",
+    "downloadFileName": "officeserverSE_nl-nl.iso",
+    "downloadFileSizeBytes": 1482164224,
+    "fileSizeDisplay": "1,413.50 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/3/0/230685e1-49c2-4339-9b66-560a86bce1dd/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/nl-nl/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1043
+    ],
+    "cultureCodes": [
+      "nl-NL"
+    ]
+  },
+  {
+    "id": "spsse-rtm-pt-br",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Portuguese (Brazil))",
+    "description": "Full SharePoint Server Subscription Edition installation media (pt-BR)",
+    "downloadFileName": "officeserverSE_pt-br.iso",
+    "downloadFileSizeBytes": 1482665984,
+    "fileSizeDisplay": "1,413.98 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/1/3/41338df0-2250-4334-b836-adb86cbd1275/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/pt-br/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1046
+    ],
+    "cultureCodes": [
+      "pt-BR"
+    ]
+  },
+  {
+    "id": "spsse-rtm-pt-pt",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Portuguese (Portugal))",
+    "description": "Full SharePoint Server Subscription Edition installation media (pt-PT)",
+    "downloadFileName": "officeserverSE_pt-pt.iso",
+    "downloadFileSizeBytes": 1482366976,
+    "fileSizeDisplay": "1,413.70 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/1/5/3150528c-d7f0-48c6-9e1d-03ebfd2b9324/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/pt-pt/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      2070
+    ],
+    "cultureCodes": [
+      "pt-PT"
+    ]
+  },
+  {
+    "id": "spsse-rtm-ru-ru",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Russian)",
+    "description": "Full SharePoint Server Subscription Edition installation media (ru-RU)",
+    "downloadFileName": "officeserverSE_ru-ru.iso",
+    "downloadFileSizeBytes": 1483141120,
+    "fileSizeDisplay": "1,414.43 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/3/3/d3350ebe-d903-48a4-a935-986b55a755c0/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/ru-ru/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1049
+    ],
+    "cultureCodes": [
+      "ru-RU"
+    ]
+  },
+  {
+    "id": "spsse-rtm-sv-se",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Swedish)",
+    "description": "Full SharePoint Server Subscription Edition installation media (sv-SE)",
+    "downloadFileName": "officeserverSE_sv-se.iso",
+    "downloadFileSizeBytes": 1482156032,
+    "fileSizeDisplay": "1,413.49 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/8/1/381b3ecf-3eb9-4001-8dcd-fb6f9d4475e7/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/sv-se/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1053
+    ],
+    "cultureCodes": [
+      "sv-SE"
+    ]
+  },
+  {
+    "id": "spsse-rtm-th-th",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Thai)",
+    "description": "Full SharePoint Server Subscription Edition installation media (th-TH)",
+    "downloadFileName": "officeserverSE_th-th.iso",
+    "downloadFileSizeBytes": 1481877504,
+    "fileSizeDisplay": "1,413.23 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/6/e/4/6e42c22b-0733-4cc0-8301-d69794c041ce/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/th-th/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1054
+    ],
+    "cultureCodes": [
+      "th-TH"
+    ]
+  },
+  {
+    "id": "spsse-rtm-tr-tr",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Turkish)",
+    "description": "Full SharePoint Server Subscription Edition installation media (tr-TR)",
+    "downloadFileName": "officeserverSE_tr-tr.iso",
+    "downloadFileSizeBytes": 1481318400,
+    "fileSizeDisplay": "1,412.70 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/7/3/d7371483-4346-441b-b10b-2162b595e38d/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/tr-tr/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1055
+    ],
+    "cultureCodes": [
+      "tr-TR"
+    ]
+  },
+  {
+    "id": "spsse-rtm-zh-cn",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Chinese (Simplified))",
+    "description": "Full SharePoint Server Subscription Edition installation media (zh-CN)",
+    "downloadFileName": "officeserverSE_zh-cn.iso",
+    "downloadFileSizeBytes": 1568235520,
+    "fileSizeDisplay": "1,495.59 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c/8/0/c80809c8-30b2-4972-8c31-133c9d5c7120/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/zh-cn/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      2052
+    ],
+    "cultureCodes": [
+      "zh-CN"
+    ]
+  },
+  {
+    "id": "spsse-rtm-zh-tw",
+    "category": "sharepoint_core",
+    "categoryName": "SharePoint Server Subscription Edition Core",
+    "categoryOrder": 3,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "SharePoint Server Subscription Edition RTM (Chinese (Traditional))",
+    "description": "Full SharePoint Server Subscription Edition installation media (zh-TW)",
+    "downloadFileName": "officeserverSE_zh-tw.iso",
+    "downloadFileSizeBytes": 1502244864,
+    "fileSizeDisplay": "1,432.65 MB",
+    "unpackedSizeBytes": 3435973836,
+    "unpackedSizeMb": 3276.0,
+    "unpackedSizeDisplay": "3,276.00 MB",
+    "installedSizeBytes": 4294967296,
+    "installedSizeMb": 4096.0,
+    "installedSizeDisplay": "4,096.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/2/8/f2839b29-5ce1-4b37-b291-30889b323bfa/OfficeServer.iso",
+    "extractedInternalPath": null,
+    "sha256": null,
+    "articleUrl": "https://www.microsoft.com/zh-tw/download/details.aspx?id=103599",
+    "sharepointLcid": [
+      1028
+    ],
+    "cultureCodes": [
+      "zh-TW"
+    ]
+  },
+  {
+    "id": "spsse-lp-en-us",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack English SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (en-us)",
+    "downloadFileName": "serverlanguagepackSE_en-us.iso",
+    "downloadFileSizeBytes": 83570688,
+    "fileSizeDisplay": "79.70 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/7/d/87d823da-ab8b-457d-b565-99f5cb347e5f/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "F491F3EFBEA3DAEFAF3EEC64977264FB10D85A72F29DF5F6A0CE28286EA0E1BF",
+    "articleUrl": "https://www.microsoft.com/en-us/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1033
+    ],
+    "cultureCodes": [
+      "en-US"
+    ]
+  },
+  {
+    "id": "spsse-lp-pl-pl",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Polish SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (pl-pl)",
+    "downloadFileName": "serverlanguagepackSE_pl-pl.iso",
+    "downloadFileSizeBytes": 89847808,
+    "fileSizeDisplay": "85.69 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/d/e/fdea2e9e-cd3c-4c19-943f-c371745b223f/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "57B65C783B2455F785EBC7D78785860D60F36F7E02B7B1D87F025399CA0BC707",
+    "articleUrl": "https://www.microsoft.com/pl-pl/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1045
+    ],
+    "cultureCodes": [
+      "pl-PL"
+    ]
+  },
+  {
+    "id": "spsse-lp-ar-sa",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Arabic SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (ar-sa)",
+    "downloadFileName": "serverlanguagepackSE_ar-sa.iso",
+    "downloadFileSizeBytes": 88643584,
+    "fileSizeDisplay": "84.54 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/e/7/de7aa90a-b01c-4123-84be-cdaf41a80bed/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "5141943284A8F4A9BCF4669FEC08BAFD407D176B11DE44D81155C55634E30D3D",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1025
+    ],
+    "cultureCodes": [
+      "ar-SA"
+    ]
+  },
+  {
+    "id": "spsse-lp-bg-bg",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Bulgarian SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (bg-bg)",
+    "downloadFileName": "serverlanguagepackSE_bg-bg.iso",
+    "downloadFileSizeBytes": 89501696,
+    "fileSizeDisplay": "85.36 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/a/a/faa9bee0-8cdc-4d1f-898c-35ebe00e2b7d/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "F5E27294821ACF1FB9A9B98CE1D97FD3B22818A670B1CF30D73D35D483962AFE",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1026
+    ],
+    "cultureCodes": [
+      "bg-BG"
+    ]
+  },
+  {
+    "id": "spsse-lp-ca-es",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Catalan SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (ca-es)",
+    "downloadFileName": "serverlanguagepackSE_ca-es.iso",
+    "downloadFileSizeBytes": 85803008,
+    "fileSizeDisplay": "81.83 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/e/2/5/e25cbcd4-6e00-4164-a415-328f84e0408e/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "83731CEC278309486EF85F648FDAC1D97C283254916E112BE6026F7E87C7A5C6",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1027
+    ],
+    "cultureCodes": [
+      "ca-ES"
+    ]
+  },
+  {
+    "id": "spsse-lp-zh-tw",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Chinese (Traditional) SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (zh-tw)",
+    "downloadFileName": "serverlanguagepackSE_zh-tw.iso",
+    "downloadFileSizeBytes": 109623296,
+    "fileSizeDisplay": "104.54 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/e/6/8/e68b70f3-3a76-4742-9817-161b962a55b0/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "67C0434E7EB4B03462CD2625094E6536E3993CF468E67289087FB52A186F0235",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1028
+    ],
+    "cultureCodes": [
+      "zh-TW"
+    ]
+  },
+  {
+    "id": "spsse-lp-cs-cz",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Czech SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (cs-cz)",
+    "downloadFileName": "serverlanguagepackSE_cs-cz.iso",
+    "downloadFileSizeBytes": 92479488,
+    "fileSizeDisplay": "88.20 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/e/c/dec916c8-8b0f-4f98-aea5-75d2df61da7a/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "2BF1F4FEAE141F1F1669EACEEE9BFE519F25186670A16D88BE213C71C1BF5AF5",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1029
+    ],
+    "cultureCodes": [
+      "cs-CZ"
+    ]
+  },
+  {
+    "id": "spsse-lp-da-dk",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Danish SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (da-dk)",
+    "downloadFileName": "serverlanguagepackSE_da-dk.iso",
+    "downloadFileSizeBytes": 92665856,
+    "fileSizeDisplay": "88.37 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/6/5/86531d3d-dcc9-460d-ab07-a2e9887de906/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "DC48D5FF63E97FAD81E2D99368DF52A59809ACDE4A43215AFB7CAB4EE722458D",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1030
+    ],
+    "cultureCodes": [
+      "da-DK"
+    ]
+  },
+  {
+    "id": "spsse-lp-de-de",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack German SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (de-de)",
+    "downloadFileName": "serverlanguagepackSE_de-de.iso",
+    "downloadFileSizeBytes": 91641856,
+    "fileSizeDisplay": "87.40 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/9/c/f9cf4dd5-c7df-43b2-910a-ff1afa77d309/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "B8407E7978CC063993429E07684E28E4C78C0B21A8E02F7B15D1DACAD914AD66",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1031
+    ],
+    "cultureCodes": [
+      "de-DE"
+    ]
+  },
+  {
+    "id": "spsse-lp-el-gr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Greek SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (el-gr)",
+    "downloadFileName": "serverlanguagepackSE_el-gr.iso",
+    "downloadFileSizeBytes": 90591232,
+    "fileSizeDisplay": "86.39 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/0/0/f/00fa62f8-c9da-4417-b927-4cfba56cc747/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "2B21C520C17EA5733429600609F7C5804965B8F09AE801C28108FDC43C5E0DD6",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1032
+    ],
+    "cultureCodes": [
+      "el-GR"
+    ]
+  },
+  {
+    "id": "spsse-lp-fi-fi",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Finnish SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (fi-fi)",
+    "downloadFileName": "serverlanguagepackSE_fi-fi.iso",
+    "downloadFileSizeBytes": 93364224,
+    "fileSizeDisplay": "89.04 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/6/6/1/6615a871-9e22-489f-ad38-dcecd4706d5a/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "0C4DDB065EFAE1B87454A2D93AA4CA226717CC530FDC2E737BA43C381C03B8E5",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1035
+    ],
+    "cultureCodes": [
+      "fi-FI"
+    ]
+  },
+  {
+    "id": "spsse-lp-fr-fr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack French SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (fr-fr)",
+    "downloadFileName": "serverlanguagepackSE_fr-fr.iso",
+    "downloadFileSizeBytes": 89704448,
+    "fileSizeDisplay": "85.55 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/0/0/f0050ddc-6ece-495d-a8ee-90c2b44cc3ff/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "13606EA671F00EBCD22515633A47CDE7E1AE29503C01DC2762DE4E641B1A1540",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1036
+    ],
+    "cultureCodes": [
+      "fr-FR"
+    ]
+  },
+  {
+    "id": "spsse-lp-he-il",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Hebrew SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (he-il)",
+    "downloadFileName": "serverlanguagepackSE_he-il.iso",
+    "downloadFileSizeBytes": 91848704,
+    "fileSizeDisplay": "87.59 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/0/1/d0121572-2778-4d37-8e4b-12012df906a2/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "83EFF493DEDDD6EE7BA9B70FC963AB3BD53E5991CB4E469FCE11E58E7D3AE482",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1037
+    ],
+    "cultureCodes": [
+      "he-IL"
+    ]
+  },
+  {
+    "id": "spsse-lp-hu-hu",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Hungarian SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (hu-hu)",
+    "downloadFileName": "serverlanguagepackSE_hu-hu.iso",
+    "downloadFileSizeBytes": 89944064,
+    "fileSizeDisplay": "85.78 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/5/4/754a2fb9-caab-4c5a-9850-fbc29fb585d5/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "35E5EF82D3EFAC5F284D73A80C0DAB54B18B9E0D7D6391DC9D09515C4A9602CF",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1038
+    ],
+    "cultureCodes": [
+      "hu-HU"
+    ]
+  },
+  {
+    "id": "spsse-lp-it-it",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Italian SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (it-it)",
+    "downloadFileName": "serverlanguagepackSE_it-it.iso",
+    "downloadFileSizeBytes": 89776128,
+    "fileSizeDisplay": "85.62 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/2/8/428b78cf-3cfd-4e4b-9105-dd9a96dca7c1/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "85C29C6B8DF176B633CE199982877416EFB9DEC47B97ED94F523C5027813A8EB",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1040
+    ],
+    "cultureCodes": [
+      "it-IT"
+    ]
+  },
+  {
+    "id": "spsse-lp-ja-jp",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Japanese SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (ja-jp)",
+    "downloadFileName": "serverlanguagepackSE_ja-jp.iso",
+    "downloadFileSizeBytes": 113516544,
+    "fileSizeDisplay": "108.26 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/e/6/f/e6f8c989-5f08-4c83-9db3-629572c43789/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "8D083DF4090F3546C700153EC1A6B6084197AB072E4C67CFEE450BB89D6BD7BA",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1041
+    ],
+    "cultureCodes": [
+      "ja-JP"
+    ]
+  },
+  {
+    "id": "spsse-lp-ko-kr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Korean SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (ko-kr)",
+    "downloadFileName": "serverlanguagepackSE_ko-kr.iso",
+    "downloadFileSizeBytes": 125222912,
+    "fileSizeDisplay": "119.42 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/4/6/f46cfd7d-05ef-467a-a255-f4ddac489e76/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "2B1B0D09E92157801297E90A494B513B50BE46906D5D791276F525A07053EF2A",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1042
+    ],
+    "cultureCodes": [
+      "ko-KR"
+    ]
+  },
+  {
+    "id": "spsse-lp-nl-nl",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Dutch SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (nl-nl)",
+    "downloadFileName": "serverlanguagepackSE_nl-nl.iso",
+    "downloadFileSizeBytes": 89534464,
+    "fileSizeDisplay": "85.39 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/9/4/794715e2-2066-4552-8e85-bcd80d134814/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "CE95F77D6070134DB7F1674998D62117D3044F20542CA6FAB043F0F2C5E265B3",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1043
+    ],
+    "cultureCodes": [
+      "nl-NL"
+    ]
+  },
+  {
+    "id": "spsse-lp-nb-no",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Norwegian (Bokmål) SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (nb-no)",
+    "downloadFileName": "serverlanguagepackSE_nb-no.iso",
+    "downloadFileSizeBytes": 92770304,
+    "fileSizeDisplay": "88.47 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/9/5/495351e8-9c32-4ab9-bb25-6def338673dd/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "EBF3AC63B5C751288EBFCCEFF0AE194C2E5A6ABCAD02E8D4DFC97078DEDD55AC",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1044
+    ],
+    "cultureCodes": [
+      "nb-NO"
+    ]
+  },
+  {
+    "id": "spsse-lp-pt-br",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Portuguese (Brazil) SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (pt-br)",
+    "downloadFileName": "serverlanguagepackSE_pt-br.iso",
+    "downloadFileSizeBytes": 90034176,
+    "fileSizeDisplay": "85.86 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/a/d/3adb76ec-3987-4e9d-9a12-848bc5ef915f/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "4664D17F55E1365CA9FDA00CD902ABF9E3BC5E1ACB59CF2FCDE270594DC1D36C",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1046
+    ],
+    "cultureCodes": [
+      "pt-BR"
+    ]
+  },
+  {
+    "id": "spsse-lp-ro-ro",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Romanian SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (ro-ro)",
+    "downloadFileName": "serverlanguagepackSE_ro-ro.iso",
+    "downloadFileSizeBytes": 88201216,
+    "fileSizeDisplay": "84.12 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/b/0/a/b0ade618-9ecc-42d8-a627-de6eae36665d/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "20512A4373D4363A95DF7EBB48EAC139F8ABDED63C51EA0454095C230F9925E1",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1048
+    ],
+    "cultureCodes": [
+      "ro-RO"
+    ]
+  },
+  {
+    "id": "spsse-lp-ru-ru",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Russian SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (ru-ru)",
+    "downloadFileName": "serverlanguagepackSE_ru-ru.iso",
+    "downloadFileSizeBytes": 90509312,
+    "fileSizeDisplay": "86.32 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/8/f/88faeea1-49f8-423c-96f2-c8553a81f056/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "569A6DE22EC140E217DC7B05F5C477DFB56589CFBD50C3EF8200A07CA237085D",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1049
+    ],
+    "cultureCodes": [
+      "ru-RU"
+    ]
+  },
+  {
+    "id": "spsse-lp-hr-hr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Croatian SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (hr-hr)",
+    "downloadFileName": "serverlanguagepackSE_hr-hr.iso",
+    "downloadFileSizeBytes": 97769472,
+    "fileSizeDisplay": "93.24 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/f/2/7f26aa71-7bac-4906-98f9-2f54f74dda58/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "2E0A370F1E14378D8DBEF5CF38BAFCD026FD5DE1F768122C9087022303555B1D",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1050
+    ],
+    "cultureCodes": [
+      "hr-HR"
+    ]
+  },
+  {
+    "id": "spsse-lp-sk-sk",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Slovak SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (sk-sk)",
+    "downloadFileName": "serverlanguagepackSE_sk-sk.iso",
+    "downloadFileSizeBytes": 96526336,
+    "fileSizeDisplay": "92.05 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/2/d/42d0c1af-dc58-4a63-945b-4f19e00ad412/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "CCB73D6BF4A286C0E0AC50D5653E70E9678857FB862F044D97FADAA89161DAC5",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1051
+    ],
+    "cultureCodes": [
+      "sk-SK"
+    ]
+  },
+  {
+    "id": "spsse-lp-sv-se",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Swedish SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (sv-se)",
+    "downloadFileName": "serverlanguagepackSE_sv-se.iso",
+    "downloadFileSizeBytes": 89526272,
+    "fileSizeDisplay": "85.38 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/e/4/c/e4c8b485-365f-4c2a-b960-e01e9a05e277/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "0C9DEA2EBAB537199386E3E8A16631AD13D25BF263738E47DDF4CE4D321C5064",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1053
+    ],
+    "cultureCodes": [
+      "sv-SE"
+    ]
+  },
+  {
+    "id": "spsse-lp-th-th",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Thai SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (th-th)",
+    "downloadFileName": "serverlanguagepackSE_th-th.iso",
+    "downloadFileSizeBytes": 89249792,
+    "fileSizeDisplay": "85.12 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/5/9/c/59c66e54-3943-48f9-9fb1-15f12d178013/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "63A6EB56698FFF63BF2A204B0E49854BF3BD085757BBD754BB4093ACA114BB3D",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1054
+    ],
+    "cultureCodes": [
+      "th-TH"
+    ]
+  },
+  {
+    "id": "spsse-lp-tr-tr",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Turkish SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (tr-tr)",
+    "downloadFileName": "serverlanguagepackSE_tr-tr.iso",
+    "downloadFileSizeBytes": 88690688,
+    "fileSizeDisplay": "84.58 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/5/7/d57c281e-2830-4e1e-bf78-6a96c65da905/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "0350E60C9C7251E9BFF703DD054A53BC232A04812894174F175788558B5888B0",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1055
+    ],
+    "cultureCodes": [
+      "tr-TR"
+    ]
+  },
+  {
+    "id": "spsse-lp-id-id",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Indonesian SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (id-id)",
+    "downloadFileName": "serverlanguagepackSE_id-id.iso",
+    "downloadFileSizeBytes": 88426496,
+    "fileSizeDisplay": "84.33 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/e/6/b/e6b6ca8c-ceae-4e88-b8b4-ef63c8c20c63/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "3B47A6F38C70827CC029B3007325C17B3BEF05F389C276890F595D49114F25E9",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1057
+    ],
+    "cultureCodes": [
+      "id-ID"
+    ]
+  },
+  {
+    "id": "spsse-lp-uk-ua",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Ukrainian SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (uk-ua)",
+    "downloadFileName": "serverlanguagepackSE_uk-ua.iso",
+    "downloadFileSizeBytes": 90478592,
+    "fileSizeDisplay": "86.29 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/5/8/45871f60-15e9-4bf0-ad66-313d8edddfaa/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "E8656712939738B84A78DBD845599D5F839BCC9F2557FCC85AD1BBB46B0472AF",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1058
+    ],
+    "cultureCodes": [
+      "uk-UA"
+    ]
+  },
+  {
+    "id": "spsse-lp-sl-si",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Slovenian SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (sl-si)",
+    "downloadFileName": "serverlanguagepackSE_sl-si.iso",
+    "downloadFileSizeBytes": 95422464,
+    "fileSizeDisplay": "91.00 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/3/3/e/33ee9c58-f042-4afd-8595-393baca8f555/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "41843E0727894DDE5DA6B58330C53124247757854CD9B939DC2F76FCF2AA9226",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1060
+    ],
+    "cultureCodes": [
+      "sl-SI"
+    ]
+  },
+  {
+    "id": "spsse-lp-et-ee",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Estonian SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (et-ee)",
+    "downloadFileName": "serverlanguagepackSE_et-ee.iso",
+    "downloadFileSizeBytes": 91897856,
+    "fileSizeDisplay": "87.64 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/0/a/40a60b2b-74a8-4921-bfa2-5b2a95ba0691/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "88901BADE5E69EB170E329699E1A9AF80E688C32E0E0A8333D2652355CA6AEC4",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1061
+    ],
+    "cultureCodes": [
+      "et-EE"
+    ]
+  },
+  {
+    "id": "spsse-lp-lv-lv",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Latvian SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (lv-lv)",
+    "downloadFileName": "serverlanguagepackSE_lv-lv.iso",
+    "downloadFileSizeBytes": 89294848,
+    "fileSizeDisplay": "85.16 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/e/7/8/e7828efd-09c0-436d-bc32-d2fb49221a04/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "2027D761A40B24D589D0997858AAA2F9F965928334035114D66039002EBB12F1",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1062
+    ],
+    "cultureCodes": [
+      "lv-LV"
+    ]
+  },
+  {
+    "id": "spsse-lp-lt-lt",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Lithuanian SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (lt-lt)",
+    "downloadFileName": "serverlanguagepackSE_lt-lt.iso",
+    "downloadFileSizeBytes": 93734912,
+    "fileSizeDisplay": "89.39 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/b/7/4/b74f99ac-d205-4d39-b7c3-cf6648e60a66/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "FD439F47A7AA16F0348D0813649CA5C24EDDAD29FA44075BE8F87307D611D45F",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1063
+    ],
+    "cultureCodes": [
+      "lt-LT"
+    ]
+  },
+  {
+    "id": "spsse-lp-vi-vn",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Vietnamese SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (vi-vn)",
+    "downloadFileName": "serverlanguagepackSE_vi-vn.iso",
+    "downloadFileSizeBytes": 87326720,
+    "fileSizeDisplay": "83.28 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/d/1/9/d199d6ac-d2ee-402c-8ec5-c3178feb3231/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "E91A89B766791681B610D7C662014DC5331CAE65ED21E00BF56ABAF2ECA57B0A",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1066
+    ],
+    "cultureCodes": [
+      "vi-VN"
+    ]
+  },
+  {
+    "id": "spsse-lp-az-latn-az",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Azerbaijani (Latin) SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (az-latn-az)",
+    "downloadFileName": "serverlanguagepackSE_az-latn-az.iso",
+    "downloadFileSizeBytes": 83859456,
+    "fileSizeDisplay": "79.97 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/b/5/4b500db1-4cd4-4cef-bb4f-53410ed30172/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "B7A3586266874599F0452191F10C87D2A5DA2686D2524E3EA998D2D7A41249CF",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1068
+    ],
+    "cultureCodes": [
+      "az-Latn-AZ"
+    ]
+  },
+  {
+    "id": "spsse-lp-bs-latn-ba",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Bosnian (Latin) SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (bs-Latn-BA)",
+    "downloadFileName": "serverlanguagepackSE_bs-latn-ba.iso",
+    "downloadFileSizeBytes": 84549632,
+    "fileSizeDisplay": "80.63 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/b/9/a/b9a8366a-1fc4-4a32-855a-8a4f1ffba2ef/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "77F1DD59EA65F2D19B54CE7601571991A6225E09825B617691920DF67F916E41",
+    "articleUrl": "https://www.microsoft.com/bs-latn-ba/download/details.aspx?id=103600",
+    "sharepointLcid": [
+      5146
+    ],
+    "cultureCodes": [
+      "bs-Latn-BA"
+    ]
+  },
+  {
+    "id": "spsse-lp-eu-es",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Basque SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (eu-es)",
+    "downloadFileName": "serverlanguagepackSE_eu-es.iso",
+    "downloadFileSizeBytes": 85020672,
+    "fileSizeDisplay": "81.08 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/7/2/472c0e35-9eea-4f17-918b-f94d402d4cde/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "DEFFAD2EEED57C744C7DE6CB6A97AA4EED9615717DC551BFDB9DFF960FC1C118",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1069
+    ],
+    "cultureCodes": [
+      "eu-ES"
+    ]
+  },
+  {
+    "id": "spsse-lp-mk-mk",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Macedonian (North Macedonia) SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (mk-mk)",
+    "downloadFileName": "serverlanguagepackSE_mk-mk.iso",
+    "downloadFileSizeBytes": 84768768,
+    "fileSizeDisplay": "80.84 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/1/6/f/16f38d43-8d13-4631-8868-67e7bd0232a2/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "6D20C7D637C2787B61F08A272E7F529EB412B7FC3B0A107746F99CDDCD1D4A1F",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1071
+    ],
+    "cultureCodes": [
+      "mk-MK"
+    ]
+  },
+  {
+    "id": "spsse-lp-hi-in",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Hindi SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (hi-in)",
+    "downloadFileName": "serverlanguagepackSE_hi-in.iso",
+    "downloadFileSizeBytes": 107440128,
+    "fileSizeDisplay": "102.46 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/9/c/e/9cec284b-1cce-472b-b3ec-0dd75ea054aa/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "EA57A0B7FAA3A3A4A0CAA049446B82331C83783CD017E01A7E64F4D8EB5EAA13",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1081
+    ],
+    "cultureCodes": [
+      "hi-IN"
+    ]
+  },
+  {
+    "id": "spsse-lp-ms-my",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Malay (Malaysia) SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (ms-my)",
+    "downloadFileName": "serverlanguagepackSE_ms-my.iso",
+    "downloadFileSizeBytes": 89856000,
+    "fileSizeDisplay": "85.69 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/0/e/20e29bf9-4a35-4831-bf8b-ad5a2c986508/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "0263BC4A547779994CC0A6D3A229B7E1A52A31F4A1A79257E3921FE36BDE8574",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1086
+    ],
+    "cultureCodes": [
+      "ms-MY"
+    ]
+  },
+  {
+    "id": "spsse-lp-kk-kz",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Kazakh SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (kk-kz)",
+    "downloadFileName": "serverlanguagepackSE_kk-kz.iso",
+    "downloadFileSizeBytes": 89251840,
+    "fileSizeDisplay": "85.12 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c/9/8/c98d83e1-914a-43e8-b11c-484da5eb43bf/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "5D19C163ED4B31662AF26C5C88A829C19363EA6C41DEFC6E324F10864B106188",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1087
+    ],
+    "cultureCodes": [
+      "kk-KZ"
+    ]
+  },
+  {
+    "id": "spsse-lp-cy-gb",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Welsh SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (cy-gb)",
+    "downloadFileName": "serverlanguagepackSE_cy-gb.iso",
+    "downloadFileSizeBytes": 84281344,
+    "fileSizeDisplay": "80.38 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/c/d/3/cd397055-2bb7-4157-8aa6-6ac9a1694006/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "519392FF7580FDF785319BE947E4154EA1569847DF442658DC1BD765B7C040ED",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1106
+    ],
+    "cultureCodes": [
+      "cy-GB"
+    ]
+  },
+  {
+    "id": "spsse-lp-gl-es",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Galician SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (gl-es)",
+    "downloadFileName": "serverlanguagepackSE_gl-es.iso",
+    "downloadFileSizeBytes": 84754432,
+    "fileSizeDisplay": "80.83 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/6/d/76dc0722-9263-4544-a3d8-c30e30c792ce/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "473BE07DBEA8A5E8A2206CB8912F9F6DBABFCB14E269D4F084A9D65ABD315C63",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      1110
+    ],
+    "cultureCodes": [
+      "gl-ES"
+    ]
+  },
+  {
+    "id": "spsse-lp-zh-cn",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Chinese (Simplified) SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (zh-cn)",
+    "downloadFileName": "serverlanguagepackSE_zh-cn.iso",
+    "downloadFileSizeBytes": 175613952,
+    "fileSizeDisplay": "167.48 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/2/5/a/25a84c8a-b93a-4634-918c-2687f45177d7/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "7AB200075741570D66DBE9EF773C5BAF16FE88D30599E400EA73131C0F63A6AC",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      2052
+    ],
+    "cultureCodes": [
+      "zh-CN"
+    ]
+  },
+  {
+    "id": "spsse-lp-pt-pt",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Portuguese (Portugal) SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (pt-pt)",
+    "downloadFileName": "serverlanguagepackSE_pt-pt.iso",
+    "downloadFileSizeBytes": 89737216,
+    "fileSizeDisplay": "85.58 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/8/7/b/87bd1106-39a9-4bca-90de-b33b39073d10/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "C5E51F4D884275F32B8A17522019069E22C72683BA28B3B1FAB72C8C9B102144",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      2070
+    ],
+    "cultureCodes": [
+      "pt-PT"
+    ]
+  },
+  {
+    "id": "spsse-lp-ga-ie",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Irish (Ireland) SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (ga-ie)",
+    "downloadFileName": "serverlanguagepackSE_ga-ie.iso",
+    "downloadFileSizeBytes": 84877312,
+    "fileSizeDisplay": "80.95 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/4/4/c/44c50638-2b2f-4172-a361-7b6b35e4b48a/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "150D155002D33EB3596A7D15E6B6AF8B891CF6FF647C0518F913303EF30D960F",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      2108
+    ],
+    "cultureCodes": [
+      "ga-IE"
+    ]
+  },
+  {
+    "id": "spsse-lp-es-es",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Spanish SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (es-es)",
+    "downloadFileName": "serverlanguagepackSE_es-es.iso",
+    "downloadFileSizeBytes": 97818624,
+    "fileSizeDisplay": "93.29 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7/7/a/77a7f915-de83-406d-a815-62e09035f2ec/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "420D192026BB51E09A62D69E9E3C2363F81FDE63B1F8EAE0DC775CA3BDC61309",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      3082
+    ],
+    "cultureCodes": [
+      "es-ES"
+    ]
+  },
+  {
+    "id": "spsse-lp-sr-latn-cs",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Serbian (Latin) SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (sr-latn-cs)",
+    "downloadFileName": "serverlanguagepackSE_sr-latn-cs.iso",
+    "downloadFileSizeBytes": 94189568,
+    "fileSizeDisplay": "89.83 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/f/a/0/fa00d876-4ef6-449c-97db-0b5702171bd9/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "AFC2BF95C074D09EA61871252BF9AA3D749C54F996D5D8C55B0BFAFAE27BF1A7",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      9242
+    ],
+    "cultureCodes": [
+      "sr-Latn-CS"
+    ]
+  },
+  {
+    "id": "spsse-lp-sr-cyrl-cs",
+    "category": "sharepoint_language_packs",
+    "categoryName": "SharePoint Server Subscription Edition Language Packs",
+    "categoryOrder": 4,
+    "kb": null,
+    "build": "16.0.14326.20450",
+    "displayName": "Language Pack Serbian (Cyrillic) SharePoint Server Subscription Edition",
+    "description": "Official SharePoint Server Subscription Edition Language Pack ISO image (sr-cyrl-cs)",
+    "downloadFileName": "serverlanguagepackSE_sr-cyrl-cs.iso",
+    "downloadFileSizeBytes": 85250048,
+    "fileSizeDisplay": "81.30 MB",
+    "unpackedSizeBytes": 246415360,
+    "unpackedSizeMb": 235.0,
+    "unpackedSizeDisplay": "235.00 MB",
+    "installedSizeBytes": 471859200,
+    "installedSizeMb": 450.0,
+    "installedSizeDisplay": "450.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/6/4/d/64d18db8-f7cf-4fbe-9945-006dae23622f/ServerLanguagePack.iso",
+    "extractedInternalPath": null,
+    "sha256": "FF15892EA5A02B2D97235A09625B07C424C8E2E0943DFCC209FD34737968CFB1",
+    "articleUrl": "https://www.microsoft.com/download/details.aspx?id=42256",
+    "sharepointLcid": [
+      10266
+    ],
+    "cultureCodes": [
+      "sr-Cyrl-CS"
+    ]
+  },
+  {
+    "id": "spsse-cu-nov2026-kb5002945",
+    "category": "sharepoint_cu",
+    "categoryName": "SharePoint Server Subscription Edition Cumulative Updates",
+    "categoryOrder": 5,
+    "kb": "KB5002945",
+    "build": "16.0.20326.20278",
+    "displayName": "SharePoint Server Subscription Edition Unified CU — November 2026 (KB5002945)",
+    "description": "Unified Cumulative Update (Core + Language Packs) for SharePoint Server Subscription Edition (16.0.20326.20278, KB5002945)",
+    "downloadFileName": "uber-subscription-kb5002945-fullfile-x64-glb.exe",
+    "downloadFileSizeBytes": 1745089656,
+    "fileSizeDisplay": "1,664.25 MB",
+    "unpackedSizeBytes": 0,
+    "unpackedSizeMb": 0.0,
+    "unpackedSizeDisplay": "0 MB",
+    "installedSizeBytes": 1468006400,
+    "installedSizeMb": 1400.0,
+    "installedSizeDisplay": "1,400.00 MB",
+    "downloadUrl": "https://download.microsoft.com/download/7df63f79-d9e8-4523-9be2-f6cd35a09548/uber-subscription-kb5002945-fullfile-x64-glb.exe",
+    "extractedInternalPath": null,
+    "sha256": "31B944695F41590F52167E59EC3BF09DEA0590C9546C08D681607CE80E14F0E6",
+    "articleUrl": "https://support.microsoft.com/help/5002945",
+    "sharepointLcid": [
+      "universal"
+    ],
+    "cultureCodes": [
+      "universal"
+    ]
+  }
+]

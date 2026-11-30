@@ -1,0 +1,8 @@
+<Configuration>
+    <Display Level="basic" CompletionNotice="no" AcceptEula="yes" />
+    <Logging Type="verbose" Path="%temp%" Template="SharePointLangPackSetup(*).log" />
+
+    <!-- Prevent automatic launch of PSConfigUI wizard after Language Pack installation -->
+    <Setting Id="SETUPCALLED" Value="1" />
+    <Setting Id="SETUP_REBOOT" Value="Never" />
+</Configuration>

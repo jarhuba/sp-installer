@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Feature xmlns="http://schemas.microsoft.com/sharepoint/"
+         Id="8A7D4F12-6B3E-4E2A-9D1C-5F8B2E4A1010"
+         Title="SharePoint Foundation 2013 Central Administration Service GUI"
+         Description="Adds Central Administration links, Service Applications Ribbon actions, and native provisioning pages for Search, Usage and Health, and Subscription Settings on SharePoint Foundation 2013."
+         Scope="Web"
+         Version="1.0.0.0"
+         Hidden="FALSE">
+  <ElementManifests>
+    <ElementManifest Location="Elements.xml" />
+  </ElementManifests>
+</Feature>

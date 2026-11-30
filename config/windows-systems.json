@@ -1,0 +1,2613 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Catalog of Windows Server operating systems (from Windows Server 2012 R2 to Windows Server 2025) and their consumer counterparts, including initial ISO/IMG release builds, Service Packs, rollups, and cumulative updates.",
+  "systems": [
+    {
+      "id": "WS2012R2",
+      "name": "Windows Server 2012 R2",
+      "family": "Server",
+      "ntVersion": "6.3",
+      "baseBuild": 9600,
+      "consumerEquivalent": "WIN81",
+      "editions": [
+        "Standard",
+        "Datacenter",
+        "Essentials",
+        "Foundation"
+      ],
+      "supportedSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016"
+      ],
+      "initialReleases": [
+        {
+          "build": "6.3.9600.16384",
+          "ubr": 16384,
+          "releaseName": "RTM (Initial ISO/IMG Release)",
+          "releaseDate": "2013-10-18",
+          "mediaType": "ISO/IMG",
+          "notes": "Original RTM release media without Spring 2014 Update 1."
+        },
+        {
+          "build": "6.3.9600.17031",
+          "ubr": 17031,
+          "releaseName": "With Update 1 (KB2919355 Refreshed ISO)",
+          "releaseDate": "2014-04-08",
+          "mediaType": "ISO/IMG",
+          "kb": "KB2919355",
+          "notes": "Refreshed VLSC/MSDN ISO media with Windows Server 2012 R2 Update 1 integrated."
+        },
+        {
+          "build": "6.3.9600.17415",
+          "ubr": 17415,
+          "releaseName": "With November 2014 Rollup (KB3000850 Refreshed ISO)",
+          "releaseDate": "2014-11-18",
+          "mediaType": "ISO/IMG",
+          "kb": "KB3000850",
+          "notes": "Final refreshed MSDN/VLSC ISO media integrating Update 1 and November 2014 Update Rollup."
+        }
+      ],
+      "updates": [
+        {
+          "kb": "KB2919442",
+          "build": "6.3.9600.16652",
+          "ubr": 16652,
+          "type": "SSU",
+          "title": "March 2014 Servicing Stack Update for Windows Server 2012 R2",
+          "releaseDate": "2014-03-11",
+          "isServicePackEquivalent": false,
+          "notes": "Mandatory prerequisite before installing KB2919355 (Update 1) on RTM 9600.16384."
+        },
+        {
+          "kb": "KB2919355",
+          "build": "6.3.9600.17031",
+          "ubr": 17031,
+          "type": "UpdateRollup",
+          "title": "Windows Server 2012 R2 Update (Update 1 / SP Equivalent)",
+          "releaseDate": "2014-04-08",
+          "requiresKb": [
+            "KB2919442"
+          ],
+          "isServicePackEquivalent": true,
+          "notes": "Baseline cumulative update required by all subsequent security and quality updates."
+        },
+        {
+          "kb": "KB2939087",
+          "build": "6.3.9600.17041",
+          "ubr": 17041,
+          "type": "SecurityUpdate",
+          "title": "Security Update for Windows Server 2012 R2 Update (KB2939087)",
+          "releaseDate": "2014-04-08",
+          "requiresKb": [
+            "KB2919355"
+          ]
+        },
+        {
+          "kb": "KB2975061",
+          "build": "6.3.9600.17196",
+          "ubr": 17196,
+          "type": "SSU",
+          "title": "July 2014 Servicing Stack Update for Windows Server 2012 R2",
+          "releaseDate": "2014-07-08",
+          "requiresKb": [
+            "KB2919355"
+          ]
+        },
+        {
+          "kb": "KB2999226",
+          "build": "6.3.9600.17936",
+          "ubr": 17936,
+          "type": "Update",
+          "title": "Update for Universal C Runtime (CRT) in Windows Server 2012 R2",
+          "releaseDate": "2015-09-15",
+          "requiresKb": [
+            "KB2919355"
+          ],
+          "notes": "Required by Visual C++ 2015-2022 Redistributable and modern SQL/SharePoint components."
+        },
+        {
+          "kb": "KB3000850",
+          "build": "6.3.9600.17415",
+          "ubr": 17415,
+          "type": "UpdateRollup",
+          "title": "November 2014 Update Rollup for Windows Server 2012 R2",
+          "releaseDate": "2014-11-18",
+          "requiresKb": [
+            "KB2919355",
+            "KB2975061"
+          ],
+          "isServicePackEquivalent": true
+        },
+        {
+          "kb": "KB3126434",
+          "build": "6.3.9600.18202",
+          "ubr": 18202,
+          "type": "Hotfix",
+          "title": "Hotfix for Microsoft Sync Framework 1.0 in Windows Server 2012 R2",
+          "releaseDate": "2016-02-09",
+          "notes": "Must be applied after Microsoft Sync Framework Runtime v1.0 SP1 (Synchronization.msi) is installed."
+        },
+        {
+          "kb": "KB3154520",
+          "build": "4.6.01055",
+          "ubr": 18202,
+          "type": "DotNetUpdate",
+          "title": "Microsoft .NET Framework 4.6.1 Update Rollup for Windows Server 2012 R2",
+          "releaseDate": "2016-05-10"
+        },
+        {
+          "kb": "KB3173424",
+          "build": "6.3.9600.18374",
+          "ubr": 18374,
+          "type": "SSU",
+          "title": "July 2016 Servicing Stack Update for Windows Server 2012 R2",
+          "releaseDate": "2016-07-12",
+          "requiresKb": [
+            "KB2919355"
+          ]
+        },
+        {
+          "kb": "KB3172614",
+          "build": "6.3.9600.18378",
+          "ubr": 18378,
+          "type": "UpdateRollup",
+          "title": "July 2016 Update Rollup for Windows Server 2012 R2",
+          "releaseDate": "2016-07-21",
+          "requiresKb": [
+            "KB3173424"
+          ]
+        },
+        {
+          "kb": "KB4099635",
+          "build": "6.3.9600.18969",
+          "ubr": 18969,
+          "type": "SSU",
+          "title": "May 2018 Servicing Stack Update for Windows Server 2012 R2",
+          "releaseDate": "2018-05-08"
+        },
+        {
+          "kb": "KB4486105",
+          "build": "4.8.03761",
+          "ubr": 19300,
+          "type": "DotNetUpdate",
+          "title": "Microsoft .NET Framework 4.8 for Windows Server 2012 R2",
+          "releaseDate": "2019-04-18"
+        },
+        {
+          "kb": "KB5012675",
+          "build": "6.3.9600.20369",
+          "ubr": 20369,
+          "type": "SSU",
+          "title": "April 2022 Servicing Stack Update for Windows Server 2012 R2",
+          "releaseDate": "2022-04-12"
+        },
+        {
+          "kb": "KB5031419",
+          "build": "6.3.9600.21620",
+          "ubr": 21620,
+          "type": "MonthlyRollup",
+          "title": "October 2023 Security Monthly Quality Rollup for Windows Server 2012 R2 (EOS)",
+          "releaseDate": "2023-10-10",
+          "requiresKb": [
+            "KB5012675"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WIN81",
+      "name": "Windows 8.1",
+      "family": "Client",
+      "ntVersion": "6.3",
+      "baseBuild": 9600,
+      "serverEquivalent": "WS2012R2",
+      "editions": [
+        "Core",
+        "Pro",
+        "Enterprise"
+      ],
+      "supportedSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "initialReleases": [
+        {
+          "build": "6.3.9600.16384",
+          "ubr": 16384,
+          "releaseName": "RTM (Initial ISO/IMG Release)",
+          "releaseDate": "2013-10-17",
+          "mediaType": "ISO/IMG"
+        },
+        {
+          "build": "6.3.9600.17031",
+          "ubr": 17031,
+          "releaseName": "With Update 1 (KB2919355 Refreshed ISO)",
+          "releaseDate": "2014-04-08",
+          "mediaType": "ISO/IMG",
+          "kb": "KB2919355"
+        },
+        {
+          "build": "6.3.9600.17415",
+          "ubr": 17415,
+          "releaseName": "With November 2014 Rollup (KB3000850 Refreshed ISO)",
+          "releaseDate": "2014-11-18",
+          "mediaType": "ISO/IMG",
+          "kb": "KB3000850"
+        }
+      ],
+      "updates": [
+        {
+          "kb": "KB2919442",
+          "build": "6.3.9600.16652",
+          "ubr": 16652,
+          "type": "SSU",
+          "title": "March 2014 Servicing Stack Update for Windows 8.1",
+          "releaseDate": "2014-03-11"
+        },
+        {
+          "kb": "KB2919355",
+          "build": "6.3.9600.17031",
+          "ubr": 17031,
+          "type": "UpdateRollup",
+          "title": "Windows 8.1 Update 1 (SP Equivalent)",
+          "releaseDate": "2014-04-08",
+          "requiresKb": [
+            "KB2919442"
+          ],
+          "isServicePackEquivalent": true
+        },
+        {
+          "kb": "KB2999226",
+          "build": "6.3.9600.17936",
+          "ubr": 17936,
+          "type": "Update",
+          "title": "Update for Universal C Runtime in Windows 8.1",
+          "releaseDate": "2015-09-15"
+        },
+        {
+          "kb": "KB3000850",
+          "build": "6.3.9600.17415",
+          "ubr": 17415,
+          "type": "UpdateRollup",
+          "title": "November 2014 Update Rollup for Windows 8.1",
+          "releaseDate": "2014-11-18"
+        },
+        {
+          "kb": "KB4486105",
+          "build": "4.8.03761",
+          "ubr": 19300,
+          "type": "DotNetUpdate",
+          "title": "Microsoft .NET Framework 4.8 for Windows 8.1",
+          "releaseDate": "2019-04-18"
+        },
+        {
+          "kb": "KB5018922",
+          "build": "6.3.9600.20623",
+          "ubr": 20623,
+          "type": "SSU",
+          "title": "October 2022 Final Servicing Stack Update for Windows 8.1 x64",
+          "releaseDate": "2022-10-11"
+        },
+        {
+          "kb": "KB5020862",
+          "build": "2.0.50727.8968",
+          "ubr": 20725,
+          "type": "DotNetRollup",
+          "title": "December 2022 Final Security and Quality Rollup for .NET Framework 3.5 for Windows 8.1 x64",
+          "releaseDate": "2022-12-13"
+        },
+        {
+          "kb": "KB5020878",
+          "build": "4.8.4590.0",
+          "ubr": 20725,
+          "type": "DotNetRollup",
+          "title": "December 2022 Final Security and Quality Rollup for .NET Framework 4.8 for Windows 8.1 x64",
+          "releaseDate": "2022-12-13"
+        },
+        {
+          "kb": "KB5022352",
+          "build": "6.3.9600.20773",
+          "ubr": 20773,
+          "type": "MonthlyRollup",
+          "title": "January 2023 Final Security Monthly Quality Rollup for Windows 8.1 (EOS)",
+          "releaseDate": "2023-01-10",
+          "requiresKb": [
+            "KB5018922"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WS2016",
+      "name": "Windows Server 2016",
+      "family": "Server",
+      "ntVersion": "10.0",
+      "baseBuild": 14393,
+      "featureUpdateVersion": "1607",
+      "consumerEquivalent": "WIN10_1607",
+      "editions": [
+        "Standard",
+        "Datacenter",
+        "Essentials"
+      ],
+      "supportedSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019"
+      ],
+      "initialReleases": [
+        {
+          "build": "10.0.14393.0",
+          "ubr": 0,
+          "releaseName": "RTM (Initial ISO/IMG Release)",
+          "releaseDate": "2016-10-12",
+          "mediaType": "ISO/IMG",
+          "notes": "Original RTM release media (Redstone 1 / 1607)."
+        },
+        {
+          "build": "10.0.14393.447",
+          "ubr": 447,
+          "releaseName": "November 2016 Refreshed ISO (KB3200970)",
+          "releaseDate": "2016-11-08",
+          "mediaType": "ISO/IMG",
+          "kb": "KB3200970"
+        },
+        {
+          "build": "10.0.14393.1884",
+          "ubr": 1884,
+          "releaseName": "November 2017 VLSC Refreshed ISO (KB4048953)",
+          "releaseDate": "2017-11-14",
+          "mediaType": "ISO/IMG",
+          "kb": "KB4048953"
+        }
+      ],
+      "updates": [
+        {
+          "kb": "KB4486129",
+          "build": "4.8.03761",
+          "ubr": 2906,
+          "type": "DotNetUpdate",
+          "title": "Microsoft .NET Framework 4.8 for Windows Server 2016 (1607)",
+          "releaseDate": "2019-04-18"
+        },
+        {
+          "kb": "KB5131083",
+          "build": "10.0.14393.9685",
+          "ubr": 9685,
+          "type": "SSU",
+          "title": "November 2026 Servicing Stack Update for Windows Server 2016",
+          "releaseDate": "2026-11-10",
+          "notes": "Required before applying November 2026 Cumulative Update KB5131291 on older WS2016 builds."
+        },
+        {
+          "kb": "KB5131291",
+          "build": "10.0.14393.9688",
+          "ubr": 9688,
+          "type": "CumulativeUpdate",
+          "title": "November 2026 Cumulative Update for Windows Server 2016 (OS Build 14393.9688)",
+          "releaseDate": "2026-11-10",
+          "requiresKb": [
+            "KB5131083"
+          ]
+        },
+        {
+          "kb": "KB5127684",
+          "build": "4.8.4811.0",
+          "ubr": 9600,
+          "type": "DotNetCumulativeUpdate",
+          "title": "October 2026 Cumulative Update for .NET Framework 4.8 for Windows Server 2016",
+          "releaseDate": "2026-10-13",
+          "requiresKb": [
+            "KB4486129"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WS2019",
+      "name": "Windows Server 2019",
+      "family": "Server",
+      "ntVersion": "10.0",
+      "baseBuild": 17763,
+      "featureUpdateVersion": "1809",
+      "consumerEquivalent": "WIN10_1809",
+      "editions": [
+        "Standard",
+        "Datacenter",
+        "Essentials"
+      ],
+      "supportedSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "initialReleases": [
+        {
+          "build": "10.0.17763.1",
+          "ubr": 1,
+          "releaseName": "RTM (Initial ISO/IMG Release)",
+          "releaseDate": "2018-10-02",
+          "mediaType": "ISO/IMG",
+          "notes": "Original RTM release media (Redstone 5 / 1809)."
+        },
+        {
+          "build": "10.0.17763.107",
+          "ubr": 107,
+          "releaseName": "November 2018 Re-released GA ISO (KB4467708)",
+          "releaseDate": "2018-11-13",
+          "mediaType": "ISO/IMG",
+          "kb": "KB4467708"
+        },
+        {
+          "build": "10.0.17763.379",
+          "ubr": 379,
+          "releaseName": "March 2019 Refreshed VLSC ISO (KB4489899)",
+          "releaseDate": "2019-03-12",
+          "mediaType": "ISO/IMG",
+          "kb": "KB4489899"
+        },
+        {
+          "build": "10.0.17763.737",
+          "ubr": 737,
+          "releaseName": "September 2019 Refreshed VLSC ISO (KB4514358)",
+          "releaseDate": "2019-09-10",
+          "mediaType": "ISO/IMG",
+          "kb": "KB4514358"
+        }
+      ],
+      "updates": [
+        {
+          "kb": "KB4486153",
+          "build": "4.8.03761",
+          "ubr": 437,
+          "type": "DotNetUpdate",
+          "title": "Microsoft .NET Framework 4.8 for Windows Server 2019 (1809)",
+          "releaseDate": "2019-04-18",
+          "notes": "Required by SharePoint Server Subscription Edition on Windows Server 2019."
+        },
+        {
+          "kb": "KB5005112",
+          "build": "10.0.17763.2145",
+          "ubr": 2145,
+          "type": "SSU",
+          "title": "August 2021 Bridge Servicing Stack Update for Windows Server 2019",
+          "releaseDate": "2021-08-10"
+        },
+        {
+          "kb": "KB5136490",
+          "build": "10.0.17763.9488",
+          "ubr": 9488,
+          "type": "CumulativeUpdate",
+          "title": "November 2026 OOB Cumulative Update for Windows Server 2019 (OS Build 17763.9488, supersedes KB5131085)",
+          "releaseDate": "2026-11-13",
+          "requiresKb": [
+            "KB5005112"
+          ]
+        },
+        {
+          "kb": "KB5127685",
+          "build": "4.8.4811.0",
+          "ubr": 9376,
+          "type": "DotNetCumulativeUpdate",
+          "title": "October 2026 Cumulative Update for .NET Framework 3.5 and 4.8 for Windows Server 2019 (WU KB5128923)",
+          "releaseDate": "2026-10-13",
+          "requiresKb": [
+            "KB4486153"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WS2022",
+      "name": "Windows Server 2022",
+      "family": "Server",
+      "ntVersion": "10.0",
+      "baseBuild": 20348,
+      "featureUpdateVersion": "21H2",
+      "consumerEquivalent": "WIN10_22H2",
+      "editions": [
+        "Standard",
+        "Datacenter",
+        "Datacenter: Azure Edition"
+      ],
+      "supportedSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "builtInFeatures": {
+        "dotNet48": "4.8.04161",
+        "universalCrt": true
+      },
+      "initialReleases": [
+        {
+          "build": "10.0.20348.1",
+          "ubr": 1,
+          "releaseName": "RTM Base Build (Iron / Fe Release)",
+          "releaseDate": "2021-05-11",
+          "mediaType": "WIM/SxS"
+        },
+        {
+          "build": "10.0.20348.169",
+          "ubr": 169,
+          "releaseName": "GA Initial ISO/IMG Release (KB5005039)",
+          "releaseDate": "2021-08-18",
+          "mediaType": "ISO/IMG",
+          "kb": "KB5005039"
+        },
+        {
+          "build": "10.0.20348.587",
+          "ubr": 587,
+          "releaseName": "March 2022 Refreshed VLSC ISO (KB5011497)",
+          "releaseDate": "2022-03-08",
+          "mediaType": "ISO/IMG",
+          "kb": "KB5011497"
+        },
+        {
+          "build": "10.0.20348.1726",
+          "ubr": 1726,
+          "releaseName": "May 2023 Refreshed MVS/VLSC ISO (KB5026370)",
+          "releaseDate": "2023-05-09",
+          "mediaType": "ISO/IMG",
+          "kb": "KB5026370"
+        }
+      ],
+      "updates": [
+        {
+          "kb": "KB5136487",
+          "build": "10.0.20348.5873",
+          "ubr": 5873,
+          "type": "CumulativeUpdate",
+          "title": "November 2026 OOB Cumulative Update for Microsoft Server Operating System version 21H2 (OS Build 20348.5873, supersedes KB5131090)",
+          "releaseDate": "2026-11-13"
+        },
+        {
+          "kb": "KB5127687",
+          "build": "4.8.4811.0",
+          "ubr": 5761,
+          "type": "DotNetCumulativeUpdate",
+          "title": "October 2026 Cumulative Update for .NET Framework 3.5 and 4.8 for Windows Server 2022",
+          "releaseDate": "2026-10-13"
+        }
+      ]
+    },
+    {
+      "id": "WS2025",
+      "name": "Windows Server 2025",
+      "family": "Server",
+      "ntVersion": "10.0",
+      "baseBuild": 26100,
+      "featureUpdateVersion": "24H2",
+      "consumerEquivalent": "WIN11_24H2",
+      "editions": [
+        "Standard",
+        "Datacenter",
+        "Datacenter: Azure Edition"
+      ],
+      "supportedSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013",
+        "SPS2016",
+        "SPS2019",
+        "SPSSE"
+      ],
+      "builtInFeatures": {
+        "dotNet48": "4.8.09032",
+        "dotNet481": "4.8.09032",
+        "universalCrt": true
+      },
+      "initialReleases": [
+        {
+          "build": "10.0.26100.1",
+          "ubr": 1,
+          "releaseName": "RTM Base Build (Germanium / Ge Release)",
+          "releaseDate": "2024-04-01",
+          "mediaType": "WIM/SxS"
+        },
+        {
+          "build": "10.0.26100.1742",
+          "ubr": 1742,
+          "releaseName": "GA Initial ISO/IMG Release (KB5043080)",
+          "releaseDate": "2024-11-01",
+          "mediaType": "ISO/IMG",
+          "kb": "KB5043080"
+        }
+      ],
+      "updates": [
+        {
+          "kb": "KB5043080",
+          "build": "10.0.26100.1742",
+          "ubr": 1742,
+          "type": "CheckpointCumulativeUpdate",
+          "title": "September 2024 Checkpoint Cumulative Update for Windows Server 2025 (OS Build 26100.1742)",
+          "releaseDate": "2024-09-10"
+        },
+        {
+          "kb": "KB5136489",
+          "build": "10.0.26100.33828",
+          "ubr": 33828,
+          "type": "CumulativeUpdate",
+          "title": "November 2026 OOB Cumulative Update for Windows Server 2025 (OS Build 26100.33828, supersedes KB5131080)",
+          "releaseDate": "2026-11-13",
+          "requiresKb": [
+            "KB5043080"
+          ]
+        },
+        {
+          "kb": "KB5127690",
+          "build": "4.8.9363.0",
+          "ubr": 33650,
+          "type": "DotNetCumulativeUpdate",
+          "title": "October 2026 Cumulative Update for .NET Framework 3.5 and 4.8.1 for Windows Server 2025",
+          "releaseDate": "2026-10-13"
+        }
+      ]
+    },
+    {
+      "id": "WIN10",
+      "name": "Windows 10 (1607 LTSB / 1809 LTSC / 21H2 LTSC / 22H2)",
+      "family": "Client",
+      "ntVersion": "10.0",
+      "baseBuild": 19045,
+      "serverEquivalent": "WS2016 / WS2019 / WS2022",
+      "editions": [
+        "Pro",
+        "Enterprise",
+        "Enterprise LTSC"
+      ],
+      "supportedSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "initialReleases": [
+        {
+          "build": "10.0.10240.16384",
+          "ubr": 16384,
+          "releaseName": "Windows 10 v1507 RTM / LTSB 2015 Initial ISO",
+          "releaseDate": "2015-07-29",
+          "mediaType": "ISO/IMG"
+        },
+        {
+          "build": "10.0.14393.0",
+          "ubr": 0,
+          "releaseName": "Windows 10 v1607 Anniversary Update / LTSB 2016 Initial ISO (WS2016 Counterpart)",
+          "releaseDate": "2016-08-02",
+          "mediaType": "ISO/IMG"
+        },
+        {
+          "build": "10.0.17763.1",
+          "ubr": 1,
+          "releaseName": "Windows 10 v1809 October 2018 Update / LTSC 2019 Initial ISO (WS2019 Counterpart)",
+          "releaseDate": "2018-10-02",
+          "mediaType": "ISO/IMG"
+        },
+        {
+          "build": "10.0.19041.1",
+          "ubr": 1,
+          "releaseName": "Windows 10 v2004 Vibranium Base Build / SxS",
+          "releaseDate": "2020-05-27",
+          "mediaType": "ISO/IMG"
+        },
+        {
+          "build": "10.0.19044.1288",
+          "ubr": 1288,
+          "releaseName": "Windows 10 v21H2 / Enterprise LTSC 2021 Initial ISO",
+          "releaseDate": "2021-11-16",
+          "mediaType": "ISO/IMG",
+          "kb": "KB5006670"
+        },
+        {
+          "build": "10.0.19045.2006",
+          "ubr": 2006,
+          "releaseName": "Windows 10 v22H2 Initial GA ISO Release (KB5015684)",
+          "releaseDate": "2022-10-18",
+          "mediaType": "ISO/IMG",
+          "kb": "KB5015684"
+        }
+      ],
+      "updates": [
+        {
+          "kb": "KB5015684",
+          "build": "10.0.19045.2006",
+          "ubr": 2006,
+          "type": "EnablementPackage",
+          "title": "Feature Update to Windows 10, version 22H2 via Enablement Package",
+          "releaseDate": "2022-10-18",
+          "isServicePackEquivalent": true
+        },
+        {
+          "kb": "KB5066791",
+          "build": "10.0.19045.6456",
+          "ubr": 6456,
+          "type": "CumulativeUpdate",
+          "title": "October 2025 Final non-ESU Cumulative Update for Windows 10 Version 22H2 (OS Build 19045.6456)",
+          "releaseDate": "2025-10-14"
+        },
+        {
+          "kb": "KB5066135",
+          "build": "4.8.9310.0",
+          "ubr": 6456,
+          "type": "DotNetCumulativeUpdate",
+          "title": "October 2025 Final non-ESU Cumulative Update for .NET Framework 3.5 and 4.8 for Windows 10 Version 22H2",
+          "releaseDate": "2025-10-14"
+        }
+      ]
+    },
+    {
+      "id": "WIN11",
+      "name": "Windows 11 (21H2 / 22H2 / 23H2 / 24H2 / 25H2)",
+      "family": "Client",
+      "ntVersion": "10.0",
+      "baseBuild": 26100,
+      "serverEquivalent": "WS2022 / WS2025",
+      "editions": [
+        "Pro",
+        "Enterprise",
+        "IoT Enterprise LTSC 2024"
+      ],
+      "supportedSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "builtInFeatures": {
+        "dotNet48": "4.8.04161",
+        "dotNet481": "4.8.09032",
+        "universalCrt": true
+      },
+      "initialReleases": [
+        {
+          "build": "10.0.22000.194",
+          "ubr": 194,
+          "releaseName": "Windows 11 v21H2 Initial GA ISO Release (Sun Valley 1)",
+          "releaseDate": "2021-10-04",
+          "mediaType": "ISO/IMG"
+        },
+        {
+          "build": "10.0.22621.521",
+          "ubr": 521,
+          "releaseName": "Windows 11 v22H2 Initial GA ISO Release (Sun Valley 2)",
+          "releaseDate": "2022-09-20",
+          "mediaType": "ISO/IMG"
+        },
+        {
+          "build": "10.0.22631.2428",
+          "ubr": 2428,
+          "releaseName": "Windows 11 v23H2 Initial GA ISO Release (KB5027397)",
+          "releaseDate": "2023-10-31",
+          "mediaType": "ISO/IMG",
+          "kb": "KB5027397"
+        },
+        {
+          "build": "10.0.26100.1742",
+          "ubr": 1742,
+          "releaseName": "Windows 11 v24H2 / LTSC 2024 Initial GA ISO Release (WS2025 Counterpart)",
+          "releaseDate": "2024-10-01",
+          "mediaType": "ISO/IMG",
+          "kb": "KB5043080"
+        }
+      ],
+      "updates": [
+        {
+          "kb": "KB5043080",
+          "build": "10.0.26100.1742",
+          "ubr": 1742,
+          "type": "CheckpointCumulativeUpdate",
+          "title": "September 2024 Checkpoint Cumulative Update for Windows 11 Version 24H2 (OS Build 26100.1742)",
+          "releaseDate": "2024-09-10"
+        },
+        {
+          "kb": "KB5132061",
+          "build": "10.0.26100.9974",
+          "ubr": 9974,
+          "type": "CumulativeUpdate",
+          "title": "November 2026 Cumulative Update for Windows 11 Version 24H2 / 25H2 (OS Build 26100.9974 / 26200.9974)",
+          "releaseDate": "2026-11-10",
+          "requiresKb": [
+            "KB5043080"
+          ]
+        },
+        {
+          "kb": "KB5127690",
+          "build": "4.8.9363.0",
+          "ubr": 9711,
+          "type": "DotNetCumulativeUpdate",
+          "title": "October 2026 Cumulative Update for .NET Framework 3.5 and 4.8.1 for Windows 11 Version 24H2 / 25H2",
+          "releaseDate": "2026-10-13"
+        }
+      ]
+    },
+    {
+      "id": "WIN7SP1",
+      "name": "Windows 7 SP1 (Legacy SP2010 Client Counterpart)",
+      "family": "Client",
+      "ntVersion": "6.1",
+      "baseBuild": 7601,
+      "serverEquivalent": "WS2008R2SP1",
+      "editions": [
+        "Professional",
+        "Enterprise",
+        "Ultimate"
+      ],
+      "supportedSharePoint": [
+        "SPF2010",
+        "SPS2010",
+        "SPF2013",
+        "SPS2013"
+      ],
+      "initialReleases": [
+        {
+          "build": "6.1.7600.16385",
+          "ubr": 16385,
+          "releaseName": "Windows 7 RTM Initial ISO Release",
+          "releaseDate": "2009-10-22",
+          "mediaType": "ISO/IMG"
+        },
+        {
+          "build": "6.1.7601.17514",
+          "ubr": 17514,
+          "releaseName": "Windows 7 with Service Pack 1 (KB976932 Refreshed ISO)",
+          "releaseDate": "2011-02-22",
+          "mediaType": "ISO/IMG",
+          "kb": "KB976932"
+        }
+      ],
+      "updates": [
+        {
+          "kb": "KB976932",
+          "build": "6.1.7601.17514",
+          "ubr": 17514,
+          "type": "ServicePack",
+          "title": "Windows 7 and Windows Server 2008 R2 Service Pack 1 (SP1)",
+          "releaseDate": "2011-02-22",
+          "isServicePackEquivalent": true
+        },
+        {
+          "kb": "KB4490628",
+          "build": "6.1.7601.24383",
+          "ubr": 24383,
+          "type": "SSU",
+          "title": "March 2019 Bridge Servicing Stack Update for Windows 7 SP1",
+          "releaseDate": "2019-03-12"
+        },
+        {
+          "kb": "KB4474419",
+          "build": "6.1.7601.24520",
+          "ubr": 24520,
+          "type": "SecurityUpdate",
+          "title": "September 2019 SHA-2 Code Signing Support Update v3 for Windows 7 SP1",
+          "releaseDate": "2019-09-10",
+          "requiresKb": [
+            "KB4490628"
+          ]
+        },
+        {
+          "kb": "KB4536952",
+          "build": "6.1.7601.24542",
+          "ubr": 24542,
+          "type": "SSU",
+          "title": "January 2020 Final Servicing Stack Update for Windows 7 SP1",
+          "releaseDate": "2020-01-14",
+          "requiresKb": [
+            "KB4474419"
+          ]
+        },
+        {
+          "kb": "KB4534310",
+          "build": "6.1.7601.24545",
+          "ubr": 24545,
+          "type": "MonthlyRollup",
+          "title": "January 2020 Final Security Monthly Quality Rollup for Windows 7 SP1 (EOS)",
+          "releaseDate": "2020-01-14",
+          "requiresKb": [
+            "KB4536952"
+          ]
+        },
+        {
+          "kb": "KB4532945",
+          "build": "2.0.50727.8813",
+          "ubr": 24545,
+          "type": "DotNetRollup",
+          "title": "January 2020 Final Security and Quality Rollup for .NET Framework 3.5.1 on Windows 7 SP1",
+          "releaseDate": "2020-01-14"
+        },
+        {
+          "kb": "KB4503548",
+          "build": "4.8.03761",
+          "ubr": 24524,
+          "type": "DotNetUpdate",
+          "title": "Microsoft .NET Framework 4.8 for Windows 7 SP1",
+          "releaseDate": "2019-06-11"
+        },
+        {
+          "kb": "KB4532941",
+          "build": "4.8.4121.0",
+          "ubr": 24545,
+          "type": "DotNetRollup",
+          "title": "January 2020 Final Security and Quality Rollup for .NET Framework 4.8 on Windows 7 SP1",
+          "releaseDate": "2020-01-14",
+          "requiresKb": [
+            "KB4503548"
+          ]
+        }
+      ]
+    }
+  ],
+  "pipelineExceptionMatrix": {
+    "description": "Declarative Baseline + OS/Edition/Mode Exception Matrix for SharePoint installation pipelines. WS2012R2 serves as the Server OS baseline; newer Windows Server releases and client Windows (WIN7SP1, WIN81, WIN10, WIN11) define explicit overrides, SxS build rules, OS role packages, SQL Server engine exceptions, and step exclusions.",
+    "baselineOs": "WS2012R2",
+    "editionProfiles": {
+      "SPF2010": {
+        "generation": "2010",
+        "hiveVersion": "14",
+        "shortDir": "spf-2010",
+        "folderName": "SharePointFundation2010",
+        "dlSubfolder": "sharePointFundation-2010",
+        "prereqDlSubfolder": "prerequisities-2010",
+        "lpUnpackedPrefix": "spf2010_lpk_sp2_x64_",
+        "lpUnpackedDirFmt": "spf2010_lpk_sp2_x64_{0}",
+        "supportsStandaloneWorkgroup": true,
+        "supportsAllowWindowsClientInstall": true,
+        "lastPrereqStepId": "prereq-speech-2010",
+        "prereqCategory": "prereq-SP_2010",
+        "sqlNativeClient": "SQLNCLI10",
+        "sqlNativeClientMsi": "InstallersUnpacked\\sqlncli_2008r2.msi",
+        "sqlNativeClientBuild": "10.53.6560.0 (KB4057113)",
+        "usesLegacyDbwrapStandalone": true,
+        "dbwrapSpoofTarget": "10.0.5500.0 (SQL 2008 SP3)",
+        "sqlTier": "Express",
+        "requiresSqlProductKey": false,
+        "defaultSqlProductKey": "11111-00000-00000-00000-00000",
+        "sqlModelCompatLevel": 100,
+        "sqlAllowedCompatLevels": [
+          100
+        ],
+        "sqlMinSupportedMajor": 10,
+        "sqlRequiresLegacyCe": true,
+        "sqlMaxMemoryMb": 1410,
+        "iisAppDevDotNet": "3.5",
+        "wcfActivationDotNet": "3.5",
+        "requiresMediaFoundation": false,
+        "coreBuild": "14.0.7015.1000",
+        "coreHotfixId": "KB2687464",
+        "coreTitlePl": "SharePoint Foundation 2010 z SP2 (KB2687464)",
+        "coreTitleEn": "SharePoint Foundation 2010 with SP2 (KB2687464)",
+        "lpHotfixId": "KB2687463",
+        "cuBuild": "14.0.7268.5000",
+        "cuHotfixId": "KB4504709",
+        "cuTitlePl": "SharePoint Foundation 2010 Cumulative Update — April 2021 (KB4504709)",
+        "cuTitleEn": "SharePoint Foundation 2010 Cumulative Update — April 2021 (KB4504709)"
+      },
+      "SPS2010": {
+        "generation": "2010",
+        "hiveVersion": "14",
+        "shortDir": "sps-2010",
+        "folderName": "SharePointServer2010",
+        "dlSubfolder": "sharePointServer-2010",
+        "prereqDlSubfolder": "prerequisities-2010",
+        "lpUnpackedPrefix": "sps2010_lpk_sp2_x64_",
+        "lpUnpackedDirFmt": "sps2010_lpk_sp2_x64_{0}",
+        "supportsStandaloneWorkgroup": true,
+        "supportsAllowWindowsClientInstall": true,
+        "lastPrereqStepId": "prereq-speech-2010",
+        "prereqCategory": "prereq-SP_2010",
+        "sqlNativeClient": "SQLNCLI10",
+        "sqlNativeClientMsi": "InstallersUnpacked\\sqlncli_2008r2.msi",
+        "sqlNativeClientBuild": "10.53.6560.0 (KB4057113)",
+        "usesLegacyDbwrapStandalone": true,
+        "dbwrapSpoofTarget": "10.0.5500.0 (SQL 2008 SP3)",
+        "sqlTier": "Full",
+        "requiresSqlProductKey": true,
+        "defaultSqlProductKey": "22222-00000-00000-00000-00000",
+        "sqlModelCompatLevel": 100,
+        "sqlAllowedCompatLevels": [
+          100
+        ],
+        "sqlMinSupportedMajor": 10,
+        "sqlRequiresLegacyCe": true,
+        "sqlMaxMemoryMb": 4096,
+        "iisAppDevDotNet": "3.5",
+        "wcfActivationDotNet": "3.5",
+        "requiresMediaFoundation": false,
+        "coreBuild": "14.0.7015.1000",
+        "coreHotfixId": "KB2687453",
+        "coreTitlePl": "SharePoint Server 2010 z SP2 (KB2687453)",
+        "coreTitleEn": "SharePoint Server 2010 with SP2 (KB2687453)",
+        "lpHotfixId": "KB2687462",
+        "cuBuild": "14.0.7268.5000",
+        "cuHotfixId": "KB4504701",
+        "cuTitlePl": "SharePoint Server 2010 Cumulative Update — April 2021 (KB4504709 / KB4504701)",
+        "cuTitleEn": "SharePoint Server 2010 Cumulative Update — April 2021 (KB4504709 / KB4504701)"
+      },
+      "SPF2013": {
+        "generation": "2013",
+        "hiveVersion": "15",
+        "shortDir": "spf-2013",
+        "folderName": "SharePointFundation2013",
+        "dlSubfolder": "sharePointFundation-2013",
+        "prereqDlSubfolder": "prerequisities-2013",
+        "lpUnpackedPrefix": "spf_lpk_sp1_x64_",
+        "lpUnpackedDirFmt": "spf_lpk_sp1_x64_{0}",
+        "supportsStandaloneWorkgroup": true,
+        "supportsAllowWindowsClientInstall": false,
+        "lastPrereqStepId": "prereq-appfabric-hf",
+        "prereqCategory": "prereq-SP_2013",
+        "sqlNativeClient": "SQLNCLI11",
+        "sqlNativeClientMsi": "InstallersUnpacked\\sqlncli.msi",
+        "sqlNativeClientBuild": "11.4.7507.2 (KB4583465)",
+        "usesLegacyDbwrapStandalone": true,
+        "dbwrapSpoofTarget": "10.50.6000.34 (SQL 2008 R2 SP3)",
+        "sqlTier": "Express",
+        "requiresSqlProductKey": false,
+        "defaultSqlProductKey": "11111-00000-00000-00000-00000",
+        "sqlModelCompatLevel": 120,
+        "sqlAllowedCompatLevels": [
+          110,
+          120
+        ],
+        "sqlMinSupportedMajor": 10,
+        "sqlRequiresLegacyCe": true,
+        "sqlMaxMemoryMb": 1410,
+        "iisAppDevDotNet": "3.5+4.5",
+        "wcfActivationDotNet": "3.5+4.5",
+        "requiresMediaFoundation": true,
+        "coreBuild": "15.0.4571.1502",
+        "coreHotfixId": "KB2880551",
+        "coreTitlePl": "SharePoint Foundation 2013 z SP1 Mark 2 (KB2880551)",
+        "coreTitleEn": "SharePoint Foundation 2013 with SP1 Mark 2 (KB2880551)",
+        "lpHotfixId": "KB2880555",
+        "cuBuild": "15.0.5545.1000",
+        "cuHotfixId": "KB5002379",
+        "cuTitlePl": "SharePoint Foundation 2013 Cumulative Update — April 2023 (KB5002379)",
+        "cuTitleEn": "SharePoint Foundation 2013 Cumulative Update — April 2023 (KB5002379)"
+      },
+      "SPS2013": {
+        "generation": "2013",
+        "hiveVersion": "15",
+        "shortDir": "sps-2013",
+        "folderName": "SharePointServer2013",
+        "dlSubfolder": "sharePointServer-2013",
+        "prereqDlSubfolder": "prerequisities-2013",
+        "lpUnpackedPrefix": "svr_lpk_sp1_x64_",
+        "lpUnpackedDirFmt": "svr_lpk_sp1_x64_{0}",
+        "supportsStandaloneWorkgroup": true,
+        "supportsAllowWindowsClientInstall": false,
+        "lastPrereqStepId": "prereq-appfabric-hf",
+        "prereqCategory": "prereq-SP_2013",
+        "sqlNativeClient": "SQLNCLI11",
+        "sqlNativeClientMsi": "InstallersUnpacked\\sqlncli.msi",
+        "sqlNativeClientBuild": "11.4.7507.2 (KB4583465)",
+        "usesLegacyDbwrapStandalone": true,
+        "dbwrapSpoofTarget": "10.50.6000.34 (SQL 2008 R2 SP3)",
+        "sqlTier": "Full",
+        "requiresSqlProductKey": true,
+        "defaultSqlProductKey": "22222-00000-00000-00000-00000",
+        "sqlModelCompatLevel": 120,
+        "sqlAllowedCompatLevels": [
+          110,
+          120
+        ],
+        "sqlMinSupportedMajor": 10,
+        "sqlRequiresLegacyCe": true,
+        "sqlMaxMemoryMb": 6144,
+        "iisAppDevDotNet": "3.5+4.5",
+        "wcfActivationDotNet": "3.5+4.5",
+        "requiresMediaFoundation": true,
+        "coreBuild": "15.0.4571.1502",
+        "coreHotfixId": "KB2880552",
+        "coreTitlePl": "SharePoint Server 2013 z SP1 Mark 2 (KB2880552)",
+        "coreTitleEn": "SharePoint Server 2013 with SP1 Mark 2 (KB2880552)",
+        "lpHotfixId": "KB2880554",
+        "cuBuild": "15.0.5545.1000",
+        "cuHotfixId": "KB5002381",
+        "cuTitlePl": "SharePoint Server 2013 Cumulative Update — April 2023 (KB5002381)",
+        "cuTitleEn": "SharePoint Server 2013 Cumulative Update — April 2023 (KB5002381)"
+      },
+      "SPS2016": {
+        "generation": "2016",
+        "hiveVersion": "16",
+        "shortDir": "sps-2016",
+        "folderName": "SharePointServer2016",
+        "dlSubfolder": "sharePointServer-2016",
+        "prereqDlSubfolder": "prerequisities-2016",
+        "lpUnpackedPrefix": "sps2016_lpk_x64_",
+        "lpUnpackedDirFmt": "sps2016_lpk_x64_{0}",
+        "supportsStandaloneWorkgroup": false,
+        "supportsAllowWindowsClientInstall": false,
+        "lastPrereqStepId": "prereq-vcredist-v14",
+        "prereqCategory": "prereq-SP_2016",
+        "sqlNativeClient": "SQLNCLI11",
+        "sqlNativeClientMsi": "InstallersUnpacked\\sqlncli.msi",
+        "sqlNativeClientBuild": "11.4.7507.2 (KB4583465)",
+        "usesLegacyDbwrapStandalone": false,
+        "dbwrapSpoofTarget": "",
+        "sqlTier": "Full",
+        "requiresSqlProductKey": true,
+        "defaultSqlProductKey": "22222-00000-00000-00000-00000",
+        "sqlModelCompatLevel": 130,
+        "sqlAllowedCompatLevels": [
+          110,
+          120,
+          130
+        ],
+        "sqlMinSupportedMajor": 11,
+        "sqlRequiresLegacyCe": false,
+        "sqlMaxMemoryMb": 8192,
+        "iisAppDevDotNet": "3.5+4.5",
+        "wcfActivationDotNet": "3.5+4.5",
+        "requiresMediaFoundation": true,
+        "coreBuild": "16.0.4351.1000",
+        "coreHotfixId": "",
+        "coreTitlePl": "SharePoint Server 2016 RTM",
+        "coreTitleEn": "SharePoint Server 2016 RTM",
+        "lpHotfixId": "",
+        "cuBuild": "16.0.5565.1001",
+        "cuHotfixId": "KB5002905",
+        "cuLocHotfixId": "KB5002906",
+        "cuTitlePl": "SharePoint Server 2016 Cumulative Update — August 2026 (KB5002905 / KB5002906)",
+        "cuTitleEn": "SharePoint Server 2016 Cumulative Update — August 2026 (KB5002905 / KB5002906)"
+      },
+      "SPS2019": {
+        "generation": "2019",
+        "hiveVersion": "16",
+        "shortDir": "sps-2019",
+        "folderName": "SharePointServer2019",
+        "dlSubfolder": "sharePointServer-2019",
+        "prereqDlSubfolder": "prerequisities-2019",
+        "lpUnpackedPrefix": "sps2019_lpk_x64_",
+        "lpUnpackedDirFmt": "sps2019_lpk_x64_{0}",
+        "supportsStandaloneWorkgroup": false,
+        "supportsAllowWindowsClientInstall": false,
+        "lastPrereqStepId": "prereq-vcredist-v14",
+        "prereqCategory": "prereq-SP_2019",
+        "sqlNativeClient": "SQLNCLI11",
+        "sqlNativeClientMsi": "InstallersUnpacked\\sqlncli.msi",
+        "sqlNativeClientBuild": "11.4.7507.2 (KB4583465)",
+        "usesLegacyDbwrapStandalone": false,
+        "dbwrapSpoofTarget": "",
+        "sqlTier": "Full",
+        "requiresSqlProductKey": true,
+        "defaultSqlProductKey": "22222-00000-00000-00000-00000",
+        "sqlModelCompatLevel": 150,
+        "sqlAllowedCompatLevels": [
+          130,
+          140,
+          150
+        ],
+        "sqlMinSupportedMajor": 13,
+        "sqlRequiresLegacyCe": false,
+        "sqlMaxMemoryMb": 10240,
+        "iisAppDevDotNet": "3.5+4.5",
+        "wcfActivationDotNet": "3.5+4.5",
+        "requiresMediaFoundation": true,
+        "coreBuild": "16.0.10337.12109",
+        "coreHotfixId": "",
+        "coreTitlePl": "SharePoint Server 2019 RTM",
+        "coreTitleEn": "SharePoint Server 2019 RTM",
+        "lpHotfixId": "",
+        "cuBuild": "16.0.10417.20198",
+        "cuHotfixId": "KB5002894",
+        "cuLocHotfixId": "KB5002896",
+        "cuTitlePl": "SharePoint Server 2019 Cumulative Update — August 2026 (KB5002894 / KB5002896)",
+        "cuTitleEn": "SharePoint Server 2019 Cumulative Update — August 2026 (KB5002894 / KB5002896)"
+      },
+      "SPSSE": {
+        "generation": "SE",
+        "hiveVersion": "16",
+        "shortDir": "sps-se",
+        "folderName": "SharePointServerSE",
+        "dlSubfolder": "sharePointServer-SE",
+        "prereqDlSubfolder": "prerequisities-SE",
+        "lpUnpackedPrefix": "spsse_lpk_x64_",
+        "lpUnpackedDirFmt": "spsse_lpk_x64_{0}",
+        "supportsStandaloneWorkgroup": false,
+        "supportsAllowWindowsClientInstall": false,
+        "lastPrereqStepId": "prereq-vcredist-v14",
+        "prereqCategory": "prereq-SP_SE",
+        "sqlNativeClient": "",
+        "sqlNativeClientMsi": "",
+        "sqlNativeClientBuild": "",
+        "usesLegacyDbwrapStandalone": false,
+        "dbwrapSpoofTarget": "",
+        "sqlTier": "Full",
+        "requiresSqlProductKey": true,
+        "defaultSqlProductKey": "22222-00000-00000-00000-00000",
+        "sqlModelCompatLevel": 150,
+        "sqlAllowedCompatLevels": [
+          150,
+          160
+        ],
+        "sqlMinSupportedMajor": 15,
+        "sqlRequiresLegacyCe": false,
+        "sqlMaxMemoryMb": 12288,
+        "iisAppDevDotNet": "4.5",
+        "wcfActivationDotNet": "4.5",
+        "requiresMediaFoundation": false,
+        "coreBuild": "16.0.14326.20450",
+        "coreHotfixId": "",
+        "coreTitlePl": "SharePoint Server Subscription Edition RTM",
+        "coreTitleEn": "SharePoint Server Subscription Edition RTM",
+        "lpHotfixId": "",
+        "cuBuild": "16.0.20326.20278",
+        "cuHotfixId": "KB5002945",
+        "cuLocHotfixId": "",
+        "cuTitlePl": "SharePoint Server Subscription Edition Unified CU (Core + LP) — November 2026 (KB5002945)",
+        "cuTitleEn": "SharePoint Server Subscription Edition Unified CU (Core + LP) — November 2026 (KB5002945)",
+        "requiresDotNet35": false,
+        "requiresWif": false,
+        "requiresIis6Compat": false
+      }
+    },
+    "modeProfiles": {
+      "complete": {
+        "modeNumber": "1",
+        "requiresLocalSql": false,
+        "requiresLocalAdDs": false,
+        "requiresSqlAlias": true,
+        "requiresDbwrapSpoof": false,
+        "excludedSteps": [
+          "role-adds-dns",
+          "install-adds-environment",
+          "prep-sql-installer",
+          "sql-install",
+          "sql-cu-update",
+          "sql-optimize",
+          "sql-standalone-reg-spoof",
+          "sql-standalone-reg-restore"
+        ]
+      },
+      "standalone": {
+        "modeNumber": "2",
+        "requiresLocalSql": true,
+        "requiresLocalAdDs": false,
+        "requiresSqlAlias": false,
+        "requiresDbwrapSpoof": "edition.usesLegacyDbwrapStandalone",
+        "excludedSteps": [
+          "role-adds-dns",
+          "install-adds-environment",
+          "sql-alias-config"
+        ]
+      },
+      "singleserverfarm": {
+        "modeNumber": "3",
+        "requiresLocalSql": true,
+        "requiresLocalAdDs": true,
+        "requiresSqlAlias": true,
+        "requiresDbwrapSpoof": false,
+        "excludedSteps": [
+          "sql-standalone-reg-spoof",
+          "sql-standalone-reg-restore"
+        ]
+      }
+    },
+    "osRolePackages": [
+      {
+        "key": "role-was",
+        "category": "os_roles",
+        "versionTemplate": "WAS / Process Model / .NET Env / Config APIs [{os}]",
+        "namePl": "Usługa aktywacji procesów systemu Windows (WAS: Process Model, .NET Env, Config APIs)",
+        "nameEn": "Windows Process Activation Service (WAS: Process Model, .NET Env, Config APIs)",
+        "phasePl": "Role serwera",
+        "phaseEn": "Server Roles",
+        "installedSizeMb": 30.0,
+        "windowsFeatures": [
+          "WAS",
+          "WAS-Process-Model",
+          "WAS-NET-Environment",
+          "WAS-Config-APIs"
+        ],
+        "primaryCheckFeatures": [
+          "WAS",
+          "WAS-Process-Model",
+          "WAS-NET-Environment",
+          "WAS-Config-APIs"
+        ],
+        "dismFeatures": [
+          "WAS-WindowsActivationService",
+          "WAS-ProcessModel",
+          "WAS-NetFxEnvironment",
+          "WAS-ConfigurationAPI"
+        ],
+        "dotNet45OnlyVariant": {
+          "versionTemplate": "WAS / Process Model / Config APIs [{os}]",
+          "namePl": "Usługa aktywacji procesów systemu Windows (WAS: Process Model, Config APIs)",
+          "nameEn": "Windows Process Activation Service (WAS: Process Model, Config APIs)",
+          "installedSizeMb": 20.0,
+          "windowsFeatures": [
+            "WAS",
+            "WAS-Process-Model",
+            "WAS-Config-APIs"
+          ],
+          "primaryCheckFeatures": [
+            "WAS",
+            "WAS-Process-Model",
+            "WAS-Config-APIs"
+          ],
+          "dismFeatures": [
+            "WAS-WindowsActivationService",
+            "WAS-ProcessModel",
+            "WAS-ConfigurationAPI"
+          ]
+        }
+      },
+      {
+        "key": "role-iis-core",
+        "category": "os_roles",
+        "versionTemplate": "IIS Core / Common HTTP / Compression [{os}]",
+        "namePl": "Serwer sieci Web (IIS) — Rdzeń, funkcje HTTP i kompresja (Static/Dynamic)",
+        "nameEn": "Web Server (IIS) — Core, Common HTTP Features & Compression (Static/Dynamic)",
+        "phasePl": "Role serwera",
+        "phaseEn": "Server Roles",
+        "installedSizeMb": 110.0,
+        "windowsFeatures": [
+          "Web-Server",
+          "Web-WebServer",
+          "Web-Common-Http",
+          "Web-Static-Content",
+          "Web-Default-Doc",
+          "Web-Dir-Browsing",
+          "Web-Http-Errors",
+          "Web-Http-Redirect",
+          "Web-Performance",
+          "Web-Stat-Compression",
+          "Web-Dyn-Compression"
+        ],
+        "primaryCheckFeatures": [
+          "Web-Server",
+          "Web-WebServer",
+          "Web-Static-Content",
+          "Web-Default-Doc",
+          "Web-Http-Errors",
+          "Web-Http-Redirect",
+          "Web-Stat-Compression",
+          "Web-Dyn-Compression"
+        ],
+        "dismFeatures": [
+          "IIS-WebServerRole",
+          "IIS-WebServer",
+          "IIS-CommonHttpFeatures",
+          "IIS-StaticContent",
+          "IIS-DefaultDocument",
+          "IIS-DirectoryBrowsing",
+          "IIS-HttpErrors",
+          "IIS-HttpRedirect",
+          "IIS-Performance",
+          "IIS-HttpCompressionStatic",
+          "IIS-HttpCompressionDynamic"
+        ]
+      },
+      {
+        "key": "role-iis-appdev",
+        "category": "os_roles",
+        "versionTemplate": "ASP.NET 3.5 & 4.5+ / .NET Ext / ISAPI [{edition} / {os}]",
+        "namePl": "Serwer sieci Web (IIS) — Tworzenie aplikacji (ASP.NET 3.5/4.5+, .NET Extensibility, ISAPI)",
+        "nameEn": "Web Server (IIS) — Application Development (ASP.NET 3.5/4.5+, .NET Extensibility, ISAPI)",
+        "phasePl": "Role serwera",
+        "phaseEn": "Server Roles",
+        "installedSizeMb": 60.0,
+        "windowsFeatures": [
+          "Web-App-Dev",
+          "Web-Net-Ext",
+          "Web-Net-Ext45",
+          "Web-Asp-Net",
+          "Web-Asp-Net45",
+          "Web-ISAPI-Ext",
+          "Web-ISAPI-Filter"
+        ],
+        "primaryCheckFeatures": [
+          "Web-Net-Ext",
+          "Web-Net-Ext45",
+          "Web-Asp-Net",
+          "Web-Asp-Net45",
+          "Web-ISAPI-Ext",
+          "Web-ISAPI-Filter"
+        ],
+        "dismFeatures": [
+          "IIS-ApplicationDevelopment",
+          "IIS-NetFxExtensibility",
+          "IIS-NetFxExtensibility45",
+          "IIS-ASPNET",
+          "IIS-ASPNET45",
+          "IIS-ISAPIExtensions",
+          "IIS-ISAPIFilter"
+        ],
+        "sp2010Variant": {
+          "versionTemplate": "ASP.NET 3.5 / .NET Ext 3.5 / ISAPI [{edition} / {os}]",
+          "namePl": "Serwer sieci Web (IIS) — Tworzenie aplikacji dla SP2010 (ASP.NET 3.5, .NET Ext 3.5, ISAPI)",
+          "nameEn": "Web Server (IIS) — Application Development for SP2010 (ASP.NET 3.5, .NET Ext 3.5, ISAPI)",
+          "installedSizeMb": 45.0,
+          "windowsFeatures": [
+            "Web-App-Dev",
+            "Web-Net-Ext",
+            "Web-Asp-Net",
+            "Web-ISAPI-Ext",
+            "Web-ISAPI-Filter"
+          ],
+          "primaryCheckFeatures": [
+            "Web-Net-Ext",
+            "Web-Asp-Net",
+            "Web-ISAPI-Ext",
+            "Web-ISAPI-Filter"
+          ],
+          "dismFeatures": [
+            "IIS-ApplicationDevelopment",
+            "IIS-NetFxExtensibility",
+            "IIS-ASPNET",
+            "IIS-ISAPIExtensions",
+            "IIS-ISAPIFilter"
+          ]
+        },
+        "dotNet45OnlyVariant": {
+          "versionTemplate": "ASP.NET 4.5+ / .NET Ext 4.5+ / ISAPI [{edition} / {os}]",
+          "namePl": "Serwer sieci Web (IIS) — Tworzenie aplikacji (ASP.NET 4.5+, .NET Ext 4.5+, ISAPI)",
+          "nameEn": "Web Server (IIS) — Application Development (ASP.NET 4.5+, .NET Ext 4.5+, ISAPI)",
+          "installedSizeMb": 45.0,
+          "windowsFeatures": [
+            "Web-App-Dev",
+            "Web-Net-Ext45",
+            "Web-Asp-Net45",
+            "Web-ISAPI-Ext",
+            "Web-ISAPI-Filter"
+          ],
+          "primaryCheckFeatures": [
+            "Web-Net-Ext45",
+            "Web-Asp-Net45",
+            "Web-ISAPI-Ext",
+            "Web-ISAPI-Filter"
+          ],
+          "dismFeatures": [
+            "IIS-ApplicationDevelopment",
+            "IIS-NetFxExtensibility45",
+            "IIS-ASPNET45",
+            "IIS-ISAPIExtensions",
+            "IIS-ISAPIFilter"
+          ]
+        }
+      },
+      {
+        "key": "role-iis-health-sec",
+        "category": "os_roles",
+        "versionTemplate": "Windows/Basic/Digest/Cert Auth, Logging, Tracing [{os}]",
+        "namePl": "Serwer sieci Web (IIS) — Zabezpieczenia, uwierzytelnianie i diagnostyka HTTP",
+        "nameEn": "Web Server (IIS) — Security, Authentication & HTTP Health/Diagnostics",
+        "phasePl": "Role serwera",
+        "phaseEn": "Server Roles",
+        "installedSizeMb": 40.0,
+        "windowsFeatures": [
+          "Web-Health",
+          "Web-Http-Logging",
+          "Web-Log-Libraries",
+          "Web-Request-Monitor",
+          "Web-Http-Tracing",
+          "Web-Security",
+          "Web-Basic-Auth",
+          "Web-Windows-Auth",
+          "Web-Filtering",
+          "Web-Digest-Auth",
+          "Web-Client-Auth",
+          "Web-Cert-Auth",
+          "Web-Url-Auth",
+          "Web-IP-Security"
+        ],
+        "primaryCheckFeatures": [
+          "Web-Http-Logging",
+          "Web-Request-Monitor",
+          "Web-Http-Tracing",
+          "Web-Basic-Auth",
+          "Web-Windows-Auth",
+          "Web-Digest-Auth",
+          "Web-Filtering"
+        ],
+        "dismFeatures": [
+          "IIS-HealthAndDiagnostics",
+          "IIS-HttpLogging",
+          "IIS-LoggingLibraries",
+          "IIS-RequestMonitor",
+          "IIS-HttpTracing",
+          "IIS-Security",
+          "IIS-BasicAuthentication",
+          "IIS-WindowsAuthentication",
+          "IIS-RequestFiltering",
+          "IIS-DigestAuthentication",
+          "IIS-ClientCertificateMappingAuthentication",
+          "IIS-IISCertificateMappingAuthentication",
+          "IIS-URLAuthorization",
+          "IIS-IPSecurity"
+        ]
+      },
+      {
+        "key": "role-iis-mgmt",
+        "category": "os_roles",
+        "versionTemplate": "IIS Console / IIS 6 Metabase / WMI / Scripting [{os}]",
+        "namePl": "Serwer sieci Web (IIS) — Narzędzia zarządzania i zgodność z IIS 6 (Metabase, WMI)",
+        "nameEn": "Web Server (IIS) — Management Tools & IIS 6 Compatibility (Metabase, WMI)",
+        "phasePl": "Role serwera",
+        "phaseEn": "Server Roles",
+        "installedSizeMb": 35.0,
+        "windowsFeatures": [
+          "Web-Mgmt-Tools",
+          "Web-Mgmt-Console",
+          "Web-Scripting-Tools",
+          "Web-Mgmt-Compat",
+          "Web-Metabase",
+          "Web-WMI",
+          "Web-Lgcy-Scripting",
+          "Web-Lgcy-Mgmt-Console"
+        ],
+        "primaryCheckFeatures": [
+          "Web-Mgmt-Console",
+          "Web-Scripting-Tools",
+          "Web-Mgmt-Compat",
+          "Web-Metabase"
+        ],
+        "dismFeatures": [
+          "IIS-WebServerManagementTools",
+          "IIS-ManagementConsole",
+          "IIS-ManagementScriptingTools",
+          "IIS-IIS6ManagementCompatibility",
+          "IIS-Metabase",
+          "IIS-WMICompatibility",
+          "IIS-LegacyScripts",
+          "IIS-LegacySnapIn"
+        ],
+        "noLegacySnapInVariant": {
+          "windowsFeatures": [
+            "Web-Mgmt-Tools",
+            "Web-Mgmt-Console",
+            "Web-Scripting-Tools",
+            "Web-Mgmt-Compat",
+            "Web-Metabase",
+            "Web-WMI",
+            "Web-Lgcy-Scripting"
+          ],
+          "dismFeatures": [
+            "IIS-WebServerManagementTools",
+            "IIS-ManagementConsole",
+            "IIS-ManagementScriptingTools",
+            "IIS-IIS6ManagementCompatibility",
+            "IIS-Metabase",
+            "IIS-WMICompatibility",
+            "IIS-LegacyScripts"
+          ]
+        },
+        "spseVariant": {
+          "versionTemplate": "IIS Management Tools (Console / Scripting) [{os}]",
+          "namePl": "Serwer sieci Web (IIS) — Narzędzia zarządzania (Konsola IIS, Skrypty)",
+          "nameEn": "Web Server (IIS) — Management Tools (IIS Console, Scripting)",
+          "installedSizeMb": 20.0,
+          "windowsFeatures": [
+            "Web-Mgmt-Tools",
+            "Web-Mgmt-Console",
+            "Web-Scripting-Tools"
+          ],
+          "primaryCheckFeatures": [
+            "Web-Mgmt-Console",
+            "Web-Scripting-Tools"
+          ],
+          "dismFeatures": [
+            "IIS-WebServerManagementTools",
+            "IIS-ManagementConsole",
+            "IIS-ManagementScriptingTools"
+          ]
+        }
+      },
+      {
+        "key": "role-wcf-activation",
+        "category": "os_roles",
+        "versionTemplate": "WCF 3.5 & 4.5+ (HTTP / TCP / Named Pipes) [{edition} / {os}]",
+        "namePl": "Usługi aktywacji WCF (.NET 3.5 i 4.5+: HTTP, TCP, Named Pipes)",
+        "nameEn": "WCF Activation Services (.NET 3.5 & 4.5+: HTTP, TCP, Named Pipes)",
+        "phasePl": "Role serwera",
+        "phaseEn": "Server Roles",
+        "installedSizeMb": 25.0,
+        "windowsFeatures": [
+          "NET-HTTP-Activation",
+          "NET-Non-HTTP-Activ",
+          "NET-WCF-HTTP-Activation45",
+          "NET-WCF-TCP-Activation45",
+          "NET-WCF-Pipe-Activation45"
+        ],
+        "primaryCheckFeatures": [
+          "NET-WCF-HTTP-Activation45",
+          "NET-WCF-TCP-Activation45",
+          "NET-WCF-Pipe-Activation45"
+        ],
+        "dismFeatures": [
+          "WCF-HTTP-Activation",
+          "WCF-NonHTTP-Activation",
+          "WCF-HTTP-Activation45",
+          "WCF-TCP-Activation45",
+          "WCF-Pipe-Activation45"
+        ],
+        "sp2010Variant": {
+          "versionTemplate": "WCF 3.5 (HTTP / Non-HTTP Activation) [{edition} / {os}]",
+          "namePl": "Usługi aktywacji WCF dla SP2010 (.NET 3.5: HTTP, Non-HTTP Activation)",
+          "nameEn": "WCF Activation Services for SP2010 (.NET 3.5: HTTP, Non-HTTP Activation)",
+          "installedSizeMb": 15.0,
+          "windowsFeatures": [
+            "NET-HTTP-Activation",
+            "NET-Non-HTTP-Activ"
+          ],
+          "primaryCheckFeatures": [
+            "NET-HTTP-Activation",
+            "NET-Non-HTTP-Activ"
+          ],
+          "dismFeatures": [
+            "WCF-HTTP-Activation",
+            "WCF-NonHTTP-Activation"
+          ]
+        },
+        "dotNet45OnlyVariant": {
+          "versionTemplate": "WCF 4.5+ (HTTP / TCP / Named Pipes) [{edition} / {os}]",
+          "namePl": "Usługi aktywacji WCF (.NET 4.5+: HTTP, TCP, Named Pipes)",
+          "nameEn": "WCF Activation Services (.NET 4.5+: HTTP, TCP, Named Pipes)",
+          "installedSizeMb": 15.0,
+          "windowsFeatures": [
+            "NET-WCF-HTTP-Activation45",
+            "NET-WCF-TCP-Activation45",
+            "NET-WCF-Pipe-Activation45"
+          ],
+          "primaryCheckFeatures": [
+            "NET-WCF-HTTP-Activation45",
+            "NET-WCF-TCP-Activation45",
+            "NET-WCF-Pipe-Activation45"
+          ],
+          "dismFeatures": [
+            "WCF-HTTP-Activation45",
+            "WCF-TCP-Activation45",
+            "WCF-Pipe-Activation45"
+          ]
+        }
+      },
+      {
+        "key": "role-app-server",
+        "category": "os_roles",
+        "requiresHasRoleAppServer": true,
+        "versionTemplate": "Application-Server (.NET 4.5 / WAS / Web / TCP) [{os}]",
+        "namePl": "Rola Serwer aplikacji (Application Server: .NET 4.5, WAS, Web, TCP/Named Pipes)",
+        "nameEn": "Application Server Role (Application-Server: .NET 4.5, WAS, Web, TCP/Named Pipes)",
+        "phasePl": "Role serwera",
+        "phaseEn": "Server Roles",
+        "installedSizeMb": 35.0,
+        "windowsFeatures": [
+          "Application-Server",
+          "AS-NET-Framework",
+          "AS-WAS-Support",
+          "AS-TCP-Port-Sharing",
+          "AS-Web-Support",
+          "AS-Named-Pipes",
+          "AS-HTTP-Activation",
+          "AS-TCP-Activation"
+        ],
+        "primaryCheckFeatures": [
+          "Application-Server",
+          "AS-NET-Framework",
+          "AS-WAS-Support",
+          "AS-TCP-Port-Sharing",
+          "AS-Web-Support"
+        ],
+        "dismFeatures": [
+          "Application-Server",
+          "AS-NET-Framework",
+          "Application-Server-WAS-Support",
+          "Application-Server-TCP-Port-Sharing",
+          "Application-Server-WebServer-Support",
+          "Application-Server-Pipe-Activation",
+          "Application-Server-HTTP-Activation",
+          "Application-Server-TCP-Activation"
+        ]
+      },
+      {
+        "key": "role-wif",
+        "category": "os_roles",
+        "requiresHasRoleWif": true,
+        "versionTemplate": "Windows-Identity-Foundation (3.5) [{edition} / {os}]",
+        "namePl": "Windows Identity Foundation 3.5 (WIF — obsługa tokenów c2WTS)",
+        "nameEn": "Windows Identity Foundation 3.5 (WIF — Claims to Windows Token Service)",
+        "phasePl": "Role serwera",
+        "phaseEn": "Server Roles",
+        "installedSizeMb": 20.0,
+        "windowsFeatures": [
+          "Windows-Identity-Foundation"
+        ],
+        "primaryCheckFeatures": [
+          "Windows-Identity-Foundation"
+        ],
+        "dismFeatures": [
+          "Windows-Identity-Foundation"
+        ],
+        "requiresWif": true
+      },
+      {
+        "key": "role-media-foundation",
+        "category": "os_roles",
+        "requiresMediaFoundation": true,
+        "versionTemplate": "Server-Media-Foundation [{edition} / {os}]",
+        "namePl": "Podstawa multimediów serwera (Server Media Foundation)",
+        "nameEn": "Server Media Foundation (Audio/Video Media Pipeline)",
+        "phasePl": "Role serwera",
+        "phaseEn": "Server Roles",
+        "installedSizeMb": 30.0,
+        "windowsFeatures": [
+          "Server-Media-Foundation"
+        ],
+        "primaryCheckFeatures": [
+          "Server-Media-Foundation"
+        ],
+        "dismFeatures": [
+          "ServerMediaFoundation"
+        ]
+      }
+    ],
+    "osExceptions": {
+      "WS2012R2": {
+        "isBaseline": true,
+        "osFamily": "ws2012r2",
+        "titlePl": "Windows Server 2012 R2",
+        "titleEn": "Windows Server 2012 R2",
+        "shortTitlePl": "Windows Server 2012 R2",
+        "shortTitleEn": "Windows Server 2012 R2",
+        "isConsumer": false,
+        "useDismFeatures": false,
+        "dlFolder": "windows-2012r2",
+        "fallbackDlFolders": [],
+        "defaultBuild": 9600,
+        "categoryServer": "windows_server_2012r2",
+        "categoryUpdates": "windows_updates_2012r2",
+        "supportedEditions": [
+          "SPF2010",
+          "SPS2010",
+          "SPF2013",
+          "SPS2013",
+          "SPS2016"
+        ],
+        "supportedModes": [
+          "complete",
+          "standalone",
+          "singleserverfarm"
+        ],
+        "supportsLocalAdDs": true,
+        "hasRoleAppServer": true,
+        "hasRoleWif": true,
+        "hasRoleMediaFoundation": true,
+        "hasIisLegacyMgmtConsole": true,
+        "dotNet48Mode": "install",
+        "dotNet48Kb": "KB4486105",
+        "dotNet48Version": "4.8.03761 (KB4486105)",
+        "requiresWorkgroupSddlFix": false,
+        "adDsSkipPreChecks": false,
+        "sxsProfile": {
+          "sxsMode": "onDemandCab",
+          "sxsRequired": true,
+          "catalogItemId": "ws2012r2-netfx35-sxs",
+          "defaultSubfolder": "windows-2012r2\\sxs",
+          "allowedBaseBuilds": [
+            9600
+          ],
+          "buildEquivalenceGroups": []
+        },
+        "sqlTargetYear": "2017",
+        "sqlEngine": {
+          "versionYear": "2017",
+          "majorVersion": 14,
+          "instancePrefix": "MSSQL14",
+          "rtmBuild": "14.0.1000.169",
+          "cuBuild": "14.0.3570.2",
+          "cuKb": "KB5132746",
+          "cuCatalogId": "sql2017-cu31-gdr-kb5132746",
+          "cuFileName": "SQLServer2017-KB5132746-x64.exe",
+          "cuLabelPl": "CU31 + GDR KB5132746",
+          "cuLabelEn": "CU31 + GDR KB5132746",
+          "expressCatalogId": "sql2017-express-adv",
+          "expressFileName": "SQLEXPRADV_2017_x64_ENU.exe",
+          "expressUnpackedDir": "SQLEXPR_2017_x64_ENU",
+          "fullCatalogId": "sql2017-full-iso",
+          "fullFileName": "SQLServer2017-x64-ENU-Dev.iso",
+          "fullUnpackedDir": "SQLFULL_2017_x64_ENU"
+        },
+        "osUpdateSteps": [
+          "kb5030329",
+          "kb2999226",
+          "kb3063843",
+          "kb3137728",
+          "kb3172614",
+          "kb3179574",
+          "kb5012170",
+          "kb5031419",
+          "kb5029915",
+          "kb3191564",
+          "kb5031003",
+          "kb3126434"
+        ],
+        "rebootCheckNet48Deps": [
+          "enable-netfx35",
+          "kb5030329",
+          "kb2999226",
+          "install-netfx48"
+        ],
+        "rebootCheckOsUpdatesDeps": [
+          "kb3126434"
+        ],
+        "excludedSteps": [
+          "sp-workgroup-sddl-fix"
+        ]
+      },
+      "WS2016": {
+        "isBaseline": false,
+        "osFamily": "ws2016",
+        "titlePl": "Windows Server 2016",
+        "titleEn": "Windows Server 2016",
+        "shortTitlePl": "Windows Server 2016",
+        "shortTitleEn": "Windows Server 2016",
+        "isConsumer": false,
+        "useDismFeatures": false,
+        "dlFolder": "windows-2016",
+        "fallbackDlFolders": [],
+        "defaultBuild": 14393,
+        "categoryServer": "windows_server_2016",
+        "categoryUpdates": "windows_updates_2016",
+        "supportedEditions": [
+          "SPF2010",
+          "SPS2010",
+          "SPF2013",
+          "SPS2013",
+          "SPS2016",
+          "SPS2019"
+        ],
+        "supportedModes": [
+          "complete",
+          "standalone",
+          "singleserverfarm"
+        ],
+        "supportsLocalAdDs": true,
+        "hasRoleAppServer": false,
+        "hasRoleWif": true,
+        "hasRoleMediaFoundation": true,
+        "hasIisLegacyMgmtConsole": true,
+        "dotNet48Mode": "install",
+        "dotNet48Kb": "KB4486129",
+        "dotNet48Version": "4.8.03761 (KB4486129)",
+        "requiresWorkgroupSddlFix": true,
+        "adDsSkipPreChecks": false,
+        "sxsProfile": {
+          "sxsMode": "onDemandCab",
+          "sxsRequired": true,
+          "catalogItemId": "ws2016-netfx35-sxs",
+          "defaultSubfolder": "windows-2016\\sxs",
+          "allowedBaseBuilds": [
+            14393
+          ],
+          "buildEquivalenceGroups": []
+        },
+        "sqlTargetYear": "2022",
+        "sqlEngine": {
+          "versionYear": "2022",
+          "majorVersion": 16,
+          "instancePrefix": "MSSQL16",
+          "rtmBuild": "16.0.1000.6",
+          "cuBuild": "16.0.4325.4",
+          "cuKb": "KB5125472",
+          "cuCatalogId": "sql2022-cu28-kb5125472",
+          "cuFileName": "SQLServer2022-KB5125472-x64.exe",
+          "cuLabelPl": "CU28 KB5125472",
+          "cuLabelEn": "CU28 KB5125472",
+          "expressCatalogId": "sql2022-express-adv",
+          "expressFileName": "SQLEXPRADV_2022_x64_ENU.exe",
+          "expressUnpackedDir": "SQLEXPR_2022_x64_ENU",
+          "fullCatalogId": "sql2022-full-iso",
+          "fullFileName": "SQLServer2022-x64-ENU-Dev.iso",
+          "fullUnpackedDir": "SQLFULL_2022_x64_ENU"
+        },
+        "osUpdateSteps": [
+          "kb5131083",
+          "kb5131291",
+          "install-netfx48",
+          "kb5127684"
+        ],
+        "rebootCheckNet48Deps": [
+          "enable-netfx35",
+          "kb5131083",
+          "kb5131291",
+          "install-netfx48"
+        ],
+        "rebootCheckOsUpdatesDeps": [
+          "kb5131083",
+          "kb5131291",
+          "install-netfx48",
+          "kb5127684"
+        ],
+        "excludedSteps": [
+          "role-app-server"
+        ]
+      },
+      "WS2019": {
+        "isBaseline": false,
+        "osFamily": "ws2019plus",
+        "titlePl": "Windows Server 2019",
+        "titleEn": "Windows Server 2019",
+        "shortTitlePl": "Windows Server 2019",
+        "shortTitleEn": "Windows Server 2019",
+        "isConsumer": false,
+        "useDismFeatures": false,
+        "dlFolder": "windows-2019",
+        "fallbackDlFolders": [],
+        "defaultBuild": 17763,
+        "categoryServer": "windows_server_2019",
+        "categoryUpdates": "windows_updates_2019",
+        "supportedEditions": [
+          "SPF2010",
+          "SPS2010",
+          "SPF2013",
+          "SPS2013",
+          "SPS2016",
+          "SPS2019",
+          "SPSSE"
+        ],
+        "supportedModes": [
+          "complete",
+          "standalone",
+          "singleserverfarm"
+        ],
+        "supportsLocalAdDs": true,
+        "hasRoleAppServer": false,
+        "hasRoleWif": true,
+        "hasRoleMediaFoundation": true,
+        "hasIisLegacyMgmtConsole": true,
+        "dotNet48Mode": "install",
+        "dotNet48Kb": "KB4486153",
+        "dotNet48Version": "4.8.03761 (KB4486153)",
+        "requiresWorkgroupSddlFix": true,
+        "adDsSkipPreChecks": false,
+        "sxsProfile": {
+          "sxsMode": "onDemandCab",
+          "sxsRequired": true,
+          "catalogItemId": "ws2019-netfx35-sxs",
+          "defaultSubfolder": "windows-2019\\sxs",
+          "allowedBaseBuilds": [
+            17763
+          ],
+          "buildEquivalenceGroups": []
+        },
+        "sqlTargetYear": "2025",
+        "sqlEngine": {
+          "versionYear": "2025",
+          "majorVersion": 17,
+          "instancePrefix": "MSSQL17",
+          "rtmBuild": "17.0.1000.7",
+          "cuBuild": "17.0.5065.9",
+          "cuKb": "KB5129223",
+          "cuCatalogId": "sql2025-cu11-kb5129223",
+          "cuFileName": "SQLServer2025-KB5129223-x64.exe",
+          "cuLabelPl": "CU11 KB5129223",
+          "cuLabelEn": "CU11 KB5129223",
+          "expressCatalogId": "sql2025-express-adv",
+          "expressFileName": "SQLEXPR_2025_x64_ENU.exe",
+          "expressUnpackedDir": "SQLEXPR_2025_x64_ENU",
+          "fullCatalogId": "sql2025-full-iso",
+          "fullFileName": "SQLServer2025-x64-ENU-EntDev.iso",
+          "fullUnpackedDir": "SQLFULL_2025_x64_ENU"
+        },
+        "osUpdateSteps": [
+          "kb5005112",
+          "kb5136490",
+          "install-netfx48",
+          "kb5127685"
+        ],
+        "rebootCheckNet48Deps": [
+          "enable-netfx35",
+          "kb5005112",
+          "kb5136490",
+          "install-netfx48"
+        ],
+        "rebootCheckOsUpdatesDeps": [
+          "kb5005112",
+          "kb5136490",
+          "install-netfx48",
+          "kb5127685"
+        ],
+        "excludedSteps": [
+          "role-app-server"
+        ]
+      },
+      "WS2022": {
+        "isBaseline": false,
+        "osFamily": "ws2019plus",
+        "titlePl": "Windows Server 2022",
+        "titleEn": "Windows Server 2022",
+        "shortTitlePl": "Windows Server 2022",
+        "shortTitleEn": "Windows Server 2022",
+        "isConsumer": false,
+        "useDismFeatures": false,
+        "dlFolder": "windows-2022",
+        "fallbackDlFolders": [],
+        "defaultBuild": 20348,
+        "categoryServer": "windows_server_2022",
+        "categoryUpdates": "windows_updates_2022",
+        "supportedEditions": [
+          "SPF2010",
+          "SPS2010",
+          "SPF2013",
+          "SPS2013",
+          "SPS2016",
+          "SPS2019",
+          "SPSSE"
+        ],
+        "supportedModes": [
+          "complete",
+          "standalone",
+          "singleserverfarm"
+        ],
+        "supportsLocalAdDs": true,
+        "hasRoleAppServer": false,
+        "hasRoleWif": true,
+        "hasRoleMediaFoundation": true,
+        "hasIisLegacyMgmtConsole": true,
+        "dotNet48Mode": "builtIn",
+        "dotNet48Kb": "",
+        "dotNet48Version": "4.8.04161 (Built-in)",
+        "requiresWorkgroupSddlFix": true,
+        "adDsSkipPreChecks": false,
+        "sxsProfile": {
+          "sxsMode": "onDemandCab",
+          "sxsRequired": true,
+          "catalogItemId": "ws2022-netfx35-sxs",
+          "defaultSubfolder": "windows-2022\\sxs",
+          "allowedBaseBuilds": [
+            20348
+          ],
+          "buildEquivalenceGroups": []
+        },
+        "sqlTargetYear": "2025",
+        "sqlEngine": {
+          "versionYear": "2025",
+          "majorVersion": 17,
+          "instancePrefix": "MSSQL17",
+          "rtmBuild": "17.0.1000.7",
+          "cuBuild": "17.0.5065.9",
+          "cuKb": "KB5129223",
+          "cuCatalogId": "sql2025-cu11-kb5129223",
+          "cuFileName": "SQLServer2025-KB5129223-x64.exe",
+          "cuLabelPl": "CU11 KB5129223",
+          "cuLabelEn": "CU11 KB5129223",
+          "expressCatalogId": "sql2025-express-adv",
+          "expressFileName": "SQLEXPR_2025_x64_ENU.exe",
+          "expressUnpackedDir": "SQLEXPR_2025_x64_ENU",
+          "fullCatalogId": "sql2025-full-iso",
+          "fullFileName": "SQLServer2025-x64-ENU-EntDev.iso",
+          "fullUnpackedDir": "SQLFULL_2025_x64_ENU"
+        },
+        "osUpdateSteps": [
+          "kb5136487",
+          "kb5127687"
+        ],
+        "rebootCheckNet48Deps": [
+          "enable-netfx35"
+        ],
+        "rebootCheckOsUpdatesDeps": [
+          "kb5136487",
+          "kb5127687"
+        ],
+        "excludedSteps": [
+          "role-app-server",
+          "install-netfx48"
+        ]
+      },
+      "WS2025": {
+        "isBaseline": false,
+        "osFamily": "ws2019plus",
+        "titlePl": "Windows Server 2025",
+        "titleEn": "Windows Server 2025",
+        "shortTitlePl": "Windows Server 2025",
+        "shortTitleEn": "Windows Server 2025",
+        "isConsumer": false,
+        "useDismFeatures": false,
+        "dlFolder": "windows-2025",
+        "fallbackDlFolders": [],
+        "defaultBuild": 26100,
+        "categoryServer": "windows_server_2025",
+        "categoryUpdates": "windows_updates_2025",
+        "supportedEditions": [
+          "SPF2010",
+          "SPS2010",
+          "SPF2013",
+          "SPS2013",
+          "SPS2016",
+          "SPS2019",
+          "SPSSE"
+        ],
+        "supportedModes": [
+          "complete",
+          "standalone",
+          "singleserverfarm"
+        ],
+        "supportsLocalAdDs": true,
+        "hasRoleAppServer": false,
+        "hasRoleWif": true,
+        "hasRoleMediaFoundation": false,
+        "hasIisLegacyMgmtConsole": false,
+        "dotNet48Mode": "builtIn",
+        "dotNet48Kb": "",
+        "dotNet48Version": "4.8.09032 (Built-in)",
+        "requiresWorkgroupSddlFix": true,
+        "adDsSkipPreChecks": true,
+        "sxsProfile": {
+          "sxsMode": "onDemandCab",
+          "sxsRequired": true,
+          "catalogItemId": "ws2025-netfx35-sxs",
+          "defaultSubfolder": "windows-2025\\sxs",
+          "allowedBaseBuilds": [
+            26100
+          ],
+          "buildEquivalenceGroups": []
+        },
+        "sqlTargetYear": "2025",
+        "sqlEngine": {
+          "versionYear": "2025",
+          "majorVersion": 17,
+          "instancePrefix": "MSSQL17",
+          "rtmBuild": "17.0.1000.7",
+          "cuBuild": "17.0.5065.9",
+          "cuKb": "KB5129223",
+          "cuCatalogId": "sql2025-cu11-kb5129223",
+          "cuFileName": "SQLServer2025-KB5129223-x64.exe",
+          "cuLabelPl": "CU11 KB5129223",
+          "cuLabelEn": "CU11 KB5129223",
+          "expressCatalogId": "sql2025-express-adv",
+          "expressFileName": "SQLEXPR_2025_x64_ENU.exe",
+          "expressUnpackedDir": "SQLEXPR_2025_x64_ENU",
+          "fullCatalogId": "sql2025-full-iso",
+          "fullFileName": "SQLServer2025-x64-ENU-EntDev.iso",
+          "fullUnpackedDir": "SQLFULL_2025_x64_ENU"
+        },
+        "osUpdateSteps": [
+          "kb5043080",
+          "kb5136489",
+          "kb5127690"
+        ],
+        "rebootCheckNet48Deps": [
+          "enable-netfx35"
+        ],
+        "rebootCheckOsUpdatesDeps": [
+          "kb5043080",
+          "kb5136489",
+          "kb5127690"
+        ],
+        "excludedSteps": [
+          "role-app-server",
+          "role-media-foundation",
+          "install-netfx48"
+        ]
+      },
+      "WIN7SP1": {
+        "isBaseline": false,
+        "osFamily": "win7sp1",
+        "titlePl": "Windows 7 SP1 x64",
+        "titleEn": "Windows 7 SP1 x64",
+        "shortTitlePl": "Windows 7 SP1",
+        "shortTitleEn": "Windows 7 SP1",
+        "isConsumer": true,
+        "useDismFeatures": true,
+        "dlFolder": "windows-7sp1",
+        "fallbackDlFolders": [
+          "windows-client"
+        ],
+        "defaultBuild": 7601,
+        "categoryServer": "windows_client_win7sp1",
+        "categoryUpdates": "windows_client_win7sp1",
+        "supportedEditions": [
+          "SPF2010",
+          "SPS2010",
+          "SPF2013",
+          "SPS2013"
+        ],
+        "supportedModes": [
+          "complete",
+          "standalone"
+        ],
+        "supportsLocalAdDs": false,
+        "hasRoleAppServer": false,
+        "hasRoleWif": false,
+        "hasRoleMediaFoundation": false,
+        "hasIisLegacyMgmtConsole": true,
+        "dotNet48Mode": "install",
+        "dotNet48Kb": "KB4503548",
+        "dotNet48Version": "4.8.03761 (KB4503548)",
+        "requiresWorkgroupSddlFix": false,
+        "adDsSkipPreChecks": false,
+        "sxsProfile": {
+          "sxsMode": "builtIn",
+          "sxsRequired": false,
+          "catalogItemId": "win7sp1-netfx35-sxs",
+          "defaultSubfolder": "windows-7sp1\\sxs",
+          "allowedBaseBuilds": [
+            7601
+          ],
+          "buildEquivalenceGroups": []
+        },
+        "sqlTargetYear": "2014",
+        "sqlEngine": {
+          "versionYear": "2014",
+          "majorVersion": 12,
+          "instancePrefix": "MSSQL12",
+          "rtmBuild": "12.0.6024.0",
+          "cuBuild": "12.0.6449.1",
+          "cuKb": "KB5029185",
+          "cuCatalogId": "sql2014-sp3-cu4-gdr-kb5029185",
+          "cuFileName": "SQLServer2014-KB5029185-x64.exe",
+          "cuLabelPl": "SP3 CU4 + GDR KB5029185",
+          "cuLabelEn": "SP3 CU4 + GDR KB5029185",
+          "expressCatalogId": "sql2014-express-adv",
+          "expressFileName": "SQLEXPRADV_2014_SP3_x64_ENU.exe",
+          "expressUnpackedDir": "SQLEXPR_2014_x64_ENU",
+          "fullCatalogId": "sql2014-full-iso",
+          "fullFileName": "SQLServer2014SP3-FullSlipstream-x64-ENU.iso",
+          "fullUnpackedDir": "SQLFULL_2014_x64_ENU"
+        },
+        "osUpdateSteps": [
+          "kb974405",
+          "kb976462",
+          "kb4490628",
+          "kb4474419",
+          "kb4536952",
+          "kb4534310",
+          "kb4532945",
+          "install-netfx48",
+          "kb4532941"
+        ],
+        "rebootCheckNet48Deps": [
+          "enable-netfx35",
+          "kb4490628",
+          "kb4474419",
+          "kb4536952",
+          "kb4534310",
+          "kb4532945",
+          "install-netfx48"
+        ],
+        "rebootCheckOsUpdatesDeps": [
+          "kb974405",
+          "kb976462",
+          "kb4490628",
+          "kb4474419",
+          "kb4536952",
+          "kb4534310",
+          "kb4532945",
+          "install-netfx48",
+          "kb4532941"
+        ],
+        "excludedSteps": [
+          "role-app-server",
+          "role-wif",
+          "role-media-foundation",
+          "role-adds-dns",
+          "install-adds-environment",
+          "sp-workgroup-sddl-fix"
+        ]
+      },
+      "WIN81": {
+        "isBaseline": false,
+        "osFamily": "win81",
+        "titlePl": "Windows 8.1 x64",
+        "titleEn": "Windows 8.1 x64",
+        "shortTitlePl": "Windows 8.1",
+        "shortTitleEn": "Windows 8.1",
+        "isConsumer": true,
+        "useDismFeatures": true,
+        "dlFolder": "windows-81",
+        "fallbackDlFolders": [
+          "windows-2012r2",
+          "windows-client"
+        ],
+        "defaultBuild": 9600,
+        "categoryServer": "windows_client_win81",
+        "categoryUpdates": "windows_client_win81",
+        "supportedEditions": [
+          "SPF2010",
+          "SPS2010",
+          "SPF2013",
+          "SPS2013"
+        ],
+        "supportedModes": [
+          "complete",
+          "standalone"
+        ],
+        "supportsLocalAdDs": false,
+        "hasRoleAppServer": false,
+        "hasRoleWif": true,
+        "hasRoleMediaFoundation": false,
+        "hasIisLegacyMgmtConsole": true,
+        "dotNet48Mode": "install",
+        "dotNet48Kb": "KB4486105",
+        "dotNet48Version": "4.8.03761 (KB4486105)",
+        "requiresWorkgroupSddlFix": false,
+        "adDsSkipPreChecks": false,
+        "sxsProfile": {
+          "sxsMode": "onDemandCab",
+          "sxsRequired": true,
+          "catalogItemId": "win81-netfx35-sxs",
+          "defaultSubfolder": "windows-81\\sxs",
+          "allowedBaseBuilds": [
+            9600
+          ],
+          "buildEquivalenceGroups": []
+        },
+        "sqlTargetYear": "2017",
+        "sqlEngine": {
+          "versionYear": "2017",
+          "majorVersion": 14,
+          "instancePrefix": "MSSQL14",
+          "rtmBuild": "14.0.1000.169",
+          "cuBuild": "14.0.3570.2",
+          "cuKb": "KB5132746",
+          "cuCatalogId": "sql2017-cu31-gdr-kb5132746",
+          "cuFileName": "SQLServer2017-KB5132746-x64.exe",
+          "cuLabelPl": "CU31 + GDR KB5132746",
+          "cuLabelEn": "CU31 + GDR KB5132746",
+          "expressCatalogId": "sql2017-express-adv",
+          "expressFileName": "SQLEXPRADV_2017_x64_ENU.exe",
+          "expressUnpackedDir": "SQLEXPR_2017_x64_ENU",
+          "fullCatalogId": "sql2017-full-iso",
+          "fullFileName": "SQLServer2017-x64-ENU-Dev.iso",
+          "fullUnpackedDir": "SQLFULL_2017_x64_ENU"
+        },
+        "osUpdateSteps": [
+          "kb5018922",
+          "kb2999226",
+          "kb5022352",
+          "kb5020862",
+          "install-netfx48",
+          "kb3191564",
+          "kb5020878"
+        ],
+        "rebootCheckNet48Deps": [
+          "enable-netfx35",
+          "kb5018922",
+          "kb2999226",
+          "kb5022352",
+          "kb5020862",
+          "install-netfx48",
+          "kb3191564"
+        ],
+        "rebootCheckOsUpdatesDeps": [
+          "kb5018922",
+          "kb2999226",
+          "kb5022352",
+          "kb5020862",
+          "install-netfx48",
+          "kb3191564",
+          "kb5020878"
+        ],
+        "excludedSteps": [
+          "role-app-server",
+          "role-media-foundation",
+          "role-adds-dns",
+          "install-adds-environment",
+          "sp-workgroup-sddl-fix"
+        ]
+      },
+      "WIN10": {
+        "isBaseline": false,
+        "osFamily": "win10",
+        "titlePl": "Windows 10 x64",
+        "titleEn": "Windows 10 x64",
+        "shortTitlePl": "Windows 10",
+        "shortTitleEn": "Windows 10",
+        "isConsumer": true,
+        "useDismFeatures": true,
+        "dlFolder": "windows-10",
+        "fallbackDlFolders": [
+          "windows-client"
+        ],
+        "defaultBuild": 19045,
+        "categoryServer": "windows_client_win10",
+        "categoryUpdates": "windows_client_win10",
+        "supportedEditions": [
+          "SPF2010",
+          "SPS2010",
+          "SPF2013",
+          "SPS2013"
+        ],
+        "supportedModes": [
+          "complete",
+          "standalone"
+        ],
+        "supportsLocalAdDs": false,
+        "hasRoleAppServer": false,
+        "hasRoleWif": true,
+        "hasRoleMediaFoundation": false,
+        "hasIisLegacyMgmtConsole": true,
+        "dotNet48Mode": "builtIn",
+        "dotNet48Kb": "",
+        "dotNet48Version": "4.8 (Built-in Windows 10)",
+        "requiresWorkgroupSddlFix": true,
+        "adDsSkipPreChecks": false,
+        "sxsProfile": {
+          "sxsMode": "onDemandCab",
+          "sxsRequired": true,
+          "catalogItemId": "win10-netfx35-sxs",
+          "defaultSubfolder": "windows-10\\sxs",
+          "allowedBaseBuilds": [
+            10240,
+            14393,
+            17763,
+            19041,
+            19042,
+            19043,
+            19044,
+            19045
+          ],
+          "buildEquivalenceGroups": [
+            [
+              19041,
+              19042,
+              19043,
+              19044,
+              19045
+            ]
+          ]
+        },
+        "sqlTargetYear": "2022",
+        "sqlEngine": {
+          "versionYear": "2022",
+          "majorVersion": 16,
+          "instancePrefix": "MSSQL16",
+          "rtmBuild": "16.0.1000.6",
+          "cuBuild": "16.0.4325.4",
+          "cuKb": "KB5125472",
+          "cuCatalogId": "sql2022-cu28-kb5125472",
+          "cuFileName": "SQLServer2022-KB5125472-x64.exe",
+          "cuLabelPl": "CU28 KB5125472",
+          "cuLabelEn": "CU28 KB5125472",
+          "expressCatalogId": "sql2022-express-adv",
+          "expressFileName": "SQLEXPRADV_2022_x64_ENU.exe",
+          "expressUnpackedDir": "SQLEXPR_2022_x64_ENU",
+          "fullCatalogId": "sql2022-full-iso",
+          "fullFileName": "SQLServer2022-x64-ENU-Dev.iso",
+          "fullUnpackedDir": "SQLFULL_2022_x64_ENU"
+        },
+        "osUpdateSteps": [
+          "kb5066791",
+          "kb5066135"
+        ],
+        "rebootCheckNet48Deps": [
+          "enable-netfx35"
+        ],
+        "rebootCheckOsUpdatesDeps": [
+          "kb5066791",
+          "kb5066135"
+        ],
+        "excludedSteps": [
+          "role-app-server",
+          "role-media-foundation",
+          "install-netfx48",
+          "role-adds-dns",
+          "install-adds-environment"
+        ]
+      },
+      "WIN11": {
+        "isBaseline": false,
+        "osFamily": "win11",
+        "titlePl": "Windows 11 x64",
+        "titleEn": "Windows 11 x64",
+        "shortTitlePl": "Windows 11",
+        "shortTitleEn": "Windows 11",
+        "isConsumer": true,
+        "useDismFeatures": true,
+        "dlFolder": "windows-11",
+        "fallbackDlFolders": [
+          "windows-client",
+          "windows-2025"
+        ],
+        "defaultBuild": 26100,
+        "categoryServer": "windows_client_win11",
+        "categoryUpdates": "windows_client_win11",
+        "supportedEditions": [
+          "SPF2010",
+          "SPS2010",
+          "SPF2013",
+          "SPS2013"
+        ],
+        "supportedModes": [
+          "complete",
+          "standalone"
+        ],
+        "supportsLocalAdDs": false,
+        "hasRoleAppServer": false,
+        "hasRoleWif": true,
+        "hasRoleMediaFoundation": false,
+        "hasIisLegacyMgmtConsole": false,
+        "dotNet48Mode": "builtIn",
+        "dotNet48Kb": "",
+        "dotNet48Version": "4.8.1 (Built-in Windows 11)",
+        "requiresWorkgroupSddlFix": true,
+        "adDsSkipPreChecks": false,
+        "sxsProfile": {
+          "sxsMode": "onDemandCab",
+          "sxsRequired": true,
+          "catalogItemId": "win11-netfx35-sxs",
+          "defaultSubfolder": "windows-11\\sxs",
+          "allowedBaseBuilds": [
+            22000,
+            22621,
+            22631,
+            22635,
+            26100,
+            26200,
+            26300
+          ],
+          "buildEquivalenceGroups": [
+            [
+              22621,
+              22631,
+              22635
+            ],
+            [
+              26100,
+              26200,
+              26300
+            ]
+          ]
+        },
+        "sqlTargetYear": "2025",
+        "sqlEngine": {
+          "versionYear": "2025",
+          "majorVersion": 17,
+          "instancePrefix": "MSSQL17",
+          "rtmBuild": "17.0.1000.7",
+          "cuBuild": "17.0.5065.9",
+          "cuKb": "KB5129223",
+          "cuCatalogId": "sql2025-cu11-kb5129223",
+          "cuFileName": "SQLServer2025-KB5129223-x64.exe",
+          "cuLabelPl": "CU11 KB5129223",
+          "cuLabelEn": "CU11 KB5129223",
+          "expressCatalogId": "sql2025-express-adv",
+          "expressFileName": "SQLEXPR_2025_x64_ENU.exe",
+          "expressUnpackedDir": "SQLEXPR_2025_x64_ENU",
+          "fullCatalogId": "sql2025-full-iso",
+          "fullFileName": "SQLServer2025-x64-ENU-EntDev.iso",
+          "fullUnpackedDir": "SQLFULL_2025_x64_ENU"
+        },
+        "osUpdateSteps": [
+          "kb5043080",
+          "kb5132061",
+          "kb5127690"
+        ],
+        "rebootCheckNet48Deps": [
+          "enable-netfx35"
+        ],
+        "rebootCheckOsUpdatesDeps": [
+          "kb5043080",
+          "kb5132061",
+          "kb5127690"
+        ],
+        "excludedSteps": [
+          "role-app-server",
+          "role-media-foundation",
+          "install-netfx48",
+          "role-adds-dns",
+          "install-adds-environment"
+        ]
+      }
+    }
+  }
+}

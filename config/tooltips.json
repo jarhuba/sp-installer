@@ -1,0 +1,486 @@
+{
+  "SpEdition": {
+    "pl": "Docelowa wersja i edycja Microsoft SharePoint do pobrania i instalacji.\nOkreśla katalog plików (np. SharePointFundation2013, SharePointServer2019), listę pakietów wstępnych, wymagania systemu Windows/SQL oraz dostępne role.\n\nPrzykład: SharePoint Foundation 2013 (darmowa wersja bez klucza) lub SharePoint Server 2013/2016/2019/SE (pełne funkcje Enterprise, Search, UPS).",
+    "en": "Target Microsoft SharePoint version and edition to download and install.\nDetermines the working folder (e.g. SharePointFundation2013, SharePointServer2019), prerequisites catalog, Windows/SQL requirements, and available roles.\n\nExample: SharePoint Foundation 2013 (free edition, no key required) or SharePoint Server 2013/2016/2019/SE (full Enterprise features, Search, UPS)."
+  },
+  "UiLanguage": {
+    "pl": "Język interfejsu kreatora oraz komunikatów logów instalatora (50 języków).\nZmiana działa natychmiastowo bez restartu aplikacji i jest zapisywana w ustawieniach instalatora (nie zmienia samego języka bazowego SharePoint).\n\nPrzykład: Polski (pl-PL) do codziennej pracy lub English (en-US) przy porównywaniu komunikatów z dokumentacją Microsoft.",
+    "en": "Display language for the installer wizard UI and status messages (50 languages).\nApplies immediately without restarting and is persisted in installer settings (does not overwrite the SharePoint base binary language).\n\nExample: English (en-US) for Microsoft docs parity, or Polski (pl-PL) for localized Polish prompts."
+  },
+  "SpLangBaseTile": {
+    "pl": "Bazowy (główny) język instalacji binarnej SharePoint.\nKażda farma ma dokładnie jeden język bazowy (w tym języku powstaje Centralna Administracja i domyślne szablony). Kliknij tę flagę, aby zmienić język bazowy.\n\nPrzykład: en-US jako baza (najlepsza zgodność z poprawkami CU) + dodatkowo zaznaczona flaga pl-PL jako pakiet językowy (Language Pack).",
+    "en": "Primary (base) binary installation language of SharePoint.\nEach farm has one base language used by Central Administration and default templates. Click this flag to switch the base language.\n\nExample: en-US as the base binary (best CU compatibility) plus pl-PL checked as an additional Language Pack."
+  },
+  "SpLangExtraTile": {
+    "pl": "Dodatkowy pakiet językowy SharePoint (Language Pack + Proofing Tools).\nPozwala tworzyć witryny w tym języku oraz przełączać interfejs MUI użytkowników. Kliknij flagę, aby dodać lub usunąć ten pakiet z pobierania i instalacji.\n\nPrzykład: Zaznacz pl-PL i de-DE, aby oprócz angielskiego (en-US) udostępnić polskie i niemieckie witryny zespołowe.",
+    "en": "Additional SharePoint Language Pack and Proofing Tools.\nEnables creating site collections in this language and switching user UI via MUI. Click the flag to include or exclude this pack.\n\nExample: Select pl-PL and de-DE alongside en-US base to offer Polish and German team sites."
+  },
+  "InstallModeComplete": {
+    "pl": "Tryb 1 — Complete (farma wieloserwerowa, zewnętrzny SQL Server).\nInstaluje sam serwer SharePoint bez lokalnego SQL Server i bez lokalnego AD DS. Wymaga, aby komputer był już przyłączony do domeny Active Directory oraz miał dostęp do istniejącego serwera SQL.\n\nPrzykład: Środowisko produkcyjne z osobnym kontrolerem domeny (DC), osobnym serwerem SQL (np. sql-prod\\SHAREPOINT) i serwerami WFE/APP.",
+    "en": "Mode 1 — Complete (multi-server farm, external SQL Server).\nInstalls SharePoint without local SQL Server or local AD DS. Requires this server to already be joined to an Active Directory domain with access to an existing SQL Server.\n\nExample: Production farm with a dedicated Domain Controller, remote SQL Server (e.g. sql-prod\\SHAREPOINT), and separate WFE/APP servers."
+  },
+  "InstallModeStandalone": {
+    "pl": "Tryb 2 — Stand-alone (niezależny serwer z lokalnym SQL, bez AD).\nAutomatycznie instaluje lokalny silnik SQL Server (Express/Evaluation) i uruchamia usługi farmy jako NetworkService / LocalService. Dostępny wyłącznie dla SP 2010/2013 i zablokowany na kontrolerze domeny (DC).\n\nPrzykład: Szybkie środowisko testowe/deweloperskie bez Active Directory na pojedynczej maszynie w grupie roboczej (WORKGROUP).",
+    "en": "Mode 2 — Stand-alone (single machine with local SQL, no AD).\nAutomatically installs local SQL Server and runs farm services under NetworkService / LocalService. Supported only on SP 2010/2013 and blocked on Domain Controllers.\n\nExample: Quick dev/test box in a WORKGROUP without setting up Active Directory."
+  },
+  "InstallModeSingleServer": {
+    "pl": "Tryb 3 — Farma jednoserwerowa (zalecany: lokalny SQL Server + AD DS).\nBuduje pełną, realistyczną farmę domenową na jednej maszynie: opcjonalnie promuje serwer na kontroler domeny (AD DS + DNS), tworzy dedykowane konta domenowe, instaluje lokalny SQL Server (2017/2022/2025) oraz SharePoint.\n\nPrzykład: Kompletne laboratorium, staging lub serwer testowy z pełnym AD, Search, Kerberos i bazami SQL na jednym hoście (localhost\\SHAREPOINT).",
+    "en": "Mode 3 — Single-Server Farm (recommended: local SQL Server + AD DS).\nBuilds a complete domain-based farm on one machine: optionally promotes the server to a Domain Controller (AD DS + DNS), provisions domain service accounts, installs local SQL Server (2017/2022/2025), and deploys SharePoint.\n\nExample: Full-featured lab, staging, or all-in-one server with AD, Search, Kerberos, and local SQL (localhost\\SHAREPOINT)."
+  },
+  "InstallLocationServer": {
+    "pl": "Docelowy katalog instalacji plików binarnych SharePoint Server (INSTALLLOCATION).\nMusi wskazywać podfolder na lokalnym dysku NTFS (bez ścieżek sieciowych UNC i bez samego katalogu głównego dysku typu C:\\). W instalacjach produkcyjnych często przenoszony na osobny dysk.\n\nPrzykład: C:\\Program Files\\Microsoft Office Servers (domyślnie) lub D:\\Program Files\\Microsoft Office Servers.",
+    "en": "Target folder for SharePoint Server program binaries (INSTALLLOCATION).\nMust be a subdirectory on a local NTFS drive (UNC paths and bare drive roots like C:\\ are rejected by setup). Often placed on a dedicated volume in production.\n\nExample: C:\\Program Files\\Microsoft Office Servers (default) or D:\\Program Files\\Microsoft Office Servers."
+  },
+  "InstallLocationFoundation": {
+    "pl": "Lokalizacja plików binarnych SharePoint Foundation (14/15 Hive).\nW darmowej edycji SharePoint Foundation instalator Microsoft wymusza stałą ścieżkę systemową w Common Files — pole jest tylko do odczytu.\n\nPrzykład: C:\\Program Files\\Common Files\\Microsoft Shared\\Web Server Extensions\\15 (stała ścieżka dla SPF 2013).",
+    "en": "Binary installation path for SharePoint Foundation (14/15 Hive).\nIn SharePoint Foundation, Microsoft Setup enforces a fixed system path under Common Files — this field is read-only.\n\nExample: C:\\Program Files\\Common Files\\Microsoft Shared\\Web Server Extensions\\15 (fixed path for SPF 2013)."
+  },
+  "DataLocation": {
+    "pl": "Katalog danych oraz indeksu wyszukiwania SharePoint Search (DATAPATH / DATADIR).\nPrzechowuje pliki indeksu Search i dane robocze — może szybko rosnąć, więc na serwerach z dużym indeksem warto wskazać osobny dysk NTFS. Ścieżka musi być krótsza niż 110 znaków i nie może być katalogiem głównym (np. D:\\).\n\nPrzykład: D:\\SharePoint\\Data (zalecane przy drugim dysku) lub domyślna ścieżka w Program Files.",
+    "en": "Storage folder for SharePoint Search index and working data (DATAPATH / DATADIR).\nSearch indexes can grow rapidly, so a dedicated local NTFS drive is recommended on busy farms. Path must be under 110 characters and cannot be a bare drive root (e.g. D:\\).\n\nExample: D:\\SharePoint\\Data (recommended with a secondary disk) or the default path under Program Files."
+  },
+  "SqlServerAddress": {
+    "pl": "Docelowy serwer SQL Server (alias SQL, nazwa hosta lub host\\instancja).\nInstalator automatycznie tworzy alias SQL (cliconfg 64-bit i 32-bit, np. sql-single-server-farm -> localhost\\SHAREPOINT), co w przyszłości ułatwia migrację baz na inny serwer bez przebudowy farmy.\n\nPrzykład: sql-single-server-farm (localhost\\SHAREPOINT) w trybie 3 lub sql-prod.firma.local\\SP2019 w trybie 1.",
+    "en": "Target SQL Server address (SQL alias, hostname, or host\\instance).\nThe installer automatically configures 64-bit & 32-bit SQL Client Aliases (cliconfg, e.g. sql-single-server-farm -> localhost\\SHAREPOINT), allowing future DB migrations without rebuilding the farm.\n\nExample: sql-single-server-farm (localhost\\SHAREPOINT) in Mode 3 or sql-prod.corp.local\\SP2019 in Mode 1."
+  },
+  "FarmAccount": {
+    "pl": "Główne konto usługowe farmy SharePoint (Database Access Account) dla Centralnej Administracji, bazy konfiguracyjnej i usługi Timer (OWSTIMER).\n\nDodatkowe ustawienia konta (ponad domyślne AD):\n• AD: PasswordNeverExpires, CannotChangePassword; przy Kerberosie: TrustedForDelegation + szyfrowanie AES128/AES256/RC4 (OU: SharePoint).\n• Grupy Windows: WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users (w lokalnym labie Trybu 3 także Administrators; w produkcji Trybu 1 nie powinno być lokalnym adminem).\n• SQL Server: login Windows + role dbcreator i securityadmin (w Trybie 3 także sysadmin) oraz db_owner na bazach SharePoint_Config i SharePoint_AdminContent.\n• SharePoint: główna tożsamość farmy (SPTimerV4 / Central Admin).\n\nPrzykład: SPFARM\\sp-farm (Tryb 3), CORP\\svc-sp-farm (Tryb 1), NT AUTHORITY\\NETWORK SERVICE (Tryb 2).",
+    "en": "Primary SharePoint Farm Service Account (Database Access Account) for Central Administration, configuration DB, and SharePoint Timer Service (OWSTIMER).\n\nAdditional account settings (beyond default AD user):\n• AD: PasswordNeverExpires, CannotChangePassword; with Kerberos: TrustedForDelegation + AES128/AES256/RC4 encryption (SharePoint OU).\n• Windows groups: WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users (also Administrators in Mode 3 lab; avoid local Admin in Mode 1 production).\n• SQL Server: Windows login + dbcreator & securityadmin roles (also sysadmin in Mode 3) plus db_owner on SharePoint_Config and SharePoint_AdminContent.\n• SharePoint: primary farm identity (SPTimerV4 / Central Admin).\n\nExample: SPFARM\\sp-farm (Mode 3), CORP\\svc-sp-farm (Mode 1), NT AUTHORITY\\NETWORK SERVICE (Mode 2)."
+  },
+  "FarmAccountPassword": {
+    "pl": "Hasło głównego konta farmy (sp-farm) — w trybie 3 używane przy tworzeniu kont w AD oraz przekazywane do PSConfig.\nMusi być zgodne z polityką haseł domeny (w trybie 3 z lokalnym AD instalator konfiguruje politykę dopasowaną do wybranego hasła).\n\nPrzykład: q1! (domyślne szybkie hasło laboratoryjne w trybie 3) lub silne hasło zgodne z GPO domeny produkcyjnej.",
+    "en": "Password for the Farm Service Account (sp-farm), passed to PSConfig and used when creating domain accounts in Mode 3.\nMust satisfy your Active Directory password complexity policy.\n\nExample: q1! (default lab password in Mode 3) or a strong domain-compliant password in production."
+  },
+  "FarmPassphrase": {
+    "pl": "Hasło szyfrowania farmy SharePoint (Farm Passphrase).\nSłuży do szyfrowania poświadczeń w bazie konfiguracyjnej oraz do dołączania kolejnych serwerów do farmy (nie jest to hasło użytkownika AD). Wymagane min. 8 znaków i co najmniej 3 z 4 klas: wielkie litery, małe litery, cyfry, znaki specjalne.\n\nPrzykład: Pa$$w0rd (środowisko testowe) lub długie, zapisane w sejfie hasło typu SpFarm#2026!Prod.",
+    "en": "SharePoint Farm Passphrase used to encrypt credentials in the configuration DB and join additional servers to the farm.\nThis is separate from AD user passwords. Must be at least 8 characters with 3 of 4 classes (uppercase, lowercase, digits, symbols).\n\nExample: Pa$$w0rd (lab/test) or a vaulted production passphrase like SpFarm#2026!Prod."
+  },
+  "FarmPassphraseConfirm": {
+    "pl": "Potwierdzenie hasła farmy (Farm Passphrase).\nMusi być identyczne co do znaku z polem 'Farm Passphrase' powyżej — chroni przed literówką, która utrudniłaby późniejsze dołączenie drugiego serwera do farmy.\n\nPrzykład: Wpisz dokładnie to samo hasło co wyżej, np. Pa$$w0rd.",
+    "en": "Confirmation of the Farm Passphrase.\nMust match the 'Farm Passphrase' field above character-for-character to prevent typos that would block joining additional servers later.\n\nExample: Re-enter the exact same passphrase, e.g. Pa$$w0rd."
+  },
+  "ShowPasswords": {
+    "pl": "Odkrywa lub maskuje znaki w polach haseł w bieżącym oknie.\nUłatwia szybką weryfikację literówek przed uruchomieniem instalacji lub PSConfig.\n\nPrzykład: Zaznacz na chwilę przed kliknięciem 'Dalej', aby sprawdzić poprawność hasła konta i Farm Passphrase.",
+    "en": "Reveals or masks characters in password fields in the current window.\nHelpful to verify there are no typos before starting installation or PSConfig.\n\nExample: Toggle briefly before clicking 'Next' to visually double-check account and passphrase entries."
+  },
+  "CentralAdminPort": {
+    "pl": "Numer portu TCP witryny SharePoint Central Administration (zakres 1024–32767).\nNie może kolidować z portem 80/443 aplikacji webowych ani z innymi usługami IIS. W produkcji często wybiera się niestandardowy, trudniejszy do odgadnięcia port.\n\nPrzykład: 8080 (łatwy do zapamiętania w labie) lub losowy port 15000–30000 (przycisk 'Losowy port' w kreatorze PSConfig).",
+    "en": "TCP port number for the SharePoint Central Administration site (range 1024–32767).\nMust not conflict with port 80/443 web applications or other IIS bindings. Production farms often use a non-standard port.\n\nExample: 8080 (easy to remember in labs) or a random port between 15000 and 30000."
+  },
+  "SharePointProductKey": {
+    "pl": "Klucz produktu Microsoft SharePoint Server (Standard lub Enterprise, Trial 180-dniowy lub licencja komercyjna).\nZaznacz pole i wybierz oficjalny klucz Trial z listy albo wklej własny 25-znakowy klucz VL/MAK. Dla darmowego SharePoint Foundation klucz nie jest wymagany.\n\nPrzykład: Oficjalny klucz Trial Enterprise z listy (180 dni) do testów lub własny klucz MAK z VLSC / Microsoft 365 Admin Center.",
+    "en": "Microsoft SharePoint Server product key (Standard or Enterprise, 180-day Trial or commercial volume license).\nCheck the box and pick an official Trial key from the dropdown or paste your own 25-character MAK/VL key. Not needed for free SharePoint Foundation.\n\nExample: Built-in Enterprise Trial key (180 days) for labs, or your organization's VLSC/MAK key for production."
+  },
+  "SqlProductKey": {
+    "pl": "Klucz licencyjny Microsoft SQL Server (Developer / Evaluation / Standard / Enterprise).\nZaznacz, aby przekazać wybrany klucz do nienadzorowanego instalatora lokalnego SQL Server w trybie 2 lub 3. W edycji Developer/Evaluation instalator korzysta z wbudowanego klucza bezpłatnej edycji testowej.\n\nPrzykład: Domyślna darmowa edycja Developer/Evaluation do labów lub klucz Standard/Enterprise przy wdrożeniu produkcyjnym.",
+    "en": "Microsoft SQL Server product key (Developer / Evaluation / Standard / Enterprise).\nCheck to pass the chosen key to unattended local SQL Server setup in Mode 2 or 3. Developer/Evaluation uses the built-in free edition option.\n\nExample: Built-in free Developer/Evaluation option for labs, or your licensed Standard/Enterprise key for production."
+  },
+  "AcceptEula": {
+    "pl": "Wymagana akceptacja postanowień licencyjnych Microsoft Software License Terms (MSLT) dla pobieranych składników oraz licencji GNU LGPL narzędzia 7-Zip.\nBez zaznaczenia tego pola przycisk przejścia dalej i uruchomienia instalacji pozostaje zablokowany.\n\nPrzykład: Kliknij 'Warunki licencji (EULA)...', aby przejrzeć dokumenty, a następnie zaznacz akceptację.",
+    "en": "Required acceptance of Microsoft Software License Terms (MSLT) for downloaded components and the 7-Zip GNU LGPL license.\nStarting the installation remains disabled until this checkbox is accepted.\n\nExample: Click 'License Terms (EULA)...' to review the agreements, then check this box to continue."
+  },
+  "SxsIsoPath": {
+    "pl": "Ścieżka do pliku obrazu płyty Windows (.iso lub .img) pasującego do wersji systemu docelowego.\nInstalator rozpakuje z niego folder sources\\sxs potrzebny do instalacji .NET Framework 3.5 offline (bez dostępu do Windows Update). Obsługuje zarówno klasyczne ISO, jak i obrazy wielojęzyczne (install.swm).\n\nPrzykład: I:\\Windows_Server_2022\\en-us_windows_server_2022_x64.iso lub D:\\ISO\\WS2019.iso.",
+    "en": "Path to a Windows installation image (.iso or .img) matching your target OS.\nThe installer extracts sources\\sxs from it so .NET Framework 3.5 can be installed completely offline without Windows Update. Supports both standard and split install.swm ISOs.\n\nExample: I:\\Windows_Server_2022\\en-us_windows_server_2022_x64.iso or D:\\ISO\\WS2019.iso."
+  },
+  "SxsManualPath": {
+    "pl": "Ścieżka do gotowego, już rozpakowanego folderu sources\\sxs (np. z zamontowanego napędu DVD/ISO lub zasobu sieciowego).\nZamiast rozpakowywać cały plik ISO, instalator skopiuje bezpośrednio pliki CAB/SxS do lokalnego repozytorium DL.\n\nPrzykład: D:\\sources\\sxs (zamontowany obraz Windows) lub \\\\fileserver\\ISO\\WS2022\\sources\\sxs.",
+    "en": "Path to an already extracted sources\\sxs folder (such as a mounted Windows DVD/ISO drive or network share).\nCopies the SxS CAB/payload files directly into the local DL repository without extracting an ISO.\n\nExample: D:\\sources\\sxs (mounted Windows ISO) or \\\\fileserver\\ISO\\WS2022\\sources\\sxs."
+  },
+  "DlOsFilter": {
+    "pl": "Wybór wersji systemu Windows, dla których mają zostać wyświetlone i pobrane aktualizacje (SSU, CU, .NET) oraz źródła SxS.\nDomyślnie zaznaczony jest wykryty system hosta; możesz zaznaczyć wiele systemów, aby zbudować wspólne repozytorium offline dla całej sieci.\n\nPrzykład: Tylko 'Windows Server 2022' dla jednej maszyny lub 'Zaznacz wszystkie', gdy budujesz kompletny zasób sieciowy \\\\serwer\\sp-installer.",
+    "en": "Selects which Windows versions have their updates (SSU, CU, .NET) and SxS packages shown and queued for download.\nDefaults to the detected host OS; select multiple systems to build a shared offline repository.\n\nExample: Only 'Windows Server 2022' for a single host, or 'Select all' when populating a shared network repo."
+  },
+  "DlFilterCore": {
+    "pl": "Filtr głównych plików instalacyjnych SharePoint, wymagań wstępnych (Prerequisites: AppFabric, WCF, SQL Native Client, VC++), Service Packów i poprawek Cumulative Update (CU).\nPowinien pozostać zaznaczony przy każdej pierwszej konfiguracji repozytorium.\n\nPrzykład: Zaznaczone (domyślnie) — pobiera komplet plików potrzebnych do instalacji wybranej edycji SharePoint.",
+    "en": "Filters core SharePoint setup binaries, prerequisites (AppFabric, WCF, SQL Native Client, VC++), Service Packs, and Cumulative Updates (CU).\nKeep checked whenever preparing a repository for installation.\n\nExample: Checked (default) to include all required binaries for the active SharePoint edition."
+  },
+  "DlFilterLp": {
+    "pl": "Filtr pakietów językowych SharePoint (Language Packs) oraz narzędzi sprawdzania pisowni (Proofing Tools) dla języków zaznaczonych na zakładce 1.\nOdznacz, jeśli instalujesz wyłącznie angielską (en-US) wersję SharePoint i chcesz zaoszczędzić miejsce oraz czas pobierania.\n\nPrzykład: Zaznaczone przy instalacji z językiem polskim (pl-PL); odznaczone dla czystego en-US.",
+    "en": "Filters SharePoint Language Packs and Proofing Tools matching the languages selected on Tab 1.\nUncheck if installing English-only (en-US) SharePoint to save bandwidth and disk space.\n\nExample: Checked when deploying Polish (pl-PL) sites; unchecked for an en-US-only farm."
+  },
+  "DlFilterSql": {
+    "pl": "Filtr pakietów instalacyjnych SQL Server (2014/2016/2017/2022/2025 + CU) oraz SQL Server Management Studio (SSMS).\nWymagane dla lokalnego SQL w Trybie 2 i 3 oraz przydatne do instalacji samego SSMS w Trybie 1. Można odznaczyć, gdy SQL Server jest zewnętrzny i nie potrzebujesz SSMS.\n\nPrzykład: Zaznaczone w Trybie 3 (Single-Server Farm) lub gdy chcesz doinstalować SSMS na serwerze administracyjnym.",
+    "en": "Filters SQL Server setup packages (2014/2016/2017/2022/2025 + CU) and SQL Server Management Studio (SSMS).\nRequired for local SQL in Modes 2 & 3, and useful for installing SSMS in Mode 1. Uncheck if using remote SQL without SSMS.\n\nExample: Checked for Mode 3 (Single-Server Farm) or when installing SSMS on a management node."
+  },
+  "DlAllForEditions": {
+    "pl": "Szybki wybór masowy pozwalający zaznaczyć do pobrania wszystkie pakiety dla jednej lub wielu edycji SharePoint naraz (np. SPF2013 + SPS2013 + SPS2019).\nIdealne, gdy przygotowujesz pełny lokalny dysk lub udział sieciowy do instalacji offline na wielu maszynach.\n\nPrzykład: Wybierz 'SharePoint Foundation 2013' i 'SharePoint Server 2013', aby pobrać pełne zasoby dla obu wersji.",
+    "en": "Bulk-selection menu to check all downloadable packages across one or multiple SharePoint editions at once (e.g. SPF2013 + SPS2013 + SPS2019).\nIdeal for seeding a portable USB drive or central network share for offline installs.\n\nExample: Check both 'SharePoint Foundation 2013' and 'SharePoint Server 2013' to mirror both repositories."
+  },
+  "FastVerify": {
+    "pl": "Szybka weryfikacja pobranych plików — zamiast każdorazowo przeliczać pełną sumę kontrolną SHA-256 wielogigabajtowych plików ISO/CU, sprawdza istnienie pliku i zgodność rozmiaru.\nZnacznie przyspiesza odświeżanie listy (szczególnie przez sieć SMB). Odznacz, jeśli podejrzewasz uszkodzony plik i chcesz wymusić pełną weryfikację SHA-256.\n\nPrzykład: Zaznaczone na co dzień (błyskawiczny start); odznaczone raz po skopiowaniu repozytorium na nowy dysk.",
+    "en": "Fast file verification — checks file existence and exact byte size instead of rehashing multi-gigabyte ISO/CU files with SHA-256 on every refresh.\nDramatically speeds up startup (especially over SMB). Uncheck to force full SHA-256 integrity verification if file corruption is suspected.\n\nExample: Checked for daily use (instant refresh); uncheck once to audit a newly copied offline repo."
+  },
+  "DlGridSelect": {
+    "pl": "Lista komponentów do pobrania z kolumną wyboru [v].\nKlikaj pola wyboru w pierwszej kolumnie, aby ręcznie włączać lub pomijać pojedyncze pliki (np. pominąć SSMS lub opcjonalne aktualizacje). Prawym przyciskiem myszy możesz otworzyć artykuł KB lub skopiować adres URL.\n\nPrzykład: Odznacz ręcznie pakiet SSMS, jeśli na tym serwerze nie potrzebujesz narzędzi klienckich SQL.",
+    "en": "Component download list with individual [v] selection checkboxes.\nToggle checkboxes in the first column to include or skip specific files manually. Right-click a row to open its KB article or copy the download URL.\n\nExample: Uncheck SSMS manually if you do not need SQL management tools on this host."
+  },
+  "ExtractShowAll": {
+    "pl": "Pokazuje na liście przygotowania także pakiety już wcześniej rozpakowane i gotowe do użycia.\nDomyślnie wyświetlane są tylko elementy wymagające rozpakowania lub aktualizacji, co utrzymuje widok przejrzystym.\n\nPrzykład: Zaznacz, aby zweryfikować ścieżki docelowe i status wszystkich rozpakowanych instalatorów.",
+    "en": "Shows packages that are already unpacked and ready alongside those still needing extraction.\nUnchecked by default to keep the view focused on pending preparation items.\n\nExample: Check to audit target folders and readiness status of all unpacked installers."
+  },
+  "AutoLogon": {
+    "pl": "Automatyczne logowanie bieżącego konta Windows po restartach wymaganych przez aktualizacje, promocję AD DS i instalator SharePoint.\nZapisuje tymczasowe dane AutoAdminLogon w rejestrze na czas instalacji i bezpiecznie je usuwa po jej zakończeniu — instalacja przebiega bez nadzoru od początku do końca.\n\nPrzykład: Zaznacz przy instalacji na VM (tryb 3 wymaga kilku restartów), wpisz hasło konta w polu obok i uruchom pełny proces.",
+    "en": "Automatically signs in the current Windows account after reboots required by Windows Updates, AD DS promotion, and SharePoint Setup.\nTemporarily sets Winlogon AutoAdminLogon during installation and automatically cleans it up when finished for unattended end-to-end runs.\n\nExample: Enable on VMs (Mode 3 needs several reboots), enter the current account password next to it, and let setup run hands-free."
+  },
+  "AutoLogonPassword": {
+    "pl": "Hasło aktualnie zalogowanego użytkownika Windows, wykorzystywane wyłącznie przez funkcję automatycznego logowania po restarcie (AutoLogon).\nW trybie 3 przy promocji do kontrolera domeny pamiętaj, aby hasło konta było aktualne i zgodne z hasłem konta instalacyjnego.\n\nPrzykład: Hasło konta sp-install lub Administrator (np. q1! w środowisku labowym).",
+    "en": "Password of the currently logged-in Windows user, used solely by the AutoLogon mechanism across installation reboots.\nMust match the active interactive user's current Windows password.\n\nExample: Password for sp-install or Administrator (e.g. q1! in a lab VM)."
+  },
+  "InstallStepsSelect": {
+    "pl": "Kolumna zaznaczenia kroków instalacji [v].\nZaznacz lub odznacz wybrane etapy do wykonania (zależności wymagane przez inne kroki są zaznaczane automatycznie, a etapy już ukończone są pomijane). Kliknij nagłówek [v], aby zaznaczyć lub odznaczyć wszystkie etapy naraz.\n\nPrzykład: Odznacz krok instalacji SSMS lub ULS Viewer, jeśli nie potrzebujesz narzędzi administracyjnych na tym serwerze.",
+    "en": "Installation step selection column [v].\nCheck or uncheck steps to include in the run (required dependencies are auto-checked and already completed steps are skipped). Click the [v] column header to toggle all steps at once.\n\nExample: Uncheck SSMS or ULS Viewer if you do not need admin tools on this server."
+  },
+  "WizardRunLive": {
+    "pl": "Uruchamia PSConfig i narzędzia konfiguracyjne bezpośrednio w zakładce 2 tego okna z podglądem logu na żywo i automatyczną analizą błędów PSCDiagnostics.\nOdznacz, jeśli wolisz uruchomić PSConfig.exe w osobnym, klasycznym oknie konsoli.\n\nPrzykład: Zaznaczone (zalecane) — zapewnia pasek postępu kroków 1–10 i natychmiastową diagnozę w razie błędu.",
+    "en": "Runs PSConfig and maintenance commands live inside Tab 2 of this window with real-time progress and automatic PSCDiagnostics error analysis.\nUncheck to launch PSConfig.exe in a separate classic console window.\n\nExample: Checked (recommended) for step 1–10 progress tracking and instant root-cause diagnostics."
+  },
+  "WizardOpNewFarm": {
+    "pl": "Tworzy zupełnie nową farmę SharePoint (psconfig -cmd configdb -create).\nZakłada nową bazę konfiguracyjną (SharePoint_Config) oraz bazę treści Centralnej Administracji na wskazanym serwerze SQL. Wybierz tę opcję na pierwszym serwerze farmy.\n\nPrzykład: Pierwsza konfiguracja nowego środowiska (tryb 3 Single-Server lub pierwszy serwer w farmie wieloserwerowej).",
+    "en": "Creates a brand-new SharePoint server farm (psconfig -cmd configdb -create).\nProvisions a new configuration database (SharePoint_Config) and Central Administration content DB on the target SQL Server. Use on the first server of a farm.\n\nExample: Initial setup of a new Mode 3 Single-Server Farm or the first node of a multi-server farm."
+  },
+  "WizardOpJoinFarm": {
+    "pl": "Dołącza ten serwer do już istniejącej farmy SharePoint (psconfig -cmd configdb -connect).\nWymaga podania istniejącego serwera SQL, dokładnej nazwy istniejącej bazy SharePoint_Config oraz oryginalnego hasła farmy (Farm Passphrase) ustawionego na pierwszym serwerze.\n\nPrzykład: Dodawanie drugiego serwera WFE lub dedykowanego serwera Search/APP do działającej farmy domenowej.",
+    "en": "Connects this server to an existing SharePoint farm (psconfig -cmd configdb -connect).\nRequires the existing SQL Server address, exact existing SharePoint_Config database name, and the original Farm Passphrase set on the first server.\n\nExample: Adding a second WFE or dedicated Search/APP server to a running domain farm."
+  },
+  "WizardOpUpgradeFarm": {
+    "pl": "Uruchamia aktualizację w miejscu istniejącej farmy (psconfig -cmd upgrade -inplace b2b).\nStosowane po instalacji pakietów Service Pack, Cumulative Update (CU/PU) lub pakietów językowych, aby zaktualizować schemat baz danych i komponenty farmy.\n\nPrzykład: Po doinstalowaniu miesięcznej poprawki CU lub nowego pakietu językowego na działającym serwerze.",
+    "en": "Runs an in-place build-to-build upgrade on an existing farm (psconfig -cmd upgrade -inplace b2b).\nRequired after installing Service Packs, Cumulative Updates (CU/PU), or Language Packs to bring database schemas and components up to date.\n\nExample: Right after applying a monthly SharePoint CU or adding a new Language Pack."
+  },
+  "WizardOpDisconnectFarm": {
+    "pl": "Odłącza bieżący serwer od farmy SharePoint (psconfig -cmd configdb -disconnect).\nUsuwa lokalne powiązanie z bazą konfiguracyjną (nie usuwa baz SQL automatycznie). Przydatne przy wycofywaniu serwera lub przed czystym ponownym utworzeniem farmy.\n\nPrzykład: Wyłączanie starego serwera WFE z farmy lub reset konfiguracji po nieudanej próbie utworzenia farmy.",
+    "en": "Disconnects this server from its SharePoint farm (psconfig -cmd configdb -disconnect).\nRemoves the local farm binding (does not automatically drop SQL databases). Useful when decommissioning a server or resetting a failed configuration.\n\nExample: Retiring an old WFE server or resetting farm membership before a clean recreate."
+  },
+  "WizardConfigDb": {
+    "pl": "Nazwa głównej bazy konfiguracyjnej farmy w SQL Server.\nPrzechowuje całą topologię farmy, listę serwerów, usług i aplikacji webowych. Przy tworzeniu nowej farmy baza o tej nazwie nie może jeszcze istnieć w SQL.\n\nPrzykład: SharePoint_Config (standard) lub SP2019_PROD_Config w środowiskach z wieloma farmami na jednym SQL.",
+    "en": "Name of the primary SharePoint farm configuration database in SQL Server.\nStores farm topology, servers, services, and web application settings. Must not already exist when creating a new farm.\n\nExample: SharePoint_Config (standard) or SP2019_PROD_Config when hosting multiple farms on one SQL instance."
+  },
+  "WizardAdminDb": {
+    "pl": "Nazwa bazy zawartości witryny Centralnej Administracji w SQL Server.\nPodanie jawnej nazwy zapobiega tworzeniu przez SharePoint nieczytelnej nazwy z losowym sufiksem GUID (np. SharePoint_AdminContent_7a9c...).\n\nPrzykład: SharePoint_AdminContent (standard) lub SP2019_AdminContent.",
+    "en": "Name of the Central Administration content database in SQL Server.\nSpecifying a clean name avoids the random GUID suffix created by the default GUI wizard (e.g. SharePoint_AdminContent_7a9c...).\n\nExample: SharePoint_AdminContent (standard) or SP2019_AdminContent."
+  },
+  "WizardServerRole": {
+    "pl": "Rola serwera MinRole (dostępna od SharePoint Server 2016 / 2019 / SE; w SP 2010/2013 nieaktywna).\nOkreśla, jakie usługi uruchomi SharePoint na tej maszynie i pilnuje zgodności topologii. Dla jednego serwera wybierz SingleServerFarm; w dużych farmach rozdzielaj role WFE/APP/Search.\n\nPrzykład: SingleServerFarm (1 serwer), FrontEndWithDistributedCache (serwer WWW) lub ApplicationWithSearch (serwer aplikacji).",
+    "en": "MinRole server role (available in SharePoint Server 2016 / 2019 / SE; N/A in SP 2010/2013).\nControls which services run on this server and enforces topology compliance. Choose SingleServerFarm for all-in-one hosts, or split roles in multi-server farms.\n\nExample: SingleServerFarm (all-in-one), FrontEndWithDistributedCache (WFE), or ApplicationWithSearch (APP)."
+  },
+  "WizardHostCa": {
+    "pl": "Określa, czy na tym serwerze ma zostać utworzona i udostępniona witryna SharePoint Central Administration.\nMusi być zaznaczone na pierwszym serwerze tworzącym farmę; przy dołączaniu kolejnego serwera opcjonalne (można włączyć jako zapasowy serwer CA).\n\nPrzykład: Zaznaczone na pierwszym serwerze APP/Single-Server; odznaczone na serwerach typowo front-endowych (WFE).",
+    "en": "Determines whether the SharePoint Central Administration web site is hosted on this server.\nRequired on the first server creating a new farm; optional when joining additional servers (can serve as backup CA).\n\nExample: Checked on the first APP/Single-Server node; unchecked on pure public-facing WFE servers."
+  },
+  "WizardCaAuth": {
+    "pl": "Mechanizm uwierzytelniania Windows dla witryny Centralnej Administracji (NTLM lub Negotiate/Kerberos).\nNTLM działa od razu bez dodatkowej konfiguracji SPN. Negotiate (Kerberos) zapewnia wyższe bezpieczeństwo i delegację, ale wymaga poprawnych wpisów SPN w Active Directory.\n\nPrzykład: NTLM (najbezpieczniejszy start w większości farm) lub Negotiate (Kerberos) w środowiskach z wymaganym Kerberosem.",
+    "en": "Windows authentication provider for Central Administration (NTLM or Negotiate/Kerberos).\nNTLM works out of the box without SPNs. Negotiate (Kerberos) offers stronger security and delegation but requires valid HTTP SPNs in Active Directory.\n\nExample: NTLM (safest default) or Negotiate (Kerberos) in strict Kerberos-enabled environments."
+  },
+  "WizardSkipHelp": {
+    "pl": "Pomija krok 'psconfig -cmd helpcollections -installall' (instalacja plików pomocy kontekstowej SharePoint).\nSkraca czas konfiguracji o ok. 1–3 minuty. Warto pominąć w szybkich środowiskach testowych, ale zostawić odznaczone w produkcji.\n\nPrzykład: Zaznaczone w szybkich testach labowych; odznaczone w środowiskach produkcyjnych.",
+    "en": "Skips 'psconfig -cmd helpcollections -installall' (installing SharePoint built-in help collections).\nSaves roughly 1–3 minutes during farm configuration. Convenient for rapid lab rebuilds; leave unchecked in production.\n\nExample: Checked for quick test VMs; unchecked for full production deployments."
+  },
+  "WizardSaveJson": {
+    "pl": "Zapisuje parametry konfiguracji farmy do pliku odpowiedzi JSON (sp_farm_config.json) w katalogu stanu.\nUmożliwia późniejsze odtworzenie lub ponowne wczytanie tych samych nazw baz, portów i kont przyciskiem 'Wczytaj JSON...'.\n\nPrzykład: Zaznaczone, gdy chcesz zachować szablon konfiguracji farmy do powtarzalnych wdrożeń.",
+    "en": "Saves farm configuration parameters to a reusable JSON answer file (sp_farm_config.json) in the state directory.\nAllows reloading the exact same DB names, ports, and accounts later via 'Load JSON...'.\n\nExample: Checked when standardizing repeatable deployments across dev, staging, and prod."
+  },
+  "AccInstall": {
+    "pl": "Konto instalacyjne (Setup Account, np. sp-install) do uruchamiania instalatora SharePoint, PSConfig oraz PowerShell.\n\nDodatkowe ustawienia konta (ponad domyślne AD):\n• AD: PasswordNeverExpires, CannotChangePassword; przy Kerberosie: TrustedForDelegation + szyfrowanie AES128/AES256/RC4 (OU: SharePoint).\n• Grupy Windows: lokalni Administratorzy (Administrators), WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: login Windows + role dbcreator i securityadmin (w Trybie 3 także sysadmin).\n• SharePoint: domyślny Primary Site Collection Administrator tworzonej witryny głównej (nie używać jako puli IIS).\n\nPrzykład: SPFARM\\sp-install (Tryb 3) lub CORP\\sp-install (Tryb 1).",
+    "en": "Setup / Installer Account (e.g. sp-install) used to run SharePoint Setup, PSConfig, and PowerShell administration.\n\nAdditional account settings (beyond default AD user):\n• AD: PasswordNeverExpires, CannotChangePassword; with Kerberos: TrustedForDelegation + AES128/AES256/RC4 encryption (SharePoint OU).\n• Windows groups: local Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows login + dbcreator & securityadmin roles (also sysadmin in Mode 3 lab).\n• SharePoint: default Primary Site Collection Administrator for the root site (keep separate from IIS AppPools).\n\nExample: SPFARM\\sp-install (Mode 3) or CORP\\sp-install (Mode 1)."
+  },
+  "AccAppPool": {
+    "pl": "Konto puli aplikacji webowych IIS (Web Application Pool Account, np. sp-apppool) uruchamiające procesy w3wp.exe dla witryn użytkowników.\n\nDodatkowe ustawienia konta (ponad domyślne AD):\n• AD: PasswordNeverExpires, CannotChangePassword; przy Kerberosie: TrustedForDelegation, AES128/AES256/RC4 oraz rejestracja SPN HTTP/<host> i HTTP/<host>.<domena> (OU: SharePoint).\n• Grupy Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (celowo BEZ Administrators i BEZ WSS_ADMIN_WPG).\n• SQL Server: login Windows (CONNECT SQL w Trybie 1; sysadmin w lokalnym labie Trybu 3) + db_owner na bazie zawartości (nadawane przez SharePoint).\n• SharePoint: rejestrowane jako Managed Account (SPManagedAccount).\n\nPrzykład: SPFARM\\sp-apppool (rozdzielenie od sp-farm izoluje witryny od uprawnień farmy).",
+    "en": "IIS Web Application Pool identity (e.g. sp-apppool) running w3wp.exe worker processes serving end-user SharePoint sites.\n\nAdditional account settings (beyond default AD user):\n• AD: PasswordNeverExpires, CannotChangePassword; with Kerberos: TrustedForDelegation, AES128/AES256/RC4, and HTTP/<host> + HTTP/<host>.<domain> SPNs (SharePoint OU).\n• Windows groups: WSS_WPG, Performance Monitor Users, Performance Log Users (explicitly excluded from Administrators and WSS_ADMIN_WPG).\n• SQL Server: Windows login (CONNECT SQL in Mode 1; sysadmin in Mode 3 lab) + db_owner on content DBs (granted by SharePoint).\n• SharePoint: registered as a Managed Account (SPManagedAccount).\n\nExample: SPFARM\\sp-apppool (separates web content processes from farm admin privileges)."
+  },
+  "AccServices": {
+    "pl": "Konto puli aplikacji usługowych SharePoint (Service Applications Pool, np. sp-services) dla MMS, Secure Store, BDC, App Management i User Profile Service.\n\nDodatkowe ustawienia konta (ponad domyślne AD):\n• AD: PasswordNeverExpires, CannotChangePassword; przy Kerberosie: TrustedForDelegation + szyfrowanie AES128/AES256/RC4 (OU: SharePoint).\n• Grupy Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (celowo BEZ Administrators i BEZ WSS_ADMIN_WPG).\n• SQL Server: login Windows (CONNECT SQL w Trybie 1; sysadmin w lokalnym labie Trybu 3).\n• SharePoint: rejestrowane jako Managed Account dla puli 'SharePoint Web Services Default'.\n\nPrzykład: SPFARM\\sp-services (zalecane rozdzielenie od sp-apppool i sp-farm).",
+    "en": "SharePoint Service Applications Pool identity (e.g. sp-services) running MMS, Secure Store, BDC, App Management, and User Profile Service.\n\nAdditional account settings (beyond default AD user):\n• AD: PasswordNeverExpires, CannotChangePassword; with Kerberos: TrustedForDelegation + AES128/AES256/RC4 encryption (SharePoint OU).\n• Windows groups: WSS_WPG, Performance Monitor Users, Performance Log Users (explicitly excluded from Administrators and WSS_ADMIN_WPG).\n• SQL Server: Windows login (CONNECT SQL in Mode 1; sysadmin in Mode 3 lab).\n• SharePoint: registered as a Managed Account for the 'SharePoint Web Services Default' pool.\n\nExample: SPFARM\\sp-services (best-practice separation from sp-apppool and sp-farm)."
+  },
+  "AccSearch": {
+    "pl": "Dedykowane konto usługowe wyszukiwarki SharePoint Search (np. sp-search) dla usług OSearch / Host Controller oraz osobnej puli Search.\n\nDodatkowe ustawienia konta (ponad domyślne AD):\n• AD: PasswordNeverExpires, CannotChangePassword; przy Kerberosie: TrustedForDelegation + szyfrowanie AES128/AES256/RC4 (OU: SharePoint).\n• Grupy Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (celowo BEZ Administrators i BEZ WSS_ADMIN_WPG).\n• SQL Server: login Windows (CONNECT SQL w Trybie 1; sysadmin w lokalnym labie Trybu 3).\n• SharePoint: rejestrowane jako Managed Account, tożsamość usługi Search Service oraz puli 'SharePoint Search Service Pool'.\n\nPrzykład: SPFARM\\sp-search (izoluje zasobożerne wyszukiwanie od pozostałych usług).",
+    "en": "Dedicated SharePoint Search Service account (e.g. sp-search) for OSearch / Host Controller services and the Search application pool.\n\nAdditional account settings (beyond default AD user):\n• AD: PasswordNeverExpires, CannotChangePassword; with Kerberos: TrustedForDelegation + AES128/AES256/RC4 encryption (SharePoint OU).\n• Windows groups: WSS_WPG, Performance Monitor Users, Performance Log Users (explicitly excluded from Administrators and WSS_ADMIN_WPG).\n• SQL Server: Windows login (CONNECT SQL in Mode 1; sysadmin in Mode 3 lab).\n• SharePoint: registered as a Managed Account, assigned to Search Service and 'SharePoint Search Service Pool'.\n\nExample: SPFARM\\sp-search (isolates search workloads from other service applications)."
+  },
+  "AccCrawl": {
+    "pl": "Konto indeksatora wyszukiwania (Default Content Access Account / Crawler, np. sp-crawl) służące wyłącznie do odczytu indeksowanych treści.\n\nDodatkowe ustawienia konta (ponad domyślne AD):\n• AD: PasswordNeverExpires, CannotChangePassword (OU: SharePoint); celowo BEZ delegacji Kerberos (TrustedForDelegation wyłączone).\n• Grupy Windows: zwykły użytkownik domenowy — celowo WYKLUCZONE z Administrators, WSS_ADMIN_WPG i WSS_WPG (zasada najmniejszych uprawnień).\n• SQL Server: brak loginu i brak dostępu do baz SQL.\n• SharePoint: NIE jest rejestrowane jako Managed Account; otrzymuje wyłącznie politykę 'Full Read' (tylko odczyt) na aplikacji webowej.\n\nPrzykład: SPFARM\\sp-crawl.",
+    "en": "Search Crawler / Default Content Access Account (e.g. sp-crawl) used strictly for read-only content indexing.\n\nAdditional account settings (beyond default AD user):\n• AD: PasswordNeverExpires, CannotChangePassword (SharePoint OU); explicitly NO Kerberos delegation.\n• Windows groups: standard domain user — explicitly EXCLUDED from Administrators, WSS_ADMIN_WPG, and WSS_WPG (least privilege).\n• SQL Server: no SQL login and no database access.\n• SharePoint: NOT registered as a Managed Account; granted strictly 'Full Read' Web Application policy.\n\nExample: SPFARM\\sp-crawl."
+  },
+  "AccSqlEngine": {
+    "pl": "Konto usługowe silnika bazy danych SQL Server (MSSQL$SHAREPOINT, np. sql-engine lub gMSA sql-engine$).\n\nDodatkowe ustawienia konta (ponad domyślne AD):\n• AD (zwykłe konto): PasswordNeverExpires, CannotChangePassword (OU: SQL); przy Kerberosie: TrustedForDelegation, AES128/AES256/RC4 oraz wpisy SPN MSSQLSvc/<host>:1433, MSSQLSvc/<fqdn>:1433, MSSQLSvc/<host>:<instancja>, MSSQLSvc/<fqdn>:<instancja>.\n• AD (gMSA z '$'): obiekt msDS-GroupManagedServiceAccount (DNSHostName, PrincipalsAllowedToRetrieveManagedPassword, automatyczna rotacja hasła przez KDS, lokalne Install-ADServiceAccount) + te same SPN MSSQLSvc/* przy Kerberosie.\n• Usługa Windows: konto uruchomieniowe SQLSVCACCOUNT (w Trybie 3 z Kerberos/gMSA; bez tego lub w Trybie 2: NT AUTHORITY\\NETWORK SERVICE).\n\nPrzykład: SPFARM\\sql-engine lub SPFARM\\sql-engine$ (gMSA).",
+    "en": "SQL Server Database Engine service account (MSSQL$SHAREPOINT, e.g. sql-engine or gMSA sql-engine$).\n\nAdditional account settings (beyond default AD user):\n• AD (standard user): PasswordNeverExpires, CannotChangePassword (SQL OU); with Kerberos: TrustedForDelegation, AES128/AES256/RC4, and MSSQLSvc/<host>:1433, MSSQLSvc/<fqdn>:1433, MSSQLSvc/<host>:<instance>, MSSQLSvc/<fqdn>:<instance> SPNs.\n• AD (gMSA with '$'): msDS-GroupManagedServiceAccount (DNSHostName, PrincipalsAllowedToRetrieveManagedPassword, automatic KDS password rotation, local Install-ADServiceAccount) + MSSQLSvc/* SPNs for Kerberos.\n• Windows service: SQLSVCACCOUNT runtime identity (in Mode 3 with Kerberos/gMSA; otherwise or in Mode 2: NT AUTHORITY\\NETWORK SERVICE).\n\nExample: SPFARM\\sql-engine or SPFARM\\sql-engine$ (gMSA)."
+  },
+  "AccSqlAgent": {
+    "pl": "Konto usługi SQL Server Agent (SQLAgent$SHAREPOINT, np. sql-agent lub gMSA sql-agent$) dla zadań konserwacji i kopii zapasowych baz.\n\nDodatkowe ustawienia konta (ponad domyślne AD):\n• AD (zwykłe konto): PasswordNeverExpires, CannotChangePassword (OU: SQL); przy Kerberosie: TrustedForDelegation + szyfrowanie AES128/AES256/RC4 (nie wymaga SPN MSSQLSvc/*).\n• AD (gMSA z '$'): obiekt msDS-GroupManagedServiceAccount (DNSHostName, PrincipalsAllowedToRetrieveManagedPassword, automatyczna rotacja hasła przez KDS, lokalne Install-ADServiceAccount).\n• Usługa Windows: AGTSVCACCOUNT (tryb Automatic) wyłącznie dla SQL Server Full (SharePoint Server); w SQL Express (SharePoint Foundation) usługa SQL Agent nie występuje.\n\nPrzykład: SPFARM\\sql-agent lub SPFARM\\sql-agent$ (gMSA).",
+    "en": "SQL Server Agent service account (SQLAgent$SHAREPOINT, e.g. sql-agent or gMSA sql-agent$) for scheduled database maintenance and backups.\n\nAdditional account settings (beyond default AD user):\n• AD (standard user): PasswordNeverExpires, CannotChangePassword (SQL OU); with Kerberos: TrustedForDelegation + AES128/AES256/RC4 encryption (no MSSQLSvc/* SPNs needed).\n• AD (gMSA with '$'): msDS-GroupManagedServiceAccount (DNSHostName, PrincipalsAllowedToRetrieveManagedPassword, automatic KDS password rotation, local Install-ADServiceAccount).\n• Windows service: AGTSVCACCOUNT (Automatic startup) for SQL Server Full only (SharePoint Server); SQL Express (SharePoint Foundation) does not include SQL Agent.\n\nExample: SPFARM\\sql-agent or SPFARM\\sql-agent$ (gMSA)."
+  },
+  "WizardRegFarmMa": {
+    "pl": "Opcjonalnie rejestruje również główne konto farmy (sp-farm) na liście kont zarządzanych SharePoint.\nZazwyczaj nie jest wymagane (sp-farm jest już znane farmie z PSConfig i nie powinno być używane w zwykłych pulach IIS), ale może ułatwić zarządzanie jego hasłem z poziomu Centralnej Administracji.\n\nPrzykład: Odznaczone (zalecane w produkcji, aby przypadkiem nie przypisać sp-farm do aplikacji webowej).",
+    "en": "Optionally registers the Farm Account (sp-farm) in SharePoint Managed Accounts as well.\nUsually unnecessary (sp-farm is already configured by PSConfig and should not be reused for web app pools), though helpful if managing password rotation via CA.\n\nExample: Unchecked (recommended so sp-farm is not accidentally assigned to user web applications)."
+  },
+  "WizardDbPrefix": {
+    "pl": "Wspólny prefiks dodawany do nazw wszystkich baz danych aplikacji usługowych (np. SP_StateService, SP_Search).\nEliminuje nieczytelne sufiksy GUID w SQL Server i pozwala od razu rozróżnić bazy różnych farm (np. DEV_, TEST_, PROD_). Zmiana od razu aktualizuje podgląd nazw poniżej.\n\nPrzykład: SP_ (domyślny), SP2013_ lub PROD_.",
+    "en": "Common prefix prepended to all Service Application database names (e.g. SP_StateService, SP_Search).\nEliminates random GUID suffixes in SQL Server and cleanly separates multiple farms (e.g. DEV_, TEST_, PROD_). Changing it updates the DB previews below live.\n\nExample: SP_ (default), SP2013_, or PROD_."
+  },
+  "WizardSvcAppPool": {
+    "pl": "Nazwa wspólnej puli aplikacji IIS dla aplikacji usługowych SharePoint (uruchamianej pod kontem sp-services).\nWspółdzielenie jednej puli dla standardowych usług oszczędza pamięć RAM (ok. 300–500 MB na każdą dodatkową pulę). Search zawsze dostaje osobną pulę 'SharePoint Search Service Pool'.\n\nPrzykład: SharePoint Web Services Default (standard Microsoft).",
+    "en": "Name of the shared IIS application pool hosting SharePoint Service Applications (running as sp-services).\nSharing one pool across standard services saves RAM (~300–500 MB per extra pool). Search always gets its own dedicated 'SharePoint Search Service Pool'.\n\nExample: SharePoint Web Services Default (Microsoft standard)."
+  },
+  "SvcState": {
+    "pl": "State Service — przechowuje tymczasowy stan sesji w bazie SQL dla formularzy InfoPath, usług Visio, Chart Web Parts i części komponentów SharePoint Server.\nNiedostępne w SharePoint Foundation (tylko SharePoint Server).\n\nPrzykład: Zaznaczone na SharePoint Server (lekka usługa wymagana przez wiele funkcji OOTB).",
+    "en": "State Service — stores temporary session state in SQL for InfoPath Forms Services, Visio Services, Chart Web Parts, and SharePoint Server components.\nAvailable only on SharePoint Server (disabled on SharePoint Foundation).\n\nExample: Checked on SharePoint Server (lightweight and required by many built-in features)."
+  },
+  "SvcUsage": {
+    "pl": "Usage and Health Data Collection — zbiera dane diagnostyczne, statystyki odwiedzin, wolne zapytania i reguły SharePoint Health Analyzer do bazy Logging DB.\nBardzo przydatne do diagnozowania wydajności i kondycji farmy w Centralnej Administracji.\n\nPrzykład: Zaznaczone (zalecane zarówno w SharePoint Foundation, jak i Server).",
+    "en": "Usage and Health Data Collection — collects telemetry, site usage analytics, slow-query metrics, and SharePoint Health Analyzer reports into the Logging DB.\nHighly useful for troubleshooting performance and farm health in Central Administration.\n\nExample: Checked (recommended on both SharePoint Foundation and Server)."
+  },
+  "SvcMetadata": {
+    "pl": "Managed Metadata Service (MMS) — centralny magazyn terminów (Term Store), taksonomia firmowa, nawigacja zarządzana i kolumny metadanych.\nWymagane także przez słowniki wyszukiwarki Search. Dostępne tylko w SharePoint Server.\n\nPrzykład: Zaznaczone na SharePoint Server, jeśli planujesz centralne słowniki, tagowanie lub nawigację opartą na metadanych.",
+    "en": "Managed Metadata Service (MMS) — central Term Store, enterprise taxonomy, managed navigation, and content type hub.\nAlso used by Search custom dictionaries. Available only on SharePoint Server.\n\nExample: Checked on SharePoint Server for shared taxonomy, tagging, or managed navigation."
+  },
+  "SvcSecureStore": {
+    "pl": "Secure Store Service — bezpieczny, szyfrowany magazyn poświadczeń do zewnętrznych baz danych i systemów (używany przez BCS, Excel Services, PerformancePoint).\nDostępne tylko w SharePoint Server.\n\nPrzykład: Zaznaczone na SharePoint Server przy integracji z zewnętrznymi bazami SQL/ERP lub raportami BI.",
+    "en": "Secure Store Service — encrypted credential vault for connecting to external databases and LOB systems (used by BCS, Excel Services, PerformancePoint).\nAvailable only on SharePoint Server.\n\nExample: Checked on SharePoint Server when integrating external SQL/ERP data or BI dashboards."
+  },
+  "SvcBdc": {
+    "pl": "Business Data Connectivity (BDC / BCS) — pozwala wyświetlać i edytować w SharePoint zewnętrzne listy danych (SQL, WCF, OData) bez kopiowania ich do baz zawartości.\nOpcjonalne — zaznacz tylko jeśli potrzebujesz zewnętrznych typów zawartości (External Content Types).\n\nPrzykład: Odznaczone w prostych intranetach; zaznaczone przy integracji list SharePoint z bazą ERP/CRM.",
+    "en": "Business Data Connectivity (BDC / BCS) — exposes external SQL, WCF, or OData data directly inside SharePoint External Lists.\nOptional — enable only if you plan to build External Content Types.\n\nExample: Unchecked for standard intranets; checked when connecting SharePoint lists to ERP/CRM databases."
+  },
+  "SvcUps": {
+    "pl": "User Profile Service Application (UPS) — profile użytkowników z Active Directory, schemat organizacyjny, My Sites oraz grupy odbiorców (Audiences).\nTworzy 3 bazy SQL (Profile, Sync, Social) i wymaga więcej pamięci RAM — na małych labach można pominąć i dodać później.\n\nPrzykład: Odznaczone w lekkich labach; zaznaczone w pełnym intranecie firmowym z My Sites i synchronizacją AD.",
+    "en": "User Profile Service Application (UPS) — Active Directory user profiles, org charts, My Sites, and audience targeting.\nCreates 3 SQL databases (Profile, Sync, Social) and uses noticeable RAM — optional on lightweight labs.\n\nExample: Unchecked on minimal labs; checked for full corporate intranets using My Sites and AD profile sync."
+  },
+  "SvcAppMgmt": {
+    "pl": "App Management & Subscription Settings — infrastruktura wymagana do instalowania i uruchamiania dodatków SharePoint Add-ins (Apps) z App Catalog / Store.\nDostępne od SharePoint 2013 (Hive 15+).\n\nPrzykład: Zaznaczone na SP 2013/2016/2019/SE, jeśli planujesz korzystać z katalogu aplikacji i dodatków.",
+    "en": "App Management & Subscription Settings — required infrastructure for deploying and running SharePoint Add-ins (Apps) from an App Catalog.\nAvailable from SharePoint 2013 (Hive 15+) onward.\n\nExample: Checked on SP 2013/2016/2019/SE whenever App Catalog or custom add-ins will be used."
+  },
+  "SvcSearch": {
+    "pl": "Search Service Application — silnik indeksowania i wyszukiwania pełnotekstowego w SharePoint (używa dedykowanego konta sp-search oraz crawlera sp-crawl).\nUwaga: na SharePoint Server uruchamia procesy NodeRunner (wymaga ok. 2–4 GB wolnego RAM i kilku minut na utworzenie topologii).\n\nPrzykład: Zaznacz, gdy masz min. 12–16 GB RAM i potrzebujesz działającej wyszukiwarki dokumentów i witryn.",
+    "en": "Search Service Application — full-text indexing and enterprise search engine (uses dedicated sp-search service account and sp-crawl crawler).\nNote: On SharePoint Server, NodeRunner components consume ~2–4 GB RAM and take several minutes to provision.\n\nExample: Check when the server has at least 12–16 GB RAM and document/site search is required."
+  },
+  "WizardCreateWebApp": {
+    "pl": "Automatycznie tworzy pierwszą aplikację webową IIS (np. na porcie 80) wraz z czystą bazą zawartości (bez GUID) i główną kolekcją witryn.\nZastępuje ręczne wyklikiwanie w Centralnej Administracji; operacja jest idempotentna (pomija istniejącą aplikację/witrynę).\n\nPrzykład: Zaznaczone (zalecane), aby zaraz po zakończeniu kreatora otworzyć działający portal intranetowy.",
+    "en": "Automatically provisions the first IIS Web Application (e.g. on port 80) with a clean non-GUID content DB and root Site Collection.\nReplaces manual setup in Central Administration and is idempotent (skips already-existing web apps/sites).\n\nExample: Checked (recommended) so you get a working intranet portal immediately after the wizard finishes."
+  },
+  "WizardWaName": {
+    "pl": "Przyjazna nazwa aplikacji webowej widoczna w Centralnej Administracji i Menedżerze IIS.\n\nPrzykład: SharePoint - 80 (domyślna dla portu 80) lub Intranet - 443 (dla HTTPS).",
+    "en": "Friendly display name for the Web Application in Central Administration and IIS Manager.\n\nExample: SharePoint - 80 (default for HTTP port 80) or Intranet - 443 (for HTTPS)."
+  },
+  "WizardWaPort": {
+    "pl": "Port TCP nasłuchiwania nowej aplikacji webowej w IIS.\nZwykle 80 dla HTTP lub 443 po zaznaczeniu HTTPS (SSL). Nie może kolidować z portem Centralnej Administracji (np. 8080).\n\nPrzykład: 80 (standardowy intranet HTTP) lub 443 (intranet szyfrowany TLS/HTTPS).",
+    "en": "TCP port on which the new IIS Web Application listens.\nTypically 80 for HTTP or 443 when HTTPS (SSL) is checked. Must not collide with the Central Administration port.\n\nExample: 80 (standard HTTP intranet) or 443 (TLS/HTTPS encrypted intranet)."
+  },
+  "WizardWaHttps": {
+    "pl": "Tworzy aplikację webową z adresem https:// i automatycznie przełącza port z 80 na 443.\nPo zakończeniu kreatora należy w Menedżerze IIS przypisać ważny certyfikat SSL/TLS do wiązania (bindingu) tej witryny.\n\nPrzykład: Zaznacz w środowiskach produkcyjnych z certyfikatem PKI/ADCS; w prostym labie zostaw odznaczone (HTTP :80).",
+    "en": "Creates the Web Application with an https:// URL and automatically switches port 80 to 443.\nAfter creation, bind a valid SSL/TLS certificate to this site in IIS Manager.\n\nExample: Check in production with an ADCS/PKI certificate; leave unchecked for simple HTTP :80 labs."
+  },
+  "WizardWaHost": {
+    "pl": "Opcjonalny nagłówek hosta IIS (nazwa DNS portalu, np. intranet.spfarm.local).\nPozostaw puste, aby witryna odpowiadała pod nazwą serwera (http://<nazwa-serwera>). Jeśli wpiszesz domenę DNS, pamiętaj o utworzeniu rekordu A/CNAME w DNS (i wpisu SPN dla Kerberos).\n\nPrzykład: Puste (dla http://win-serwer/) lub intranet.firma.local (dla dedykowanego adresu firmowego).",
+    "en": "Optional IIS Host Header (custom DNS hostname for the portal, e.g. intranet.spfarm.local).\nLeave blank to serve on the server's hostname (http://<server>). If specified, ensure a matching DNS A/CNAME record (and HTTP SPN for Kerberos) exists.\n\nExample: Blank (for http://servername/) or intranet.corp.local (for a dedicated corporate URL)."
+  },
+  "WizardWaAuth": {
+    "pl": "Tryb uwierzytelniania użytkowników w nowej aplikacji webowej.\n• Claims NTLM — zalecany standard (działa natychmiast, bez SPN).\n• Claims Kerberos (Negotiate) — najwyższe bezpieczeństwo i delegacja, wymaga poprawnych SPN.\n• Classic NTLM — starszy tryb zgodności wyłącznie dla SP 2010.\n\nPrzykład: Claims NTLM (najczęstszy wybór) lub Claims Kerberos w środowiskach z pełnym Kerberosem.",
+    "en": "User authentication mode for the new Web Application.\n• Claims NTLM — recommended standard (works immediately without SPNs).\n• Claims Kerberos (Negotiate) — strongest security and delegation, requires HTTP SPNs.\n• Classic NTLM — legacy mode for SP 2010 only.\n\nExample: Claims NTLM (most common) or Claims Kerberos in Kerberos-configured domains."
+  },
+  "WizardWaDb": {
+    "pl": "Nazwa bazy zawartości (Content Database) w SQL Server, w której będą przechowywane wszystkie dokumenty, listy i strony tej aplikacji webowej.\n\nPrzykład: WSS_Content (domyślna), WSS_Content_Intranet lub SP_Content_Portal80.",
+    "en": "SQL Server Content Database name storing all documents, lists, and pages for this Web Application.\n\nExample: WSS_Content (default), WSS_Content_Intranet, or SP_Content_Portal80."
+  },
+  "WizardSiteTitle": {
+    "pl": "Tytuł głównej kolekcji witryn wyświetlany w nagłówku portalu i na pasku przeglądarki.\nMożna go później w każdej chwili zmienić w Ustawieniach witryny.\n\nPrzykład: SharePoint Intranet, Portal Firmowy lub Laboratorium SP2013.",
+    "en": "Display title of the root Site Collection shown in the portal header and browser tab.\nCan be changed anytime later in Site Settings.\n\nExample: SharePoint Intranet, Corporate Portal, or SP2013 Lab."
+  },
+  "WizardSiteAdmin1": {
+    "pl": "Główny administrator kolekcji witryn (Primary Site Collection Administrator) posiadający pełne prawa do nowej witryny.\nZazwyczaj konto instalacyjne (sp-install) lub dedykowane konto administratora biznesowego w formacie DOMENA\\użytkownik.\n\nPrzykład: SPFARM\\sp-install lub CORP\\jan.kowalski.",
+    "en": "Primary Site Collection Administrator with full control over the new root site.\nTypically the setup account (sp-install) or a named SharePoint administrator in DOMAIN\\user format.\n\nExample: SPFARM\\sp-install or CORP\\john.doe."
+  },
+  "WizardSiteAdmin2": {
+    "pl": "Opcjonalny zapasowy administrator kolekcji witryn (Secondary Site Collection Administrator).\nZalecany w produkcji na wypadek zablokowania lub nieobecności głównego administratora; w środowisku testowym może pozostać pusty.\n\nPrzykład: Puste w labie lub SPFARM\\Administrator / CORP\\sp-admin2 w produkcji.",
+    "en": "Optional backup Site Collection Administrator.\nRecommended in production in case the primary admin account is locked or unavailable; can be left blank in labs.\n\nExample: Blank in labs, or SPFARM\\Administrator / CORP\\sp-admin2 in production."
+  },
+  "WizardSiteTemplate": {
+    "pl": "Szablon startowy głównej kolekcji witryn określający układ, biblioteki i włączone funkcje.\n• STS#0 — klasyczna Witryna zespołu (działa na wszystkich wersjach SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — nowoczesne szablony (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — portale publikowania, dokumentów i wiki (SharePoint Server).\n\nPrzykład: STS#0 - Team Site (Classic) dla SP 2010/2013/2016 lub STS#3 dla SP 2019/SE.",
+    "en": "Starter template for the root Site Collection defining its layout, libraries, and activated features.\n• STS#0 — Classic Team Site (supported across all versions SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — Modern templates (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Publishing, Document Center, Wiki (SharePoint Server).\n\nExample: STS#0 - Team Site (Classic) for SP 2010–2016, or STS#3 for SP 2019/SE."
+  },
+  "WizardSiteLang": {
+    "pl": "Język interfejsu (LCID) nowo tworzonej kolekcji witryn.\nUwaga: wybrany język musi być wcześniej zainstalowany w SharePoint (jako język bazowy lub dodatkowy Language Pack), inaczej utworzenie witryny zakończy się błędem.\n\nPrzykład: 1033 - English (en-US) (zawsze dostępny) lub 1045 - Polski (pl-PL) po instalacji polskiego Language Packa.",
+    "en": "UI language (LCID) of the newly created root Site Collection.\nNote: The selected language must already be installed in SharePoint (as the base language or a Language Pack) or site creation will fail.\n\nExample: 1033 - English (en-US) (always available) or 1045 - Polski (pl-PL) after installing the Polish LP."
+  },
+  "WizardAutoRunStage2": {
+    "pl": "Automatycznie uruchamia konfigurację Etapu 2 (rejestracja kont zarządzanych, aplikacje usług, pierwsza aplikacja webowa i witryna) natychmiast po pomyślnym zakończeniu PSConfig.\nOszczędza ręczne klikanie — po jednym kliknięciu 'Dalej' otrzymujesz kompletnie gotowy portal.\n\nPrzykład: Zaznacz przy pełnej, automatycznej budowie nowej farmy od zera.",
+    "en": "Automatically executes Stage 2 Farm Configuration (Managed Accounts, Service Apps, first Web App & Root Site) right after PSConfig succeeds.\nDelivers a fully working portal in a single pass without manual follow-up.\n\nExample: Check during fresh end-to-end farm creation."
+  },
+  "WizardUpgradeContentDbs": {
+    "pl": "Włącza dodatkowe wywołanie Upgrade-SPContentDatabase dla wszystkich baz zawartości podczas aktualizacji po poprawkach CU/PU.\nZalecane, aby po aktualizacji binarnej wszystkie bazy zawartości miały status 'No action required' zamiast 'Database is in compatibility range'.\n\nPrzykład: Zaznaczone (zalecane po każdej instalacji Cumulative Update).",
+    "en": "Also runs Upgrade-SPContentDatabase on all content databases during CU/PU patching.\nEnsures content DB schemas fully match the patched binaries instead of staying in compatibility range.\n\nExample: Checked (recommended after every Cumulative Update)."
+  },
+  "WizardOrphanSqlList": {
+    "pl": "Lista baz danych na serwerze SQL z możliwością zaznaczenia osieroconych baz (np. pozostałych po przerwanej lub nieudanej próbie PSConfig).\nZaznacz wyłącznie bazy oznaczone jako osierocone (nieużywane przez aktywną farmę), aby je usunąć przed ponownym utworzeniem farmy.\n\nPrzykład: Użyj przycisku 'Zaznacz osierocone', zweryfikuj nazwy na liście i usuń stare bazy przed czystym ponownym uruchomieniem PSConfig.",
+    "en": "List of databases on SQL Server with checkboxes to select orphaned DBs (e.g. left over from an aborted PSConfig run).\nSelect only databases flagged as orphaned (not attached to an active farm) before dropping them.\n\nExample: Click 'Select Orphaned DBs', verify the checked names, and drop them before a clean PSConfig retry."
+  },
+  "AdDomainFqdn": {
+    "pl": "Pełna nazwa DNS lasu i domeny Active Directory (FQDN) tworzonej w Trybie 3 (lub wykrytej domeny, gdy serwer jest już w AD).\nPodczas edycji automatycznie aktualizuje pole NetBIOS (o ile nie zostało zmienione ręcznie) oraz prefiks DOMENA\\ we wszystkich polach kont poniżej.\n\nPrzykład: spfarm.local (domyślna dla lokalnego labu) lub lab.contoso.internal.",
+    "en": "Fully Qualified Domain Name (FQDN) of the Active Directory forest/domain created in Mode 3 (or the existing domain if already joined).\nEditing this field automatically updates NetBIOS (unless customized) and the DOMAIN\\ prefix across all account fields below.\n\nExample: spfarm.local (default lab domain) or lab.contoso.internal."
+  },
+  "AdDomainNetBios": {
+    "pl": "Krótka nazwa NetBIOS domeny Active Directory (maks. 15 znaków, wielkie litery, bez kropek), używana w loginach DOMENA\\konto.\nKażda zmiana automatycznie podmienia prefiks we wszystkich polach kont SharePoint i SQL poniżej (niezależnie od tego, w jakich zagnieżdżonych OU w AD znajdują się konta).\n\nPrzykład: SPFARM (dla spfarm.local) lub CORP (dla corp.firma.local).",
+    "en": "Short NetBIOS name of the Active Directory domain (max 15 chars, uppercase, no dots), used in DOMAIN\\user logins.\nAny edit automatically updates the prefix across all SharePoint and SQL account fields below (regardless of which nested AD OUs the accounts reside in).\n\nExample: SPFARM (for spfarm.local) or CORP (for corp.company.local)."
+  },
+  "AdPromoteDc": {
+    "pl": "Instaluje rolę Active Directory Domain Services (AD DS) + DNS i automatycznie promuje ten serwer na kontroler domeny w Trybie 3, gdy komputer jest w grupie roboczej (WORKGROUP).\nOdznacz tylko, jeśli zamierzasz najpierw ręcznie przyłączyć serwer do już istniejącej domeny AD.\n\nPrzykład: Zaznaczone w samodzielnym labie Trybu 3 (wymaga 1 automatycznego restartu po promocji DC).",
+    "en": "Installs Active Directory Domain Services (AD DS) + DNS and automatically promotes this server to a Domain Controller in Mode 3 when currently in a WORKGROUP.\nUncheck only if you plan to join an existing external AD domain manually first.\n\nExample: Checked for standalone Mode 3 labs (triggers 1 automatic reboot after DC promotion)."
+  },
+  "AdDsrmPassword": {
+    "pl": "Hasło trybu przywracania usług katalogowych (DSRM — Directory Services Restore Mode), wymagane przez kreator promocji kontrolera domeny AD DS.\nUżywane wyłącznie w trybie awaryjnego odzyskiwania bazy Active Directory (nie jest hasłem zwykłego logowania do Windows). Musi spełniać wymagania złożoności (min. 8 znaków, małe/wielkie litery, cyfra, znak specjalny).\n\nPrzykład: Pa$$w0rd (w labie) lub silne hasło awaryjne zapisane w dokumentacji.",
+    "en": "Directory Services Restore Mode (DSRM) administrator password required when promoting a Domain Controller.\nUsed only during AD recovery boot (separate from normal domain logins). Must meet Windows complexity rules (8+ chars, upper/lower/digit/symbol).\n\nExample: Pa$$w0rd (in labs) or a strong vaulted recovery password."
+  },
+  "AccountsPassword": {
+    "pl": "Wspólne hasło startowe używane przy automatycznym tworzeniu kont usługowych w AD (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) oraz przekazywane do konfiguracji farmy.\nW środowisku produkcyjnym po instalacji zaleca się ustawienie osobnych haseł lub włączenie gMSA.\n\nPrzykład: q1! (szybkie hasło testowe w lokalnym AD Trybu 3) lub hasło zgodne z polityką domeny firmowej.",
+    "en": "Initial password used when provisioning AD service accounts (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) and passed to farm configuration.\nIn production, set unique passwords per account or use gMSA where supported.\n\nExample: q1! (default lab password in Mode 3 local AD) or a policy-compliant corporate password."
+  },
+  "UseSqlGmsa": {
+    "pl": "Konfiguruje usługi SQL Server (Engine i Agent) na kontach Group Managed Service Accounts (gMSA z sufiksem '$', np. SPFARM\\sql-engine$), których hasłami automatycznie zarządza Active Directory.\nWymaga domeny AD (WS 2012+) i klucza głównego KDS (instalator potrafi go wygenerować na lokalnym DC). Nie wymaga ręcznej zmiany haseł SQL.\n\nPrzykład: Zaznacz w środowiskach z pełnym AD dla bezobsługowej rotacji haseł usług SQL; zostaw odznaczone w prostych labach.",
+    "en": "Configures SQL Server Engine and Agent to run under Group Managed Service Accounts (gMSA ending in '$', e.g. SPFARM\\sql-engine$) with automatic AD password rotation.\nRequires Active Directory (WS 2012+) and a KDS Root Key. Eliminates manual SQL service password maintenance.\n\nExample: Enable in hardened AD environments for zero-touch SQL passwords; leave unchecked for simple labs."
+  },
+  "SpAuthMode": {
+    "pl": "Docelowy protokół uwierzytelniania Windows dla aplikacji webowych SharePoint oraz weryfikacji diagnostycznej.\n• NTLM — najprostszy, działa bez wpisów SPN i bez delegacji.\n• Kerberos (Negotiate) — szybszy przy dużej liczbie żądań, wspiera podwójny przeskok (double-hop) do SQL/BI, wymaga poprawnych wpisów HTTP SPN.\n\nPrzykład: NTLM na start lub Kerberos (Negotiate), gdy uruchamiasz raporty BI / Excel / SSRS z delegacją tożsamości.",
+    "en": "Target Windows authentication protocol for SharePoint web applications and diagnostics.\n• NTLM — simplest setup, requires no SPNs or delegation.\n• Kerberos (Negotiate) — lower DC load and supports double-hop delegation to SQL/BI, requires HTTP SPNs.\n\nExample: NTLM for quick setup, or Kerberos (Negotiate) when using delegated BI/SQL connections."
+  },
+  "SqlAuthMode": {
+    "pl": "Docelowy protokół uwierzytelniania połączeń SharePoint -> SQL Server.\nPrzy wyborze Kerberos narzędzie zweryfikuje i zarejestruje wpisy SPN MSSQLSvc/<host> na koncie sql-engine oraz sprawdzi w SQL rzeczywisty schemat (auth_scheme = KERBEROS).\n\nPrzykład: NTLM (dla lokalnego SQL na tym samym serwerze) lub Kerberos (zalecane dla zdalnego serwera SQL w domenie).",
+    "en": "Target authentication protocol for SharePoint-to-SQL Server connections.\nWhen set to Kerberos, the tool verifies/registers MSSQLSvc SPNs on sql-engine and checks SQL sys.dm_exec_connections for auth_scheme = KERBEROS.\n\nExample: NTLM (for local SQL on the same server) or Kerberos (recommended for remote domain SQL servers)."
+  },
+  "SqlSpnInstance": {
+    "pl": "Nazwa hosta i instancji SQL Server używana do testowania połączenia oraz rejestracji wpisów SPN (MSSQLSvc/<host>:<port> i MSSQLSvc/<host>:<instancja>).\n\nPrzykład: localhost\\SHAREPOINT (Tryb 3) lub sql01.corp.local\\SHAREPOINT (Tryb 1).",
+    "en": "SQL Server hostname and instance used for connection testing and MSSQLSvc SPN registration (MSSQLSvc/<host>:<port> and MSSQLSvc/<host>:<instance>).\n\nExample: localhost\\SHAREPOINT (Mode 3) or sql01.corp.local\\SHAREPOINT (Mode 1)."
+  },
+  "SpWebHostSpn": {
+    "pl": "Nazwa hosta lub adres FQDN portalu SharePoint, dla którego mają zostać zarejestrowane wpisy HTTP/<host> SPN w Active Directory na koncie puli aplikacji (sp-apppool).\n\nPrzykład: intranet.spfarm.local (gdy portal ma własny adres DNS) lub nazwa serwera (np. sp01.spfarm.local).",
+    "en": "SharePoint portal hostname or FQDN for which HTTP/<host> SPNs are registered in Active Directory on the AppPool account (sp-apppool).\n\nExample: intranet.spfarm.local (custom portal URL) or the server FQDN (e.g. sp01.spfarm.local)."
+  },
+  "SqlAdminGrantUser": {
+    "pl": "Login administratora SQL Server (konto SQL 'sa' lub konto Windows/AD z rolą sysadmin), używany jednorazowo do nadania kontu instalacyjnemu wymaganych ról dbcreator i securityadmin.\nHasło nie jest nigdzie zapisywane po zakończeniu nadawania uprawnień.\n\nPrzykład: sa (przy włączonym Mixed Mode w SQL) lub CORP\\sql-admin (konto domenowe z rolą sysadmin).",
+    "en": "SQL Server administrator login (SQL 'sa' account or a Windows/AD sysadmin account) used once to grant dbcreator and securityadmin roles to the setup account.\nCredentials are not stored after granting permissions.\n\nExample: sa (when SQL Mixed Mode is enabled) or CORP\\sql-admin (domain sysadmin)."
+  },
+  "SqlAdminGrantPass": {
+    "pl": "Hasło podanego wyżej konta administratora SQL ('sa' lub Windows sysadmin), potrzebne tylko na czas wykonania instrukcji GRANT/ALTER SERVER ROLE.\n\nPrzykład: Hasło konta 'sa' ustawione podczas instalacji zdalnego serwera SQL Server.",
+    "en": "Password for the SQL administrator login above ('sa' or Windows sysadmin), used only while executing the server role grant.\n\nExample: The 'sa' password configured during remote SQL Server installation."
+  },
+  "DlOs2012R2": {
+    "pl": "Dołącza aktualizacje systemowe (Rollup, SSU, WMF 5.1, .NET 4.8) dedykowane dla Windows Server 2012 R2.\n\nPrzykład: Zaznacz, jeśli docelowy serwer SharePoint 2010/2013 pracuje na Windows Server 2012 R2.",
+    "en": "Includes OS updates (Rollup, SSU, WMF 5.1, .NET 4.8) specifically for Windows Server 2012 R2.\n\nExample: Check when deploying SharePoint 2010/2013 on Windows Server 2012 R2."
+  },
+  "DlOs2016": {
+    "pl": "Dołącza aktualizacje systemowe (SSU, Cumulative Update, .NET 4.8 CU) dedykowane dla Windows Server 2016.\n\nPrzykład: Zaznacz, jeśli docelowy serwer pracuje na Windows Server 2016.",
+    "en": "Includes OS updates (SSU, Cumulative Update, .NET 4.8 CU) specifically for Windows Server 2016.\n\nExample: Check when deploying on Windows Server 2016."
+  },
+  "DlOs2019": {
+    "pl": "Dołącza aktualizacje systemowe (SSU, Cumulative Update, .NET 3.5/4.8 CU) dedykowane dla Windows Server 2019.\n\nPrzykład: Zaznacz, jeśli docelowy serwer pracuje na Windows Server 2019.",
+    "en": "Includes OS updates (SSU, Cumulative Update, .NET 3.5/4.8 CU) specifically for Windows Server 2019.\n\nExample: Check when deploying on Windows Server 2019."
+  },
+  "DlOsAll": {
+    "pl": "Zaznacza wszystkie obsługiwane wersje systemów Windows, aby pobrać kompletne repozytorium aktualizacji (przydatne przy tworzeniu wspólnego nośnika offline).\n\nPrzykład: Zaznacz, gdy przygotowujesz pendrive lub udział sieciowy dla różnych serwerów w firmie.",
+    "en": "Selects all supported Windows Server versions to download a complete multi-OS update repository.\n\nExample: Check when preparing a shared USB drive or network repo for heterogeneous servers."
+  },
+  "DlAllLangs": {
+    "pl": "Zaznacza wszystkie 50 dostępnych pakietów językowych SharePoint (Language Packs + Proofing Tools) do pobrania.\nUwaga: pobranie kompletu 50 języków wymaga kilkunastu GB wolnego miejsca na dysku.\n\nPrzykład: Zaznacz tylko przy budowie pełnego archiwum offline; na pojedynczym serwerze wybierz 1–3 potrzebne języki.",
+    "en": "Selects all 50 available SharePoint Language Packs and Proofing Tools for download.\nNote: Downloading all 50 languages requires significant disk space and bandwidth.\n\nExample: Check only when building a full offline archive; for a single farm pick just the 1–3 needed languages."
+  },
+  "DlOpenLangDialog": {
+    "pl": "Otwiera okno wyszukiwania i wyboru spośród wszystkich 50 pakietów językowych SharePoint.\n\nPrzykład: Użyj, gdy potrzebujesz języka spoza szybkich kafelków (np. czeski cs-CZ, słowacki sk-SK, ukraiński uk-UA).",
+    "en": "Opens the searchable picker dialog containing all 50 SharePoint Language Packs.\n\nExample: Use when you need a language not listed on the quick tiles (e.g. cs-CZ, sk-SK, uk-UA)."
+  },
+  "DlLangSearch": {
+    "pl": "Filtruje na żywo listę 50 pakietów językowych według nazwy polskiej, angielskiej, rodzimej, kodu kultury lub numeru LCID.\n\nPrzykład: Wpisz 'pol', 'pl-PL', '1045' lub 'German', aby szybko zawęzić listę.",
+    "en": "Live-filters the list of 50 Language Packs by English/native name, culture code, or LCID.\n\nExample: Type 'pol', 'pl-PL', '1045', or 'German' to quickly locate a pack."
+  },
+  "DlLangList": {
+    "pl": "Lista pakietów językowych SharePoint z polami wyboru.\nKliknij dowolny wiersz, aby zaznaczyć lub odznaczyć dany język do pobrania wraz z odpowiadającymi mu Proofing Tools.\n\nPrzykład: Zaznacz Polski (pl-PL) i Niemiecki (de-DE), a następnie kliknij 'Zastosuj i zamknij'.",
+    "en": "Checkable list of SharePoint Language Packs.\nClick any row to toggle downloading that Language Pack along with its Proofing Tools.\n\nExample: Check Polish (pl-PL) and German (de-DE), then click 'Apply & Close'."
+  },
+  "ElevAdminUser": {
+    "pl": "Nazwa konta z uprawnieniami lokalnego Administratora, używana do jednorazowego podniesienia uprawnień (elewacji UAC) instalatora.\nObsługuje format lokalny (.\\Administrator) oraz domenowy (DOMENA\\konto).\n\nPrzykład: .\\Administrator (konto lokalne) lub SPFARM\\Administrator (konto domenowe).",
+    "en": "Account name with local Administrator privileges used to elevate (UAC) the installer process.\nSupports both local (.\\Administrator) and domain (DOMAIN\\user) syntax.\n\nExample: .\\Administrator (local admin) or SPFARM\\Administrator (domain admin)."
+  },
+  "ElevAdminPass": {
+    "pl": "Hasło wskazanego wyżej konta administratora Windows, potrzebne wyłącznie do uruchomienia procesu z podniesionymi uprawnieniami.\n\nPrzykład: Hasło lokalnego konta Administrator (np. q1! na maszynie testowej).",
+    "en": "Password for the Windows Administrator account specified above, used solely to launch the elevated process.\n\nExample: Local Administrator password (e.g. q1! on a lab VM)."
+  },
+  "SharePointAdOu": {
+    "pl": "Docelowy kontener / zagnieżdżona jednostka organizacyjna (OU) w Active Directory, w której zostaną utworzone NOWE konta usługowe SharePoint (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nObsługuje dowolnie zagnieżdżone ścieżki LDAP (np. OU=SharePoint,OU=ServiceAccounts) lub pełny DN. Istniejące konta w AD są wyszukiwane w całym drzewie domeny i nigdy nie są przenoszone ze swoich obecnych OU ani grup.\n\nPrzykład: OU=SharePoint,OU=ServiceAccounts lub OU=SP2013,OU=Apps,OU=KontaUslugowe.",
+    "en": "Target Active Directory Organizational Unit (OU) where NEW SharePoint service accounts (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) will be created.\nSupports arbitrarily nested OU paths (e.g. OU=SharePoint,OU=ServiceAccounts) or full DNs. Existing accounts are discovered across the entire domain subtree and are never moved out of their current OUs or security groups.\n\nExample: OU=SharePoint,OU=ServiceAccounts or OU=SP2013,OU=Apps,OU=ServiceAccounts."
+  },
+  "SqlAdOu": {
+    "pl": "Oddzielna jednostka organizacyjna (OU) lub kontener w Active Directory dla NOWYCH kont usługowych SQL Server (sql-engine / sql-agent, zarówno zwykłych jak i gMSA) — osobna od kont SharePoint.\nObsługuje zagnieżdżone OU oraz wbudowany kontener gMSA (CN=Managed Service Accounts). Istniejące konta SQL w dowolnym OU są wykrywane automatycznie przez wyszukiwanie w całym drzewie AD.\n\nPrzykład: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra lub CN=Managed Service Accounts.",
+    "en": "Separate Active Directory Organizational Unit (OU) or container for NEW SQL Server service accounts (sql-engine / sql-agent, standard or gMSA) — independent from SharePoint accounts.\nSupports nested OUs and the built-in gMSA container (CN=Managed Service Accounts). Existing SQL accounts in any OU are discovered automatically via full-domain subtree search.\n\nExample: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra, or CN=Managed Service Accounts."
+  },
+  "BtnAccountsKerberos": {
+    "pl": "Otwiera dedykowane okno konfiguracji domeny Active Directory (FQDN, NetBIOS, zagnieżdżone OU osobno dla SharePoint i SQL), wszystkich kont usługowych (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), haseł, frazy dostępu farmy oraz protokołów NTLM / Kerberos (SPN) z diagnostyką.\n\nPrzykład: Kliknij przed instalacją w Trybie 1 lub Trybie 3, aby zmienić domenę AD, ścieżki OU, nazwy i hasła kont, włączyć gMSA dla SQL lub przełączyć uwierzytelnianie na Kerberos.",
+    "en": "Opens the dedicated configuration window for the Active Directory domain (FQDN, NetBIOS, separate nested OUs for SharePoint and SQL), all service accounts (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), passwords, farm passphrase, and NTLM / Kerberos (SPN) diagnostics.\n\nExample: Click before installing in Mode 1 or Mode 3 to customize the AD domain, OU paths, account names/passwords, enable SQL gMSA, or switch authentication to Kerberos."
+  },
+  "AccKerbBtnVerify": {
+    "pl": "Uruchamia diagnostykę tylko do odczytu (bez zmian w AD, SQL, rejestrze ani w pliku konfiguracji) na podstawie bieżących pól formularza i wyświetla raport [PASS]/[WARN]/[FAIL] w oknie powyżej.\n\nSprawdza:\n• domenę AD, DNS, role AD DS/DNS (Tryb 3) i klucz KDS (gMSA),\n• istnienie, aktywność i logowanie hasłem wszystkich 8 kont w drzewie AD (oraz admina dla sp-install i brak admina dla sp-crawl),\n• DisableLoopbackCheck, połączenie SQL i role (dbcreator/securityadmin/sysadmin),\n• wpisy SPN (MSSQLSvc/*, HTTP/*), duplikaty (setspn -X) i protokół SQL (NTLM/KERBEROS).\n\nPrzykład: Kliknij po edycji nazw kont, hasła lub przełączeniu na Kerberos, aby przed zapisem sprawdzić, co już działa, a czego brakuje.",
+    "en": "Runs a read-only diagnostic check (makes NO changes to AD, SQL, registry, or config files) using the current form values and prints a [PASS]/[WARN]/[FAIL] report above.\n\nChecks:\n• AD domain, DNS, AD DS/DNS features (Mode 3), and KDS Root Key (gMSA),\n• existence, enabled state, and password logon for all 8 accounts across AD (plus local Admin on sp-install and non-admin on sp-crawl),\n• DisableLoopbackCheck, live SQL connectivity, and SQL roles (dbcreator/securityadmin/sysadmin),\n• SPNs (MSSQLSvc/*, HTTP/*), duplicate SPNs (setspn -X), and live SQL auth_scheme (NTLM/KERBEROS).\n\nExample: Click after editing accounts, passwords, or switching to Kerberos to verify what passes and what is missing before saving."
+  },
+  "AccKerbBtnProvision": {
+    "pl": "Zapisuje bieżącą konfigurację do sp_accounts_config.json, natychmiast konfiguruje Windows/AD/SQL, a następnie automatycznie ponawia pełną weryfikację (okno pozostaje otwarte).\n\nWykonywane działania:\n• rejestr: ustawia DisableLoopbackCheck=1 i DisableStrictNameChecking=1,\n• AD (w domenie): tworzy brakujący klucz KDS (gMSA/DC), brakujące OU, konta usługowe lub gMSA SQL oraz delegację/szyfrowanie Kerberos (bez sp-crawl); istniejące konta zostają w swoich OU,\n• grupy Windows: dodaje sp-install i sp-farm do Administratorów oraz konta SP do WSS_WPG/WSS_ADMIN_WPG,\n• SPN i SQL: rejestruje MSSQLSvc/* i HTTP/* (Kerberos), a gdy SQL działa — tworzy loginy i nadaje role (dbcreator/securityadmin; w Trybie 3 też sysadmin).\n\nW WORKGROUP zapisuje tylko plik (promocja DC i konta powstaną w kroku 1 Trybu 3). Nieaktywny w Trybie 2.\n\nPrzykład: Kliknij w domenie (Tryb 1 lub Tryb 3 po promocji DC), aby od razu założyć brakujące konta AD, SPN i loginy SQL.",
+    "en": "Saves the current configuration to sp_accounts_config.json, immediately provisions Windows/AD/SQL, and automatically re-runs full verification (keeps this window open).\n\nActions performed:\n• Registry: sets DisableLoopbackCheck=1 and DisableStrictNameChecking=1,\n• AD (when domain-joined): creates missing KDS Root Key (gMSA/DC), missing OUs, service users or SQL gMSA accounts, and Kerberos delegation/encryption (excluding sp-crawl); existing accounts stay in their OUs,\n• Windows groups: adds sp-install & sp-farm to Administrators and eligible SP accounts to WSS_WPG/WSS_ADMIN_WPG,\n• SPNs & SQL: registers MSSQLSvc/* and HTTP/* (Kerberos), and if SQL is reachable — creates logins and grants roles (dbcreator/securityadmin; also sysadmin in Mode 3).\n\nIn WORKGROUP, only saves config (DC promotion and provisioning run in Mode 3 Step 1). Disabled in Mode 2.\n\nExample: Click on a domain-joined server (Mode 1, or Mode 3 after DC promotion) to create missing AD accounts, SPNs, and SQL logins right away."
+  },
+  "AccKerbBtnSave": {
+    "pl": "Zapisuje wszystkie ustawienia z tego okna (domenę AD, OU, 8 kont, hasła, Farm Passphrase, gMSA, tryb NTLM/Kerberos, SQL i host Web) do config\\state\\sp_accounts_config.json, aktualizuje główne okno instalatora i zamyka to okno.\n\nW przeciwieństwie do 'Utwórz konta AD, SPN i uprawnienia' NIE wprowadza teraz zmian w AD, SQL ani rejestrze — zapisane wartości zostaną użyte automatycznie w kolejnych krokach instalacji (AD DS, SQL, PSConfig). Nieaktywny w Trybie 2 (Stand-alone).\n\nPrzykład: Kliknij w Trybie 3 przed startem instalacji (jeszcze w WORKGROUP) albo w Trybie 1, gdy konta w AD/SQL już istnieją i chcesz je tylko zapisać dla instalatora.",
+    "en": "Saves all settings from this window (AD domain, OUs, all 8 accounts, passwords, Farm Passphrase, gMSA, NTLM/Kerberos modes, SQL instance, and web host) to config\\state\\sp_accounts_config.json, updates the main installer window, and closes this dialog.\n\nUnlike 'Provision AD Accounts, SPNs & SQL', it makes NO changes to AD, SQL, or the registry right now — saved values will be applied automatically by subsequent installation steps (AD DS, SQL, PSConfig). Disabled in Mode 2 (Stand-alone).\n\nExample: Click in Mode 3 before starting setup (while in WORKGROUP) or in Mode 1 when AD/SQL accounts already exist and you only want to save them for the installer."
+  },
+  "AccKerbBtnCancel": {
+    "pl": "Zamyka okno konfiguracji kont bez zapisywania niezapisanych zmian wprowadzonych w polach formularza i bez aktualizacji pól w głównym oknie instalatora.\n\nUwaga: jeśli wcześniej kliknięto 'Utwórz konta AD, SPN i uprawnienia', tamta konfiguracja została już zapisana, a wykonane zmiany w AD/SQL/rejestrze nie są cofane.\n\nPrzykład: Kliknij, aby wyjść z podglądu (np. w Trybie 2 Stand-alone) lub odrzucić przypadkowe edycje nazw kont i haseł.",
+    "en": "Closes the account configuration window without saving unsaved edits made in the form fields and without updating fields in the main installer window.\n\nNote: If you already clicked 'Provision AD Accounts, SPNs & SQL' earlier, that configuration was already saved and changes already applied to AD/SQL/registry are not rolled back.\n\nExample: Click to exit read-only inspection (e.g. Mode 2 Stand-alone) or discard accidental edits to account names and passwords."
+  },
+  "AccKerbChkRelaxPwd": {
+    "pl": "Opcja wyłącznie dla izolowanego laboratorium w Trybie 3 (lokalny kontroler domeny AD DS). Gdy zaznaczona, instalator może złagodzić domyślną politykę złożoności haseł AD na lokalnym DC, jeśli podane hasło kont usług jest krótkie. Domyślnie wyłączona (bezpieczne ustawienie) i całkowicie zablokowana w Trybie 1 (istniejąca domena produkcyjna).\n\nPrzykład: Pozostaw odznaczone ze złożonym hasłem (np. Pa$$w0rd!2026) lub zaznacz świadomie tylko na testowej maszynie wirtualnej Trybu 3.",
+    "en": "Opt-in option strictly for an isolated Mode 3 lab (local AD DS Domain Controller). When checked, the installer may relax the local DC Default Domain Password Policy if the entered service account password does not meet AD complexity. Disabled by default for security and permanently blocked in Mode 1 (existing production domain).\n\nExample: Leave unchecked with a strong password (e.g. Pa$$w0rd!2026), or enable explicitly only on a disposable Mode 3 lab VM."
+  },
+  "StepDynRestartCheckedNote": {
+    "pl": "Dynamiczna pozycja restartu pozostaje automatycznie zaznaczona.",
+    "en": "Dynamic restart checkpoint remains automatically checked."
+  },
+  "StepDynRestartDesc": {
+    "pl": "Automatyczny punkt restartu systemu Windows wstawiony w potoku instalacji. Pozwala dokończyć rejestrację ról, usług lub poprawek wymagających ponownego uruchomienia przed kolejnymi etapami.",
+    "en": "Automatic Windows reboot checkpoint inserted into the installation pipeline. Completes pending role, service, or update registrations that require a restart before subsequent stages."
+  },
+  "StepMetaVersionLbl": {
+    "pl": "Wersja",
+    "en": "Version"
+  },
+  "StepMetaRequiresLbl": {
+    "pl": "Wymaga",
+    "en": "Requires"
+  },
+  "StepMetaCategoryLbl": {
+    "pl": "Kategoria",
+    "en": "Category"
+  },
+  "StepStopMarkerNoteFmt": {
+    "pl": "{0} ZNACZNIK ZATRZYMANIA: Potok instalacji zatrzyma się przed wykonaniem tego elementu.",
+    "en": "{0} STOP MARKER: Installation pipeline will stop before executing this item."
+  },
+  "StepDynRestartEnforcedFmt": {
+    "pl": "Dynamiczna pozycja restartu wygenerowana na liście. Wymuszona przez: {0}",
+    "en": "Dynamic restart entry generated on the list. Enforced by: {0}"
+  },
+  "StepRestartTipDetect": {
+    "pl": "DETECT AFTER INSTALL (domyślne): Wymusi restart systemu po instalacji tylko przy wykryciu takiej potrzeby (CBS / PendingFileRenameOperations). Kliknij, aby otworzyć menu wyboru.",
+    "en": "DETECT AFTER INSTALL (default): Forces a system restart after installation only if a pending reboot is detected. Click to open selection menu."
+  },
+  "StepRestartTipSkipFmt": {
+    "pl": "FORCE SKIP until NEXT: Pomija restart po tym kroku i przenosi go na kolejny aktywny krok w łańcuchu ({0}). Restart wykona: {1}. Kliknij, aby otworzyć menu wyboru.",
+    "en": "FORCE SKIP until NEXT: Defers restart until the next active step in the chain ({0}). Restart executed on: {1}. Click to open selection menu."
+  },
+  "StepRestartTipForcedFallbackFmt": {
+    "pl": "FORCED RESTART (wymuszony w potoku FORCE SKIP until NEXT, ponieważ dalsze linie w łańcuchu [{0}] są odznaczone lub mają status APPLIED / APPLIED BY SYSTEM). Linie wymuszające: {1}. Kliknij, aby otworzyć menu wyboru.",
+    "en": "FORCED RESTART (enforced in FORCE SKIP until NEXT pipeline because subsequent line(s) in chain [{0}] are unchecked or APPLIED / APPLIED BY SYSTEM). Enforcing lines: {1}. Click to open selection menu."
+  },
+  "StepRestartTipForcedEndFmt": {
+    "pl": "FORCED RESTART (koniec potoku FORCE SKIP until NEXT). Linie wymuszające ten restart: {0}. Kliknij, aby otworzyć menu wyboru.",
+    "en": "FORCED RESTART (end of FORCE SKIP until NEXT pipeline). Lines enforcing this restart: {0}. Click to open selection menu."
+  },
+  "StepRestartTipForceManualFmt": {
+    "pl": "FORCE RESTART (ustawione ręcznie): Bezwarunkowo wymusza restart systemu po tym kroku ({0}). Kliknij, aby otworzyć menu wyboru.",
+    "en": "FORCE RESTART (manual setting): Unconditionally forces a system restart after this step ({0}). Click to open selection menu."
+  },
+  "SupportProject": {
+    "pl": "Dobrowolne wsparcie rozwoju darmowego projektu sp-installer w serwisie buycoffee.to (https://buycoffee.to/jaroslaw-huba).\nOtwiera okienko z bezpośrednim linkiem, przyciskiem kopiowania adresu oraz działającym offline kodem QR do zeskanowania telefonem.\n\nCałkowicie opcjonalne — wszystkie funkcje instalatora są w 100% darmowe.",
+    "en": "Optional support for the free open-source sp-installer project on buycoffee.to (https://buycoffee.to/jaroslaw-huba).\nOpens a dialog with a direct link, a copy-URL button, and an offline QR code you can scan with your phone.\n\nCompletely optional — all installer features are 100% free."
+  }
+}

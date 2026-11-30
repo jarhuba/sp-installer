@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Solution xmlns="http://schemas.microsoft.com/sharepoint/"
+          SolutionId="8A7D4F12-6B3E-4E2A-9D1C-5F8B2E4A1001"
+          SharePointProductVersion="15.0"
+          ResetWebServer="TRUE">
+  <Assemblies>
+    <Assembly Location="SPF2013.CentralAdminGui.dll" DeploymentTarget="GlobalAssemblyCache" />
+  </Assemblies>
+  <TemplateFiles>
+    <TemplateFile Location="ADMIN\SPF2013CA\FoundationServicesHub.aspx" />
+    <TemplateFile Location="ADMIN\SPF2013CA\NewSearchServiceApp.aspx" />
+    <TemplateFile Location="ADMIN\SPF2013CA\NewUsageServiceApp.aspx" />
+    <TemplateFile Location="ADMIN\SPF2013CA\NewSubscriptionSettingsApp.aspx" />
+  </TemplateFiles>
+  <FeatureManifests>
+    <FeatureManifest Location="SPF2013CAGuiLinks\Feature.xml" />
+    <FeatureManifest Location="SPF2013CAMonitoredAppsUI\Feature.xml" />
+    <FeatureManifest Location="SPF2013CAHideBrokenO365Links\Feature.xml" />
+  </FeatureManifests>
+</Solution>

@@ -1,0 +1,18 @@
+<Configuration>
+    <Package Id="sts">
+        <Setting Id="LAUNCHEDBYSETUPEXE" Value="YES" />
+    </Package>
+
+    <Setting Id="SERVERROLE" Value="SINGLESERVER" />
+    <Setting Id="USINGUIINSTALLMODE" Value="1" />
+    <Setting Id="SETUPTYPE" Value="CLEAN_INSTALL" />
+
+    <Display Level="basic" CompletionNotice="no" AcceptEula="yes" />
+
+    <INSTALLLOCATION Value="C:\Program Files\Windows SharePoint Services" />
+    <DATAPATH Value="C:\Program Files\Windows SharePoint Services\15.0\Data" />
+    <Setting Id="DATADIR" Value="C:\Program Files\Windows SharePoint Services\15.0\Data" />
+    <Logging Type="verbose" Path="%TEMP%" Template="SharePoint_SPF2013_standalone_Setup_*.log" />
+    <Setting Id="SETUPCALLED" Value="1" />
+    <Setting Id="SETUP_REBOOT" Value="Never" />
+</Configuration>

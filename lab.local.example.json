@@ -1,0 +1,48 @@
+{
+  "domain_netbios": "LAB",
+  "preferred_subnet_prefix": "",
+  "vms": {
+    "dc": {
+      "name": "lab-dc",
+      "ip": "",
+      "base_snap": "clean_dc"
+    },
+    "sql": {
+      "name": "lab-sql",
+      "ip": "",
+      "base_snap": "clean_sql"
+    },
+    "sp": {
+      "name": "lab-sp",
+      "ip": "",
+      "base_snap": "clean_sp"
+    }
+  },
+  "watch_default_vms": [
+    "lab-sp",
+    "lab-dc",
+    "lab-sql"
+  ],
+  "credentials": {
+    "admin_user": "LAB\\Administrator",
+    "admin_pass": "",
+    "gui_user": "LAB\\sp_install",
+    "gui_pass": "",
+    "smb_host": "",
+    "smb_share": "Projekty-magazyn\\sp-installer",
+    "smb_user": "",
+    "smb_pass": ""
+  },
+  "sql_service_accounts": {
+    "engine": "",
+    "agent": ""
+  },
+  "reset_drop_logins": [
+    "LAB\\sp_farm",
+    "LAB\\sp_apppool",
+    "LAB\\sp_services"
+  ],
+  "reset_demote_sysadmin": [
+    "LAB\\sp_install"
+  ]
+}
