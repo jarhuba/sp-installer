@@ -3321,8 +3321,12 @@ function Initialize-SPGuiTabInstallMethods {
                 $unpFolder = if ($sqlProf -and $sqlProf.UnpackedFolder) { [string]$sqlProf.UnpackedFolder } else { "SQLEXPR_2017_x64_ENU" }
                 $dlFn      = if ($sqlProf -and $sqlProf.DownloadFileName) { [string]$sqlProf.DownloadFileName } else { "SQLEXPRADV_2017_x64_ENU.exe" }
                 $sqlLabel  = if ($sqlProf -and $sqlProf.StepNameEn) { [string]$sqlProf.StepNameEn } else { "SQL Server 2017 Express" }
+                $prepIntegrityLog = { param([string]$m, [string]$lvl) $c.AppendLog("  -> $m", $lvl) }
                 $existingSqlSetup = $c.FindExistingPath("InstallersUnpacked\$unpFolder\SETUP.EXE")
                 if ($existingSqlSetup) {
+                    if (Get-Command Assert-SPPackageIntegrityBeforeUse -ErrorAction SilentlyContinue) {
+                        $null = Assert-SPPackageIntegrityBeforeUse -FilePath $existingSqlSetup -RequireMicrosoftSignature -DisplayName "$sqlLabel (SETUP.EXE)" -LogCallback $prepIntegrityLog
+                    }
                     $c.AppendLog("  -> [OK] $sqlLabel already unpacked: $existingSqlSetup", "Success")
                     return $true
                 }
@@ -3330,6 +3334,10 @@ function Initialize-SPGuiTabInstallMethods {
                 if (-not $sqlSrc) { $sqlSrc = $c.FindExistingPath("DL\$dlFn") }
                 if (-not $sqlSrc) {
                     throw "Missing $dlFn in DL\sql!"
+                }
+                if (Get-Command Assert-SPPackageIntegrityBeforeUse -ErrorAction SilentlyContinue) {
+                    $isSqlExeSrc = ($dlFn -match '(?i)\.exe$')
+                    $null = Assert-SPPackageIntegrityBeforeUse -FilePath $sqlSrc -ConfigDir $c.ConfigDir -RequireMicrosoftSignature:$isSqlExeSrc -DisplayName "$sqlLabel ($dlFn)" -LogCallback $prepIntegrityLog
                 }
                 $sqlDest = Join-Path $writeUnpackedDir $unpFolder
                 $c.AppendLog("  -> Unpacking $sqlLabel ($sqlSrc) to $sqlDest...", "Info")
@@ -3342,8 +3350,12 @@ function Initialize-SPGuiTabInstallMethods {
                 }
                 $c.SetSubProgress(100, "$sqlLabel [OK]")
                 $c.InvalidateDiskCache()
-                if (-not ($c.FindExistingPath("InstallersUnpacked\$unpFolder\SETUP.EXE"))) {
+                $unpackedSqlSetup = $c.FindExistingPath("InstallersUnpacked\$unpFolder\SETUP.EXE")
+                if (-not $unpackedSqlSetup) {
                     throw "Failed to unpack $sqlLabel to $sqlDest."
+                }
+                if (Get-Command Assert-SPPackageIntegrityBeforeUse -ErrorAction SilentlyContinue) {
+                    $null = Assert-SPPackageIntegrityBeforeUse -FilePath $unpackedSqlSetup -RequireMicrosoftSignature -DisplayName "$sqlLabel (SETUP.EXE)" -LogCallback $prepIntegrityLog
                 }
                 $c.AppendLog("  -> [OK] $sqlLabel unpacked.", "Success")
                 return $true

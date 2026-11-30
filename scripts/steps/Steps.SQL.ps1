@@ -889,6 +889,9 @@ function Invoke-SqlStep {
             if ($sqlProf -and [int]$sqlProf.SqlMajorVersion -le 12) {
                 $SqlArgs = "$SqlArgs /SkipRules=RebootRequiredCheck"
             }
+            if (Get-Command Assert-SPPackageIntegrityBeforeUse -ErrorAction SilentlyContinue) {
+                $null = Assert-SPPackageIntegrityBeforeUse -FilePath $SqlSetup -RequireMicrosoftSignature -DisplayName "$sqlStepLabel (SETUP.EXE)"
+            }
             try {
                 Invoke-Installer $SqlSetup $SqlArgs "SQL-INST" "$sqlStepLabel [$iniLeaf]"
             } finally {
@@ -916,6 +919,9 @@ function Invoke-SqlStep {
             if ($curSqlMajor -lt $targetUpgMajor) {
                 $unpFolder = if ($sqlProf -and $sqlProf.UnpackedFolder) { $sqlProf.UnpackedFolder } else { "SQLEXPR_2017_x64_ENU" }
                 $SqlSetup = Resolve-InstallPath "InstallersUnpacked\$unpFolder\SETUP.EXE"
+                if (Get-Command Assert-SPPackageIntegrityBeforeUse -ErrorAction SilentlyContinue) {
+                    $null = Assert-SPPackageIntegrityBeforeUse -FilePath $SqlSetup -RequireMicrosoftSignature -DisplayName "SQL Server Upgrade ($unpFolder)"
+                }
                 Invoke-Installer $SqlSetup "/QS /ACTION=Upgrade /INSTANCENAME=SHAREPOINT /IACCEPTSQLSERVERLICENSETERMS /SkipRules=RebootRequiredCheck" "5.2" "Upgrade to SQL Server ($unpFolder)"
                 Stop-Service -Name "SQLTELEMETRY`$SHAREPOINT" -ErrorAction SilentlyContinue
                 Set-Service -Name "SQLTELEMETRY`$SHAREPOINT" -StartupType Disabled -ErrorAction SilentlyContinue
@@ -927,6 +933,9 @@ function Invoke-SqlStep {
             $updFileName = if ($sqlProf -and $sqlProf.UpdateFileName) { $sqlProf.UpdateFileName } else { "SQLServer2017-KB5132746-x64.exe" }
             $updStepName = if ($sqlProf -and $sqlProf.UpdateStepNameEn) { $sqlProf.UpdateStepNameEn } else { "Hotfix KB5132746 (SQL 2017 CU31 GDR)" }
             $SqlPatch = Resolve-InstallPath "DL\sql\updates\$updFileName" "DL\sql\$updFileName"
+            if ((Test-Path -LiteralPath $SqlPatch) -and (Get-Command Assert-SPPackageIntegrityBeforeUse -ErrorAction SilentlyContinue)) {
+                $null = Assert-SPPackageIntegrityBeforeUse -FilePath $SqlPatch -ConfigDir (Join-Path $ScriptDir "config") -RequireMicrosoftSignature -DisplayName $updStepName
+            }
             $SqlPatchArgs = "/qs /IAcceptSQLServerLicenseTerms /Action=Patch /AllInstances /SkipRules=RebootRequiredCheck"
             Invoke-Installer $SqlPatch $SqlPatchArgs "5.3" $updStepName
             Initialize-SPSqlTlsAndLocalInstance
@@ -934,6 +943,9 @@ function Invoke-SqlStep {
         "sql-rebuild-collation" {
             $unpFolder = if ($sqlProf -and $sqlProf.UnpackedFolder) { $sqlProf.UnpackedFolder } else { "SQLEXPR_2017_x64_ENU" }
             $SqlSetup = Resolve-InstallPath "InstallersUnpacked\$unpFolder\SETUP.EXE"
+            if (Get-Command Assert-SPPackageIntegrityBeforeUse -ErrorAction SilentlyContinue) {
+                $null = Assert-SPPackageIntegrityBeforeUse -FilePath $SqlSetup -RequireMicrosoftSignature -DisplayName "SQL Server Rebuild ($unpFolder)"
+            }
             Invoke-Installer $SqlSetup "/QS /ACTION=RebuildDatabase /INSTANCENAME=SHAREPOINT /SQLSYSADMINACCOUNTS=`"$builtinAdminAccount`" /SQLCOLLATION=Latin1_General_CI_AS_KS_WS /IACCEPTSQLSERVERLICENSETERMS /SkipRules=RebootRequiredCheck" "5.4" "Rebuild system databases (Collation Latin1_General_CI_AS_KS_WS)"
         }
         "sql-optimize" {
@@ -969,6 +981,9 @@ function Invoke-SqlStep {
             $ssmsLabel    = if ($useLegacySsms18) { "SQL Server Management Studio 18.12.1 (SSMS)" } else { "SQL Server Management Studio 20.2.1 (SSMS)" }
             $ssmsSetup = Resolve-InstallPath "DL\sql\$ssmsFileName" "DL\$ssmsFileName"
             if (Test-Path $ssmsSetup) {
+                if (Get-Command Assert-SPPackageIntegrityBeforeUse -ErrorAction SilentlyContinue) {
+                    $null = Assert-SPPackageIntegrityBeforeUse -FilePath $ssmsSetup -ConfigDir (Join-Path $ScriptDir "config") -RequireMicrosoftSignature -DisplayName $ssmsLabel
+                }
                 Write-InstallLog "Installing $ssmsLabel..." "Info"
                 Invoke-Installer $ssmsSetup "/Install /Passive /Norestart" "5.5" $ssmsLabel -Optional
             } else {

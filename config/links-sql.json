@@ -36,7 +36,7 @@
     "kb": null,
     "build": "12.0.6024.0",
     "displayName": "SQL Server 2014 SP3 Full (Developer / Standard / Enterprise ISO)",
-    "description": "Full SQL Server 2014 SP3 installation media (ISO) for SharePoint Server 2010 on Windows 7 SP1 x64",
+    "description": "Full SQL Server 2014 SP3 installation media (ISO) for SharePoint Server 2010 on Windows 7 SP1 x64 (accepts any official Microsoft Developer / Standard / Enterprise / Evaluation ISO; unpacked SETUP.EXE is verified via Microsoft Authenticode signature)",
     "downloadFileName": "SQLServer2014SP3-FullSlipstream-x64-ENU.iso",
     "downloadFileSizeBytes": 3328599654,
     "fileSizeDisplay": "3,174.40 MB",
@@ -48,7 +48,7 @@
     "installedSizeDisplay": "2,900.00 MB",
     "downloadUrl": null,
     "extractedInternalPath": null,
-    "sha256": "868738F1A3B2E46F1FC1F3226EB079EA78964D321D6922149EB5ADAF874BEBC5",
+    "sha256": null,
     "articleUrl": "https://learn.microsoft.com/en-us/troubleshoot/sql/releases/sqlserver-2014/build-versions",
     "sharepointLcid": [
       "universal"
@@ -67,8 +67,8 @@
     "displayName": "SQL Server 2014 SP3 CU4 GDR Security Update (KB5029185)",
     "description": "Final Security Update for SQL Server 2014 SP3 Cumulative Update 4 (KB5029185)",
     "downloadFileName": "SQLServer2014-KB5029185-x64.exe",
-    "downloadFileSizeBytes": 631613552,
-    "fileSizeDisplay": "602.35 MB",
+    "downloadFileSizeBytes": 631577040,
+    "fileSizeDisplay": "602.32 MB",
     "unpackedSizeBytes": 0,
     "unpackedSizeMb": 0.0,
     "unpackedSizeDisplay": "0 MB",

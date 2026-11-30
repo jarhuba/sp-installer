@@ -31,7 +31,7 @@ End-to-end, multi-edition automated deployment suite for **Microsoft SharePoint 
 ## Key Capabilities
 
 1. **Verified Binary Acquisition (`100%` Language Pack Coverage)**:
-   - Downloads prerequisites, Cumulative Updates, **25 localized SharePoint base installers** per edition, **342 / 342 official Microsoft Language Packs** (including Bosnian Latin `bs-Latn-BA`, LCID `5146`, and SP2013 LIPs / Proofing Tools), SQL Server `2014`–`2025`, **SSMS `20.2.1` / `18.12.1`**, and **ULS Viewer** directly from official Microsoft endpoints with **SHA-256** verification.
+   - Downloads prerequisites, Cumulative Updates, **25 localized SharePoint base installers** per edition, **342 / 342 official Microsoft Language Packs** (including Bosnian Latin `bs-Latn-BA`, LCID `5146`, and SP2013 LIPs / Proofing Tools), SQL Server `2014`–`2025`, **SSMS `20.2.1` / `18.12.1`**, and **ULS Viewer** directly from official Microsoft endpoints with **SHA-256** verification (and enforces pre-unpack / pre-execution **SHA-256 + offline-tolerant Microsoft Authenticode** verification on manually supplied SQL media, SQL CUs, SSMS, and Windows `.msu` packages).
    - Automatically stages network-share (SMB/NAS) `.exe` installers locally into `%TEMP%\sp-installer-stage` to avoid `Access Denied` on shares lacking execute bits.
 2. **Multi-Reboot State Machine**:
    - Persists step-by-step progress in `config/state/progress.json` and settings in `config/state/settings.json`, automatically resuming across reboots (`.NET Framework 4.8`, `WMF 5.1`, Windows Roles/Features, AppFabric, SharePoint Core, Language Packs, Cumulative Updates, `PSConfig`, SSMS, and ULS Viewer) via Scheduled Tasks and `RunOnce`.
@@ -63,7 +63,7 @@ All major scenarios have been verified end-to-end on clean virtual machines with
 | **100% Language Pack Coverage** | All 7 editions (`SPF2010` 48, `SPS2010` 45, `SPF2013` 50, `SPS2013` 50, `SPS2016` 50, `SPS2019` 50, `SPSSE` 49 — **342 / 342 official LPs**) with live `New-SPWeb` HTTP 200 | **13 / 13 PASS** |
 | **Mode 1 Domain Matrix (5 OS)** | `WS2012R2`–`WS2025` × `SPF2013` (`pl-PL` + all 49 LPs across 5 hosts, existing AD/SQL 2025 gMSA, Kerberos, Search, Windows 11 client) | **5 / 5 PASS** |
 | **6× 2-Server WS2025 Farms (WFE + Dedicated Search)** | Side-by-side coexistence on shared AD + SQL Server 2025 gMSA: `SPF2010`, `SPF2013`, `SPS2013`, `SPS2016`, `SPS2019`, `SPSSE` (parallel install, ordered config, Kerberos, SSMS 20.2.1 + ULS Viewer, Win11 SSO + cross-server Full Crawl & Search) | **6 / 6 PASS** |
-| **Automated CI (`validate_catalogs.py` + `SPInstaller.Tests.ps1`)** | 65 JSONs, 1 006 catalog IDs, 50 locales, 41 `.ps1` AST/BOM/LF/PS 2.0/call-site audits & unit tests | **PASS (`23 / 23`)** |
+| **Automated CI (`validate_catalogs.py` + `SPInstaller.Tests.ps1`)** | 65 JSONs, 1 006 catalog IDs, 50 locales, 41 `.ps1` AST/BOM/LF/PS 2.0/call-site audits & unit tests | **PASS (`24 / 24`)** |
 
 ---
 
@@ -227,7 +227,7 @@ pwsh -NoProfile -NonInteractive -File tests/SPInstaller.Tests.ps1
 
 All documentation resides in the [`doc/`](.) directory:
 
-- **[CHANGELOG.md](CHANGELOG.md)** — Full release history in Polish (covering all three development stages from `2026-06-10` through `v3.0.7` / `2026-11-30`).
+- **[CHANGELOG.md](CHANGELOG.md)** — Full release history in Polish (covering all three development stages from `2026-06-10` through `v3.0.8` / `2026-11-30`).
 - **[KERBEROS-SPF2013-SEARCH-GUI.en.md](KERBEROS-SPF2013-SEARCH-GUI.en.md)** / **[PL](KERBEROS-SPF2013-SEARCH-GUI.pl.md)** — Complete Windows Server GUI guide for network, DNS, Firewall, AD, SQL, IIS (`useAppPoolCredentials`), Central Admin, and Windows Client Kerberos SSO for SharePoint Foundation 2013 + Dedicated Search.
 - **[RETIRED-SHAREPOINT-FEATURES-AND-MEDIA.en.md](RETIRED-SHAREPOINT-FEATURES-AND-MEDIA.en.md)** / **[PL](RETIRED-SHAREPOINT-FEATURES-AND-MEDIA.pl.md)** — Comprehensive catalog of pulled Microsoft Download Center media/CUs (e.g., 15 localized `SPS2013` base images including `pl-PL`, SHA-1 purge, `WebPI`) and retired SharePoint technologies (*SkyDrive Pro / `groove.exe`*, *SharePoint Store / Add-ins*, *Access Services*, *InfoPath*, *Silverlight BI*, *FIM*, etc.).
 - **[UNSUPPORTED-SHAREPOINT-EDITIONS.en.md](UNSUPPORTED-SHAREPOINT-EDITIONS.en.md)** / **[PL](UNSUPPORTED-SHAREPOINT-EDITIONS.pl.md)** — Full 7-edition × 9-OS compatibility matrix, client OS provisions, Hive 16 / WS2025 notes, and technical root-cause analyses.

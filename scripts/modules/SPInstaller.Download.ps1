@@ -283,3 +283,387 @@ function Ensure-SP7ZipTool {
     }
     return $installed
 }
+
+$script:SPCatalogItemsByFileCache = @{}
+
+function Get-SPFileSha256Hex {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)][string]$FilePath
+    )
+    if (-not (Test-Path -LiteralPath $FilePath -PathType Leaf)) {
+        throw "File not found for SHA-256 calculation: $FilePath"
+    }
+    if (Get-Command Get-FileHash -ErrorAction SilentlyContinue) {
+        try {
+            $hObj = Get-FileHash -LiteralPath $FilePath -Algorithm SHA256 -ErrorAction Stop
+            if ($hObj -and -not [string]::IsNullOrWhiteSpace($hObj.Hash)) {
+                return ([string]$hObj.Hash).Trim().ToUpperInvariant()
+            }
+        } catch {
+            # Fallback to FileShare.ReadWrite stream (handles AV/SMB sharing locks)
+            $null = $_
+        }
+    }
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    $fs = $null
+    try {
+        $fs = [System.IO.File]::Open($FilePath, [System.IO.FileMode]::Open, [System.IO.FileAccess]::Read, [System.IO.FileShare]::ReadWrite)
+        $hashBytes = $sha.ComputeHash($fs)
+        return ([System.BitConverter]::ToString($hashBytes).Replace("-", "")).ToUpperInvariant()
+    } finally {
+        if ($fs) { try { $fs.Dispose() } catch { $null = $_ } }
+        if ($sha) { try { $sha.Dispose() } catch { $null = $_ } }
+    }
+}
+
+function Get-SPCatalogItemByFileName {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)][string]$FileName,
+        [string]$ConfigDir = "",
+        [string]$KbId = ""
+    )
+    if ([string]::IsNullOrWhiteSpace($FileName)) { return $null }
+    $leafLower = (Split-Path -Leaf $FileName).Trim().ToLowerInvariant()
+    if ([string]::IsNullOrWhiteSpace($leafLower)) { return $null }
+
+    $resolvedCfgDir = $ConfigDir
+    if ([string]::IsNullOrWhiteSpace($resolvedCfgDir) -and $PSScriptRoot) {
+        $cand = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) "config"
+        if (Test-Path -LiteralPath $cand -ErrorAction SilentlyContinue) {
+            $resolvedCfgDir = $cand
+        }
+    }
+    if ([string]::IsNullOrWhiteSpace($resolvedCfgDir) -or -not (Test-Path -LiteralPath $resolvedCfgDir -ErrorAction SilentlyContinue)) {
+        return $null
+    }
+
+    $cacheKey = $resolvedCfgDir.ToLowerInvariant()
+    if (-not $script:SPCatalogItemsByFileCache.ContainsKey($cacheKey)) {
+        $byName = @{}
+        if (Get-Command Get-SPLinksManifestItems -ErrorAction SilentlyContinue) {
+            foreach ($ci in @(Get-SPLinksManifestItems -ConfigDir $resolvedCfgDir -IncludeAllEditions)) {
+                if (-not $ci) { continue }
+                $fn = if ($ci.PSObject.Properties["downloadFileName"] -and $ci.downloadFileName) {
+                    ([string]$ci.downloadFileName).Trim().ToLowerInvariant()
+                } else {
+                    ""
+                }
+                if ([string]::IsNullOrWhiteSpace($fn)) { continue }
+                if (-not $byName.ContainsKey($fn)) {
+                    $byName[$fn] = New-Object 'System.Collections.Generic.List[object]'
+                }
+                $byName[$fn].Add($ci)
+            }
+        }
+        $script:SPCatalogItemsByFileCache[$cacheKey] = $byName
+    }
+
+    $table = $script:SPCatalogItemsByFileCache[$cacheKey]
+    if (-not $table -or -not $table.ContainsKey($leafLower)) {
+        return $null
+    }
+    $rawList = $table[$leafLower]
+    $matchesList = if ($rawList) { $rawList.ToArray() } else { @() }
+    if ($matchesList.Count -eq 1) {
+        return $matchesList[0]
+    }
+    if (-not [string]::IsNullOrWhiteSpace($KbId)) {
+        $kbNorm = $KbId.Trim().ToUpperInvariant()
+        $kbMatched = @($matchesList | Where-Object { $_.PSObject.Properties["kb"] -and $_.kb -and ([string]$_.kb).Trim().ToUpperInvariant() -eq $kbNorm })
+        if ($kbMatched.Count -eq 1) {
+            return $kbMatched[0]
+        }
+        if ($kbMatched.Count -gt 1) {
+            $matchesList = $kbMatched
+        }
+    }
+
+    # If multiple catalog entries share a filename (e.g. OS-specific SxS CABs),
+    # only return a match when all entries agree on the same SHA-256 (or all have null SHA-256).
+    $distinctShas = @(
+        $matchesList | ForEach-Object {
+            if ($_.PSObject.Properties["sha256"] -and -not [string]::IsNullOrWhiteSpace([string]$_.sha256)) {
+                ([string]$_.sha256).Trim().ToUpperInvariant()
+            } else {
+                ""
+            }
+        } | Select-Object -Unique
+    )
+    if ($distinctShas.Count -eq 1) {
+        return $matchesList[0]
+    }
+    return $null
+}
+
+function Test-SPMicrosoftAuthenticodeSignature {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)][string]$FilePath,
+        [switch]$ExpandMsuCabFallback
+    )
+    if (-not (Test-Path -LiteralPath $FilePath -PathType Leaf)) {
+        return [PSCustomObject]@{
+            Supported     = $true
+            IsValid       = $false
+            Status        = "FileNotFound"
+            SignerSubject = ""
+            VerifiedFile  = $FilePath
+            Detail        = "File does not exist: $FilePath"
+        }
+    }
+    if (-not (Get-Command Get-AuthenticodeSignature -ErrorAction SilentlyContinue)) {
+        return [PSCustomObject]@{
+            Supported     = $false
+            IsValid       = $false
+            Status        = "UnavailableOnPlatform"
+            SignerSubject = ""
+            VerifiedFile  = $FilePath
+            Detail        = "Get-AuthenticodeSignature is not available on this OS/runtime."
+        }
+    }
+
+    $targetToCheck = $FilePath
+    $sig = Get-AuthenticodeSignature -FilePath $targetToCheck -ErrorAction SilentlyContinue
+    $tmpCabDir = $null
+
+    try {
+        if ($sig -and [string]$sig.Status -eq "NotSupportedFileFormat" -and $ExpandMsuCabFallback -and ($FilePath -match '(?i)\.msu$')) {
+            $hdrBytes = New-Object byte[] 5
+            $hdrAscii = ""
+            $fsHdr = $null
+            try {
+                $fsHdr = [System.IO.File]::Open($FilePath, [System.IO.FileMode]::Open, [System.IO.FileAccess]::Read, [System.IO.FileShare]::ReadWrite)
+                if ($fsHdr.Read($hdrBytes, 0, 5) -ge 4) {
+                    $hdrAscii = [System.Text.Encoding]::ASCII.GetString($hdrBytes)
+                }
+            } finally {
+                if ($fsHdr) { try { $fsHdr.Dispose() } catch { $null = $_ } }
+            }
+
+            if ($hdrAscii.StartsWith("MSWIM")) {
+                return [PSCustomObject]@{
+                    Supported     = $false
+                    IsValid       = $false
+                    Status        = "NotSupportedFileFormat"
+                    SignerSubject = ""
+                    VerifiedFile  = $FilePath
+                    Detail        = "UUP WIM-based .msu container is not directly supported by WinVerifyTrust Authenticode SIP."
+                }
+            }
+            if ($hdrAscii.StartsWith("MSCF") -and (Test-Path -LiteralPath "$env:windir\System32\expand.exe" -ErrorAction SilentlyContinue)) {
+                $tmpCabDir = Join-Path $env:TEMP ("sp_sigcheck_" + [guid]::NewGuid().ToString("N").Substring(0, 8))
+                New-Item -ItemType Directory -Path $tmpCabDir -Force | Out-Null
+                $expProc = Start-Process -FilePath "$env:windir\System32\expand.exe" -ArgumentList "-F:*.cab `"$FilePath`" `"$tmpCabDir`"" -WindowStyle Hidden -Wait -PassThru
+                $null = $expProc
+                $innerCabs = @(
+                    Get-ChildItem -LiteralPath $tmpCabDir -Filter "*.cab" -File -ErrorAction SilentlyContinue |
+                    Sort-Object { if ($_.Name -match '(?i)WSUSSCAN') { 1 } else { 0 } }, Length -Descending
+                )
+                if ($innerCabs.Count -gt 0) {
+                    $targetToCheck = $innerCabs[0].FullName
+                    $sig = Get-AuthenticodeSignature -FilePath $targetToCheck -ErrorAction SilentlyContinue
+                }
+            }
+        }
+
+        if (-not $sig) {
+            return [PSCustomObject]@{
+                Supported     = $true
+                IsValid       = $false
+                Status        = "QueryFailed"
+                SignerSubject = ""
+                VerifiedFile  = $targetToCheck
+                Detail        = "Get-AuthenticodeSignature returned no result."
+            }
+        }
+
+        $statusStr = [string]$sig.Status
+        if ($statusStr -eq "NotSupportedFileFormat") {
+            return [PSCustomObject]@{
+                Supported     = $false
+                IsValid       = $false
+                Status        = $statusStr
+                SignerSubject = ""
+                VerifiedFile  = $targetToCheck
+                Detail        = "File format is not supported by Authenticode SIP."
+            }
+        }
+
+        $subj = if ($sig.SignerCertificate) { [string]$sig.SignerCertificate.Subject } else { "" }
+        $issuer = if ($sig.SignerCertificate) { [string]$sig.SignerCertificate.Issuer } else { "" }
+        $isMsSubject = ($subj -match '(?i)(O=Microsoft Corporation|CN=Microsoft )')
+
+        if ($statusStr -eq "HashMismatch") {
+            return [PSCustomObject]@{
+                Supported     = $true
+                IsValid       = $false
+                Status        = "HashMismatch"
+                SignerSubject = $subj
+                VerifiedFile  = $targetToCheck
+                Detail        = "File digest does not match embedded Authenticode signature (possible tampering or corruption)."
+            }
+        }
+        if ($statusStr -eq "NotSigned" -or (-not $sig.SignerCertificate)) {
+            return [PSCustomObject]@{
+                Supported     = $true
+                IsValid       = $false
+                Status        = "NotSigned"
+                SignerSubject = ""
+                VerifiedFile  = $targetToCheck
+                Detail        = "Binary is not digitally signed."
+            }
+        }
+        if (-not $isMsSubject) {
+            return [PSCustomObject]@{
+                Supported     = $true
+                IsValid       = $false
+                Status        = "UntrustedSigner"
+                SignerSubject = $subj
+                VerifiedFile  = $targetToCheck
+                Detail        = "Binary signer '$subj' is not Microsoft."
+            }
+        }
+        if ($statusStr -eq "Valid") {
+            return [PSCustomObject]@{
+                Supported     = $true
+                IsValid       = $true
+                Status        = "Valid"
+                SignerSubject = $subj
+                VerifiedFile  = $targetToCheck
+                Detail        = "Valid Microsoft Authenticode signature."
+            }
+        }
+
+        # Offline / air-gapped tolerance for authentic Microsoft binaries when CRL/OCSP is unreachable
+        # or legacy 2010-2016 signing certs have expired without online chain refresh.
+        # Digest tampering is ALREADY ruled out above (HashMismatch). Verify the certificate chains
+        # to a Microsoft root in the local Trusted Root store (prevents self-signed spoofing).
+        $chainTrustedOffline = $false
+        $chain = $null
+        try {
+            $chain = New-Object System.Security.Cryptography.X509Certificates.X509Chain
+            $chain.ChainPolicy.RevocationMode = [System.Security.Cryptography.X509Certificates.X509RevocationMode]::NoCheck
+            $chain.ChainPolicy.VerificationFlags = (
+                [System.Security.Cryptography.X509Certificates.X509VerificationFlags]::IgnoreNotTimeValid -bor
+                [System.Security.Cryptography.X509Certificates.X509VerificationFlags]::IgnoreCtlNotTimeValid
+            )
+            if ($chain.Build($sig.SignerCertificate)) {
+                $rootElem = $chain.ChainElements[$chain.ChainElements.Count - 1]
+                $rootSubj = if ($rootElem -and $rootElem.Certificate) { [string]$rootElem.Certificate.Subject } else { "" }
+                if (($rootSubj -match '(?i)Microsoft') -and ($issuer -match '(?i)Microsoft')) {
+                    $chainTrustedOffline = $true
+                }
+            }
+        } catch {
+            $chainTrustedOffline = $false
+        } finally {
+            if ($chain) { try { $chain.Reset() } catch { $null = $_ } }
+        }
+
+        if ($chainTrustedOffline) {
+            return [PSCustomObject]@{
+                Supported     = $true
+                IsValid       = $true
+                Status        = "ValidOfflineChain"
+                SignerSubject = $subj
+                VerifiedFile  = $targetToCheck
+                Detail        = "Microsoft certificate chains to trusted local Microsoft Root CA (WinVerifyTrust status: $statusStr; offline/legacy tolerance)."
+            }
+        }
+
+        return [PSCustomObject]@{
+            Supported     = $true
+            IsValid       = $false
+            Status        = $statusStr
+            SignerSubject = $subj
+            VerifiedFile  = $targetToCheck
+            Detail        = "Authenticode verification failed (status: $statusStr, signer: '$subj', issuer: '$issuer')."
+        }
+    } finally {
+        if ($tmpCabDir -and (Test-Path -LiteralPath $tmpCabDir -ErrorAction SilentlyContinue)) {
+            Remove-Item -LiteralPath $tmpCabDir -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    }
+}
+
+function Assert-SPPackageIntegrityBeforeUse {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)][string]$FilePath,
+        [string]$ExpectedSha256 = "",
+        [switch]$RequireMicrosoftSignature,
+        [switch]$ExpandMsuCabFallback,
+        [string]$ConfigDir = "",
+        [string]$KbId = "",
+        [string]$DisplayName = "",
+        [scriptblock]$LogCallback = $null
+    )
+    $emitLog = {
+        param([string]$Msg, [string]$Level = "Info")
+        if ($LogCallback) {
+            & $LogCallback $Msg $Level
+        } elseif (Get-Command Write-InstallLog -ErrorAction SilentlyContinue) {
+            Write-InstallLog $Msg $Level
+        }
+    }
+
+    if ([string]::IsNullOrWhiteSpace($FilePath) -or -not (Test-Path -LiteralPath $FilePath -PathType Leaf)) {
+        throw "Package not found for integrity verification: $FilePath"
+    }
+
+    $leafName = Split-Path -Leaf $FilePath
+    $label = if (-not [string]::IsNullOrWhiteSpace($DisplayName)) { $DisplayName } else { $leafName }
+    $resolvedExpectedSha = if (-not [string]::IsNullOrWhiteSpace($ExpectedSha256)) { $ExpectedSha256.Trim().ToUpperInvariant() } else { "" }
+
+    if ([string]::IsNullOrWhiteSpace($resolvedExpectedSha)) {
+        $catItem = Get-SPCatalogItemByFileName -FileName $leafName -ConfigDir $ConfigDir -KbId $KbId
+        if ($catItem -and $catItem.PSObject.Properties["sha256"] -and -not [string]::IsNullOrWhiteSpace([string]$catItem.sha256)) {
+            $resolvedExpectedSha = ([string]$catItem.sha256).Trim().ToUpperInvariant()
+        }
+    }
+
+    $shaVerified = $false
+    $actualSha = ""
+    if (-not [string]::IsNullOrWhiteSpace($resolvedExpectedSha)) {
+        $actualSha = Get-SPFileSha256Hex -FilePath $FilePath
+        if ($actualSha -ine $resolvedExpectedSha) {
+            $errMsg = "Integrity check FAILED (SHA-256 mismatch) for $label ('$FilePath'): expected $resolvedExpectedSha, got $actualSha. Refusing to unpack or execute."
+            & $emitLog "[INTEGRITY] $errMsg" "Error"
+            throw $errMsg
+        }
+        $shaVerified = $true
+        & $emitLog "[INTEGRITY] [OK] SHA-256 verified for $label ($($actualSha.Substring(0, 16))...)" "Success"
+    }
+
+    $sigChecked = $false
+    $sigStatus = "Skipped"
+    $sigSubject = ""
+    if ($RequireMicrosoftSignature) {
+        $sigRes = Test-SPMicrosoftAuthenticodeSignature -FilePath $FilePath -ExpandMsuCabFallback:$ExpandMsuCabFallback
+        $sigStatus = [string]$sigRes.Status
+        $sigSubject = [string]$sigRes.SignerSubject
+        if ($sigRes.Supported) {
+            $sigChecked = $true
+            if (-not $sigRes.IsValid) {
+                $sigErr = "Integrity check FAILED (Microsoft Authenticode $($sigRes.Status)) for $label ('$FilePath'): $($sigRes.Detail) Refusing to unpack or execute."
+                & $emitLog "[INTEGRITY] $sigErr" "Error"
+                throw $sigErr
+            }
+            & $emitLog "[INTEGRITY] [OK] Microsoft Authenticode verified for $label ($($sigRes.Status): $($sigRes.SignerSubject))" "Success"
+        } elseif ((-not $shaVerified) -and ($sigStatus -ne "UnavailableOnPlatform")) {
+            & $emitLog "[INTEGRITY] [WARN] Authenticode format not supported for $label ($sigStatus) and no catalog SHA-256 is registered." "Warning"
+        }
+    }
+
+    return [PSCustomObject]@{
+        FilePath        = $FilePath
+        Sha256Verified  = $shaVerified
+        ActualSha256    = $actualSha
+        ExpectedSha256  = $resolvedExpectedSha
+        SignatureChecked = $sigChecked
+        SignatureStatus = $sigStatus
+        SignerSubject   = $sigSubject
+    }
+}

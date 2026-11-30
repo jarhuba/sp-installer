@@ -902,6 +902,72 @@ Assert-Test "Download All For separates non-EN base installers and Service Packs
     return $true
 }
 
+Assert-Test "Pre-execution integrity verification validates catalog SHA-256, rejects tampered packages, and guards SQL/OS/Install paths" {
+    $cfgDir = Join-Path $repoRoot "config"
+
+    # 1. SQL 2014 CU4 GDR (manual offline binary) must retain its official Microsoft SHA-256 and exact file size
+    $kb5029185 = Get-SPCatalogItemByFileName -FileName "SQLServer2014-KB5029185-x64.exe" -ConfigDir $cfgDir
+    if (-not $kb5029185) { throw "Get-SPCatalogItemByFileName did not find SQLServer2014-KB5029185-x64.exe" }
+    Assert-Equal ([string]$kb5029185.sha256).ToUpperInvariant() "380C9ACE3D4598BB3E90A83443F5DB6A66FA1E9C5FF10B48EC38C65C98C63CCF" "KB5029185 official Microsoft SHA-256"
+    Assert-Equal ([long]$kb5029185.downloadFileSizeBytes) ([long]631577040) "KB5029185 exact byte size"
+
+    # 2. SQL 2014 Full ISO is multi-edition (Dev/Std/Ent/Eval) and must use null SHA-256 (verified via Authenticode on unpacked SETUP.EXE)
+    $sql14Iso = Get-SPCatalogItemByFileName -FileName "SQLServer2014SP3-FullSlipstream-x64-ENU.iso" -ConfigDir $cfgDir
+    if (-not $sql14Iso) { throw "Get-SPCatalogItemByFileName did not find SQLServer2014SP3-FullSlipstream-x64-ENU.iso" }
+    Assert-Equal ($null -eq $sql14Iso.sha256) $true "sql2014-full-iso sha256 must be null (multi-edition ISO)"
+    Assert-Equal ($null -eq $sql14Iso.downloadUrl) $true "sql2014-full-iso downloadUrl must be null"
+
+    # 3. Ambiguous cross-OS SxS filename must NOT return an arbitrary single OS SHA-256
+    $ambigSxs = Get-SPCatalogItemByFileName -FileName "microsoft-windows-netfx3-ondemand-package.cab" -ConfigDir $cfgDir
+    Assert-Equal ($null -eq $ambigSxs) $true "Ambiguous cross-OS SxS filename returns null"
+
+    # 4. Assert-SPPackageIntegrityBeforeUse passes on valid SHA-256 and throws on tampered bytes
+    $tmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("sp_integrity_test_" + [guid]::NewGuid().ToString("N").Substring(0, 8))
+    New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
+    try {
+        $goodFile = Join-Path $tmpDir "sample.bin"
+        [System.IO.File]::WriteAllText($goodFile, "sp-installer-integrity-check-payload", [System.Text.Encoding]::ASCII)
+        $goodHash = Get-SPFileSha256Hex -FilePath $goodFile
+        Assert-Equal $goodHash.Length 64 "Get-SPFileSha256Hex returns 64-char hex string"
+
+        $okRes = Assert-SPPackageIntegrityBeforeUse -FilePath $goodFile -ExpectedSha256 $goodHash
+        Assert-Equal $okRes.Sha256Verified $true "Valid SHA-256 passes Assert-SPPackageIntegrityBeforeUse"
+
+        $threwOnExplicitMismatch = $false
+        try {
+            $null = Assert-SPPackageIntegrityBeforeUse -FilePath $goodFile -ExpectedSha256 ("0" * 64)
+        } catch {
+            if ($_.Exception.Message -match 'SHA-256 mismatch') { $threwOnExplicitMismatch = $true }
+        }
+        Assert-Equal $threwOnExplicitMismatch $true "Tampered SHA-256 throws hard error"
+
+        # Auto-lookup by catalog filename must reject a tampered SQLServer2014-KB5029185-x64.exe
+        $fakeKb = Join-Path $tmpDir "SQLServer2014-KB5029185-x64.exe"
+        [System.IO.File]::WriteAllText($fakeKb, "tampered-binary", [System.Text.Encoding]::ASCII)
+        $threwOnCatalogMismatch = $false
+        try {
+            $null = Assert-SPPackageIntegrityBeforeUse -FilePath $fakeKb -ConfigDir $cfgDir
+        } catch {
+            if ($_.Exception.Message -match '380C9ACE3D4598BB3E90A83443F5DB6A66FA1E9C5FF10B48EC38C65C98C63CCF') {
+                $threwOnCatalogMismatch = $true
+            }
+        }
+        Assert-Equal $threwOnCatalogMismatch $true "Catalog auto-lookup rejects tampered manual SQL 2014 KB5029185 package"
+    } finally {
+        Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue
+    }
+
+    # 5. Static wiring audit: Tab.Install.ps1, Steps.SQL.ps1, and Steps.OS.ps1 must call Assert-SPPackageIntegrityBeforeUse
+    foreach ($relScript in @("scripts\ui\Tab.Install.ps1", "scripts\steps\Steps.SQL.ps1", "scripts\steps\Steps.OS.ps1")) {
+        $srcTxt = [System.IO.File]::ReadAllText((Join-Path $repoRoot $relScript))
+        if ($srcTxt -notlike "*Assert-SPPackageIntegrityBeforeUse*") {
+            throw "$relScript does not call Assert-SPPackageIntegrityBeforeUse"
+        }
+    }
+
+    return $true
+}
+
 Write-Host ""
 Write-Host "==============================================" -ForegroundColor Cyan
 Write-Host "SPInstaller Tests Summary: Passed=$($script:Passed), Failed=$($script:Failed)" -ForegroundColor $(if ($script:Failed -eq 0) { "Green" } else { "Red" })

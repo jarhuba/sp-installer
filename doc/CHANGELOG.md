@@ -13,6 +13,18 @@ Historia projektu obejmuje trzy etapy narzędziowe:
 
 ## Etap III — Antigravity (`2026-10-21` – `2026-11-30`)
 
+## [3.0.8] — 2026-11-30
+
+### 2026-11-30 — Weryfikacja integralności SHA-256 i podpisu Microsoft Authenticode dla pakietów offline / dostarczanych ręcznie przed rozpakowaniem i uruchomieniem
+- **Dodano (`scripts/modules/SPInstaller.Download.ps1`)**:
+  - `Get-SPFileSha256Hex`, `Get-SPCatalogItemByFileName`, `Test-SPMicrosoftAuthenticodeSignature` oraz `Assert-SPPackageIntegrityBeforeUse` — centralny silnik weryfikacji pakietów przed rozpakowaniem i uruchomieniem.
+  - Automatycznie dopasowuje plik do oficjalnego skrótu **SHA-256** w katalogach `config/links-*.json` (pomijając wieloznaczne nazwy między systemami, np. `.cab` SxS weryfikowane osobno per build) i natychmiast blokuje uruchomienie przy rozbieżności sumy kontrolnej.
+  - Weryfikuje cyfrowy podpis **Microsoft Authenticode** (`Get-AuthenticodeSignature`), w tym z obsługą rozpakowania wewnętrznego `.cab` dla klasycznych aktualizacji `MSCF` `.msu` (`-ExpandMsuCabFallback`) oraz bezpieczną tolerancją dla środowisk offline/air-gapped bez dostępu do CRL/OCSP (przy jednoczesnej weryfikacji łańcucha zaufania wobec lokalnego magazynu `Microsoft Root CA` oraz bezwzględnym odrzucaniu plików niepodpisanych, zmodyfikowanych `HashMismatch` lub podpisanych przez podmiot inny niż Microsoft).
+- **Zmieniono (`scripts/ui/Tab.Install.ps1`, `scripts/steps/Steps.SQL.ps1`, `scripts/steps/Steps.OS.ps1`, `config/links-sql.json`)**:
+  - Podpięto `Assert-SPPackageIntegrityBeforeUse` w krokach `prep-sql-installer` (przed rozpakowaniem źródła i po rozpakowaniu na `SETUP.EXE`), `sql-install`, `sql-upgrade`, `sql-rebuild-collation`, `sql-cu-update` (m.in. ręcznie dostarczany `SQLServer2014-KB5029185-x64.exe` weryfikowany oficjalnym skrótem MS `380C9ACE...` i podpisem Authenticode), `ssms-install` oraz `Install-SingleMsu` (m.in. ręczny `Windows6.1-KB976462-v2-x64.msu` po lokalnym stagingu z udziału sieciowego).
+  - W `config/links-sql.json` ustawiono `"sha256": null` dla wieloedycyjnego obrazu `sql2014-full-iso` (`SQLServer2014SP3-FullSlipstream-x64-ENU.iso` — różne oficjalne obrazy Microsoft dla Developer/Standard/Enterprise/Evaluation weryfikowane są podpisem Microsoft Authenticode na rozpakowanym `SETUP.EXE`) oraz skorygowano dokładny rozmiar pliku `SQLServer2014-KB5029185-x64.exe` na `631 577 040` B (`602.32 MB`).
+  - Dodano test jednostkowy nr 24 w `tests/SPInstaller.Tests.ps1` (`24/24 PASS`).
+
 ## [3.0.7] — 2026-11-30
 
 ### 2026-11-30 — Rozdzielenie nieangielskich instalatorów bazowych i Service Packów w menu „Zaznacz wszystko dla:”

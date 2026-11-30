@@ -741,6 +741,10 @@ function Install-SingleMsu {
     if (Test-IsNetworkPath $actualPath) {
         $wusaPath = Copy-NetworkFileToLocalInstallDir -SourcePath $actualPath
     }
+    if (Get-Command Assert-SPPackageIntegrityBeforeUse -ErrorAction SilentlyContinue) {
+        $msuDisplay = if ($HotfixId) { "$Name ($HotfixId)" } else { $Name }
+        $null = Assert-SPPackageIntegrityBeforeUse -FilePath $wusaPath -ConfigDir (Join-Path $ScriptDir "config") -KbId $HotfixId -RequireMicrosoftSignature -ExpandMsuCabFallback -DisplayName $msuDisplay
+    }
 
     $maxWusaAttempts = 3
     $code = -1
