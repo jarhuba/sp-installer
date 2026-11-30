@@ -1213,6 +1213,8 @@ function New-SPInstallerWindow {
     if ($controller.Disposables) {
         $null = Register-SPGuiDisposable -Registry $controller.Disposables -Resource $ctxHeaderEdition
         $null = Register-SPGuiDisposable -Registry $controller.Disposables -Resource $ctxHeaderLang
+        if ($ctxDlAllEditions) { $null = Register-SPGuiDisposable -Registry $controller.Disposables -Resource $ctxDlAllEditions }
+        if ($fntDlAllHdr)      { $null = Register-SPGuiDisposable -Registry $controller.Disposables -Resource $fntDlAllHdr }
         if ($controller.LangToolTip) { $null = Register-SPGuiDisposable -Registry $controller.Disposables -Resource $controller.LangToolTip }
     }
 

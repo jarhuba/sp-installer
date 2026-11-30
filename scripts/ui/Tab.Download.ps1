@@ -436,20 +436,49 @@ function Initialize-SPGuiTabDownloadControls {
             [PSCustomObject]@{ Code = "SPSSE";   Title = "Microsoft SharePoint Server Subscription Edition"; ShortTitle = "SharePoint Server SE" }
         )
     }
+    $fntDlAllHdr = New-Object System.Drawing.Font("Segoe UI Semibold", 8.5, [System.Drawing.FontStyle]::Bold)
+    $miDlAllHdrMain = New-Object System.Windows.Forms.ToolStripMenuItem
+    $miDlAllHdrMain.Text = "Full package (EN base + Language Packs, CU, SQL, OS)"
+    $miDlAllHdrMain.Tag = "__HDR_MAIN__"
+    $miDlAllHdrMain.Enabled = $false
+    $miDlAllHdrMain.Font = $fntDlAllHdr
+    $null = $ctxDlAllEditions.Items.Add($miDlAllHdrMain)
     foreach ($edItemDl in $edCatalogForDlAll) {
         $miDlEd = New-Object System.Windows.Forms.ToolStripMenuItem
-        $miDlEd.Text = $edItemDl.ShortTitle
+        $miDlEd.Text = "$($edItemDl.ShortTitle) (EN base + LPs/CU)"
         $miDlEd.Tag = $edItemDl.Code
         $miDlEd.CheckOnClick = $true
         $null = $ctxDlAllEditions.Items.Add($miDlEd)
     }
     $null = $ctxDlAllEditions.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator))
+    $miDlAllHdrNonEn = New-Object System.Windows.Forms.ToolStripMenuItem
+    $miDlAllHdrNonEn.Text = "Additional non-EN localized base installers & Service Packs"
+    $miDlAllHdrNonEn.Tag = "__HDR_NON_EN__"
+    $miDlAllHdrNonEn.Enabled = $false
+    $miDlAllHdrNonEn.Font = $fntDlAllHdr
+    $null = $ctxDlAllEditions.Items.Add($miDlAllHdrNonEn)
+    foreach ($edItemDl in $edCatalogForDlAll) {
+        $miDlEdNonEn = New-Object System.Windows.Forms.ToolStripMenuItem
+        $miDlEdNonEn.Text = "$($edItemDl.ShortTitle) - non-EN base installers"
+        $miDlEdNonEn.Tag = "$($edItemDl.Code):NON_EN"
+        $miDlEdNonEn.CheckOnClick = $true
+        $null = $ctxDlAllEditions.Items.Add($miDlEdNonEn)
+    }
+    $null = $ctxDlAllEditions.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator))
     $miDlAllSelectAll = New-Object System.Windows.Forms.ToolStripMenuItem
-    $miDlAllSelectAll.Text = "Zaznacz wszystkie wersje"
+    $miDlAllSelectAll.Text = "Select all editions (EN base + Language Packs)"
     $miDlAllSelectAll.Tag = "__ALL__"
     $null = $ctxDlAllEditions.Items.Add($miDlAllSelectAll)
+    $miDlAllSelectNonEn = New-Object System.Windows.Forms.ToolStripMenuItem
+    $miDlAllSelectNonEn.Text = "Select all non-EN base installers (+ SP)"
+    $miDlAllSelectNonEn.Tag = "__ALL_NON_EN__"
+    $null = $ctxDlAllEditions.Items.Add($miDlAllSelectNonEn)
+    $miDlAllSelectEverything = New-Object System.Windows.Forms.ToolStripMenuItem
+    $miDlAllSelectEverything.Text = "Select everything (EN + all non-EN base installers)"
+    $miDlAllSelectEverything.Tag = "__ALL_EVERYTHING__"
+    $null = $ctxDlAllEditions.Items.Add($miDlAllSelectEverything)
     $miDlAllClear = New-Object System.Windows.Forms.ToolStripMenuItem
-    $miDlAllClear.Text = "Wyczy$([char]0x015B)$([char]0x0107) zaznaczenie"
+    $miDlAllClear.Text = "Clear selection"
     $miDlAllClear.Tag = "__NONE__"
     $null = $ctxDlAllEditions.Items.Add($miDlAllClear)
 
@@ -1954,17 +1983,24 @@ function Initialize-SPGuiTabDownloadMethods {
         } else {
             "Select all for:"
         }
+        $nonEnTag = if ($t -and $t.PSObject.Properties["DlAllBtnNonEnTag"] -and $t.DlAllBtnNonEnTag) {
+            [string]$t.DlAllBtnNonEnTag
+        } elseif ($isPl) { "nie-EN" } else { "non-EN" }
+
         $selKeys = if ($this.DownloadAllEditions) { @($this.DownloadAllEditions.Keys) } else { @() }
         if ($selKeys.Count -eq 0) {
             $this.BtnDlAllFor.Text = "$baseLbl $([char]0x25BE)"
             $this.BtnDlAllFor.BackColor = [System.Drawing.Color]::White
             $this.BtnDlAllFor.ForeColor = [System.Drawing.Color]::FromArgb(2, 132, 199)
         } elseif ($selKeys.Count -eq 1) {
-            $onlyCode = [string]$selKeys[0]
+            $onlyKey = [string]$selKeys[0]
+            $isNonEnOnly = ($onlyKey.ToUpper().EndsWith(":NON_EN"))
+            $onlyCode = ($onlyKey.ToUpper() -replace ':NON_EN$', '')
             $edShort = if (Get-Command Get-SPEditionInfo -ErrorAction SilentlyContinue) {
                 (Get-SPEditionInfo -EditionCode $onlyCode).ShortTitle
             } else { $onlyCode }
-            $this.BtnDlAllFor.Text = "$baseLbl $edShort $([char]0x25BE)"
+            $suffixTag = if ($isNonEnOnly) { " ($nonEnTag)" } else { " (EN)" }
+            $this.BtnDlAllFor.Text = "$baseLbl $edShort$suffixTag $([char]0x25BE)"
             $this.BtnDlAllFor.BackColor = [System.Drawing.Color]::FromArgb(224, 242, 254)
             $this.BtnDlAllFor.ForeColor = [System.Drawing.Color]::FromArgb(3, 105, 161)
         } else {
@@ -1973,15 +2009,60 @@ function Initialize-SPGuiTabDownloadMethods {
             $this.BtnDlAllFor.ForeColor = [System.Drawing.Color]::FromArgb(3, 105, 161)
         }
         if ($this.CtxDlAllEditions) {
+            $hdrMainTxt = if ($t -and $t.PSObject.Properties["DlAllSectionMain"] -and $t.DlAllSectionMain) {
+                [string]$t.DlAllSectionMain
+            } elseif ($isPl) { "Pe$([char]0x0142)ny pakiet (baza EN + pakiety j$([char]0x0119)zykowe, CU, SQL, OS)" } else { "Full package (EN base + Language Packs, CU, SQL, OS)" }
+            $hdrNonEnTxt = if ($t -and $t.PSObject.Properties["DlAllSectionNonEn"] -and $t.DlAllSectionNonEn) {
+                [string]$t.DlAllSectionNonEn
+            } elseif ($isPl) { "Dodatkowe instalatory bazowe w innych j$([char]0x0119)zykach (nie-EN + SP)" } else { "Additional non-EN localized base installers & Service Packs" }
+            $fmtMain = if ($t -and $t.PSObject.Properties["DlAllEditionMainFmt"] -and $t.DlAllEditionMainFmt) {
+                [string]$t.DlAllEditionMainFmt
+            } elseif ($isPl) { "{0} (baza EN + LPK/CU)" } else { "{0} (EN base + LPs/CU)" }
+            $fmtNonEn = if ($t -and $t.PSObject.Properties["DlAllEditionNonEnFmt"] -and $t.DlAllEditionNonEnFmt) {
+                [string]$t.DlAllEditionNonEnFmt
+            } elseif ($isPl) { "{0} - instalatory bazowe (inne j$([char]0x0119)zyki, nie-EN)" } else { "{0} - non-EN localized base installers" }
+            $fmtNonEnSp = if ($t -and $t.PSObject.Properties["DlAllEditionNonEnSpFmt"] -and $t.DlAllEditionNonEnSpFmt) {
+                [string]$t.DlAllEditionNonEnSpFmt
+            } elseif ($isPl) { "{0} - instalatory bazowe i Service Packi (nie-EN)" } else { "{0} - non-EN base installers & Service Packs" }
+            $spEditionsWithSeparateSp = @("SPS2010", "SPF2013", "SPS2013")
+
             foreach ($mi in $this.CtxDlAllEditions.Items) {
                 if ($mi -is [System.Windows.Forms.ToolStripMenuItem]) {
                     $tagStr = [string]$mi.Tag
-                    if ($tagStr -eq "__ALL__") {
-                        $mi.Text = if ($isPl) { "Zaznacz wszystkie wersje" } else { "Select all editions" }
+                    if ($tagStr -eq "__HDR_MAIN__") {
+                        $mi.Text = $hdrMainTxt
+                    } elseif ($tagStr -eq "__HDR_NON_EN__") {
+                        $mi.Text = $hdrNonEnTxt
+                    } elseif ($tagStr -eq "__ALL__") {
+                        $mi.Text = if ($t -and $t.PSObject.Properties["DlAllSelectAllMain"] -and $t.DlAllSelectAllMain) {
+                            [string]$t.DlAllSelectAllMain
+                        } elseif ($isPl) { "Zaznacz wszystkie wersje (baza EN + pakiety j$([char]0x0119)zykowe)" } else { "Select all editions (EN base + Language Packs)" }
+                    } elseif ($tagStr -eq "__ALL_NON_EN__") {
+                        $mi.Text = if ($t -and $t.PSObject.Properties["DlAllSelectAllNonEn"] -and $t.DlAllSelectAllNonEn) {
+                            [string]$t.DlAllSelectAllNonEn
+                        } elseif ($isPl) { "Zaznacz wszystkie instalatory bazowe nie-EN (+ SP)" } else { "Select all non-EN base installers (+ SP)" }
+                    } elseif ($tagStr -eq "__ALL_EVERYTHING__") {
+                        $mi.Text = if ($t -and $t.PSObject.Properties["DlAllSelectEverything"] -and $t.DlAllSelectEverything) {
+                            [string]$t.DlAllSelectEverything
+                        } elseif ($isPl) { "Zaznacz absolutnie wszystko (EN + wszystkie bazy nie-EN)" } else { "Select everything (EN + all non-EN base installers)" }
                     } elseif ($tagStr -eq "__NONE__") {
-                        $mi.Text = if ($isPl) { "Wyczy$([char]0x015B)$([char]0x0107) zaznaczenie" } else { "Clear selection" }
+                        $mi.Text = if ($t -and $t.PSObject.Properties["DlAllClearSelection"] -and $t.DlAllClearSelection) {
+                            [string]$t.DlAllClearSelection
+                        } elseif ($isPl) { "Wyczy$([char]0x015B)$([char]0x0107) zaznaczenie" } else { "Clear selection" }
                     } elseif ($tagStr) {
-                        $mi.Checked = [bool]($this.DownloadAllEditions -and $this.DownloadAllEditions.ContainsKey($tagStr.ToUpper()))
+                        $tagUp = $tagStr.ToUpper()
+                        $isNonEnTag = $tagUp.EndsWith(":NON_EN")
+                        $edCodeKey = ($tagUp -replace ':NON_EN$', '')
+                        $edTitle = if (Get-Command Get-SPEditionInfo -ErrorAction SilentlyContinue) {
+                            (Get-SPEditionInfo -EditionCode $edCodeKey).ShortTitle
+                        } else { $edCodeKey }
+                        if ($isNonEnTag) {
+                            $chosenFmt = if ($edCodeKey -in $spEditionsWithSeparateSp) { $fmtNonEnSp } else { $fmtNonEn }
+                            $mi.Text = [string]::Format($chosenFmt, $edTitle)
+                        } else {
+                            $mi.Text = [string]::Format($fmtMain, $edTitle)
+                        }
+                        $mi.Checked = [bool]($this.DownloadAllEditions -and $this.DownloadAllEditions.ContainsKey($tagUp))
                     }
                 }
             }
@@ -1992,10 +2073,12 @@ function Initialize-SPGuiTabDownloadMethods {
     $controller | Add-Member -MemberType ScriptMethod -Name "ApplyDownloadAllEditions" -Value {
         $selKeys = if ($this.DownloadAllEditions) { @($this.DownloadAllEditions.Keys) } else { @() }
         $hasAny = ($selKeys.Count -gt 0)
+        $mainKeys = @($selKeys | Where-Object { ([string]$_).ToUpper() -notlike '*:NON_EN' })
+        $hasMain = ($mainKeys.Count -gt 0)
         $this.IsUpdatingFilters = $true
         try {
             if ($this.ChkFilterAll) { $this.ChkFilterAll.Checked = $hasAny }
-            if ($hasAny) {
+            if ($hasMain) {
                 $this.ChkFilter2012.Checked = $true
                 $this.ChkFilter2016.Checked = $true
                 $this.ChkFilter2019.Checked = $true
@@ -2009,6 +2092,21 @@ function Initialize-SPGuiTabDownloadMethods {
                 $this.ChkFilterCore.Checked = $true
                 $this.ChkFilterLp.Checked = $true
                 $this.ChkFilterSql.Checked = $true
+            } elseif ($hasAny) {
+                # Only non-EN localized base installer sets selected: check Core only
+                $this.ChkFilter2012.Checked = $false
+                $this.ChkFilter2016.Checked = $false
+                $this.ChkFilter2019.Checked = $false
+                if ($this.ChkFilter2022)  { $this.ChkFilter2022.Checked = $false }
+                if ($this.ChkFilter2025)  { $this.ChkFilter2025.Checked = $false }
+                if ($this.ChkFilterWin7)  { $this.ChkFilterWin7.Checked = $false }
+                if ($this.ChkFilterWin81) { $this.ChkFilterWin81.Checked = $false }
+                if ($this.ChkFilterWin10) { $this.ChkFilterWin10.Checked = $false }
+                if ($this.ChkFilterWin11) { $this.ChkFilterWin11.Checked = $false }
+                $this.ChkFilterPrereq.Checked = $false
+                $this.ChkFilterCore.Checked = $true
+                $this.ChkFilterLp.Checked = $false
+                $this.ChkFilterSql.Checked = $false
             } else {
                 $this.ChkFilter2012.Checked = ($this.DetectedOsCode -eq "WS2012R2")
                 $this.ChkFilter2016.Checked = ($this.DetectedOsCode -eq "WS2016")
@@ -2031,8 +2129,15 @@ function Initialize-SPGuiTabDownloadMethods {
 
         if (Get-Command Get-SPLinksManifestItems -ErrorAction SilentlyContinue) {
             try {
+                $resolvedExtraEds = if ($hasAny -and (Get-Command Resolve-SPDownloadAllEditionCodes -ErrorAction SilentlyContinue)) {
+                    @(Resolve-SPDownloadAllEditionCodes -SelectionKeys $selKeys)
+                } elseif ($hasAny) {
+                    @($selKeys | ForEach-Object { ([string]$_).ToUpper() -replace ':NON_EN$', '' } | Select-Object -Unique)
+                } else {
+                    @()
+                }
                 $edCodesToLoad = if ($hasAny) {
-                    @(@($this.SpEdition) + $selKeys | Select-Object -Unique)
+                    @(@($this.SpEdition) + $resolvedExtraEds | Select-Object -Unique)
                 } else {
                     @($this.SpEdition)
                 }
@@ -2475,6 +2580,10 @@ function Initialize-SPGuiTabDownloadMethods {
         $catKind = $script:SPCatToFilterKey[$cat]
 
         if ($ctx.HasMultiEd) {
+            $selAllKeys = if ($this.DownloadAllEditions) { @($this.DownloadAllEditions.Keys) } else { @() }
+            if (Get-Command Test-SPDownloadAllItemChecked -ErrorAction SilentlyContinue) {
+                return (Test-SPDownloadAllItemChecked -Item $it -SelectionKeys $selAllKeys -CategoryKind $catKind -OsCheckedMap $ctx.OsChecked -AnyOs ([bool]$ctx.AnyOs) -IncludePrereq ([bool]$ctx.ChkPrereq) -IncludeCore ([bool]$ctx.ChkCore) -IncludeLp ([bool]$ctx.ChkLp) -IncludeSql ([bool]$ctx.ChkSql))
+            }
             $edCodes = if ($it.PSObject.Properties['editionCodes'] -and $it.editionCodes) { @($it.editionCodes) } else { @("ALL") }
             $matchesSelectedEdition = ($edCodes -contains "ALL")
             if (-not $matchesSelectedEdition) {
@@ -4470,9 +4579,25 @@ Copy-Item -Path (Join-Path `$srcToCopy '*') -Destination '$safeOut' -Force -Recu
                 if (-not $c) { return }
                 if (-not $c.DownloadAllEditions) { $c.DownloadAllEditions = @{} }
                 $tagStr = [string]$srcObj.Tag
-                if ($tagStr -eq "__ALL__") {
+                if ($tagStr -in @("__HDR_MAIN__", "__HDR_NON_EN__")) {
+                    return
+                } elseif ($tagStr -eq "__ALL__") {
                     foreach ($edObj in @(Get-SPEditionCatalog)) {
                         $c.DownloadAllEditions[$edObj.Code.ToUpper()] = $true
+                    }
+                    $c.ApplyDownloadAllEditions()
+                    if ($c.CtxDlAllEditions) { $c.CtxDlAllEditions.Close([System.Windows.Forms.ToolStripDropDownCloseReason]::AppClicked) }
+                } elseif ($tagStr -eq "__ALL_NON_EN__") {
+                    foreach ($edObj in @(Get-SPEditionCatalog)) {
+                        $c.DownloadAllEditions["$($edObj.Code.ToUpper()):NON_EN"] = $true
+                    }
+                    $c.ApplyDownloadAllEditions()
+                    if ($c.CtxDlAllEditions) { $c.CtxDlAllEditions.Close([System.Windows.Forms.ToolStripDropDownCloseReason]::AppClicked) }
+                } elseif ($tagStr -eq "__ALL_EVERYTHING__") {
+                    foreach ($edObj in @(Get-SPEditionCatalog)) {
+                        $edUp = $edObj.Code.ToUpper()
+                        $c.DownloadAllEditions[$edUp] = $true
+                        $c.DownloadAllEditions["${edUp}:NON_EN"] = $true
                     }
                     $c.ApplyDownloadAllEditions()
                     if ($c.CtxDlAllEditions) { $c.CtxDlAllEditions.Close([System.Windows.Forms.ToolStripDropDownCloseReason]::AppClicked) }

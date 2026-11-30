@@ -48,7 +48,7 @@ End-to-end, multi-edition automated deployment suite for **Microsoft SharePoint 
    - Validates TCP/Named Pipes reachability, live SQL Kerberos auth (`sys.dm_exec_connections`), collation (`Latin1_General_CI_AS_KS_WS`), server roles (`dbcreator`, `securityadmin`), `MAXDOP = 1`, memory caps, `model` database compatibility level (`100` / `120` / `130` / `150`), Legacy Cardinality Estimation, and SQL 2022/2025 `PARAMETER_SENSITIVE_PLAN_OPTIMIZATION = OFF` via `config/sql/opt-sharepoint-template.sql` (leaving `msdb` at native SQL compatibility).
 6. **Complete 50-Language Localization (GUI, Tooltips, Wizards & Console)**:
    - Static metadata for all 50 Microsoft SharePoint cultures (with crisp `120×80` GDI+ vector flags) loads in `< 2 ms` on startup; only the active dictionary is cached in the `AppDomain` (`< 0.5 ms` switching).
-   - Every locale dictionary (`config/languages/<culture>.json`) covers `767` UI/console keys, `33` categories, `151` step titles/phases, `121` hover tooltips (`Tooltips`), and `101` installation step descriptions (`StepDescriptions`), and `Show-SPConfigWizard.ps1` exposes all 50 Site Collection LCIDs dynamically.
+   - Every locale dictionary (`config/languages/<culture>.json`) covers `777` UI/console keys, `33` categories, `151` step titles/phases, `121` hover tooltips (`Tooltips`), and `101` installation step descriptions (`StepDescriptions`), and `Show-SPConfigWizard.ps1` exposes all 50 Site Collection LCIDs dynamically.
 
 ---
 
@@ -63,7 +63,7 @@ All major scenarios have been verified end-to-end on clean virtual machines with
 | **100% Language Pack Coverage** | All 7 editions (`SPF2010` 48, `SPS2010` 45, `SPF2013` 50, `SPS2013` 50, `SPS2016` 50, `SPS2019` 50, `SPSSE` 49 — **342 / 342 official LPs**) with live `New-SPWeb` HTTP 200 | **13 / 13 PASS** |
 | **Mode 1 Domain Matrix (5 OS)** | `WS2012R2`–`WS2025` × `SPF2013` (`pl-PL` + all 49 LPs across 5 hosts, existing AD/SQL 2025 gMSA, Kerberos, Search, Windows 11 client) | **5 / 5 PASS** |
 | **6× 2-Server WS2025 Farms (WFE + Dedicated Search)** | Side-by-side coexistence on shared AD + SQL Server 2025 gMSA: `SPF2010`, `SPF2013`, `SPS2013`, `SPS2016`, `SPS2019`, `SPSSE` (parallel install, ordered config, Kerberos, SSMS 20.2.1 + ULS Viewer, Win11 SSO + cross-server Full Crawl & Search) | **6 / 6 PASS** |
-| **Automated CI (`validate_catalogs.py` + `SPInstaller.Tests.ps1`)** | 65 JSONs, 1 006 catalog IDs, 50 locales, 41 `.ps1` AST/BOM/LF/PS 2.0/call-site audits & unit tests | **PASS (`22 / 22`)** |
+| **Automated CI (`validate_catalogs.py` + `SPInstaller.Tests.ps1`)** | 65 JSONs, 1 006 catalog IDs, 50 locales, 41 `.ps1` AST/BOM/LF/PS 2.0/call-site audits & unit tests | **PASS (`23 / 23`)** |
 
 ---
 
@@ -217,7 +217,7 @@ The repository includes an automated validation suite (also executed on every pu
 # 1. Validate JSON catalogs, SHA-256 hashes, 50-locale key/LCID/placeholder parity, UTF-8/BOM encoding, doc links & CHANGELOG/version sync
 python3 -B tests/validate_catalogs.py
 
-# 2. Validate PowerShell AST across all 41 .ps1 files, PS 2.0 compatibility, duplicate functions, call sites & 22 unit/regression tests
+# 2. Validate PowerShell AST across all 41 .ps1 files, PS 2.0 compatibility, duplicate functions, call sites & 23 unit/regression tests
 pwsh -NoProfile -NonInteractive -File tests/SPInstaller.Tests.ps1
 ```
 

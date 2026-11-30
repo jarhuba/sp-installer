@@ -3434,3 +3434,121 @@ function Get-SPLinksManifestItems {
     }
     return $allItems.ToArray()
 }
+
+function Resolve-SPDownloadAllEditionCodes {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $false)]
+        [string[]]$SelectionKeys = @()
+    )
+    $out = New-Object System.Collections.Generic.List[string]
+    $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+    foreach ($rawKey in @($SelectionKeys)) {
+        if ([string]::IsNullOrWhiteSpace($rawKey)) { continue }
+        $baseCode = ($rawKey.Trim().ToUpper() -replace ':NON_EN$', '')
+        if (-not [string]::IsNullOrWhiteSpace($baseCode) -and $seen.Add($baseCode)) {
+            $out.Add($baseCode)
+        }
+    }
+    return @($out.ToArray())
+}
+
+function Test-SPCoreItemIsNonEnglishBase {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $false)]
+        $Item
+    )
+    if (-not $Item) { return $false }
+    $cat = if ($Item.PSObject.Properties['category'] -and $Item.category) { ([string]$Item.category).Trim().ToLower() } else { "" }
+    if ($cat -ne "sharepoint_core") { return $false }
+
+    $cults = @()
+    if ($Item.PSObject.Properties['cultureCodes'] -and $Item.cultureCodes) {
+        $cults = @($Item.cultureCodes | ForEach-Object { ([string]$_).Trim().ToLower() } | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+    } elseif ($Item.PSObject.Properties['culture'] -and $Item.culture) {
+        $cSingle = ([string]$Item.culture).Trim().ToLower()
+        if (-not [string]::IsNullOrWhiteSpace($cSingle)) { $cults = @($cSingle) }
+    }
+    if ($cults.Count -eq 0) { return $false }
+    foreach ($c in $cults) {
+        if ($c -eq "en-us" -or $c -eq "universal") {
+            return $false
+        }
+    }
+    return $true
+}
+
+function Test-SPDownloadAllItemChecked {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)]
+        $Item,
+        [Parameter(Mandatory = $false)]
+        [string[]]$SelectionKeys = @(),
+        [Parameter(Mandatory = $false)]
+        [string]$CategoryKind = "",
+        [Parameter(Mandatory = $false)]
+        [hashtable]$OsCheckedMap = @{},
+        [bool]$AnyOs = $true,
+        [bool]$IncludePrereq = $true,
+        [bool]$IncludeCore = $true,
+        [bool]$IncludeLp = $true,
+        [bool]$IncludeSql = $true
+    )
+    if (-not $Item -or -not $SelectionKeys -or $SelectionKeys.Count -eq 0) { return $false }
+
+    $mainSet = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+    $nonEnSet = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+    foreach ($sk in @($SelectionKeys)) {
+        if ([string]::IsNullOrWhiteSpace($sk)) { continue }
+        $u = $sk.Trim().ToUpper()
+        if ($u.EndsWith(":NON_EN")) {
+            $bc = $u.Substring(0, $u.Length - 7)
+            if (-not [string]::IsNullOrWhiteSpace($bc)) { [void]$nonEnSet.Add($bc) }
+        } else {
+            [void]$mainSet.Add($u)
+        }
+    }
+
+    $edCodes = if ($Item.PSObject.Properties['editionCodes'] -and $Item.editionCodes) {
+        @($Item.editionCodes | ForEach-Object { ([string]$_).Trim().ToUpper() } | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+    } else {
+        @("ALL")
+    }
+
+    if (Test-SPCoreItemIsNonEnglishBase -Item $Item) {
+        if (-not $IncludeCore -or $nonEnSet.Count -eq 0) { return $false }
+        foreach ($ec in $edCodes) {
+            if ($nonEnSet.Contains($ec)) { return $true }
+        }
+        return $false
+    }
+
+    if ($mainSet.Count -eq 0) { return $false }
+
+    $matchesMain = ($edCodes -contains "ALL")
+    if (-not $matchesMain) {
+        foreach ($ec in $edCodes) {
+            if ($mainSet.Contains($ec)) {
+                $matchesMain = $true
+                break
+            }
+        }
+    }
+    if (-not $matchesMain) { return $false }
+
+    if ($CategoryKind -and $OsCheckedMap -and $OsCheckedMap.ContainsKey($CategoryKind)) {
+        return [bool]$OsCheckedMap[$CategoryKind]
+    }
+    switch ($CategoryKind) {
+        "PREREQ_OS"   { return [bool]($IncludePrereq -and $AnyOs) }
+        "PREREQ_TOOL" { return [bool]$IncludePrereq }
+        "SP_CORE"     { return [bool]$IncludeCore }
+        "SP_CU"       { return [bool]$IncludeCore }
+        "SP_LP"       { return [bool]$IncludeLp }
+        "PROOFING"    { return [bool]$IncludeLp }
+        "SQL"         { return [bool]$IncludeSql }
+        default       { return $true }
+    }
+}

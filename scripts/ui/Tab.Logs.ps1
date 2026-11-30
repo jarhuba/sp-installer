@@ -430,7 +430,13 @@ function Initialize-SPGuiTabLogsMethods {
 
             if (Get-Command Get-SPLinksManifestItems -ErrorAction SilentlyContinue) {
                 try {
-                    $extraEdKeys = if ($this.DownloadAllEditions -and $this.DownloadAllEditions.Count -gt 0) { @($this.DownloadAllEditions.Keys) } else { @() }
+                    $extraEdKeys = if ($this.DownloadAllEditions -and $this.DownloadAllEditions.Count -gt 0) {
+                        if (Get-Command Resolve-SPDownloadAllEditionCodes -ErrorAction SilentlyContinue) {
+                            @(Resolve-SPDownloadAllEditionCodes -SelectionKeys @($this.DownloadAllEditions.Keys))
+                        } else {
+                            @($this.DownloadAllEditions.Keys | ForEach-Object { ([string]$_).ToUpper() -replace ':NON_EN$', '' } | Select-Object -Unique)
+                        }
+                    } else { @() }
                     $edCodesToLoad = @(@($edInfo.Code) + $extraEdKeys | Select-Object -Unique)
                     $allRaw = @(Get-SPLinksManifestItems -ConfigDir $this.ConfigDir -EditionCodes $edCodesToLoad -PreferredOsCode $this.DetectedOsCode | Where-Object { $null -ne $_ -and $_.PSObject.Properties['category'] })
                     foreach ($ci in $allRaw) {

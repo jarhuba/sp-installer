@@ -869,6 +869,39 @@ Assert-Test "Support project URL, offline QR Version 3-M matrix, and GUI wiring 
     return $true
 }
 
+Assert-Test "Download All For separates non-EN base installers and Service Packs from standard EN+LP selection across all 7 editions" {
+    $cfgDir = Join-Path $repoRoot "config"
+    $resolvedEds = @(Resolve-SPDownloadAllEditionCodes -SelectionKeys @("SPF2013", "SPF2013:NON_EN", "SPS2019:NON_EN"))
+    Assert-Equal ($resolvedEds -join ",") "SPF2013,SPS2019" "Resolve-SPDownloadAllEditionCodes deduplicates base codes"
+
+    $expectedNonEnCounts = @{
+        SPF2010 = 24; SPS2010 = 48; SPF2013 = 48; SPS2013 = 33; SPS2016 = 24; SPS2019 = 24; SPSSE = 24
+    }
+    $expectedEnCoreCounts = @{
+        SPF2010 = 1;  SPS2010 = 2;  SPF2013 = 3;  SPS2013 = 3;  SPS2016 = 1;  SPS2019 = 1;  SPSSE = 1
+    }
+
+    foreach ($edCode in @("SPF2010", "SPS2010", "SPF2013", "SPS2013", "SPS2016", "SPS2019", "SPSSE")) {
+        $items = @(Get-SPLinksManifestItems -ConfigDir $cfgDir -EditionCode $edCode -PreferredOsCode "WS2022")
+        $coreItems = @($items | Where-Object { $_.category -eq "sharepoint_core" })
+        $lpItems   = @($items | Where-Object { $_.category -eq "sharepoint_language_packs" })
+
+        $checkedMainCore  = @($coreItems | Where-Object { Test-SPDownloadAllItemChecked -Item $_ -SelectionKeys @($edCode) -CategoryKind "SP_CORE" }).Count
+        $checkedNonEnOnly = @($coreItems | Where-Object { Test-SPDownloadAllItemChecked -Item $_ -SelectionKeys @("${edCode}:NON_EN") -CategoryKind "SP_CORE" }).Count
+        $checkedBothCore  = @($coreItems | Where-Object { Test-SPDownloadAllItemChecked -Item $_ -SelectionKeys @($edCode, "${edCode}:NON_EN") -CategoryKind "SP_CORE" }).Count
+        $checkedLpOnMain  = @($lpItems   | Where-Object { Test-SPDownloadAllItemChecked -Item $_ -SelectionKeys @($edCode) -CategoryKind "SP_LP" }).Count
+        $checkedLpOnNonEn = @($lpItems   | Where-Object { Test-SPDownloadAllItemChecked -Item $_ -SelectionKeys @("${edCode}:NON_EN") -CategoryKind "SP_LP" }).Count
+
+        Assert-Equal $checkedMainCore  $expectedEnCoreCounts[$edCode] "$edCode main selection checks ONLY EN/universal sharepoint_core"
+        Assert-Equal $checkedNonEnOnly $expectedNonEnCounts[$edCode]  "$edCode :NON_EN selection checks ONLY non-EN base installers & SP"
+        Assert-Equal $checkedBothCore  ($expectedEnCoreCounts[$edCode] + $expectedNonEnCounts[$edCode]) "$edCode main + :NON_EN checks all sharepoint_core"
+        Assert-Equal $checkedLpOnMain  $lpItems.Count "$edCode main selection checks all Language Packs"
+        Assert-Equal $checkedLpOnNonEn 0 "$edCode :NON_EN-only selection does not check Language Packs"
+    }
+
+    return $true
+}
+
 Write-Host ""
 Write-Host "==============================================" -ForegroundColor Cyan
 Write-Host "SPInstaller Tests Summary: Passed=$($script:Passed), Failed=$($script:Failed)" -ForegroundColor $(if ($script:Failed -eq 0) { "Green" } else { "Red" })
