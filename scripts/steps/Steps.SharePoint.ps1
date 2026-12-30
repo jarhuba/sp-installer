@@ -683,7 +683,7 @@ function Invoke-InstallSharePointCore {
     if (Get-Command Test-SPLicenseOverrideAuthorized -ErrorAction SilentlyContinue) {
         $spCoreAuth = Test-SPLicenseOverrideAuthorized -OsCode $osForCfg -EditionCode $activeEd -ModeInput $currentMode -StateDir $StateDir -RootPath $ScriptDir
         if (-not $spCoreAuth.IsAuthorized) {
-            throw "Installation of $activeEd on $osForCfg (Mode $currentMode) is locked by licensing compliance guard. Manually uncomment ALLOW_UNSUPPORTED_LICENSE_VARIANTS in config\license-override.ini and authorize via unlock password first."
+            throw "Installation of $activeEd on $osForCfg (Mode $currentMode) is locked by licensing compliance guard. Manually uncomment ALLOW_UNSUPPORTED_LICENSE_VARIANTS in config\license-override.ini first."
         }
     }
     $resolvedPidKey = if (Get-Command Resolve-SPEditionProductKey -ErrorAction SilentlyContinue) {
@@ -3049,7 +3049,7 @@ function Invoke-InstallSpCuOnly {
                 @{ Pattern = "wssloc2019-kb*-fullfile-x64-glb.exe"; Preferred = "wssloc2019-kb5002896-fullfile-x64-glb.exe"; Label = "SharePoint Server 2019 Language Pack / MUI CU (August 2026 - KB5002896)" }
             ) }
             "SPSSE" { @(
-                @{ Pattern = "uber-subscription-kb*-fullfile-x64-glb.exe";   Preferred = "uber-subscription-kb5002945-fullfile-x64-glb.exe"; Label = "SharePoint Server Subscription Edition Unified CU (November 2026 - KB5002945)"; Optional = $true; IsUnifiedUber = $true }
+                @{ Pattern = "uber-subscription-kb*-fullfile-x64-glb.exe";   Preferred = "uber-subscription-kb5002953-fullfile-x64-glb.exe"; Label = "SharePoint Server Subscription Edition Unified CU (December 2026 - KB5002953)"; Optional = $true; IsUnifiedUber = $true }
                 @{ Pattern = "sts-subscription-kb*-fullfile-x64-glb.exe";    Preferred = ""; Label = "SharePoint Server Subscription Edition Core CU"; Optional = $true; IsSplitPart = $true }
                 @{ Pattern = "wssloc-subscription-kb*-fullfile-x64-glb.exe"; Preferred = ""; Label = "SharePoint Server Subscription Edition MUI CU";  Optional = $true; IsSplitPart = $true }
             ) }
@@ -3732,15 +3732,15 @@ function Invoke-RunPSConfig {
     if ($script:GUIController) {
         $script:GUIController.SetSubProgress(2.0, "Auditing SQL Server connection and SharePoint farm prerequisites...")
     }
-    $forceConfigWindow = $true
+    $forceConfigWindow = $false
     if ($script:GUIController -and $script:GUIController.PSObject.Properties['OpenPsConfigWizard']) {
         $forceConfigWindow = [bool]$script:GUIController.OpenPsConfigWizard
     } else {
         $wizFlagFile = Join-Path $StateDir "open_psconfig_wizard.txt"
         if (Test-Path -LiteralPath $wizFlagFile -ErrorAction SilentlyContinue) {
             $rawFlag = (Get-Content -LiteralPath $wizFlagFile -Raw -ErrorAction SilentlyContinue)
-            if ($rawFlag -and $rawFlag.Trim() -in @("0", "false", "False", "no")) {
-                $forceConfigWindow = $false
+            if ($rawFlag -and $rawFlag.Trim() -in @("1", "true", "True", "yes")) {
+                $forceConfigWindow = $true
             }
         }
     }
@@ -3768,13 +3768,20 @@ function Invoke-RunPSConfig {
         $TargetAlias = "Local instance"
         Write-InstallLog "Stand-alone mode: Using local instance $sqlInstance" "Info"
     } else {
-        $TargetAlias = if ($installMode -eq "3") { "sql-single-server-farm" } else { "sql-complete" }
+        $TargetAlias = "sql-server"
         if ($installMode -eq "3") {
-            Set-SqlAliasRegistry -AliasName "sql-single-server-farm" -TargetServer "localhost\SHAREPOINT"
+            Set-SqlAliasRegistry -AliasName "sql-server" -TargetServer "localhost\SHAREPOINT"
         }
-        $AliasValue = (Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\MSSQLServer\Client\ConnectTo" -Name $TargetAlias -ErrorAction SilentlyContinue).$TargetAlias
-        if ($AliasValue -match "DBMSSOCN,(.*)") {
-            $sqlInstance = $matches[1]
+        $AliasValue = ""
+        foreach ($candAl in @("sql-server", "sql-complete", "sql-single-server-farm")) {
+            $avTry = Get-SqlAliasRegistry -AliasName $candAl
+            if (-not [string]::IsNullOrWhiteSpace($avTry)) {
+                $AliasValue = $avTry
+                break
+            }
+        }
+        if (-not [string]::IsNullOrWhiteSpace($AliasValue)) {
+            $sqlInstance = $AliasValue
         } elseif ($installMode -eq "3") {
             $sqlInstance = "localhost\SHAREPOINT"
         }
@@ -3860,7 +3867,10 @@ function Invoke-RunPSConfig {
                 }
             }
 
-            # Apply least-privilege SQL grants via Invoke-SPSqlScriptFileAdoNet (properly escaped, role-separated, never granting sysadmin to AppPool/Services/Search)
+            # Apply Microsoft least-privilege SQL grants via Invoke-SPSqlScriptFileAdoNet:
+            # - Mode 1 (Remote/Shared SQL): ONLY the active Setup account gets dbcreator + securityadmin (never FarmAccount/AppPool/Services/Search).
+            # - Mode 3 (Local Single-Server Farm SQL): ONLY Setup/Admin accounts get local SetupAdmin; SharePoint creates Farm/AppPool/Services/Search logins automatically.
+            # - Mode 2 (Stand-alone local SQL Express): NetworkService + local setup admins.
             try {
                 $netSvcSid = New-Object System.Security.Principal.SecurityIdentifier("S-1-5-20")
                 $netSvcAccount = $netSvcSid.Translate([System.Security.Principal.NTAccount]).Value
@@ -3881,31 +3891,27 @@ function Invoke-RunPSConfig {
                     & $regPsRole $curAccount "SetupAdmin"
                     if ($detectedUser) { & $regPsRole $detectedUser "SetupAdmin" }
                 } elseif ($installMode -eq "3") {
-                    & $regPsRole $netSvcAccount "ConnectOnly"
                     & $regPsRole $curAccount "SetupAdmin"
                     if ($detectedUser) { & $regPsRole $detectedUser "SetupAdmin" }
-                } else {
-                    # Mode 1: Remote SQL — least privilege (FarmRoles max, no sysadmin escalation)
-                    & $regPsRole $curAccount "FarmRoles"
-                    if ($detectedUser) { & $regPsRole $detectedUser "FarmRoles" }
-                }
-
-                $accCfgPathPs = Join-Path $StateDir "sp_accounts_config.json"
-                if ($installMode -ne "2" -and (Test-Path -LiteralPath $accCfgPathPs)) {
-                    try {
-                        $accObjPs = Get-Content -LiteralPath $accCfgPathPs -Raw -Encoding UTF8 | ConvertFrom-Json
-                        if ($accObjPs.PSObject.Properties["InstallAccount"]) {
-                            & $regPsRole ([string]$accObjPs.InstallAccount) $(if ($installMode -eq "3") { "SetupAdmin" } else { "FarmRoles" })
-                        }
-                        if ($accObjPs.PSObject.Properties["FarmAccount"]) {
-                            & $regPsRole ([string]$accObjPs.FarmAccount) "FarmRoles"
-                        }
-                        foreach ($propName in @("AppPoolAccount", "ServicesAccount", "SearchAccount", "SvcAccount")) {
-                            if ($accObjPs.PSObject.Properties[$propName]) {
-                                & $regPsRole ([string]$accObjPs.$propName) "ConnectOnly"
+                    $accCfgPathPs = Join-Path $StateDir "sp_accounts_config.json"
+                    if (Test-Path -LiteralPath $accCfgPathPs) {
+                        try {
+                            $accObjPs = Get-Content -LiteralPath $accCfgPathPs -Raw -Encoding UTF8 | ConvertFrom-Json
+                            if ($accObjPs -and $accObjPs.PSObject.Properties["InstallAccount"]) {
+                                & $regPsRole ([string]$accObjPs.InstallAccount) "SetupAdmin"
                             }
-                        }
-                    } catch { $null = $_ }
+                        } catch { $null = $_ }
+                    }
+                } else {
+                    # Mode 1 (Remote/Shared SQL): strictly only the active Setup account running PSConfig (dbcreator + securityadmin)
+                    $activeSetupSqlAcct = if (-not [string]::IsNullOrWhiteSpace($curAccount) -and $curAccount -notmatch '(?i)SYSTEM$|Network\s*Service|Local\s*Service') {
+                        $curAccount
+                    } elseif (-not [string]::IsNullOrWhiteSpace($detectedUser)) {
+                        $detectedUser
+                    } else { "" }
+                    if (-not [string]::IsNullOrWhiteSpace($activeSetupSqlAcct)) {
+                        & $regPsRole $activeSetupSqlAcct "FarmRoles"
+                    }
                 }
 
                 $grantSqlFile = Join-Path $ScriptDir "scripts\sql\grant_permissions.sql"
@@ -3943,12 +3949,19 @@ function Invoke-RunPSConfig {
     }
 
     Write-InstallLog "Launching SharePoint Products Configuration Wizard..." "Info"
+    $savedFarmCfgWiz = $null
+    $savedFarmCfgPath = Join-Path $StateDir "sp_farm_config.json"
+    if (Test-Path -LiteralPath $savedFarmCfgPath) {
+        try { $savedFarmCfgWiz = Get-Content -LiteralPath $savedFarmCfgPath -Raw -Encoding UTF8 | ConvertFrom-Json } catch { $savedFarmCfgWiz = $null }
+    }
     $defaultSrv = if ($installMode -eq "1") {
-        $existingComp = Get-SqlAliasRegistry -AliasName "sql-complete"
-        $cTarget = if ($existingComp) { $existingComp } else { "localhost\SHAREPOINT" }
-        "sql-complete ($cTarget)"
+        $existingComp = Get-SqlAliasRegistry -AliasName "sql-server"
+        if (-not $existingComp) { $existingComp = Get-SqlAliasRegistry -AliasName "sql-complete" }
+        $cTarget = if ($savedFarmCfgWiz -and $savedFarmCfgWiz.TargetServer) { [string]$savedFarmCfgWiz.TargetServer } elseif ($existingComp) { $existingComp } else { "localhost\SHAREPOINT" }
+        "sql-server ($cTarget)"
     } elseif ($installMode -eq "3") {
-        "sql-single-server-farm (localhost\SHAREPOINT)"
+        $t3 = if ($savedFarmCfgWiz -and $savedFarmCfgWiz.TargetServer) { [string]$savedFarmCfgWiz.TargetServer } else { "localhost\SHAREPOINT" }
+        "sql-server ($t3)"
     } elseif ($sqlInstance) {
         $sqlInstance
     } else {
@@ -4039,9 +4052,9 @@ function Invoke-RunPSConfig {
         } catch { $null = $_ }
     } elseif ($installMode -eq "3" -and $isDomainJoined) {
         try {
-            $accScriptPs = Join-Path $ScriptDir "scripts\Show-SPAccountsKerberosGUI.ps1"
-            if (-not (Get-Command Get-SPAccountsConfiguration -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $accScriptPs)) {
-                . $accScriptPs -ReturnResultOnly
+            $accModPs = Join-Path $ScriptDir "scripts\modules\SPInstaller.Accounts.ps1"
+            if (-not (Get-Command Get-SPAccountsConfiguration -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $accModPs)) {
+                . $accModPs
             }
             if (Get-Command Get-SPAccountsConfiguration -ErrorAction SilentlyContinue) {
                 $accObjWiz = Get-SPAccountsConfiguration -RootPath $ScriptDir -Mode "3"
@@ -4058,13 +4071,17 @@ function Invoke-RunPSConfig {
         } catch { $null = $_ }
     }
 
-    # Prefer live SQL Server value edited in GUI Tab 1 when available and valid
-    if ($script:GUIController) {
-        try {
-            if ($script:GUIController.TxtSrv -and $script:GUIController.TxtSrv.Enabled -and -not [string]::IsNullOrWhiteSpace($script:GUIController.TxtSrv.Text)) {
-                $defaultSrv = $script:GUIController.TxtSrv.Text.Trim()
-            }
-        } catch { $null = $_ }
+    # Apply pre-configured wizard values (from sp_farm_config.json) when matching the current install mode
+    $defaultCfgDbWiz = "SharePoint_Config"
+    $defaultAdmDbWiz = "SharePoint_AdminContent"
+    if ($savedFarmCfgWiz -and (-not $savedFarmCfgWiz.InstallMode -or ([string]$savedFarmCfgWiz.InstallMode -eq $installMode))) {
+        if ($savedFarmCfgWiz.PSObject.Properties['Database'] -and -not [string]::IsNullOrWhiteSpace([string]$savedFarmCfgWiz.Database)) { $defaultCfgDbWiz = ([string]$savedFarmCfgWiz.Database).Trim() }
+        if ($savedFarmCfgWiz.PSObject.Properties['AdminContentDb'] -and -not [string]::IsNullOrWhiteSpace([string]$savedFarmCfgWiz.AdminContentDb)) { $defaultAdmDbWiz = ([string]$savedFarmCfgWiz.AdminContentDb).Trim() }
+        if ($savedFarmCfgWiz.PSObject.Properties['Port'] -and [int]$savedFarmCfgWiz.Port -ge 1 -and [int]$savedFarmCfgWiz.Port -le 65535) { $cfgPort = [int]$savedFarmCfgWiz.Port }
+        if ($savedFarmCfgWiz.PSObject.Properties['AuthMode'] -and -not [string]::IsNullOrWhiteSpace([string]$savedFarmCfgWiz.AuthMode)) { $defaultAuth = ([string]$savedFarmCfgWiz.AuthMode).Trim() }
+        if ($installMode -ne "2" -and $savedFarmCfgWiz.PSObject.Properties['User'] -and -not [string]::IsNullOrWhiteSpace([string]$savedFarmCfgWiz.User) -and (-not (& $testPsLooksLikePath ([string]$savedFarmCfgWiz.User)))) {
+            $cfgAccount = ([string]$savedFarmCfgWiz.User).Trim()
+        }
     }
 
     # Defensive sanitization: never pass a folder path as password or passphrase
@@ -4119,21 +4136,22 @@ function Invoke-RunPSConfig {
         }
     }
 
-    if ($script:GUIController -and $script:GUIController.TxtDataLoc -and $script:GUIController.TxtDataLoc.Enabled -and -not [string]::IsNullOrWhiteSpace($script:GUIController.TxtDataLoc.Text)) {
-        $liveDataLoc = $script:GUIController.TxtDataLoc.Text.Trim()
-        if ($liveDataLoc -match '^[A-Za-z]:\\') {
-            $defaultDataLoc = $liveDataLoc
+    if ($savedFarmCfgWiz -and $savedFarmCfgWiz.PSObject.Properties['DataLocation'] -and -not [string]::IsNullOrWhiteSpace([string]$savedFarmCfgWiz.DataLocation)) {
+        $savedDataLocWiz = ([string]$savedFarmCfgWiz.DataLocation).Trim()
+        if ($savedDataLocWiz -match '^[A-Za-z]:\\') {
+            $defaultDataLoc = $savedDataLocWiz
         }
     }
 
     if ($installMode -ne "2") {
-        $aliasToEnsure = if ($installMode -eq "3") { "sql-single-server-farm" } else { "sql-complete" }
+        $aliasToEnsure = "sql-server"
         $targetToEnsure = if ($installMode -eq "3") {
             "localhost\SHAREPOINT"
         } elseif ($sqlInstance) {
             $sqlInstance
         } else {
-            $existingComp = Get-SqlAliasRegistry -AliasName "sql-complete"
+            $existingComp = Get-SqlAliasRegistry -AliasName "sql-server"
+            if (-not $existingComp) { $existingComp = Get-SqlAliasRegistry -AliasName "sql-complete" }
             if ($existingComp) { $existingComp } else { "localhost\SHAREPOINT" }
         }
         Set-SqlAliasRegistry -AliasName $aliasToEnsure -TargetServer $targetToEnsure
@@ -4183,6 +4201,21 @@ function Invoke-RunPSConfig {
 
     $dialogResult = $null
     if ((-not $forceConfigWindow) -and $script:GUIController -and $script:GUIController.IsRunning -and $Phase -ne "PSConfigOnly") {
+        $wizModAutoPath = Join-Path $ScriptDir "scripts\modules\SPInstaller.ConfigWizard.ps1"
+        if (-not (Get-Command ConvertFrom-SPFarmConfigToStage2Spec -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $wizModAutoPath)) {
+            try { . $wizModAutoPath } catch { $null = $_ }
+        }
+        $autoPostFarmCfg = $null
+        if ($savedFarmCfgWiz -and (Get-Command ConvertFrom-SPFarmConfigToStage2Spec -ErrorAction SilentlyContinue)) {
+            $autoPostFarmCfg = ConvertFrom-SPFarmConfigToStage2Spec `
+                -FarmConfig $savedFarmCfgWiz `
+                -AccountsConfig $accObjWiz `
+                -InstallMode $installMode `
+                -FarmAccount $cfgAccount `
+                -FarmPassword $cfgPass `
+                -FarmPassphrase $cfgPassphrase `
+                -IsExistingFarm $isExistingFarmNow
+        }
         if ($installMode -eq "2") {
             Write-InstallLog "Stand-alone mode: running automated SharePoint configuration (psconfig.exe -cmd standaloneconfig)..." "Info"
             $dialogResult = @{
@@ -4204,38 +4237,49 @@ function Invoke-RunPSConfig {
                 ServerRole          = ""
                 DataLocation        = $defaultDataLoc
                 SkipHelpCollections = $false
+                Stage2Executed      = $false
+                PostFarmConfig      = $autoPostFarmCfg
             }
         } else {
-            $aliasToUse = if ($installMode -eq "3") { "sql-single-server-farm" } else { "sql-complete" }
+            $aliasToUse = "sql-server"
             $targetToSet = if ($installMode -eq "3") {
                 "localhost\SHAREPOINT"
             } elseif ($sqlInstance) {
                 $sqlInstance
             } else {
-                $existingComp = Get-SqlAliasRegistry -AliasName "sql-complete"
+                $existingComp = Get-SqlAliasRegistry -AliasName "sql-server"
+                if (-not $existingComp) { $existingComp = Get-SqlAliasRegistry -AliasName "sql-complete" }
                 if ($existingComp) { $existingComp } else { "localhost\SHAREPOINT" }
             }
             Set-SqlAliasRegistry -AliasName $aliasToUse -TargetServer $targetToSet
             Write-InstallLog "Mode ${installMode}: running automated SharePoint farm configuration (Server='$aliasToUse' -> '$targetToSet', Account='$cfgAccount', Auth='$defaultAuth', Port=$cfgPort)..." "Info"
+            $autoSkipHelp = [bool]($savedFarmCfgWiz -and $savedFarmCfgWiz.PSObject.Properties['SkipHelpCollections'] -and $savedFarmCfgWiz.SkipHelpCollections)
+            $autoSkipDc   = [bool]($savedFarmCfgWiz -and $savedFarmCfgWiz.PSObject.Properties['SkipRegisterAsDistributedCacheHost'] -and $savedFarmCfgWiz.SkipRegisterAsDistributedCacheHost)
+            $autoHostCa   = if ($savedFarmCfgWiz -and $savedFarmCfgWiz.PSObject.Properties['HostCentralAdmin'] -and $null -ne $savedFarmCfgWiz.HostCentralAdmin) { [bool]$savedFarmCfgWiz.HostCentralAdmin } else { (-not $isExistingFarmNow) }
+            $autoRole     = if ($savedFarmCfgWiz -and $savedFarmCfgWiz.PSObject.Properties['ServerRole'] -and -not [string]::IsNullOrWhiteSpace([string]$savedFarmCfgWiz.ServerRole)) { ([string]$savedFarmCfgWiz.ServerRole).Trim() } else { $defaultMinRole }
+            $autoFarmOp   = if ($isExistingFarmNow) { "UpgradeRepair" } elseif ($savedFarmCfgWiz -and $savedFarmCfgWiz.PSObject.Properties['FarmOperation'] -and ([string]$savedFarmCfgWiz.FarmOperation -eq "Connect")) { "Connect" } elseif ($savedFarmCfgWiz -and $savedFarmCfgWiz.PSObject.Properties['IsNewFarm'] -and $null -ne $savedFarmCfgWiz.IsNewFarm -and (-not [bool]$savedFarmCfgWiz.IsNewFarm)) { "Connect" } else { "Create" }
             $dialogResult = @{
-                Action              = "RunCliConfig"
-                EditionCode         = $edPsCfg
-                InstallMode         = $installMode
-                FarmOperation       = if ($isExistingFarmNow) { "UpgradeRepair" } else { "Create" }
-                IsNewFarm           = (-not $isExistingFarmNow)
-                Server              = $aliasToUse
-                TargetServer        = $targetToSet
-                Database            = "SharePoint_Config"
-                AdminContentDb      = "SharePoint_AdminContent"
-                User                = $cfgAccount
-                Password            = $cfgPass
-                Passphrase          = $cfgPassphrase
-                AuthMode            = $defaultAuth
-                Port                = $cfgPort
-                HostCentralAdmin    = (-not $isExistingFarmNow)
-                ServerRole          = $defaultMinRole
+                Action                             = "RunCliConfig"
+                EditionCode                        = $edPsCfg
+                InstallMode                        = $installMode
+                FarmOperation                      = $autoFarmOp
+                IsNewFarm                          = ($autoFarmOp -eq "Create")
+                Server                             = $aliasToUse
+                TargetServer                       = $targetToSet
+                Database                           = $defaultCfgDbWiz
+                AdminContentDb                     = $defaultAdmDbWiz
+                User                               = $cfgAccount
+                Password                           = $cfgPass
+                Passphrase                         = $cfgPassphrase
+                AuthMode                           = $defaultAuth
+                Port                               = $cfgPort
+                HostCentralAdmin                   = $autoHostCa
+                ServerRole                         = $autoRole
+                SkipRegisterAsDistributedCacheHost = $autoSkipDc
                 DataLocation        = $defaultDataLoc
-                SkipHelpCollections = $false
+                SkipHelpCollections = $autoSkipHelp
+                Stage2Executed      = $false
+                PostFarmConfig      = $autoPostFarmCfg
             }
         }
     } else {
@@ -4247,8 +4291,8 @@ function Invoke-RunPSConfig {
         }
         $dialogResult = Show-SharePointConfigDialog -InstallMode $installMode `
             -DefaultServer $defaultSrv `
-            -DefaultDatabase "SharePoint_Config" `
-            -DefaultAdminDb "SharePoint_AdminContent" `
+            -DefaultDatabase $defaultCfgDbWiz `
+            -DefaultAdminDb $defaultAdmDbWiz `
             -DefaultUser $cfgAccount `
             -DefaultPass $cfgPass `
             -DefaultPassphrase $cfgPassphrase `
@@ -4298,12 +4342,12 @@ function Invoke-RunPSConfig {
     if ($dialogResult -and $dialogResult.InstallMode -ne $effPsMode) {
         $dialogResult.InstallMode = $effPsMode
         if ($effPsMode -eq "3" -and ($dialogResult.User -eq "NT AUTHORITY\NetworkService" -or [string]::IsNullOrWhiteSpace($dialogResult.User))) {
-            $dialogResult.Server = "sql-single-server-farm"
+            $dialogResult.Server = "sql-server"
             $dialogResult.TargetServer = "localhost\SHAREPOINT"
             $dialogResult.User = $cfgAccount
             $dialogResult.Password = $cfgPass
             $dialogResult.Passphrase = $cfgPassphrase
-            Set-SqlAliasRegistry -AliasName "sql-single-server-farm" -TargetServer "localhost\SHAREPOINT"
+            Set-SqlAliasRegistry -AliasName "sql-server" -TargetServer "localhost\SHAREPOINT"
         }
     }
 
@@ -4521,10 +4565,12 @@ function Invoke-RunPSConfig {
                 $qPass = & $fmtPsCfgArg ([string]$dialogResult.Passphrase)
                 $qAdm  = & $fmtPsCfgArg ([string]$dialogResult.AdminContentDb)
                 $dbEncArg = if ($activeEd -eq "SPSSE") { " -dbencryption Optional" } else { "" }
+                $skipDcStep = [bool]($dialogResult.ContainsKey('SkipRegisterAsDistributedCacheHost') -and $dialogResult.SkipRegisterAsDistributedCacheHost)
+                $skipDcArgStep = if ($skipDcStep -and ($spHivePsCfg -ne "14") -and (($spHivePsCfg -ne "16") -or ($safeChosenRole -in @("", "Custom")))) { " -skipregisterasdistributedcachehost" } else { "" }
                 $configDbCmd = if ($farmOperation -eq "Create" -or $dialogResult.IsNewFarm) {
-                    "-cmd configdb -create -server $qSrv -database $qDb$dbEncArg -user $qUsr -password $qPwd -passphrase $qPass -admincontentdatabase $qAdm$minRoleArg"
+                    "-cmd configdb -create -server $qSrv -database $qDb$dbEncArg -user $qUsr -password $qPwd -passphrase $qPass -admincontentdatabase $qAdm$minRoleArg$skipDcArgStep"
                 } else {
-                    "-cmd configdb -connect -server $qSrv -database $qDb$dbEncArg -passphrase $qPass$minRoleArg"
+                    "-cmd configdb -connect -server $qSrv -database $qDb$dbEncArg -passphrase $qPass$minRoleArg$skipDcArgStep"
                 }
                 if (($farmOperation -eq "Create" -or $dialogResult.IsNewFarm) -and ($dialogResult.InstallMode -eq "3" -or $installMode -eq "3")) {
                     $sqlConnClean = $null
@@ -4842,44 +4888,65 @@ function Invoke-RunPSConfig {
     }
 
     if ($spHivePsCfg -ne "14") {
-        # Provision / repair Distributed Cache (or unregister disabled Stand-alone stub to prevent Event ID 2137/2138)
-        if ($script:GUIController) {
-            $script:GUIController.SetSubProgress(96.0, "Verifying SharePoint Distributed Cache service...")
-        }
-        try {
-            $repairDcScriptPsCfg = Join-Path $ScriptDir "scripts\extra\Repair-SPDistributedCache.ps1"
-            if (Test-Path -LiteralPath $repairDcScriptPsCfg) {
-                $null = & $repairDcScriptPsCfg -InstallMode $effPsMode
+        $skipDcPostStep = [bool]($dialogResult -and $dialogResult.ContainsKey('SkipRegisterAsDistributedCacheHost') -and $dialogResult.SkipRegisterAsDistributedCacheHost)
+        if ($skipDcPostStep) {
+            Write-InstallLog "Skipping Distributed Cache provisioning/repair (-skipregisterasdistributedcachehost is enabled for this server)." "Info"
+        } else {
+            # Provision / repair Distributed Cache (or unregister disabled Stand-alone stub to prevent Event ID 2137/2138)
+            if ($script:GUIController) {
+                $script:GUIController.SetSubProgress(96.0, "Verifying SharePoint Distributed Cache service...")
             }
-        } catch {
-            Write-InstallLog "Warning checking Distributed Cache after PSConfig: $($_.Exception.Message)" "Warning"
+            try {
+                $repairDcScriptPsCfg = Join-Path $ScriptDir "scripts\extra\Repair-SPDistributedCache.ps1"
+                if (Test-Path -LiteralPath $repairDcScriptPsCfg) {
+                    $null = & $repairDcScriptPsCfg -InstallMode $effPsMode
+                }
+            } catch {
+                Write-InstallLog "Warning checking Distributed Cache after PSConfig: $($_.Exception.Message)" "Warning"
+            }
         }
     }
 
-    # Verify / upgrade SharePoint database schemas (SPContentDatabase via Upgrade-SPContentDatabase; others via $db.Upgrade($true))
+    # Verify / upgrade SharePoint database schemas (SPContentDatabase via Upgrade-SPContentDatabase; service DBs via PSConfig B2B, never raw $db.Upgrade($true))
     if ($script:GUIController) {
         $script:GUIController.SetSubProgress(98.5, "Verifying SharePoint database schemas...")
     }
     if ($spHivePsCfg -eq "14" -and [Environment]::Version.Major -ge 4) {
         try {
             $ps20UpgExe = if (Get-Command Get-SPPowerShell20Exe -ErrorAction SilentlyContinue) { Get-SPPowerShell20Exe } else { "powershell.exe" }
-            $null = & $ps20UpgExe -Version 2.0 -NoProfile -ExecutionPolicy Bypass -Command "Add-PSSnapin Microsoft.SharePoint.PowerShell -ErrorAction SilentlyContinue; Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { `$_.NeedsUpgrade -eq `$true -or `$_.NeedsUpgradeIncludeChildren -eq `$true } | ForEach-Object { try { if (`$_ -is [Microsoft.SharePoint.Administration.SPContentDatabase]) { Upgrade-SPContentDatabase -Identity `$_ -Confirm:`$false -ErrorAction SilentlyContinue | Out-Null } else { `$_.Upgrade(`$true) } } catch {} }" 2>&1
+            $ps20Out = & $ps20UpgExe -Version 2.0 -NoProfile -ExecutionPolicy Bypass -Command "Add-PSSnapin Microsoft.SharePoint.PowerShell -ErrorAction SilentlyContinue; `$needNc = @(); Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { `$_.NeedsUpgrade -eq `$true -or `$_.NeedsUpgradeIncludeChildren -eq `$true -or ([string]`$_.IsBackwardsCompatible -eq 'False') } | ForEach-Object { try { if (`$_ -is [Microsoft.SharePoint.Administration.SPContentDatabase]) { Upgrade-SPContentDatabase -Identity `$_ -Confirm:`$false -ErrorAction SilentlyContinue | Out-Null } else { `$needNc += [string]`$_.Name } } catch {} }; if (`$needNc.Count -gt 0) { Write-Output ('NONCONTENT_UPGRADE_NEEDED:' + (`$needNc -join ',')) }" 2>&1
+            if (($ps20Out | ForEach-Object { [string]$_ }) -match '^NONCONTENT_UPGRADE_NEEDED:') {
+                $psCfgUpg14 = Join-Path $env:CommonProgramFiles "Microsoft Shared\Web Server Extensions\14\BIN\psconfig.exe"
+                if (Test-Path -LiteralPath $psCfgUpg14) {
+                    $null = & $psCfgUpg14 -cmd upgrade -inplace b2b -wait -force 2>&1
+                }
+            }
         } catch { $null = $_ }
     } else {
         try {
             if (-not (Get-Command Get-SPFarm -ErrorAction SilentlyContinue) -and (-not (Get-PSSnapin -Name "Microsoft.SharePoint.PowerShell" -ErrorAction SilentlyContinue))) {
                 Add-PSSnapin Microsoft.SharePoint.PowerShell -ErrorAction SilentlyContinue
             }
-            $dbToUpgrade = @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { $_.NeedsUpgrade -eq $true -or $_.NeedsUpgradeIncludeChildren -eq $true })
+            $dbToUpgrade = @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { $_.NeedsUpgrade -eq $true -or $_.NeedsUpgradeIncludeChildren -eq $true -or ([string]$_.IsBackwardsCompatible -eq 'False') })
             foreach ($dbObj in $dbToUpgrade) {
                 try {
                     if ($dbObj -is [Microsoft.SharePoint.Administration.SPContentDatabase]) {
                         Upgrade-SPContentDatabase -Identity $dbObj -Confirm:$false -ErrorAction Stop | Out-Null
-                    } else {
-                        $dbObj.Upgrade($true)
+                    } elseif (($dbObj.GetType().Name -eq 'StateDatabase') -and ([string]$dbObj.IsBackwardsCompatible -eq 'False') -and (Get-Command Initialize-SPStateServiceDatabase -ErrorAction SilentlyContinue)) {
+                        $null = Initialize-SPStateServiceDatabase -Identity $dbObj -ErrorAction SilentlyContinue
                     }
                 } catch {
                     Write-InstallLog "Warning upgrading database '$($dbObj.Name)': $($_.Exception.Message)" "Warning"
+                }
+            }
+            $nonContentRemain = @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { (-not ($_ -is [Microsoft.SharePoint.Administration.SPContentDatabase])) -and ($_.NeedsUpgrade -eq $true -or $_.NeedsUpgradeIncludeChildren -eq $true -or ([string]$_.IsBackwardsCompatible -eq 'False')) })
+            $nonContentUpgradable = @($nonContentRemain | Where-Object { (-not (Get-Command Test-SPDatabaseCallerSqlAccess -ErrorAction SilentlyContinue)) -or (Test-SPDatabaseCallerSqlAccess -Database $_) })
+            if ($nonContentUpgradable.Count -gt 0) {
+                $psCfgUpgStep = Join-Path $env:CommonProgramFiles "Microsoft Shared\Web Server Extensions\$spHivePsCfg\BIN\psconfig.exe"
+                if (Test-Path -LiteralPath $psCfgUpgStep) {
+                    $null = & $psCfgUpgStep -cmd upgrade -inplace b2b -wait -force 2>&1
+                } elseif (Get-Command Upgrade-SPFarm -ErrorAction SilentlyContinue) {
+                    try { Upgrade-SPFarm -Confirm:$false -ErrorAction SilentlyContinue | Out-Null } catch { $null = $_ }
                 }
             }
         } catch { $null = $_ }
@@ -4896,13 +4963,24 @@ function Invoke-RunPSConfig {
                 if ($script:GUIController) {
                     $script:GUIController.SetSubProgress(99.0, "Running Stage-2 Farm Configuration (Services & Site)...")
                 }
-                $s2Script = Build-SPFarmConfigScript -Spec $dialogResult.PostFarmConfig -EditionCode $edPsCfg -HiveShort $spHivePsCfg
+                $s2Spec = $dialogResult.PostFarmConfig
+                $s2Script = Build-SPFarmConfigScript -Spec $s2Spec -EditionCode $edPsCfg -HiveShort $spHivePsCfg -UseEnvironmentSecrets
+                $s2Secrets = @{
+                    SPWIZ_ACC_PASS        = [string]$s2Spec.AccountPassword
+                    SPWIZ_APPPOOL_PASS    = [string]$s2Spec.AppPoolPassword
+                    SPWIZ_SERVICES_PASS   = [string]$s2Spec.ServicesPassword
+                    SPWIZ_SEARCH_PASS     = [string]$s2Spec.SearchPassword
+                    SPWIZ_CRAWL_PASS      = [string]$s2Spec.CrawlPassword
+                    SPWIZ_FARM_PASSPHRASE = [string]$s2Spec.FarmPassphrase
+                    SPWIZ_PROJECT_ROOT    = [string]$ScriptDir
+                    SPWIZ_STATE_DIR       = [string]$StateDir
+                }
                 $null = Invoke-SPPowerShellChildScriptLive -ScriptContent $s2Script -HiveShort $spHivePsCfg -OnLog {
                     param($m, $l)
                     Write-InstallLog "[Stage2] $m" $l
                 } -OnDoEvents {
                     if ($script:GUIController) { $script:GUIController.DoEvents() }
-                }
+                } -ChildEnvironment $s2Secrets
             }
         } catch {
             Write-InstallLog "Warning during Stage-2 Farm Configuration: $($_.Exception.Message)" "Warning"

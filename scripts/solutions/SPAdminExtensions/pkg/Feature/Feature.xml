@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Feature xmlns="http://schemas.microsoft.com/sharepoint/"
+         Id="8B5D9A32-1F4C-4E26-B9D3-7C2F6A41AE22"
+         Title="$Resources:SPAdminExtensions,FeatureTitle;"
+         Description="$Resources:SPAdminExtensions,FeatureDesc;"
+         DefaultResourceFile="SPAdminExtensions"
+         Version="1.0.0.0"
+         Scope="Web"
+         Hidden="FALSE">
+  <ElementManifests>
+    <ElementManifest Location="Elements.xml" />
+  </ElementManifests>
+</Feature>

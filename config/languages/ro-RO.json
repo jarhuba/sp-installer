@@ -845,48 +845,48 @@
         "Name": "Verificare repornire sistem (după actualizarea SharePoint CU {0})",
         "Phase": "Repornire sistem"
       },
-      "kb5131083": {
-        "Name": "2026-11 Actualizare stivă de întreținere — SSU pentru Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Actualizare stivă de întreținere — SSU pentru Windows Server 2016 x64 (KB5134638)",
         "Phase": "Actualizări OS"
       },
-      "kb5131291": {
-        "Name": "2026-11 Actualizare cumulativă pentru Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Actualizare cumulativă pentru Windows Server 2016 x64 (KB5143581)",
         "Phase": "Actualizări OS"
       },
-      "kb5127684": {
-        "Name": "2026-10 Actualizare cumulativă pentru .NET Framework 4.8 pe Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Actualizare cumulativă pentru .NET Framework 4.8 pe Windows Server 2016 x64 (KB5137295)",
         "Phase": "Actualizări OS"
       },
-      "kb5136490": {
-        "Name": "2026-11 Actualizare cumulativă pentru Windows Server 2019 x64 (KB5136490 — înlocuiește KB5131085)",
+      "kb5143582": {
+        "Name": "2026-12 Actualizare cumulativă pentru Windows Server 2019 x64 (KB5143582 — înlocuiește KB5134640)",
         "Phase": "Actualizări OS"
       },
-      "kb5127685": {
-        "Name": "2026-10 Actualizare cumulativă pentru .NET Framework 3.5 și 4.8 pe Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Actualizare cumulativă pentru .NET Framework 3.5 și 4.8 pe Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "Actualizări OS"
       },
-      "kb5136487": {
-        "Name": "2026-11 Actualizare cumulativă pentru Windows Server 2022 21H2 x64 (KB5136487 — înlocuiește KB5131090)",
+      "kb5143584": {
+        "Name": "2026-12 Actualizare cumulativă pentru Windows Server 2022 21H2 x64 (KB5143584 — înlocuiește KB5133464)",
         "Phase": "Actualizări OS"
       },
-      "kb5127687": {
-        "Name": "2026-10 Actualizare cumulativă pentru .NET Framework 3.5 și 4.8 pe Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Actualizare cumulativă pentru .NET Framework 3.5 și 4.8 pe Windows Server 2022 x64 (KB5137287)",
         "Phase": "Actualizări OS"
       },
       "kb5043080": {
         "Name": "2024-09 Actualizare cumulativă de punct de control pentru sisteme 24H2 x64 (KB5043080)",
         "Phase": "Actualizări OS"
       },
-      "kb5136489": {
-        "Name": "2026-11 Actualizare cumulativă pentru Windows Server 2025 24H2 x64 (KB5136489 — înlocuiește KB5131080)",
+      "kb5143580": {
+        "Name": "2026-12 Actualizare cumulativă pentru Windows Server 2025 24H2 x64 (KB5143580 — înlocuiește KB5134635)",
         "Phase": "Actualizări OS"
       },
-      "kb5132061": {
-        "Name": "2026-11 Actualizare cumulativă pentru Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Actualizare cumulativă pentru Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "Actualizări OS"
       },
-      "kb5127690": {
-        "Name": "2026-10 Actualizare cumulativă pentru .NET Framework 3.5 și 4.8.1 pe 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 Actualizare cumulativă pentru .NET Framework 3.5 și 4.8.1 pe 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "Actualizări OS"
       },
       "kb4490628": {
@@ -1002,6 +1002,17 @@
     "SqlDiagStep4": "4. Pregătire SQL",
     "SqlDiagSection1Title": "1. Parametri SQL Server (Rețea, Versiune, DB șablon 'model', MAXDOP, Paralelism, RAM)",
     "SqlDiagSection2Title": "2. Conturi și permisiuni pe SQL Server (Cont de instalare și Cont de serviciu al fermei)",
+    "SqlDiagTabParams": "1. Parametri SQL și conturi",
+    "SqlDiagTabDatabasesFmt": "2. Baze de date și ferme existente ({0})",
+    "SqlDiagSection3Title": "Baze de date utilizator existente pe SQL Server (Proprietar și conturi de fermă detectate)",
+    "SqlDiagColDbType": "Tip",
+    "SqlDiagColDbName": "Bază de date",
+    "SqlDiagColDbOwner": "Proprietar (Creator)",
+    "SqlDiagColDbAccounts": "Conturi fermă / BD detectate",
+    "SqlDiagColDbCompatSize": "Compat. / Dimens.",
+    "SqlDiagPillDbsFmt": "[BD] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "Nu au fost găsite baze de date utilizator pe această instanță SQL Server (instanță curată).",
+    "SqlDiagDbNotConnected": "Conectați-vă la SQL Server pentru a inspecta bazele de date existente, proprietarii și conturile fermei.",
     "SqlDiagColCat": "Cat.",
     "SqlDiagColParam": "Parametru SQL / Rețea",
     "SqlDiagColCurrent": "Valoare curentă",
@@ -1022,6 +1033,9 @@
     "SqlDiagStatusWarn": "⚠ AVERTISMENT",
     "SqlDiagStatusFail": "✕ EȘUAT",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (auto)",
+    "SqlDiagStatusOkOpt": "✓ OK (opț.)",
+    "SqlDiagStatusCheck": "? VERIFICĂ",
     "SqlDiagPillMode1": "[M1: FARM] Complet / Fermă",
     "SqlDiagPillMode2": "[M2: AUTO] Independent (Stand-alone)",
     "SqlDiagPillMode3": "[M3: 1-SRV] Fermă pe un singur server",
@@ -1036,6 +1050,19 @@
     "SqlDiagMsgApplyingFmt": "Se aplică configurarea pe SQL Server ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] Contul '{0}' și parametrii SQL (MAXDOP=1, model=120) au fost configurați cu succes!",
     "SqlDiagMsgApplyErrPrefix": "[X] Eroare",
+    "SqlDiagTipRowHint": "ℹ Treceți cursorul peste un rând pentru detalii, starea anterioară și alte valori posibile",
+    "SqlDiagTipSecAssessment": "Evaluare",
+    "SqlDiagTipSecBefore": "Înainte de aplicarea pe SQL",
+    "SqlDiagTipSecCurrent": "Valoare curentă",
+    "SqlDiagTipSecApplyEffect": "Acțiune aplicare pe SQL",
+    "SqlDiagTipSecPossible": "Alte valori posibile",
+    "SqlDiagTipStateChanged": "MODIFICAT prin aplicarea pe SQL",
+    "SqlDiagTipStateUnchanged": "Neschimbat (valoarea era deja aceeași)",
+    "SqlDiagTipStateNotRun": "Neexecutat încă în această sesiune (stare inițială)",
+    "SqlDiagTipStateNotManaged": "Nemodificat prin aplicarea pe SQL",
+    "SqlDiagMsgApplyChangedFmt": "[OK] Aplicare pe SQL finalizată — modificat ({0}): {1}. Treceți cursorul pe rânduri pentru înainte/după.",
+    "SqlDiagMsgApplyNoChange": "[OK] Aplicare pe SQL finalizată — 0 modificări (toate setările SQL selectate erau deja configurate).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Finalizat fără modificări de motor — modificarea MAXDOP, model și Cost/CLR necesită rolul sysadmin.",
     "SqlDiagProgressStep1": "Pasul 1/4: Rețea, adrese IP, port TCP și alias client SQL...",
     "SqlDiagProgressStep2": "Pasul 2/4: Versiune SQL, nivel de compatibilitate DB 'model' (120), MAXDOP și paralelism...",
     "SqlDiagProgressStep3": "Pasul 3/4: Se verifică permisiunile conturilor pe SQL Server (dbcreator, securityadmin)...",
@@ -1322,7 +1349,7 @@
     "AccKerbColRole": "Rol cont",
     "AccKerbColAccount": "Cont (DOMENIU\\utilizator sau gMSA$)",
     "AccKerbColDesc": "Permisiuni necesare și scop",
-    "AccKerbRoleInstall": "Cont de instalare (sp-install):",
+    "AccKerbRoleInstall": "Cont de instalare (sp-installer):",
     "AccKerbDescInstall": "Administrator local + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Cont fermă (sp-farm):",
     "AccKerbDescFarm": "Cont de serviciu ConfigDB, Administrare centrală și SPTimerV4",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Lista componentelor de descărcat cu casete individuale de selecție [v].\nBifați sau debifați casetele din prima coloană pentru a include sau omite manual anumite fișiere. Faceți clic dreapta pe un rând pentru a deschide articolul KB sau a copia adresa URL de descărcare.\n\nExemplu: Debifați manual SSMS dacă nu aveți nevoie de instrumentele de administrare SQL pe această gazdă.",
       "ExtractShowAll": "Afișează pachetele deja dezarhivate și pregătite alături de cele care încă necesită extragere.\nDebifat implicit pentru a menține vizualizarea concentrată pe elementele de pregătire în așteptare.\n\nExemplu: Bifați pentru a audita folderele destinație și starea de pregătire a tuturor instalatoarelor dezarhivate.",
       "AutoLogon": "Autentifică automat contul Windows curent după repornirile necesare pentru Windows Updates, promovarea AD DS și instalarea SharePoint.\nSetează temporar Winlogon AutoAdminLogon pe durata instalării și îl curăță automat la finalizare pentru execuții nesupravegheate de la un capăt la altul.\n\nExemplu: Activați pe mașini virtuale (Modul 3 necesită mai multe reporniri), introduceți parola contului curent alături și lăsați instalarea să ruleze automat.",
-      "AutoLogonPassword": "Parola utilizatorului Windows conectat curent, folosită exclusiv de mecanismul AutoLogon pe parcursul repornirilor din timpul instalării.\nTrebuie să corespundă parolei Windows curente a utilizatorului interactiv activ.\n\nExemplu: Parola pentru sp-install sau Administrator (de ex. q1! pe o mașină virtuală de laborator).",
+      "AutoLogonPassword": "Parola utilizatorului Windows conectat curent, folosită exclusiv de mecanismul AutoLogon pe parcursul repornirilor din timpul instalării.\nTrebuie să corespundă parolei Windows curente a utilizatorului interactiv activ.\n\nExemplu: Parola pentru sp-installer sau Administrator (de ex. q1! pe o mașină virtuală de laborator).",
       "InstallStepsSelect": "Coloana de selecție a pașilor de instalare [v].\nBifați sau debifați pașii pentru a-i include în execuție (dependențele necesare sunt bifate automat, iar pașii deja finalizați sunt omiși). Faceți clic pe antetul coloanei [v] pentru a comuta toți pașii simultan.\n\nExemplu: Debifați SSMS sau ULS Viewer dacă nu aveți nevoie de instrumente de administrare pe acest server.",
       "WizardRunLive": "Rulează PSConfig și comenzile de mentenanță live în Fila 2 a acestei ferestre, cu progres în timp real și analiză automată a erorilor prin PSCDiagnostics.\nDebifați pentru a lansa PSConfig.exe într-o fereastră separată de consolă clasică.\n\nExemplu: Bifat (recomandat) pentru urmărirea progresului pașilor 1–10 și diagnosticarea instantanee a cauzei principale.",
       "WizardOpNewFarm": "Creează o fermă de servere SharePoint complet nouă (psconfig -cmd configdb -create).\nCreează o nouă bază de date de configurare (SharePoint_Config) și baza de date de conținut a Administrării centrale pe SQL Server-ul țintă. Utilizați pe primul server al unei ferme.\n\nExemplu: Configurarea inițială a unei noi Ferme pe un singur server în Modul 3 sau a primului nod al unei ferme cu mai multe servere.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Furnizorul de autentificare Windows pentru Administrarea centrală (NTLM sau Negotiate/Kerberos).\nNTLM funcționează imediat fără SPN-uri. Negotiate (Kerberos) oferă securitate și delegare superioare, dar necesită SPN-uri HTTP valide în Active Directory.\n\nExemplu: NTLM (cea mai sigură opțiune implicită) sau Negotiate (Kerberos) în medii stricte cu Kerberos activat.",
       "WizardSkipHelp": "Omite «psconfig -cmd helpcollections -installall» (instalarea colecțiilor integrate de ajutor SharePoint).\nEconomisește aproximativ 1–3 minute în timpul configurării fermei. Practic pentru reconstrucții rapide de laborator; lăsați debifat în producție.\n\nExemplu: Bifat pentru mașini virtuale rapide de test; debifat pentru implementări complete de producție.",
       "WizardSaveJson": "Salvează parametrii de configurare ai fermei într-un fișier de răspuns JSON reutilizabil (sp_farm_config.json) în directorul de stare.\nPermite reîncărcarea ulterioară a exact acelorași nume de baze de date, porturi și conturi prin «Încarcă JSON...».\n\nExemplu: Bifat la standardizarea implementărilor repetabile între mediile dev, staging și producție.",
-      "AccInstall": "Contul de instalare / Setup (de ex. sp-install) folosit pentru rularea SharePoint Setup, PSConfig și administrarea PowerShell.\n\nSetări suplimentare ale contului (dincolo de utilizatorul AD implicit):\n• AD: PasswordNeverExpires, CannotChangePassword; cu Kerberos: TrustedForDelegation + criptare AES128/AES256/RC4 (OU SharePoint).\n• Grupuri Windows: Administrators local, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: conectare Windows + rolurile dbcreator și securityadmin (și sysadmin în laboratorul Modul 3).\n• SharePoint: Administrator principal implicit al colecției de site-uri rădăcină (păstrați-l separat de AppPool-urile IIS).\n\nExemplu: SPFARM\\sp-install (Modul 3) sau CORP\\sp-install (Modul 1).",
+      "AccInstall": "Contul de instalare / Setup (de ex. sp-installer) folosit pentru rularea SharePoint Setup, PSConfig și administrarea PowerShell.\n\nSetări suplimentare ale contului (dincolo de utilizatorul AD implicit):\n• AD: PasswordNeverExpires, CannotChangePassword; cu Kerberos: TrustedForDelegation + criptare AES128/AES256/RC4 (OU SharePoint).\n• Grupuri Windows: Administrators local, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: conectare Windows + rolurile dbcreator și securityadmin (și sysadmin în laboratorul Modul 3).\n• SharePoint: Administrator principal implicit al colecției de site-uri rădăcină (păstrați-l separat de AppPool-urile IIS).\n\nExemplu: SPFARM\\sp-installer (Modul 3) sau CORP\\sp-installer (Modul 1).",
       "AccAppPool": "Identitatea grupului de aplicații Web IIS (de ex. sp-apppool) care rulează procesele de lucru w3wp.exe ce deservesc site-urile SharePoint ale utilizatorilor finali.\n\nSetări suplimentare ale contului (dincolo de utilizatorul AD implicit):\n• AD: PasswordNeverExpires, CannotChangePassword; cu Kerberos: TrustedForDelegation, AES128/AES256/RC4 și SPN-uri HTTP/<host> + HTTP/<host>.<domain> (OU SharePoint).\n• Grupuri Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (exclus explicit din Administrators și WSS_ADMIN_WPG).\n• SQL Server: conectare Windows (CONNECT SQL în Modul 1; sysadmin în laboratorul Modul 3) + db_owner pe bazele de conținut (acordat de SharePoint).\n• SharePoint: înregistrat ca Cont gestionat (SPManagedAccount).\n\nExemplu: SPFARM\\sp-apppool (separă procesele de conținut Web de privilegiile de administrator al fermei).",
       "AccServices": "Identitatea grupului de aplicații de serviciu SharePoint (de ex. sp-services) care rulează MMS, Secure Store, BDC, App Management și User Profile Service.\n\nSetări suplimentare ale contului (dincolo de utilizatorul AD implicit):\n• AD: PasswordNeverExpires, CannotChangePassword; cu Kerberos: TrustedForDelegation + criptare AES128/AES256/RC4 (OU SharePoint).\n• Grupuri Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (exclus explicit din Administrators și WSS_ADMIN_WPG).\n• SQL Server: conectare Windows (CONNECT SQL în Modul 1; sysadmin în laboratorul Modul 3).\n• SharePoint: înregistrat ca Cont gestionat pentru grupul «SharePoint Web Services Default».\n\nExemplu: SPFARM\\sp-services (separare conform bunelor practici față de sp-apppool și sp-farm).",
       "AccSearch": "Cont dedicat serviciului SharePoint Search (de ex. sp-search) pentru serviciile OSearch / Host Controller și grupul de aplicații Search.\n\nSetări suplimentare ale contului (dincolo de utilizatorul AD implicit):\n• AD: PasswordNeverExpires, CannotChangePassword; cu Kerberos: TrustedForDelegation + criptare AES128/AES256/RC4 (OU SharePoint).\n• Grupuri Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (exclus explicit din Administrators și WSS_ADMIN_WPG).\n• SQL Server: conectare Windows (CONNECT SQL în Modul 1; sysadmin în laboratorul Modul 3).\n• SharePoint: înregistrat ca Cont gestionat, atribuit serviciului Search Service și «SharePoint Search Service Pool».\n\nExemplu: SPFARM\\sp-search (izolează sarcinile de căutare de celelalte aplicații de serviciu).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Modul de autentificare a utilizatorilor pentru noua aplicație Web.\n• Claims NTLM — standard recomandat (funcționează imediat fără SPN-uri).\n• Claims Kerberos (Negotiate) — securitate și delegare maxime, necesită SPN-uri HTTP.\n• Classic NTLM — mod moștenit exclusiv pentru SP 2010.\n\nExemplu: Claims NTLM (cel mai frecvent) sau Claims Kerberos în domenii configurate cu Kerberos.",
       "WizardWaDb": "Numele bazei de date de conținut SQL Server care stochează toate documentele, listele și paginile acestei aplicații Web.\n\nExemplu: WSS_Content (implicit), WSS_Content_Intranet sau SP_Content_Portal80.",
       "WizardSiteTitle": "Titlul afișat al colecției de site-uri rădăcină, vizibil în antetul portalului și în fila browserului.\nPoate fi schimbat oricând ulterior din Setările site-ului.\n\nExemplu: SharePoint Intranet, Portal Corporativ sau SP2013 Lab.",
-      "WizardSiteAdmin1": "Administratorul principal al colecției de site-uri, cu control deplin asupra noului site rădăcină.\nDe obicei contul de instalare (sp-install) sau un administrator SharePoint desemnat în formatul DOMAIN\\user.\n\nExemplu: SPFARM\\sp-install sau CORP\\john.doe.",
+      "WizardSiteAdmin1": "Administratorul principal al colecției de site-uri, cu control deplin asupra noului site rădăcină.\nDe obicei contul de instalare (sp-installer) sau un administrator SharePoint desemnat în formatul DOMAIN\\user.\n\nExemplu: SPFARM\\sp-installer sau CORP\\john.doe.",
       "WizardSiteAdmin2": "Administrator secundar (de rezervă) opțional al colecției de site-uri.\nRecomandat în producție în cazul în care contul administratorului principal este blocat sau indisponibil; poate fi lăsat necompletat în laboratoare.\n\nExemplu: Necompletat în laboratoare, sau SPFARM\\Administrator / CORP\\sp-admin2 în producție.",
       "WizardSiteTemplate": "Șablonul inițial al colecției de site-uri rădăcină, definind aspectul, bibliotecile și funcțiile activate.\n• STS#0 — Site de echipă clasic (acceptat în toate versiunile SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — Șabloane moderne (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Publicare, Centru de documente, Wiki (SharePoint Server).\n\nExemplu: STS#0 - Team Site (Classic) pentru SP 2010–2016, sau STS#3 pentru SP 2019/SE.",
       "WizardSiteLang": "Limba interfeței (LCID) pentru noua colecție de site-uri rădăcină.\nNotă: limba selectată trebuie să fie deja instalată în SharePoint (ca limbă de bază sau pachet lingvistic), altfel crearea site-ului va eșua.\n\nExemplu: 1033 - English (en-US) (întotdeauna disponibil) sau 1048 - Română (ro-RO) după instalarea pachetului lingvistic românesc.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Numele scurt NetBIOS al domeniului Active Directory (max. 15 caractere, majuscule, fără puncte), folosit în autentificările DOMAIN\\user.\nOrice modificare actualizează automat prefixul în toate câmpurile de cont SharePoint și SQL de mai jos (indiferent în ce OU-uri imbricate din AD se află conturile).\n\nExemplu: SPFARM (pentru spfarm.local) sau CORP (pentru corp.company.local).",
       "AdPromoteDc": "Instalează Active Directory Domain Services (AD DS) + DNS și promovează automat acest server la Controler de domeniu în Modul 3 atunci când se află într-un WORKGROUP.\nDebifați doar dacă intenționați să asociați mai întâi manual serverul la un domeniu AD extern existent.\n\nExemplu: Bifat pentru laboratoare independente Modul 3 (declanșează 1 repornire automată după promovarea DC).",
       "AdDsrmPassword": "Parola de administrator pentru Modul de restaurare a serviciilor de director (DSRM), necesară la promovarea unui Controler de domeniu.\nUtilizată doar la pornirea pentru recuperarea AD (separată de autentificările normale de domeniu). Trebuie să respecte regulile de complexitate Windows (8+ caractere, majuscule/minuscule/cifră/simbol).\n\nExemplu: Pa$$w0rd (în laboratoare) sau o parolă puternică de recuperare păstrată într-un seif.",
-      "AccountsPassword": "Parola inițială folosită la crearea conturilor de serviciu AD (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) și transmisă configurării fermei.\nÎn producție, setați parole unice pentru fiecare cont sau utilizați gMSA acolo unde este acceptat.\n\nExemplu: q1! (parolă implicită de laborator în AD local Modul 3) sau o parolă corporativă conformă cu politica.",
+      "AccountsPassword": "Parola inițială folosită la crearea conturilor de serviciu AD (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) și transmisă configurării fermei.\nÎn producție, setați parole unice pentru fiecare cont sau utilizați gMSA acolo unde este acceptat.\n\nExemplu: q1! (parolă implicită de laborator în AD local Modul 3) sau o parolă corporativă conformă cu politica.",
       "UseSqlGmsa": "Configurează SQL Server Engine și Agent să ruleze sub conturi Group Managed Service Accounts (gMSA terminate în '$', de ex. SPFARM\\sql-engine$) cu rotație automată a parolei în AD.\nNecesită Active Directory (WS 2012+) și o cheie rădăcină KDS (KDS Root Key). Elimină mentenanța manuală a parolelor serviciilor SQL.\n\nExemplu: Activați în medii AD securizate pentru parole SQL fără intervenție; lăsați debifat pentru laboratoare simple.",
       "SpAuthMode": "Protocolul țintă de autentificare Windows pentru aplicațiile Web SharePoint și diagnoză.\n• NTLM — cea mai simplă configurare, nu necesită SPN-uri sau delegare.\n• Kerberos (Negotiate) — sarcină mai mică pe DC și suport pentru delegare double-hop către SQL/BI, necesită SPN-uri HTTP.\n\nExemplu: NTLM pentru configurare rapidă, sau Kerberos (Negotiate) la utilizarea conexiunilor delegate BI/SQL.",
       "SqlAuthMode": "Protocolul țintă de autentificare pentru conexiunile SharePoint către SQL Server.\nCând este setat pe Kerberos, instrumentul verifică/înregistrează SPN-urile MSSQLSvc pe sql-engine și verifică sys.dm_exec_connections din SQL pentru auth_scheme = KERBEROS.\n\nExemplu: NTLM (pentru SQL local pe același server) sau Kerberos (recomandat pentru servere SQL la distanță din domeniu).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "Listă cu casete de selectare a pachetelor lingvistice SharePoint.\nFaceți clic pe orice rând pentru a activa sau dezactiva descărcarea acelui pachet lingvistic împreună cu Proofing Tools aferente.\n\nExemplu: Bifați Poloneză (pl-PL) și Germană (de-DE), apoi faceți clic pe «Aplică și închide».",
       "ElevAdminUser": "Numele contului cu privilegii de Administrator local folosit pentru ridicarea privilegiilor (UAC) procesului de instalare.\nAcceptă atât sintaxa locală (.\\Administrator), cât și pe cea de domeniu (DOMAIN\\user).\n\nExemplu: .\\Administrator (administrator local) sau SPFARM\\Administrator (administrator de domeniu).",
       "ElevAdminPass": "Parola contului de Administrator Windows specificat mai sus, folosită exclusiv pentru lansarea procesului cu privilegii ridicate.\n\nExemplu: Parola contului local Administrator (de ex. q1! pe o mașină virtuală de laborator).",
-      "SharePointAdOu": "Unitatea organizațională (OU) țintă din Active Directory în care vor fi create NOILE conturi de serviciu SharePoint (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nAcceptă căi OU imbricate la orice nivel (de ex. OU=SharePoint,OU=ServiceAccounts) sau DN-uri complete. Conturile existente sunt descoperite în întregul subarbore al domeniului și nu sunt niciodată mutate din OU-urile sau grupurile lor de securitate curente.\n\nExemplu: OU=SharePoint,OU=ServiceAccounts sau OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Unitatea organizațională (OU) țintă din Active Directory în care vor fi create NOILE conturi de serviciu SharePoint (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nAcceptă căi OU imbricate la orice nivel (de ex. OU=SharePoint,OU=ServiceAccounts) sau DN-uri complete. Conturile existente sunt descoperite în întregul subarbore al domeniului și nu sunt niciodată mutate din OU-urile sau grupurile lor de securitate curente.\n\nExemplu: OU=SharePoint,OU=ServiceAccounts sau OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Unitate organizațională (OU) sau container separat în Active Directory pentru NOILE conturi de serviciu SQL Server (sql-engine / sql-agent, standard sau gMSA) — independent de conturile SharePoint.\nAcceptă OU-uri imbricate și containerul integrat gMSA (CN=Managed Service Accounts). Conturile SQL existente din orice OU sunt descoperite automat prin căutare în întregul subarbore al domeniului.\n\nExemplu: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra sau CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Deschide fereastra dedicată de configurare pentru domeniul Active Directory (FQDN, NetBIOS, OU-uri imbricate separate pentru SharePoint și SQL), toate conturile de serviciu (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), parolele, expresia de acces a fermei și diagnoza NTLM / Kerberos (SPN).\n\nExemplu: Faceți clic înainte de instalare în Modul 1 sau Modul 3 pentru a personaliza domeniul AD, căile OU, numele/parolele conturilor, a activa SQL gMSA sau a comuta autentificarea pe Kerberos.",
-      "AccKerbBtnVerify": "Rulează o verificare de diagnosticare doar în citire (NU face modificări în AD, SQL, registru sau fișierele de configurare) folosind valorile curente ale formularului și afișează un raport [PASS]/[WARN]/[FAIL] mai sus.\n\nVerifică:\n• domeniul AD, DNS, funcțiile AD DS/DNS (Modul 3) și KDS Root Key (gMSA),\n• existența, starea activă și autentificarea cu parolă pentru toate cele 8 conturi din AD (plus Admin local pe sp-install și non-admin pe sp-crawl),\n• DisableLoopbackCheck, conectivitatea SQL live și rolurile SQL (dbcreator/securityadmin/sysadmin),\n• SPN-uri (MSSQLSvc/*, HTTP/*), SPN-uri duplicate (setspn -X) și auth_scheme SQL live (NTLM/KERBEROS).\n\nExemplu: Faceți clic după editarea conturilor, a parolelor sau comutarea la Kerberos pentru a verifica ce trece și ce lipsește înainte de salvare.",
-      "AccKerbBtnProvision": "Salvează configurarea curentă în sp_accounts_config.json, configurează imediat Windows/AD/SQL și reia automat verificarea completă (menține această fereastră deschisă).\n\nAcțiuni efectuate:\n• Registru: setează DisableLoopbackCheck=1 și DisableStrictNameChecking=1,\n• AD (când serverul este în domeniu): creează KDS Root Key lipsă (gMSA/DC), OU-urile lipsă, utilizatorii de serviciu sau conturile SQL gMSA și delegarea/criptarea Kerberos (cu excepția sp-crawl); conturile existente rămân în OU-urile lor,\n• Grupuri Windows: adaugă sp-install și sp-farm în Administrators și conturile SP eligibile în WSS_WPG/WSS_ADMIN_WPG,\n• SPN-uri și SQL: înregistrează MSSQLSvc/* și HTTP/* (Kerberos), iar dacă SQL este accesibil — creează conectări și acordă roluri (dbcreator/securityadmin; și sysadmin în Modul 3).\n\nÎn WORKGROUP salvează doar configurarea (promovarea DC și crearea conturilor rulează în Modul 3 Pasul 1). Dezactivat în Modul 2.\n\nExemplu: Faceți clic pe un server asociat unui domeniu (Modul 1, sau Modul 3 după promovarea DC) pentru a crea imediat conturile AD, SPN-urile și conectările SQL lipsă.",
+      "BtnAccountsKerberos": "Deschide fereastra dedicată de configurare pentru domeniul Active Directory (FQDN, NetBIOS, OU-uri imbricate separate pentru SharePoint și SQL), toate conturile de serviciu (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), parolele, expresia de acces a fermei și diagnoza NTLM / Kerberos (SPN).\n\nExemplu: Faceți clic înainte de instalare în Modul 1 sau Modul 3 pentru a personaliza domeniul AD, căile OU, numele/parolele conturilor, a activa SQL gMSA sau a comuta autentificarea pe Kerberos.",
+      "AccKerbBtnVerify": "Rulează o verificare de diagnosticare doar în citire (NU face modificări în AD, SQL, registru sau fișierele de configurare) folosind valorile curente ale formularului și afișează un raport [PASS]/[WARN]/[FAIL] mai sus.\n\nVerifică:\n• domeniul AD, DNS, funcțiile AD DS/DNS (Modul 3) și KDS Root Key (gMSA),\n• existența, starea activă și autentificarea cu parolă pentru toate cele 8 conturi din AD (plus Admin local pe sp-installer și non-admin pe sp-crawl),\n• DisableLoopbackCheck, conectivitatea SQL live și rolurile SQL (dbcreator/securityadmin/sysadmin),\n• SPN-uri (MSSQLSvc/*, HTTP/*), SPN-uri duplicate (setspn -X) și auth_scheme SQL live (NTLM/KERBEROS).\n\nExemplu: Faceți clic după editarea conturilor, a parolelor sau comutarea la Kerberos pentru a verifica ce trece și ce lipsește înainte de salvare.",
+      "AccKerbBtnProvision": "Salvează configurarea curentă în sp_accounts_config.json, configurează imediat Windows/AD/SQL și reia automat verificarea completă (menține această fereastră deschisă).\n\nAcțiuni efectuate:\n• Registru: setează DisableLoopbackCheck=1 și DisableStrictNameChecking=1,\n• AD (când serverul este în domeniu): creează KDS Root Key lipsă (gMSA/DC), OU-urile lipsă, utilizatorii de serviciu sau conturile SQL gMSA și delegarea/criptarea Kerberos (cu excepția sp-crawl); conturile existente rămân în OU-urile lor,\n• Grupuri Windows: adaugă sp-installer și sp-farm în Administrators și conturile SP eligibile în WSS_WPG/WSS_ADMIN_WPG,\n• SPN-uri și SQL: înregistrează MSSQLSvc/* și HTTP/* (Kerberos), iar dacă SQL este accesibil — creează conectări și acordă roluri (dbcreator/securityadmin; și sysadmin în Modul 3).\n\nÎn WORKGROUP salvează doar configurarea (promovarea DC și crearea conturilor rulează în Modul 3 Pasul 1). Dezactivat în Modul 2.\n\nExemplu: Faceți clic pe un server asociat unui domeniu (Modul 1, sau Modul 3 după promovarea DC) pentru a crea imediat conturile AD, SPN-urile și conectările SQL lipsă.",
       "AccKerbBtnSave": "Salvează toate setările din această fereastră (domeniul AD, OU-urile, toate cele 8 conturi, parolele, Expresia de acces a fermei, gMSA, modurile NTLM/Kerberos, instanța SQL și gazda Web) în config\\state\\sp_accounts_config.json, actualizează fereastra principală a instalatorului și închide această casetă de dialog.\n\nSpre deosebire de «Creează conturi AD, SPN-uri și SQL», NU face modificări acum în AD, SQL sau registru — valorile salvate vor fi aplicate automat de pașii următori de instalare (AD DS, SQL, PSConfig). Dezactivat în Modul 2 (Stand-alone).\n\nExemplu: Faceți clic în Modul 3 înainte de a porni instalarea (cât timp este în WORKGROUP) sau în Modul 1 când conturile AD/SQL există deja și doriți doar să le salvați pentru instalator.",
       "AccKerbBtnCancel": "Închide fereastra de configurare a conturilor fără a salva modificările nesalvate din câmpurile formularului și fără a actualiza câmpurile din fereastra principală a instalatorului.\n\nNotă: dacă ați făcut clic anterior pe «Creează conturi AD, SPN-uri și SQL», acea configurare a fost deja salvată, iar modificările aplicate în AD/SQL/registru nu sunt anulate.\n\nExemplu: Faceți clic pentru a ieși din vizualizarea doar în citire (de ex. Modul 2 Stand-alone) sau pentru a renunța la modificări accidentale ale numelor de cont și parolelor.",
       "AccKerbChkRelaxPwd": "Opțiune voluntară strict pentru un laborator izolat în Modul 3 (Controler de domeniu AD DS local). Când este bifată, instalatorul poate relaxa Politica implicită de parole a domeniului de pe DC-ul local dacă parola introdusă pentru conturile de serviciu nu respectă complexitatea AD. Dezactivată implicit din motive de securitate și blocată permanent în Modul 1 (domeniu de producție existent).\n\nExemplu: Lăsați debifată cu o parolă puternică (de ex. Pa$$w0rd!2026) sau activați explicit doar pe o mașină virtuală de laborator de unică folosință în Modul 3.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Actualizare de securitate pentru baza de date de revocare UEFI Secure Boot DBX pe Windows Server 2012 R2. Blochează execuția încărcătoarelor de pornire vulnerabile cunoscute în timpul pornirii sistemului.",
       "kb5031419": "Pachetul lunar final de securitate și calitate (Security Monthly Quality Rollup) pentru Windows Server 2012 R2. Instalează corecții cumulative de securitate și fiabilitate în nucleul SO, IIS, SMB, Kerberos și serviciile de bază Windows.",
       "kb5029915": "Pachet de securitate și calitate pentru .NET Framework 3.5 pe Windows Server 2012 R2. Remediază vulnerabilități de securitate și erori de execuție în .NET 3.5 utilizat de WIF 3.5 și componentele moștenite SharePoint.",
-      "kb5131083": "Actualizare Servicing Stack Update (SSU) 2026-11 pentru Windows Server 2016 care actualizează motorul de deservire Windows (CBS). Trebuie aplicată înaintea celei mai recente Actualizări cumulative pentru o instalare fiabilă.",
-      "kb5131291": "Actualizare cumulativă 2026-11 pentru Windows Server 2016. Instalează toate remedierile cumulative de securitate și calitate pentru nucleul Windows, IIS, AD DS, Kerberos și rețea.",
+      "kb5134638": "Actualizare Servicing Stack Update (SSU) 2026-12 pentru Windows Server 2016 care actualizează motorul de deservire Windows (CBS). Trebuie aplicată înaintea celei mai recente Actualizări cumulative pentru o instalare fiabilă.",
+      "kb5143581": "Actualizare cumulativă 2026-12 pentru Windows Server 2016. Instalează toate remedierile cumulative de securitate și calitate pentru nucleul Windows, IIS, AD DS, Kerberos și rețea.",
       "kb5005112": "Actualizare intermediară Servicing Stack Update (Bridge SSU) pentru Windows Server 2019. Pas prealabil obligatoriu care permite imaginilor proaspete WS2019 să instaleze Actualizările cumulative recente (LCU) moderne.",
-      "kb5136490": "Actualizare cumulativă 2026-11 pentru Windows Server 2019. Aplică toate îmbunătățirile cumulative de securitate și fiabilitate în nucleul SO, IIS, Kerberos și Active Directory.",
+      "kb5143582": "Actualizare cumulativă 2026-12 pentru Windows Server 2019. Aplică toate îmbunătățirile cumulative de securitate și fiabilitate în nucleul SO, IIS, Kerberos și Active Directory.",
       "kb974405": "Instalează Windows Identity Foundation (WIF) pentru Windows 7 SP1 x64 (echivalentul client al funcției Server WIF). Oferă autentificare bazată pe revendicări (Claims) necesară pentru SharePoint 2010/2013.",
       "kb976462": "Remediu rapid WCF Data Services pentru Windows 7 SP1 x64 necesar pentru SharePoint 2010. Permite funcționarea corectă a serviciilor de date REST/OData (ListData.svc) pe instalările de dezvoltare Windows 7.",
       "kb4490628": "Actualizare intermediară Servicing Stack Update (Bridge SSU) 2019-03 pentru Windows 7 SP1 x64. Cerință preliminară obligatorie înainte de instalarea suportului de semnare de cod SHA-2 și a pachetelor ulterioare.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Instalează offline mediul de execuție Microsoft .NET Framework 4.8. Oferă suport complet TLS 1.2, API-uri moderne pentru PowerShell/SSMS/SQL Server și CLR actualizat necesar pentru SharePoint.",
       "kb3191564": "Instalează Windows Management Framework 5.1 (PowerShell 5.1) pe Windows Server 2012 R2 și Windows 8.1. Oferă motorul modern PowerShell necesar automatizării instalatorului și scripturilor de administrare a fermei.",
       "kb5031003": "Pachetul final de securitate și calitate pentru .NET Framework 4.8 pe Windows Server 2012 R2. Aplică corecții cumulative de securitate și fiabilitate pentru CLR și ASP.NET.",
-      "kb5127684": "Actualizare cumulativă 2026-10 pentru .NET Framework 4.8 pe Windows Server 2016. Actualizează mediile .NET 4.8 și ASP.NET cu cele mai recente remedieri de securitate și fiabilitate.",
-      "kb5127685": "Actualizare cumulativă 2026-10 pentru .NET Framework 3.5 și 4.8 pe Windows Server 2019. Oferă remedieri cumulative de securitate și calitate pentru ambele medii .NET utilizate de SharePoint.",
+      "kb5137295": "Actualizare cumulativă 2026-12 pentru .NET Framework 4.8 pe Windows Server 2016. Actualizează mediile .NET 4.8 și ASP.NET cu cele mai recente remedieri de securitate și fiabilitate.",
+      "kb5137289": "Actualizare cumulativă 2026-12 pentru .NET Framework 3.5 și 4.8 pe Windows Server 2019. Oferă remedieri cumulative de securitate și calitate pentru ambele medii .NET utilizate de SharePoint.",
       "kb4532941": "Pachet de securitate și calitate 2020-01 pentru .NET Framework 4.8 pe Windows 7 SP1 x64. Remediază probleme de securitate și îmbunătățește stabilitatea mediului .NET 4.8.",
       "kb5020878": "Pachet de securitate și calitate 2022-12 pentru .NET Framework 4.8 pe Windows 8.1 x64. Aplică remedierile finale de securitate și calitate mediului .NET 4.8.",
-      "kb5136487": "Actualizare cumulativă 2026-11 pentru Windows Server 2022 (21H2). Instalează corecții cumulative de securitate și fiabilitate în nucleul Windows, IIS, Kerberos și Active Directory.",
-      "kb5127687": "Actualizare cumulativă 2026-10 pentru .NET Framework 3.5 și 4.8 pe Windows Server 2022. Actualizează ambele medii .NET cu corecții curente de securitate și stabilitate pentru ASP.NET și CLR.",
+      "kb5143584": "Actualizare cumulativă 2026-12 pentru Windows Server 2022 (21H2). Instalează corecții cumulative de securitate și fiabilitate în nucleul Windows, IIS, Kerberos și Active Directory.",
+      "kb5137287": "Actualizare cumulativă 2026-12 pentru .NET Framework 3.5 și 4.8 pe Windows Server 2022. Actualizează ambele medii .NET cu corecții curente de securitate și stabilitate pentru ASP.NET și CLR.",
       "kb5066791": "Actualizare cumulativă 2025-10 pentru Windows 10 versiunea 22H2 x64. Aduce sistemul de operare client Windows 10 la cel mai recent nivel de corecții de securitate și fiabilitate.",
       "kb5066135": "Actualizare cumulativă 2025-10 pentru .NET Framework 3.5 și 4.8 pe Windows 10 22H2 x64. Oferă remedieri cumulative de securitate și calitate pentru mediile .NET.",
       "kb5043080": "Actualizare cumulativă de referință (Checkpoint Cumulative Update) 2024-09 pentru Windows 24H2 (WS2025 / Windows 11). Punct de bază obligatoriu necesar înainte de instalarea actualizărilor cumulative ulterioare 24H2.",
-      "kb5136489": "Actualizare cumulativă 2026-11 pentru Windows Server 2025 (24H2). Instalează corecții cumulative de securitate și calitate în IIS, AD DS, rețea și nucleul SO.",
-      "kb5132061": "Actualizare cumulativă 2026-11 pentru Windows 11 (24H2 / 25H2) x64. Aplică îmbunătățiri cumulative de securitate și fiabilitate sistemului de operare client.",
-      "kb5127690": "Actualizare cumulativă 2026-10 pentru .NET Framework 3.5 și 4.8.1 pe Windows Server 2025 / Windows 11 24H2. Actualizează ambele medii .NET cu corecții curente de securitate și fiabilitate.",
+      "kb5143580": "Actualizare cumulativă 2026-12 pentru Windows Server 2025 (24H2). Instalează corecții cumulative de securitate și calitate în IIS, AD DS, rețea și nucleul SO.",
+      "kb5143579": "Actualizare cumulativă 2026-12 pentru Windows 11 (24H2 / 25H2) x64. Aplică îmbunătățiri cumulative de securitate și fiabilitate sistemului de operare client.",
+      "kb5137282": "Actualizare cumulativă 2026-12 pentru .NET Framework 3.5 și 4.8.1 pe Windows Server 2025 / Windows 11 24H2. Actualizează ambele medii .NET cu corecții curente de securitate și fiabilitate.",
       "prep-7zip": "Dezarhivează utilitarul portabil de arhivare 7-Zip (7z.exe) în InstallersUnpacked\\7zip. Pașii următori de pregătire se bazează pe acesta pentru extragerea imaginilor ISO, a pachetelor EXE autoextractabile și a arhivelor CAB.",
       "prereq-sqlncli-2008r2": "Instalează Microsoft SQL Server 2008 R2 SP3 Native Client cu suport TLS 1.2 (KB4057113). Necesar pentru ca SharePoint 2010 să comunice securizat cu bazele de date SQL Server.",
       "prereq-sqlclr-2008r2": "Instalează SQL Server 2008 R2 SP3 System CLR Types (tipuri de date SQL geometry, geography și hierarchyid). Cerință preliminară obligatorie pentru componentele de raportare și BI ale SharePoint 2010.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Instalează Cumulative Update 7 pentru AppFabric 1.1 (KB3092423). Cel mai recent pachet cumulativ Microsoft pentru AppFabric, care remediază scurgeri de memorie, blocări Distributed Cache și probleme de fiabilitate ale clusterului.",
       "prereq-appfabric-hf": "Instalează remediul rapid Garbage Collection al AppFabric 1.1 pentru .NET 4.6+ (KB3199763). Previne căderile și blocările serviciului Distributed Cache la rularea pe .NET Framework 4.6 sau 4.8.",
       "prereq-vcredist2012": "Instalează pachetul redistribuibil Microsoft Visual C++ 2012 Update 4 (x64). Necesar componentelor native C++ (inclusiv motoarelor de căutare și indexare) din SharePoint Server 2016 și 2019.",
-      "prereq-vcredist-v14": "Instalează cel mai recent pachet redistribuibil unificat Microsoft Visual C++ v14 (2015–2026, x64 — 14.52.37029.0). Mediu v14 complet retrocompatibil care înlocuiește vechile VC++ 2015/2017/2019/2022 pentru SharePoint Server 2016, 2019 și SE cu remedieri curente de securitate și fără conflicte cu SQL Server.",
+      "prereq-vcredist-v14": "Instalează cel mai recent pachet redistribuibil unificat Microsoft Visual C++ v14 (2015–2026, x64 — 14.52.37025.0). Mediu v14 complet retrocompatibil care înlocuiește vechile VC++ 2015/2017/2019/2022 pentru SharePoint Server 2016, 2019 și SE cu remedieri curente de securitate și fără conflicte cu SQL Server.",
       "install-adds-environment": "Configurează mediul Active Directory pentru Modul 3: promovează această gazdă la Controler de domeniu pentru o nouă pădure AD DS + DNS, creează cheia rădăcină KDS (pentru gMSA), creează OU-urile și conturile de serviciu SharePoint/SQL și înregistrează SPN-urile Kerberos.",
       "prep-sql-installer": "Extrage mediul de instalare sau imaginea ISO descărcată a Microsoft SQL Server în InstallersUnpacked, pregătind fișierele pentru instalarea nesupravegheată a instanței locale SHAREPOINT.",
       "sql-install": "Rulează o instalare nesupravegheată a instanței locale Microsoft SQL Server (SHAREPOINT) folosind fișierul SETUP.INI generat (colaționare Latin1_General_CI_AS_KS_WS, TCP/IP activat, conturi de serviciu configurate și SQL Agent opțional).",

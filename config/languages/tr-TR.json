@@ -845,48 +845,48 @@
         "Name": "Sistem Yeniden Başlatma Denetimi (SharePoint CU Güncelleştirmesi {0} sonrası)",
         "Phase": "Sistem Yeniden Başlatma"
       },
-      "kb5131083": {
-        "Name": "2026-11 Hizmet Yığını Güncelleştirmesi — Windows Server 2016 x64 için SSU (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Hizmet Yığını Güncelleştirmesi — Windows Server 2016 x64 için SSU (KB5134638)",
         "Phase": "İS Güncelleştirmeleri"
       },
-      "kb5131291": {
-        "Name": "2026-11 Windows Server 2016 x64 için Toplu Güncelleştirme (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Windows Server 2016 x64 için Toplu Güncelleştirme (KB5143581)",
         "Phase": "İS Güncelleştirmeleri"
       },
-      "kb5127684": {
-        "Name": "2026-10 Windows Server 2016 x64 üzerinde .NET Framework 4.8 için Toplu Güncelleştirme (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Windows Server 2016 x64 üzerinde .NET Framework 4.8 için Toplu Güncelleştirme (KB5137295)",
         "Phase": "İS Güncelleştirmeleri"
       },
-      "kb5136490": {
-        "Name": "2026-11 Windows Server 2019 x64 için Toplu Güncelleştirme (KB5136490 — KB5131085 yerine geçer)",
+      "kb5143582": {
+        "Name": "2026-12 Windows Server 2019 x64 için Toplu Güncelleştirme (KB5143582 — KB5134640 yerine geçer)",
         "Phase": "İS Güncelleştirmeleri"
       },
-      "kb5127685": {
-        "Name": "2026-10 Windows Server 2019 x64 üzerinde .NET Framework 3.5 ve 4.8 için Toplu Güncelleştirme (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Windows Server 2019 x64 üzerinde .NET Framework 3.5 ve 4.8 için Toplu Güncelleştirme (KB5137289 / KB5139772)",
         "Phase": "İS Güncelleştirmeleri"
       },
-      "kb5136487": {
-        "Name": "2026-11 Windows Server 2022 21H2 x64 için Toplu Güncelleştirme (KB5136487 — KB5131090 yerine geçer)",
+      "kb5143584": {
+        "Name": "2026-12 Windows Server 2022 21H2 x64 için Toplu Güncelleştirme (KB5143584 — KB5133464 yerine geçer)",
         "Phase": "İS Güncelleştirmeleri"
       },
-      "kb5127687": {
-        "Name": "2026-10 Windows Server 2022 x64 üzerinde .NET Framework 3.5 ve 4.8 için Toplu Güncelleştirme (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Windows Server 2022 x64 üzerinde .NET Framework 3.5 ve 4.8 için Toplu Güncelleştirme (KB5137287)",
         "Phase": "İS Güncelleştirmeleri"
       },
       "kb5043080": {
         "Name": "2024-09 24H2 x64 Sistemleri için Denetim Noktası Toplu Güncelleştirmesi (KB5043080)",
         "Phase": "İS Güncelleştirmeleri"
       },
-      "kb5136489": {
-        "Name": "2026-11 Windows Server 2025 24H2 x64 için Toplu Güncelleştirme (KB5136489 — KB5131080 yerine geçer)",
+      "kb5143580": {
+        "Name": "2026-12 Windows Server 2025 24H2 x64 için Toplu Güncelleştirme (KB5143580 — KB5134635 yerine geçer)",
         "Phase": "İS Güncelleştirmeleri"
       },
-      "kb5132061": {
-        "Name": "2026-11 Windows 11 24H2 / 25H2 x64 için Toplu Güncelleştirme (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Windows 11 24H2 / 25H2 x64 için Toplu Güncelleştirme (KB5143579)",
         "Phase": "İS Güncelleştirmeleri"
       },
-      "kb5127690": {
-        "Name": "2026-10 24H2 / 25H2 x64 üzerinde .NET Framework 3.5 ve 4.8.1 için Toplu Güncelleştirme (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 24H2 / 25H2 x64 üzerinde .NET Framework 3.5 ve 4.8.1 için Toplu Güncelleştirme (KB5137282)",
         "Phase": "İS Güncelleştirmeleri"
       },
       "kb4490628": {
@@ -1002,6 +1002,17 @@
     "SqlDiagStep4": "4. SQL Hazırlık Durumu",
     "SqlDiagSection1Title": "1. SQL Server Parametreleri (Ağ, Sürüm, Şablon Veritabanı 'model', MAXDOP, Paralellik, RAM)",
     "SqlDiagSection2Title": "2. SQL Server Üzerindeki Hesaplar ve İzinler (Kurulum Hesabı ve Çiftlik Hizmet Hesabı)",
+    "SqlDiagTabParams": "1. SQL Parametreleri ve Hesaplar",
+    "SqlDiagTabDatabasesFmt": "2. Mevcut Veritabanları ve Çiftlikler ({0})",
+    "SqlDiagSection3Title": "SQL Server Üzerindeki Mevcut Kullanıcı Veritabanları (Sahip ve Tespit Edilen Çiftlik Hesapları)",
+    "SqlDiagColDbType": "Tür",
+    "SqlDiagColDbName": "Veritabanı",
+    "SqlDiagColDbOwner": "Sahip (Oluşturan)",
+    "SqlDiagColDbAccounts": "Tespit Edilen Çiftlik / DB Hesapları",
+    "SqlDiagColDbCompatSize": "Uyuml. / Boyut",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "Bu SQL Server örneğinde kullanıcı veritabanı bulunamadı (temiz SQL örneği).",
+    "SqlDiagDbNotConnected": "Mevcut veritabanlarını, sahiplerini ve çiftlik hesaplarını incelemek için SQL Server'a bağlanın.",
     "SqlDiagColCat": "Kat.",
     "SqlDiagColParam": "SQL Parametresi / Ağ",
     "SqlDiagColCurrent": "Geçerli Değer",
@@ -1022,6 +1033,9 @@
     "SqlDiagStatusWarn": "⚠ UYARI",
     "SqlDiagStatusFail": "✕ HATA",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (oto)",
+    "SqlDiagStatusOkOpt": "✓ OK (ops.)",
+    "SqlDiagStatusCheck": "? KONTROL",
     "SqlDiagPillMode1": "[M1: FARM] Tam / Çiftlik",
     "SqlDiagPillMode2": "[M2: AUTO] Tek Başına",
     "SqlDiagPillMode3": "[M3: 1-SRV] Tek Sunuculu Çiftlik",
@@ -1036,6 +1050,19 @@
     "SqlDiagMsgApplyingFmt": "SQL Server ({0}) üzerinde yapılandırma uygulanıyor...",
     "SqlDiagMsgApplyOkFmt": "[OK] '{0}' hesabı ve SQL parametreleri (MAXDOP=1, model=120) başarıyla yapılandırıldı!",
     "SqlDiagMsgApplyErrPrefix": "[X] Hata",
+    "SqlDiagTipRowHint": "ℹ Ayrıntılar, SQL uygulaması öncesi durum ve diğer değerler için satırın üzerine gelin",
+    "SqlDiagTipSecAssessment": "Değerlendirme",
+    "SqlDiagTipSecBefore": "SQL uygulamasından önce",
+    "SqlDiagTipSecCurrent": "Geçerli değer",
+    "SqlDiagTipSecApplyEffect": "SQL uygulama etkisi",
+    "SqlDiagTipSecPossible": "Diğer olası değerler",
+    "SqlDiagTipStateChanged": "SQL uygulaması ile DEĞİŞTİRİLDİ",
+    "SqlDiagTipStateUnchanged": "Değişmedi (değer aynı kaldı)",
+    "SqlDiagTipStateNotRun": "Bu oturumda henüz çalıştırılmadı (başlangıç durumu)",
+    "SqlDiagTipStateNotManaged": "SQL uygulaması tarafından değiştirilmez",
+    "SqlDiagMsgApplyChangedFmt": "[OK] SQL uygulaması tamamlandı — değişen ({0}): {1}. Öncesi/sonrası için satırların üzerine gelin.",
+    "SqlDiagMsgApplyNoChange": "[OK] SQL uygulaması tamamlandı — 0 değişiklik (seçilen tüm SQL ayarları zaten yapılandırılmıştı).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Motor değişikliği olmadan tamamlandı — MAXDOP, model ve Cost/CLR değişikliği sysadmin gerektirir.",
     "SqlDiagProgressStep1": "Adım 1/4: Ağ, IP adresleri, TCP bağlantı noktası ve SQL İstemci diğer adı...",
     "SqlDiagProgressStep2": "Adım 2/4: SQL Sürümü, 'model' veritabanı uyumluluk düzeyi (120), MAXDOP ve paralellik...",
     "SqlDiagProgressStep3": "Adım 3/4: SQL Server üzerindeki hesap izinleri doğrulanıyor (dbcreator, securityadmin)...",
@@ -1322,7 +1349,7 @@
     "AccKerbColRole": "Hesap Rolü",
     "AccKerbColAccount": "Hesap (DOMAIN\\user veya gMSA$)",
     "AccKerbColDesc": "Gerekli İzinler ve Amaç",
-    "AccKerbRoleInstall": "Kurulum Hesabı (sp-install):",
+    "AccKerbRoleInstall": "Kurulum Hesabı (sp-installer):",
     "AccKerbDescInstall": "Yerel Yönetici + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Çiftlik Hesabı (sp-farm):",
     "AccKerbDescFarm": "ConfigDB, Merkezi Yönetim ve SPTimerV4 hizmet hesabı",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Tekil [v] seçim onay kutuları içeren bileşen indirme listesi.\nBelirli dosyaları el ile dahil etmek veya atlamak için ilk sütundaki onay kutularını değiştirin. KB makalesini açmak veya indirme URL'sini kopyalamak için bir satıra sağ tıklayın.\n\nÖrnek: Bu ana makinede SQL yönetim araçlarına ihtiyacınız yoksa SSMS onay kutusunun işaretini el ile kaldırın.",
       "ExtractShowAll": "Hâlâ ayıklanması gereken paketlerin yanında önceden paketinden çıkarılmış ve hazır durumdaki paketleri de gösterir.\nGörünümü bekleyen hazırlık öğelerine odaklı tutmak için varsayılan olarak işaretsizdir.\n\nÖrnek: Tüm paketinden çıkarılmış yükleyicilerin hedef klasörlerini ve hazırlık durumunu denetlemek için işaretleyin.",
       "AutoLogon": "Windows Güncelleştirmeleri, AD DS yükseltmesi ve SharePoint Kurulumu tarafından gerektirilen yeniden başlatmalardan sonra geçerli Windows hesabıyla otomatik oturum açar.\nKurulum sırasında Winlogon AutoAdminLogon ayarını geçici olarak etkinleştirir ve uçtan uca katılımsız çalışma sonunda otomatik olarak temizler.\n\nÖrnek: Sanal makinelerde etkinleştirin (Mod 3 birkaç yeniden başlatma gerektirir), yanına geçerli hesap parolasını girin ve kurulumun müdahalesiz tamamlanmasına izin verin.",
-      "AutoLogonPassword": "Kurulum yeniden başlatmaları boyunca yalnızca AutoLogon mekanizması tarafından kullanılan, şu anda oturum açmış Windows kullanıcısının parolası.\nEtkin etkileşimli kullanıcının geçerli Windows parolasıyla eşleşmelidir.\n\nÖrnek: sp-install veya Administrator parolası (ör. laboratuvar VM'inde q1!).",
+      "AutoLogonPassword": "Kurulum yeniden başlatmaları boyunca yalnızca AutoLogon mekanizması tarafından kullanılan, şu anda oturum açmış Windows kullanıcısının parolası.\nEtkin etkileşimli kullanıcının geçerli Windows parolasıyla eşleşmelidir.\n\nÖrnek: sp-installer veya Administrator parolası (ör. laboratuvar VM'inde q1!).",
       "InstallStepsSelect": "Kurulum adımı seçim sütunu [v].\nÇalıştırmaya dahil edilecek adımları işaretleyin veya işaretini kaldırın (gerekli bağımlılıklar otomatik işaretlenir ve zaten tamamlanmış adımlar atlanır). Tüm adımları tek seferde değiştirmek için [v] sütun başlığına tıklayın.\n\nÖrnek: Bu sunucuda yönetim araçlarına ihtiyacınız yoksa SSMS veya ULS Viewer adımlarının işaretini kaldırın.",
       "WizardRunLive": "PSConfig ve bakım komutlarını gerçek zamanlı ilerleme ve otomatik PSCDiagnostics hata analizi ile doğrudan bu pencerenin Sekme 2 bölümünde canlı çalıştırır.\nPSConfig.exe'yi ayrı bir klasik konsol penceresinde başlatmak için işareti kaldırın.\n\nÖrnek: 1–10. adım ilerleme takibi ve anında kök neden tanılaması için işaretli (önerilen).",
       "WizardOpNewFarm": "Yepyeni bir SharePoint sunucu çiftliği oluşturur (psconfig -cmd configdb -create).\nHedef SQL Server üzerinde yeni bir yapılandırma veritabanı (SharePoint_Config) ve Merkezi Yönetim içerik veritabanı sağlar. Çiftliğin ilk sunucusunda kullanın.\n\nÖrnek: Yeni bir Mod 3 Tek Sunuculu Çiftliğin ilk kurulumu veya çok sunuculu bir çiftliğin ilk düğümü.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Merkezi Yönetim için Windows kimlik doğrulama sağlayıcısı (NTLM veya Negotiate/Kerberos).\nNTLM, SPN gerekmeden kutudan çıktığı gibi çalışır. Negotiate (Kerberos) daha güçlü güvenlik ve temsilci atama (delegation) sunar ancak Active Directory'de geçerli HTTP SPN kayıtları gerektirir.\n\nÖrnek: NTLM (en güvenli varsayılan) veya katı Kerberos etkin ortamlarda Negotiate (Kerberos).",
       "WizardSkipHelp": "'psconfig -cmd helpcollections -installall' (yerleşik SharePoint yardım koleksiyonlarının yüklenmesi) adımını atlar.\nÇiftlik yapılandırması sırasında yaklaşık 1–3 dakika kazandırır. Hızlı laboratuvar yeniden kurulumları için kullanışlıdır; üretimde işaretsiz bırakın.\n\nÖrnek: Hızlı test VM'leri için işaretli; tam üretim dağıtımları için işaretsiz.",
       "WizardSaveJson": "Çiftlik yapılandırma parametrelerini durum dizininde yeniden kullanılabilir bir JSON yanıt dosyasına (sp_farm_config.json) kaydeder.\nDaha sonra 'JSON Yükle...' aracılığıyla aynı veritabanı adlarını, bağlantı noktalarını ve hesapları yeniden yüklemenize olanak tanır.\n\nÖrnek: Geliştirme, hazırlama ve üretim ortamlarında yinelenebilir dağıtımları standartlaştırırken işaretli.",
-      "AccInstall": "SharePoint Kurulumu, PSConfig ve PowerShell yönetimini çalıştırmak için kullanılan Kurulum / Yükleyici Hesabı (ör. sp-install).\n\nEk hesap ayarları (varsayılan AD kullanıcısının ötesinde):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos ile: TrustedForDelegation + AES128/AES256/RC4 şifreleme (SharePoint OU).\n• Windows grupları: yerel Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows oturum açma + dbcreator ve securityadmin rolleri (Mod 3 laboratuvarında ayrıca sysadmin).\n• SharePoint: kök site için varsayılan Birincil Site Koleksiyonu Yöneticisi (IIS uygulama havuzlarından ayrı tutun).\n\nÖrnek: SPFARM\\sp-install (Mod 3) veya CORP\\sp-install (Mod 1).",
+      "AccInstall": "SharePoint Kurulumu, PSConfig ve PowerShell yönetimini çalıştırmak için kullanılan Kurulum / Yükleyici Hesabı (ör. sp-installer).\n\nEk hesap ayarları (varsayılan AD kullanıcısının ötesinde):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos ile: TrustedForDelegation + AES128/AES256/RC4 şifreleme (SharePoint OU).\n• Windows grupları: yerel Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows oturum açma + dbcreator ve securityadmin rolleri (Mod 3 laboratuvarında ayrıca sysadmin).\n• SharePoint: kök site için varsayılan Birincil Site Koleksiyonu Yöneticisi (IIS uygulama havuzlarından ayrı tutun).\n\nÖrnek: SPFARM\\sp-installer (Mod 3) veya CORP\\sp-installer (Mod 1).",
       "AccAppPool": "Son kullanıcı SharePoint sitelerine hizmet veren w3wp.exe çalışan işlemlerini yürüten IIS Web Uygulama Havuzu kimliği (ör. sp-apppool).\n\nEk hesap ayarları (varsayılan AD kullanıcısının ötesinde):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos ile: TrustedForDelegation, AES128/AES256/RC4 ve HTTP/<host> + HTTP/<host>.<domain> SPN'leri (SharePoint OU).\n• Windows grupları: WSS_WPG, Performance Monitor Users, Performance Log Users (Administrators ve WSS_ADMIN_WPG gruplarından özellikle hariç tutulur).\n• SQL Server: Windows oturum açma (Mod 1'de CONNECT SQL; Mod 3 laboratuvarında sysadmin) + içerik veritabanlarında db_owner (SharePoint tarafından verilir).\n• SharePoint: Yönetilen Hesap (SPManagedAccount) olarak kaydedilir.\n\nÖrnek: SPFARM\\sp-apppool (web içerik işlemlerini çiftlik yöneticisi ayrıcalıklarından ayırır).",
       "AccServices": "MMS, Secure Store, BDC, App Management ve User Profile Service bileşenlerini çalıştıran SharePoint Hizmet Uygulamaları Havuzu kimliği (ör. sp-services).\n\nEk hesap ayarları (varsayılan AD kullanıcısının ötesinde):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos ile: TrustedForDelegation + AES128/AES256/RC4 şifreleme (SharePoint OU).\n• Windows grupları: WSS_WPG, Performance Monitor Users, Performance Log Users (Administrators ve WSS_ADMIN_WPG gruplarından özellikle hariç tutulur).\n• SQL Server: Windows oturum açma (Mod 1'de CONNECT SQL; Mod 3 laboratuvarında sysadmin).\n• SharePoint: 'SharePoint Web Services Default' havuzu için Yönetilen Hesap olarak kaydedilir.\n\nÖrnek: SPFARM\\sp-services (sp-apppool ve sp-farm'dan en iyi uygulama ayrımı).",
       "AccSearch": "OSearch / Host Controller hizmetleri ve Arama uygulama havuzu için ayrılmış SharePoint Arama Hizmeti hesabı (ör. sp-search).\n\nEk hesap ayarları (varsayılan AD kullanıcısının ötesinde):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos ile: TrustedForDelegation + AES128/AES256/RC4 şifreleme (SharePoint OU).\n• Windows grupları: WSS_WPG, Performance Monitor Users, Performance Log Users (Administrators ve WSS_ADMIN_WPG gruplarından özellikle hariç tutulur).\n• SQL Server: Windows oturum açma (Mod 1'de CONNECT SQL; Mod 3 laboratuvarında sysadmin).\n• SharePoint: Yönetilen Hesap olarak kaydedilir, Search Service ve 'SharePoint Search Service Pool' havuzuna atanır.\n\nÖrnek: SPFARM\\sp-search (arama iş yüklerini diğer hizmet uygulamalarından yalıtır).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Yeni Web Uygulaması için kullanıcı kimlik doğrulama modu.\n• Claims NTLM — önerilen standart (SPN olmadan anında çalışır).\n• Claims Kerberos (Negotiate) — en güçlü güvenlik ve temsilci atama (delegation), HTTP SPN gerektirir.\n• Classic NTLM — yalnızca SP 2010 için eski uyumluluk modu.\n\nÖrnek: Claims NTLM (en yaygın) veya Kerberos yapılandırılmış etki alanlarında Claims Kerberos.",
       "WizardWaDb": "Bu Web Uygulamasına ait tüm belgeleri, listeleri ve sayfaları depolayan SQL Server İçerik Veritabanı adı.\n\nÖrnek: WSS_Content (varsayılan), WSS_Content_Intranet veya SP_Content_Portal80.",
       "WizardSiteTitle": "Portal başlığında ve tarayıcı sekmesinde gösterilen kök Site Koleksiyonu görüntü başlığı.\nDaha sonra Site Ayarları'ndan istenildiği zaman değiştirilebilir.\n\nÖrnek: SharePoint Intranet, Kurumsal Portal veya SP2013 Laboratuvarı.",
-      "WizardSiteAdmin1": "Yeni kök site üzerinde tam denetime sahip Birincil Site Koleksiyonu Yöneticisi.\nGenellikle ETKİALANI\\kullanıcı biçiminde kurulum hesabı (sp-install) veya adlandırılmış bir SharePoint yöneticisidir.\n\nÖrnek: SPFARM\\sp-install veya CORP\\john.doe.",
+      "WizardSiteAdmin1": "Yeni kök site üzerinde tam denetime sahip Birincil Site Koleksiyonu Yöneticisi.\nGenellikle ETKİALANI\\kullanıcı biçiminde kurulum hesabı (sp-installer) veya adlandırılmış bir SharePoint yöneticisidir.\n\nÖrnek: SPFARM\\sp-installer veya CORP\\john.doe.",
       "WizardSiteAdmin2": "İsteğe bağlı yedek Site Koleksiyonu Yöneticisi.\nBirincil yönetici hesabının kilitlenmesi veya erişilememesi durumuna karşı üretimde önerilir; laboratuvarlarda boş bırakılabilir.\n\nÖrnek: Laboratuvarlarda boş veya üretimde SPFARM\\Administrator / CORP\\sp-admin2.",
       "WizardSiteTemplate": "Kök Site Koleksiyonunun düzenini, kitaplıklarını ve etkinleştirilen özelliklerini tanımlayan başlangıç şablonu.\n• STS#0 — Klasik Ekip Sitesi (SP 2010–SE tüm sürümlerde desteklenir).\n• STS#3 / SITEPAGEPUBLISHING#0 — Modern şablonlar (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Yayımlama, Belge Merkezi, Wiki (SharePoint Server).\n\nÖrnek: SP 2010–2016 için STS#0 - Team Site (Classic) veya SP 2019/SE için STS#3.",
       "WizardSiteLang": "Yeni oluşturulan kök Site Koleksiyonunun kullanıcı arabirimi dili (LCID).\nNot: Seçilen dil SharePoint'te zaten yüklü olmalıdır (temel dil veya Dil Paketi olarak); aksi takdirde site oluşturma başarısız olur.\n\nÖrnek: 1033 - English (en-US) (her zaman kullanılabilir) veya Türkçe Dil Paketi yüklendikten sonra 1055 - Türkçe (tr-TR).",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "ETKİALANI\\kullanıcı oturum açmalarında kullanılan Active Directory etki alanının kısa NetBIOS adı (en fazla 15 karakter, büyük harf, noktasız).\nYapılan her düzenleme aşağıdaki tüm SharePoint ve SQL hesap alanlarındaki ön eki otomatik olarak günceller (hesapların hangi iç içe AD OU'larında bulunduğundan bağımsız olarak).\n\nÖrnek: SPFARM (spfarm.local için) veya CORP (corp.company.local için).",
       "AdPromoteDc": "Mod 3'te sunucu şu anda bir WORKGROUP içindeyken Active Directory Etki Alanı Hizmetleri (AD DS) + DNS kurulumunu yapar ve bu sunucuyu otomatik olarak bir Etki Alanı Denetleyicisine (DC) yükseltir.\nYalnızca önce mevcut bir harici AD etki alanına el ile katılmayı planlıyorsanız işareti kaldırın.\n\nÖrnek: Bağımsız Mod 3 laboratuvarları için işaretli (DC yükseltmesinden sonra 1 otomatik yeniden başlatma tetikler).",
       "AdDsrmPassword": "Bir Etki Alanı Denetleyicisine yükseltilirken gereken Dizin Hizmetleri Geri Yükleme Modu (DSRM) yönetici parolası.\nYalnızca AD kurtarma önyüklemesi sırasında kullanılır (normal etki alanı oturum açmalarından ayrıdır). Windows karmaşıklık kurallarını karşılamalıdır (8+ karakter, büyük/küçük harf, rakam, simge).\n\nÖrnek: Pa$$w0rd (laboratuvarlarda) veya kasada saklanan güçlü bir kurtarma parolası.",
-      "AccountsPassword": "AD hizmet hesapları (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) oluşturulurken kullanılan ve çiftlik yapılandırmasına aktarılan başlangıç parolası.\nÜretimde her hesap için benzersiz parolalar belirleyin veya desteklenen yerlerde gMSA kullanın.\n\nÖrnek: q1! (Mod 3 yerel AD'de varsayılan laboratuvar parolası) veya ilkeye uygun kurumsal bir parola.",
+      "AccountsPassword": "AD hizmet hesapları (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) oluşturulurken kullanılan ve çiftlik yapılandırmasına aktarılan başlangıç parolası.\nÜretimde her hesap için benzersiz parolalar belirleyin veya desteklenen yerlerde gMSA kullanın.\n\nÖrnek: q1! (Mod 3 yerel AD'de varsayılan laboratuvar parolası) veya ilkeye uygun kurumsal bir parola.",
       "UseSqlGmsa": "SQL Server Motoru ve Agent hizmetlerini otomatik AD parola döndürme özelliğine sahip Grup Yönetilen Hizmet Hesapları (gMSA, '$' ile biter, ör. SPFARM\\sql-engine$) altında çalışacak şekilde yapılandırır.\nActive Directory (WS 2012+) ve bir KDS Kök Anahtarı gerektirir. El ile SQL hizmet parolası bakımını ortadan kaldırır.\n\nÖrnek: Sıfır müdahaleli SQL parolaları için güçlendirilmiş AD ortamlarında etkinleştirin; basit laboratuvarlarda işaretsiz bırakın.",
       "SpAuthMode": "SharePoint web uygulamaları ve tanılama için hedef Windows kimlik doğrulama protokolü.\n• NTLM — en basit kurulum, SPN veya temsilci atama (delegation) gerektirmez.\n• Kerberos (Negotiate) — daha düşük DC yükü ve SQL/BI için çift atlamalı (double-hop) temsilci atama desteği sunar, HTTP SPN kayıtları gerektirir.\n\nÖrnek: Hızlı kurulum için NTLM veya temsilci atanmış BI/SQL bağlantıları kullanırken Kerberos (Negotiate).",
       "SqlAuthMode": "SharePoint ile SQL Server arasındaki bağlantılar için hedef kimlik doğrulama protokolü.\nKerberos seçildiğinde araç, sql-engine üzerinde MSSQLSvc SPN'lerini doğrular/kaydeder ve SQL sys.dm_exec_connections içinde auth_scheme = KERBEROS değerini denetler.\n\nÖrnek: NTLM (aynı sunucudaki yerel SQL için) veya Kerberos (uzak etki alanı SQL sunucuları için önerilir).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "İşaretlenebilir SharePoint Dil Paketleri listesi.\nİlgili Dil Paketini Yazım Denetleme Araçlarıyla birlikte indirmeyi açmak veya kapatmak için herhangi bir satıra tıklayın.\n\nÖrnek: Türkçe (tr-TR) ve Almanca (de-DE) seçeneklerini işaretleyin, ardından 'Uygula ve Kapat' düğmesine tıklayın.",
       "ElevAdminUser": "Yükleyici işlemini yükseltmek (UAC) için kullanılan yerel Administrator ayrıcalıklarına sahip hesap adı.\nHem yerel (.\\Administrator) hem de etki alanı (ETKİALANI\\kullanıcı) söz dizimini destekler.\n\nÖrnek: .\\Administrator (yerel yönetici) veya SPFARM\\Administrator (etki alanı yöneticisi).",
       "ElevAdminPass": "Yalnızca yükseltilmiş işlemi başlatmak için kullanılan, yukarıda belirtilen Windows Administrator hesabının parolası.\n\nÖrnek: Yerel Administrator parolası (ör. laboratuvar VM'inde q1!).",
-      "SharePointAdOu": "YENİ SharePoint hizmet hesaplarının (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) oluşturulacağı hedef Active Directory Kuruluş Birimi (OU).\nİstendiği kadar iç içe geçmiş OU yollarını (ör. OU=SharePoint,OU=ServiceAccounts) veya tam DN'leri destekler. Mevcut hesaplar tüm etki alanı alt ağacında keşfedilir ve mevcut OU'larından veya güvenlik gruplarından asla taşınmaz.\n\nÖrnek: OU=SharePoint,OU=ServiceAccounts veya OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "YENİ SharePoint hizmet hesaplarının (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) oluşturulacağı hedef Active Directory Kuruluş Birimi (OU).\nİstendiği kadar iç içe geçmiş OU yollarını (ör. OU=SharePoint,OU=ServiceAccounts) veya tam DN'leri destekler. Mevcut hesaplar tüm etki alanı alt ağacında keşfedilir ve mevcut OU'larından veya güvenlik gruplarından asla taşınmaz.\n\nÖrnek: OU=SharePoint,OU=ServiceAccounts veya OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "YENİ SQL Server hizmet hesapları (sql-engine / sql-agent, standart veya gMSA) için SharePoint hesaplarından bağımsız ayrı Active Directory Kuruluş Birimi (OU) veya kapsayıcısı.\nİç içe OU'ları ve yerleşik gMSA kapsayıcısını (CN=Managed Service Accounts) destekler. Herhangi bir OU'daki mevcut SQL hesapları tam etki alanı alt ağacı aramasıyla otomatik olarak bulunur.\n\nÖrnek: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra veya CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Active Directory etki alanı (FQDN, NetBIOS, SharePoint ve SQL için ayrı iç içe OU'lar), tüm hizmet hesapları (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), parolalar, çiftlik parola tümcesi ve NTLM / Kerberos (SPN) tanılaması için özel yapılandırma penceresini açar.\n\nÖrnek: AD etki alanını, OU yollarını, hesap adlarını/parolalarını özelleştirmek, SQL gMSA'yı etkinleştirmek veya kimlik doğrulamayı Kerberos'a geçirmek için Mod 1 veya Mod 3'te kurulumdan önce tıklayın.",
-      "AccKerbBtnVerify": "Geçerli form değerlerini kullanarak salt okunur bir tanılama denetimi çalıştırır (AD, SQL, kayıt defteri veya yapılandırma dosyalarında HİÇBİR değişiklik yapmaz) ve yukarıda bir [PASS]/[WARN]/[FAIL] raporu yazdırır.\n\nDenetlenenler:\n• AD etki alanı, DNS, AD DS/DNS özellikleri (Mod 3) ve KDS Kök Anahtarı (gMSA),\n• AD genelinde 8 hesabın tamamının varlığı, etkin durumu ve parola ile oturum açması (ayrıca sp-install için yerel Admin ve sp-crawl için yönetici olmama durumu),\n• DisableLoopbackCheck, canlı SQL bağlantısı ve SQL rolleri (dbcreator/securityadmin/sysadmin),\n• SPN'ler (MSSQLSvc/*, HTTP/*), yinelenen SPN'ler (setspn -X) ve canlı SQL auth_scheme (NTLM/KERBEROS).\n\nÖrnek: Hesapları veya parolaları düzenledikten ya da Kerberos'a geçtikten sonra kaydetmeden önce nelerin geçtiğini ve nelerin eksik olduğunu doğrulamak için tıklayın.",
-      "AccKerbBtnProvision": "Geçerli yapılandırmayı sp_accounts_config.json dosyasına kaydeder, Windows/AD/SQL sağlamasını hemen gerçekleştirir ve tam doğrulamayı otomatik olarak yeniden çalıştırır (bu pencereyi açık tutar).\n\nGerçekleştirilen işlemler:\n• Kayıt defteri: DisableLoopbackCheck=1 ve DisableStrictNameChecking=1 ayarlarını yapar,\n• AD (etki alanına katıldığında): eksik KDS Kök Anahtarını (gMSA/DC), eksik OU'ları, hizmet kullanıcılarını veya SQL gMSA hesaplarını ve Kerberos temsilci atama/şifrelemeyi (sp-crawl hariç) oluşturur; mevcut hesaplar kendi OU'larında kalır,\n• Windows grupları: sp-install ve sp-farm hesaplarını Administrators grubuna, uygun SP hesaplarını WSS_WPG/WSS_ADMIN_WPG gruplarına ekler,\n• SPN'ler ve SQL: MSSQLSvc/* ve HTTP/* (Kerberos) kayıtlarını yapar ve SQL erişilebilirse oturum açma oluşturup rolleri (dbcreator/securityadmin; Mod 3'te ayrıca sysadmin) verir.\n\nWORKGROUP ortamında yalnızca yapılandırmayı kaydeder (DC yükseltme ve sağlama Mod 3 Adım 1'de çalışır). Mod 2'de devre dışıdır.\n\nÖrnek: Eksik AD hesaplarını, SPN'leri ve SQL oturumlarını hemen oluşturmak için etki alanına katılmış bir sunucuda (Mod 1 veya DC yükseltmesi sonrası Mod 3) tıklayın.",
+      "BtnAccountsKerberos": "Active Directory etki alanı (FQDN, NetBIOS, SharePoint ve SQL için ayrı iç içe OU'lar), tüm hizmet hesapları (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), parolalar, çiftlik parola tümcesi ve NTLM / Kerberos (SPN) tanılaması için özel yapılandırma penceresini açar.\n\nÖrnek: AD etki alanını, OU yollarını, hesap adlarını/parolalarını özelleştirmek, SQL gMSA'yı etkinleştirmek veya kimlik doğrulamayı Kerberos'a geçirmek için Mod 1 veya Mod 3'te kurulumdan önce tıklayın.",
+      "AccKerbBtnVerify": "Geçerli form değerlerini kullanarak salt okunur bir tanılama denetimi çalıştırır (AD, SQL, kayıt defteri veya yapılandırma dosyalarında HİÇBİR değişiklik yapmaz) ve yukarıda bir [PASS]/[WARN]/[FAIL] raporu yazdırır.\n\nDenetlenenler:\n• AD etki alanı, DNS, AD DS/DNS özellikleri (Mod 3) ve KDS Kök Anahtarı (gMSA),\n• AD genelinde 8 hesabın tamamının varlığı, etkin durumu ve parola ile oturum açması (ayrıca sp-installer için yerel Admin ve sp-crawl için yönetici olmama durumu),\n• DisableLoopbackCheck, canlı SQL bağlantısı ve SQL rolleri (dbcreator/securityadmin/sysadmin),\n• SPN'ler (MSSQLSvc/*, HTTP/*), yinelenen SPN'ler (setspn -X) ve canlı SQL auth_scheme (NTLM/KERBEROS).\n\nÖrnek: Hesapları veya parolaları düzenledikten ya da Kerberos'a geçtikten sonra kaydetmeden önce nelerin geçtiğini ve nelerin eksik olduğunu doğrulamak için tıklayın.",
+      "AccKerbBtnProvision": "Geçerli yapılandırmayı sp_accounts_config.json dosyasına kaydeder, Windows/AD/SQL sağlamasını hemen gerçekleştirir ve tam doğrulamayı otomatik olarak yeniden çalıştırır (bu pencereyi açık tutar).\n\nGerçekleştirilen işlemler:\n• Kayıt defteri: DisableLoopbackCheck=1 ve DisableStrictNameChecking=1 ayarlarını yapar,\n• AD (etki alanına katıldığında): eksik KDS Kök Anahtarını (gMSA/DC), eksik OU'ları, hizmet kullanıcılarını veya SQL gMSA hesaplarını ve Kerberos temsilci atama/şifrelemeyi (sp-crawl hariç) oluşturur; mevcut hesaplar kendi OU'larında kalır,\n• Windows grupları: sp-installer ve sp-farm hesaplarını Administrators grubuna, uygun SP hesaplarını WSS_WPG/WSS_ADMIN_WPG gruplarına ekler,\n• SPN'ler ve SQL: MSSQLSvc/* ve HTTP/* (Kerberos) kayıtlarını yapar ve SQL erişilebilirse oturum açma oluşturup rolleri (dbcreator/securityadmin; Mod 3'te ayrıca sysadmin) verir.\n\nWORKGROUP ortamında yalnızca yapılandırmayı kaydeder (DC yükseltme ve sağlama Mod 3 Adım 1'de çalışır). Mod 2'de devre dışıdır.\n\nÖrnek: Eksik AD hesaplarını, SPN'leri ve SQL oturumlarını hemen oluşturmak için etki alanına katılmış bir sunucuda (Mod 1 veya DC yükseltmesi sonrası Mod 3) tıklayın.",
       "AccKerbBtnSave": "Bu penceredeki tüm ayarları (AD etki alanı, OU'lar, tüm 8 hesap, parolalar, Çiftlik Parola Tümcesi, gMSA, NTLM/Kerberos modları, SQL örneği ve web ana bilgisayarı) config\\state\\sp_accounts_config.json dosyasına kaydeder, ana yükleyici penceresini günceller ve bu iletişim kutusunu kapatır.\n\n'AD Hesaplarını, SPN'leri ve SQL'i Sağla' seçeneğinden farklı olarak şu anda AD, SQL veya kayıt defterinde HİÇBİR değişiklik yapmaz — kaydedilen değerler sonraki kurulum adımları (AD DS, SQL, PSConfig) tarafından otomatik olarak uygulanır. Mod 2'de (Tek Başına) devre dışıdır.\n\nÖrnek: Kuruluma başlamadan önce Mod 3'te (henüz WORKGROUP'tayken) veya AD/SQL hesapları zaten mevcut olup bunları yalnızca yükleyici için kaydetmek istediğinizde Mod 1'de tıklayın.",
       "AccKerbBtnCancel": "Form alanlarında yapılan kaydedilmemiş düzenlemeleri kaydetmeden ve ana yükleyici penceresindeki alanları güncellemeden hesap yapılandırma penceresini kapatır.\n\nNot: Daha önce 'AD Hesaplarını, SPN'leri ve SQL'i Sağla' düğmesine tıkladıysanız, o yapılandırma zaten kaydedilmiştir ve AD/SQL/kayıt defterinde uygulanmış olan değişiklikler geri alınmaz.\n\nÖrnek: Salt okunur incelemeden çıkmak (ör. Mod 2 Tek Başına) veya hesap adları ve parolalardaki yanlış düzenlemeleri iptal etmek için tıklayın.",
       "AccKerbChkRelaxPwd": "Yalnızca yalıtılmış bir Mod 3 laboratuvarı (yerel AD DS Etki Alanı Denetleyicisi) için isteğe bağlı seçenek. İşaretlendiğinde, girilen hizmet hesabı parolası AD karmaşıklığını karşılamıyorsa yükleyici yerel DC Varsayılan Etki Alanı Parola İlkesini esnetebilir. Güvenlik için varsayılan olarak devre dışıdır ve Mod 1'de (mevcut üretim etki alanı) kalıcı olarak engellenir.\n\nÖrnek: Güçlü bir parola ile (ör. Pa$$w0rd!2026) işaretsiz bırakın veya yalnızca geçici bir Mod 3 laboratuvar VM'inde bilinçli olarak etkinleştirin.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Windows Server 2012 R2 üzerinde UEFI Secure Boot DBX iptal veritabanı için güvenlik güncelleştirmesi. Bilinen güvenlik açığına sahip önyükleyicilerin sistem başlangıcında çalışmasını engeller.",
       "kb5031419": "Windows Server 2012 R2 için son Aylık Güvenlik ve Kalite Paketi. İşletim sistemi çekirdeği, IIS, SMB, Kerberos ve temel Windows hizmetleri genelinde toplu güvenlik ve güvenilirlik yamalarını yükler.",
       "kb5029915": "Windows Server 2012 R2 üzerinde .NET Framework 3.5 için Güvenlik ve Kalite Paketi. WIF 3.5 ve eski SharePoint bileşenleri tarafından kullanılan .NET 3.5'teki güvenlik açıklarını ve çalışma zamanı hatalarını yamalar.",
-      "kb5131083": "Windows hizmet motorunu (CBS) güncelleyen Windows Server 2016 için 2026-11 Hizmet Yığını Güncelleştirmesi (SSU). Güvenilir kurulum için en son Toplu Güncelleştirmeden önce uygulanmalıdır.",
-      "kb5131291": "Windows Server 2016 için 2026-11 Toplu Güncelleştirmesi. Windows çekirdeği, IIS, AD DS, Kerberos ve ağ bileşenleri için tüm toplu güvenlik ve kalite düzeltmelerini yükler.",
+      "kb5134638": "Windows hizmet motorunu (CBS) güncelleyen Windows Server 2016 için 2026-12 Hizmet Yığını Güncelleştirmesi (SSU). Güvenilir kurulum için en son Toplu Güncelleştirmeden önce uygulanmalıdır.",
+      "kb5143581": "Windows Server 2016 için 2026-12 Toplu Güncelleştirmesi. Windows çekirdeği, IIS, AD DS, Kerberos ve ağ bileşenleri için tüm toplu güvenlik ve kalite düzeltmelerini yükler.",
       "kb5005112": "Windows Server 2019 için Köprü Hizmet Yığını Güncelleştirmesi (SSU). Yeni WS2019 görüntülerinin modern En Son Toplu Güncelleştirmeleri (LCU) yükleyebilmesi için zorunlu önkoşul adımıdır.",
-      "kb5136490": "Windows Server 2019 için 2026-11 Toplu Güncelleştirmesi. İşletim sistemi çekirdeği, IIS, Kerberos ve Active Directory genelinde tüm toplu güvenlik ve güvenilirlik iyileştirmelerini uygular.",
+      "kb5143582": "Windows Server 2019 için 2026-12 Toplu Güncelleştirmesi. İşletim sistemi çekirdeği, IIS, Kerberos ve Active Directory genelinde tüm toplu güvenlik ve güvenilirlik iyileştirmelerini uygular.",
       "kb974405": "Windows 7 SP1 x64 için Windows Identity Foundation (WIF) yükler (Sunucu WIF özelliğinin istemci eşdeğeri). SharePoint 2010/2013 tarafından gerektirilen Talep (Claims) tabanlı kimlik doğrulamayı sağlar.",
       "kb976462": "SharePoint 2010 tarafından gerektirilen Windows 7 SP1 x64 için WCF Data Services düzeltmesi. Windows 7 geliştirme kurulumlarında REST/OData veri hizmetlerinin (ListData.svc) düzgün çalışmasını sağlar.",
       "kb4490628": "Windows 7 SP1 x64 için 2019-03 Köprü Hizmet Yığını Güncelleştirmesi (SSU). SHA-2 kod imzalama desteği ve sonraki toplu paketler yüklenmeden önce zorunlu önkoşuldur.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Microsoft .NET Framework 4.8 çalışma zamanını çevrimdışı olarak yükler. Tam TLS 1.2 desteği, PowerShell/SSMS/SQL Server için modern API'ler ve SharePoint'in gerektirdiği güncel CLR'yi sağlar.",
       "kb3191564": "Windows Server 2012 R2 ve Windows 8.1 üzerinde Windows Management Framework 5.1 (PowerShell 5.1) yükler. Yükleyici otomasyonu ve çiftlik yönetim betikleri için gereken modern PowerShell motorunu sağlar.",
       "kb5031003": "Windows Server 2012 R2 üzerinde .NET Framework 4.8 için son Güvenlik ve Kalite Paketi. Toplu CLR ve ASP.NET güvenlik ve güvenilirlik yamalarını uygular.",
-      "kb5127684": "Windows Server 2016 üzerinde .NET Framework 4.8 için 2026-10 Toplu Güncelleştirmesi. .NET 4.8 ve ASP.NET çalışma zamanlarını en son güvenlik ve güvenilirlik düzeltmeleriyle günceller.",
-      "kb5127685": "Windows Server 2019 üzerinde .NET Framework 3.5 ve 4.8 için 2026-10 Toplu Güncelleştirmesi. SharePoint tarafından kullanılan her iki .NET çalışma zamanı için toplu güvenlik ve kalite düzeltmeleri sunar.",
+      "kb5137295": "Windows Server 2016 üzerinde .NET Framework 4.8 için 2026-12 Toplu Güncelleştirmesi. .NET 4.8 ve ASP.NET çalışma zamanlarını en son güvenlik ve güvenilirlik düzeltmeleriyle günceller.",
+      "kb5137289": "Windows Server 2019 üzerinde .NET Framework 3.5 ve 4.8 için 2026-12 Toplu Güncelleştirmesi. SharePoint tarafından kullanılan her iki .NET çalışma zamanı için toplu güvenlik ve kalite düzeltmeleri sunar.",
       "kb4532941": "Windows 7 SP1 x64 üzerinde .NET Framework 4.8 için 2020-01 Güvenlik ve Kalite Paketi. Güvenlik sorunlarını yamalar ve .NET 4.8 çalışma zamanı kararlılığını artırır.",
       "kb5020878": "Windows 8.1 x64 üzerinde .NET Framework 4.8 için 2022-12 Güvenlik ve Kalite Paketi. .NET 4.8 çalışma zamanına son güvenlik ve kalite düzeltmelerini uygular.",
-      "kb5136487": "Windows Server 2022 (21H2) için 2026-11 Toplu Güncelleştirmesi. Windows çekirdeği, IIS, Kerberos ve Active Directory genelinde toplu güvenlik ve güvenilirlik yamalarını yükler.",
-      "kb5127687": "Windows Server 2022 üzerinde .NET Framework 3.5 ve 4.8 için 2026-10 Toplu Güncelleştirmesi. Her iki .NET çalışma zamanını güncel ASP.NET ve CLR güvenlik ve kararlılık yamalarıyla günceller.",
+      "kb5143584": "Windows Server 2022 (21H2) için 2026-12 Toplu Güncelleştirmesi. Windows çekirdeği, IIS, Kerberos ve Active Directory genelinde toplu güvenlik ve güvenilirlik yamalarını yükler.",
+      "kb5137287": "Windows Server 2022 üzerinde .NET Framework 3.5 ve 4.8 için 2026-12 Toplu Güncelleştirmesi. Her iki .NET çalışma zamanını güncel ASP.NET ve CLR güvenlik ve kararlılık yamalarıyla günceller.",
       "kb5066791": "Windows 10 Sürüm 22H2 x64 için 2025-10 Toplu Güncelleştirmesi. Windows 10 istemci işletim sistemini en son güvenlik ve güvenilirlik yama düzeyine getirir.",
       "kb5066135": "Windows 10 22H2 x64 üzerinde .NET Framework 3.5 ve 4.8 için 2025-10 Toplu Güncelleştirmesi. .NET çalışma zamanları için toplu güvenlik ve kalite düzeltmeleri sunar.",
       "kb5043080": "Windows 24H2 (WS2025 / Windows 11) için 2024-09 Denetim Noktası Toplu Güncelleştirmesi. Sonraki 24H2 toplu güncelleştirmelerinin yüklenmesinden önce zorunlu temel denetim noktasıdır.",
-      "kb5136489": "Windows Server 2025 (24H2) için 2026-11 Toplu Güncelleştirmesi. IIS, AD DS, ağ ve işletim sistemi çekirdeği genelinde toplu güvenlik ve kalite yamalarını yükler.",
-      "kb5132061": "Windows 11 (24H2 / 25H2) x64 için 2026-11 Toplu Güncelleştirmesi. İstemci işletim sistemine toplu güvenlik ve güvenilirlik iyileştirmelerini uygular.",
-      "kb5127690": "Windows Server 2025 / Windows 11 24H2 üzerinde .NET Framework 3.5 ve 4.8.1 için 2026-10 Toplu Güncelleştirmesi. Her iki .NET çalışma zamanını güncel güvenlik ve güvenilirlik yamalarıyla günceller.",
+      "kb5143580": "Windows Server 2025 (24H2) için 2026-12 Toplu Güncelleştirmesi. IIS, AD DS, ağ ve işletim sistemi çekirdeği genelinde toplu güvenlik ve kalite yamalarını yükler.",
+      "kb5143579": "Windows 11 (24H2 / 25H2) x64 için 2026-12 Toplu Güncelleştirmesi. İstemci işletim sistemine toplu güvenlik ve güvenilirlik iyileştirmelerini uygular.",
+      "kb5137282": "Windows Server 2025 / Windows 11 24H2 üzerinde .NET Framework 3.5 ve 4.8.1 için 2026-12 Toplu Güncelleştirmesi. Her iki .NET çalışma zamanını güncel güvenlik ve güvenilirlik yamalarıyla günceller.",
       "prep-7zip": "Taşınabilir 7-Zip arşiv aracını (7z.exe) InstallersUnpacked\\7zip klasörüne açar. Sonraki hazırlık adımları ISO görüntülerini, kendi kendine açılan EXE paketlerini ve CAB arşivlerini ayıklamak için bu aracı kullanır.",
       "prereq-sqlncli-2008r2": "TLS 1.2 destekli Microsoft SQL Server 2008 R2 SP3 Native Client'ı (KB4057113) yükler. SharePoint 2010'un SQL Server veritabanlarıyla güvenli iletişim kurması için gereklidir.",
       "prereq-sqlclr-2008r2": "SQL Server 2008 R2 SP3 System CLR Types kitaplığını (SQL geometry, geography ve hierarchyid veri türleri) yükler. SharePoint 2010 raporlama ve BI bileşenleri için zorunlu önkoşuldur.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "AppFabric 1.1 için Toplu Güncelleştirme 7'yi (KB3092423) yükler. Bellek sızıntılarını, Distributed Cache donmalarını ve küme güvenilirliği sorunlarını düzelten en son Microsoft AppFabric toplu paketidir.",
       "prereq-appfabric-hf": "AppFabric 1.1 .NET 4.6+ Çöp Toplama (Garbage Collection) düzeltmesini (KB3199763) yükler. .NET Framework 4.6 veya 4.8 üzerinde çalışırken Distributed Cache hizmetindeki çökmeleri ve takılmaları önler.",
       "prereq-vcredist2012": "Microsoft Visual C++ 2012 Update 4 Yeniden Dağıtılabilir Paketini (x64) yükler. SharePoint Server 2016 ve 2019'daki yerel C++ bileşenleri (arama ve dizinleme motorları dahil) tarafından gerektirilir.",
-      "prereq-vcredist-v14": "En son birleşik Microsoft Visual C++ v14 Yeniden Dağıtılabilir Paketini (2015–2026, x64 — 14.52.37029.0) yükler. SharePoint Server 2016, 2019 ve SE için güncel güvenlik düzeltmeleriyle ve SQL Server çakışması olmadan eski VC++ 2015/2017/2019/2022 paketlerinin yerini alan, geriye dönük tam uyumlu v14 çalışma zamanıdır.",
+      "prereq-vcredist-v14": "En son birleşik Microsoft Visual C++ v14 Yeniden Dağıtılabilir Paketini (2015–2026, x64 — 14.52.37025.0) yükler. SharePoint Server 2016, 2019 ve SE için güncel güvenlik düzeltmeleriyle ve SQL Server çakışması olmadan eski VC++ 2015/2017/2019/2022 paketlerinin yerini alan, geriye dönük tam uyumlu v14 çalışma zamanıdır.",
       "install-adds-environment": "Mod 3 Active Directory ortamını yapılandırır: bu ana makineyi yeni bir AD DS + DNS ormanı Etki Alanı Denetleyicisine yükseltir, KDS kök anahtarını (gMSA için) oluşturur, SharePoint/SQL OU'larını ve hizmet hesaplarını yaratır ve Kerberos SPN'lerini kaydeder.",
       "prep-sql-installer": "İndirilen Microsoft SQL Server kurulum medyasını veya ISO'sunu InstallersUnpacked klasörüne ayıklayarak dosyaları yerel SHAREPOINT örneğinin katılımsız kurulumuna hazırlar.",
       "sql-install": "Oluşturulan SETUP.INI dosyasını kullanarak yerel Microsoft SQL Server örneğinin (SHAREPOINT) katılımsız kurulumunu gerçekleştirir (Latin1_General_CI_AS_KS_WS harmanlaması, TCP/IP etkin, yapılandırılmış hizmet hesapları ve isteğe bağlı SQL Agent).",

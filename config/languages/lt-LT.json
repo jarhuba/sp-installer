@@ -845,48 +845,48 @@
         "Name": "Sistemos paleidimo iš naujo patikra (po „SharePoint“ CU naujinimo {0})",
         "Phase": "Sistemos paleidimas iš naujo"
       },
-      "kb5131083": {
-        "Name": "2026-11 Servicing Stack Update — SSU for Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Servicing Stack Update — SSU for Windows Server 2016 x64 (KB5134638)",
         "Phase": "OS naujinimai"
       },
-      "kb5131291": {
-        "Name": "2026-11 Cumulative Update for Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Cumulative Update for Windows Server 2016 x64 (KB5143581)",
         "Phase": "OS naujinimai"
       },
-      "kb5127684": {
-        "Name": "2026-10 Cumulative Update for .NET Framework 4.8 on Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Cumulative Update for .NET Framework 4.8 on Windows Server 2016 x64 (KB5137295)",
         "Phase": "OS naujinimai"
       },
-      "kb5136490": {
-        "Name": "2026-11 Cumulative Update for Windows Server 2019 x64 (KB5136490 — supersedes KB5131085)",
+      "kb5143582": {
+        "Name": "2026-12 Cumulative Update for Windows Server 2019 x64 (KB5143582 — supersedes KB5134640)",
         "Phase": "OS naujinimai"
       },
-      "kb5127685": {
-        "Name": "2026-10 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "OS naujinimai"
       },
-      "kb5136487": {
-        "Name": "2026-11 Cumulative Update for Windows Server 2022 21H2 x64 (KB5136487 — supersedes KB5131090)",
+      "kb5143584": {
+        "Name": "2026-12 Cumulative Update for Windows Server 2022 21H2 x64 (KB5143584 — supersedes KB5133464)",
         "Phase": "OS naujinimai"
       },
-      "kb5127687": {
-        "Name": "2026-10 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2022 x64 (KB5137287)",
         "Phase": "OS naujinimai"
       },
       "kb5043080": {
         "Name": "2024-09 Checkpoint Cumulative Update for 24H2 x64 Systems (KB5043080)",
         "Phase": "OS naujinimai"
       },
-      "kb5136489": {
-        "Name": "2026-11 Cumulative Update for Windows Server 2025 24H2 x64 (KB5136489 — supersedes KB5131080)",
+      "kb5143580": {
+        "Name": "2026-12 Cumulative Update for Windows Server 2025 24H2 x64 (KB5143580 — supersedes KB5134635)",
         "Phase": "OS naujinimai"
       },
-      "kb5132061": {
-        "Name": "2026-11 Cumulative Update for Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Cumulative Update for Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "OS naujinimai"
       },
-      "kb5127690": {
-        "Name": "2026-10 Cumulative Update for .NET Framework 3.5 & 4.8.1 on 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 Cumulative Update for .NET Framework 3.5 & 4.8.1 on 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "OS naujinimai"
       },
       "kb4490628": {
@@ -1002,6 +1002,17 @@
     "SqlDiagStep4": "4. SQL parengtis",
     "SqlDiagSection1Title": "1. „SQL Server“ parametrai (Tinklas, Versija, šabloninė DB 'model', MAXDOP, lygiagretumas, RAM)",
     "SqlDiagSection2Title": "2. Paskyros ir teisės „SQL Server“ serveryje (Diegimo paskyra ir Fermos tarnybos paskyra)",
+    "SqlDiagTabParams": "1. SQL parametrai ir paskyros",
+    "SqlDiagTabDatabasesFmt": "2. Esamos duomenų bazės ir fermos ({0})",
+    "SqlDiagSection3Title": "Esamos naudotojo duomenų bazės SQL Server (Savininkas ir aptiktos fermos paskyros)",
+    "SqlDiagColDbType": "Tipas",
+    "SqlDiagColDbName": "Duomenų bazė",
+    "SqlDiagColDbOwner": "Savininkas (Kūrėjas)",
+    "SqlDiagColDbAccounts": "Aptiktos fermos / DB paskyros",
+    "SqlDiagColDbCompatSize": "Suderin. / Dydis",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "Šiame SQL Server egzemplioriuje naudotojo duomenų bazių nerasta (švarus egzempliorius).",
+    "SqlDiagDbNotConnected": "Prisijunkite prie SQL Server, kad peržiūrėtumėte esamas duomenų bazes, savininkus ir fermos paskyras.",
     "SqlDiagColCat": "Kat.",
     "SqlDiagColParam": "SQL parametras / Tinklas",
     "SqlDiagColCurrent": "Dabartinė reikšmė",
@@ -1022,6 +1033,9 @@
     "SqlDiagStatusWarn": "⚠ ĮSPĖJ.",
     "SqlDiagStatusFail": "✕ KLAIDA",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (auto)",
+    "SqlDiagStatusOkOpt": "✓ OK (pasir.)",
+    "SqlDiagStatusCheck": "? TIKRINTI",
     "SqlDiagPillMode1": "[M1: FARM] Pilnas / Ferma",
     "SqlDiagPillMode2": "[M2: AUTO] Autonominis",
     "SqlDiagPillMode3": "[M3: 1-SRV] Vieno serverio ferma",
@@ -1036,6 +1050,19 @@
     "SqlDiagMsgApplyingFmt": "Taikoma konfigūracija „SQL Server“ serveryje ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] Paskyra '{0}' ir SQL parametrai (MAXDOP=1, model=120) sėkmingai sukonfigūruoti!",
     "SqlDiagMsgApplyErrPrefix": "[X] Klaida",
+    "SqlDiagTipRowHint": "ℹ Užveskite pelę ant eilutės: aprašymas, būsena prieš SQL pritaikymą ir kitos reikšmės",
+    "SqlDiagTipSecAssessment": "Įvertinimas",
+    "SqlDiagTipSecBefore": "Prieš pritaikymą SQL",
+    "SqlDiagTipSecCurrent": "Dabartinė reikšmė",
+    "SqlDiagTipSecApplyEffect": "SQL pritaikymo veiksmas",
+    "SqlDiagTipSecPossible": "Kitos galimos reikšmės",
+    "SqlDiagTipStateChanged": "PAKEISTA pritaikius SQL",
+    "SqlDiagTipStateUnchanged": "Nepakeista (reikšmė liko ta pati)",
+    "SqlDiagTipStateNotRun": "Šioje sesijoje dar nevykdyta (pradinė būsena)",
+    "SqlDiagTipStateNotManaged": "Nekeičiama pritaikant SQL",
+    "SqlDiagMsgApplyChangedFmt": "[OK] Pritaikymas SQL baigtas — pakeista ({0}): {1}. Užveskite ant eilutės palyginimui prieš/po.",
+    "SqlDiagMsgApplyNoChange": "[OK] Pritaikymas SQL baigtas — 0 pakeitimų (visi pasirinkti SQL parametrai jau buvo sukonfigūruoti).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Baigta be variklio pakeitimų — MAXDOP, model ir Cost/CLR keitimui būtina sysadmin rolė.",
     "SqlDiagProgressStep1": "1/4 žingsnis: Tinklas, IP adresai, TCP prievadas ir SQL kliento pseudonimas...",
     "SqlDiagProgressStep2": "2/4 žingsnis: SQL versija, 'model' DB suderinamumo lygis (120), MAXDOP ir lygiagretumas...",
     "SqlDiagProgressStep3": "3/4 žingsnis: Tikrinamos paskyrų teisės „SQL Server“ serveryje (dbcreator, securityadmin)...",
@@ -1322,7 +1349,7 @@
     "AccKerbColRole": "Paskyros vaidmuo",
     "AccKerbColAccount": "Paskyra (DOMENAS\\vartotojas arba gMSA$)",
     "AccKerbColDesc": "Reikalingos teisės ir paskirtis",
-    "AccKerbRoleInstall": "Diegimo paskyra (sp-install):",
+    "AccKerbRoleInstall": "Diegimo paskyra (sp-installer):",
     "AccKerbDescInstall": "Vietinis administratorius + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Fermos paskyra (sp-farm):",
     "AccKerbDescFarm": "ConfigDB, Centrinio administravimo ir SPTimerV4 tarnybos paskyra",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Komponentų atsisiuntimo sąrašas su individualiais [v] pasirinkimo laukeliais.\nPerjunkite pirmojo stulpelio laukelius, kad rankiniu būdu įtrauktumėte arba praleistumėte konkrečius failus. Spustelėkite eilutę dešiniuoju pelės mygtuku, kad atidarytumėte KB straipsnį arba nukopijuotumėte atsisiuntimo URL.\n\nPavyzdys: Rankiniu būdu atžymėkite SSMS, jei šiame serveryje nereikia SQL valdymo įrankių.",
       "ExtractShowAll": "Kartu su dar neišskleistais paketais parodo ir jau išskleistus bei paruoštus paketus.\nPagal numatytuosius nustatymus atžymėta, kad sąraše būtų rodomi tik dar neparuošti elementai.\n\nPavyzdys: Pažymėkite, kad patikrintumėte visų išskleistų diegimo programų tikslinius aplankus ir parengties būseną.",
       "AutoLogon": "Automatiškai prijungia dabartinę Windows paskyrą po paleidimų iš naujo, kurių reikalauja Windows naujinimai, AD DS paaukštinimas ir SharePoint diegimas.\nDiegimo metu laikinai nustato Winlogon AutoAdminLogon ir pabaigus automatiškai išvalo, todėl visas procesas gali vykti be priežiūros.\n\nPavyzdys: Įjunkite virtualiosiose mašinose (3 režime reikia kelių paleidimų iš naujo), šalia įveskite dabartinės paskyros slaptažodį ir leiskite diegimui vykti savarankiškai.",
-      "AutoLogonPassword": "Dabartinio prisijungusio Windows naudotojo slaptažodis, naudojamas tik AutoLogon mechanizmui po diegimo paleidimų iš naujo.\nTuri atitikti aktyvaus interaktyviojo naudotojo dabartinį Windows slaptažodį.\n\nPavyzdys: sp-install arba Administrator paskyros slaptažodis (pvz., q1! laboratorinėje VM).",
+      "AutoLogonPassword": "Dabartinio prisijungusio Windows naudotojo slaptažodis, naudojamas tik AutoLogon mechanizmui po diegimo paleidimų iš naujo.\nTuri atitikti aktyvaus interaktyviojo naudotojo dabartinį Windows slaptažodį.\n\nPavyzdys: sp-installer arba Administrator paskyros slaptažodis (pvz., q1! laboratorinėje VM).",
       "InstallStepsSelect": "Diegimo žingsnių pasirinkimo stulpelis [v].\nPažymėkite arba atžymėkite žingsnius, kuriuos norite vykdyti (būtinos priklausomybės pažymimos automatiškai, o jau atlikti žingsniai praleidžiami). Spustelėkite stulpelio antraštę [v], kad vienu metu perjungtumėte visus žingsnius.\n\nPavyzdys: Atžymėkite SSMS arba ULS Viewer, jei šiame serveryje nereikia administravimo įrankių.",
       "WizardRunLive": "Vykdo PSConfig ir priežiūros komandas tiesiogiai šio lango 2 skirtuke su eigos stebėjimu realiuoju laiku ir automatine PSCDiagnostics klaidų analize.\nAtžymėkite, jei norite paleisti PSConfig.exe atskirame klasikiniame konsolės lange.\n\nPavyzdys: Pažymėta (rekomenduojama) — rodo 1–10 etapų eigą ir iš karto nustato klaidų priežastis.",
       "WizardOpNewFarm": "Sukuria visiškai naują SharePoint serverių fermą (psconfig -cmd configdb -create).\nTiksliniame SQL Server sukuria naują konfigūracijos duomenų bazę (SharePoint_Config) ir Centrinio administravimo turinio DB. Naudokite pirmajame fermos serveryje.\n\nPavyzdys: Pradinis naujos 3 režimo Vieno serverio fermos arba pirmojo kelių serverių fermos mazgo nustatymas.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Centrinio administravimo Windows autentifikavimo teikėjas (NTLM arba Negotiate/Kerberos).\nNTLM veikia iš karto be SPN. Negotiate (Kerberos) užtikrina aukštesnį saugumą ir delegavimą, bet reikalauja galiojančių HTTP SPN įrašų Active Directory.\n\nPavyzdys: NTLM (saugiausias numatytasis pasirinkimas) arba Negotiate (Kerberos) griežtose Kerberos aplinkose.",
       "WizardSkipHelp": "Praleidžia „psconfig -cmd helpcollections -installall“ (įtaisytųjų SharePoint žinyno rinkinių diegimą).\nSutaupo apie 1–3 minutes konfigūruojant fermą. Patogu greitai atstatant laboratorijas; gamyboje palikite nepažymėtą.\n\nPavyzdys: Pažymėta greitoms testavimo VM; atžymėta pilniems gamybiniams diegimams.",
       "WizardSaveJson": "Išsaugo fermos konfigūracijos parametrus pakartotinai naudojamame JSON atsakymų faile (sp_farm_config.json) būsenos kataloge.\nLeidžia vėliau vėl įkelti lygiai tuos pačius DB pavadinimus, prievadus ir paskyras per „Įkelti JSON...“.\n\nPavyzdys: Pažymėta, kai standartizuojate pakartotinius diegimus kūrimo, testavimo ir gamybos aplinkose.",
-      "AccInstall": "Diegimo paskyra (Setup / Installer Account, pvz., sp-install), naudojama paleisti SharePoint diegimo programą, PSConfig ir PowerShell administravimo komandas.\n\nPapildomi paskyros nustatymai (be numatytųjų AD):\n• AD: PasswordNeverExpires, CannotChangePassword; naudojant Kerberos: TrustedForDelegation + AES128/AES256/RC4 šifravimas (SharePoint OU).\n• Windows grupės: vietiniai Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows prisijungimas + dbcreator ir securityadmin vaidmenys (3 režimo laboratorijoje taip pat sysadmin).\n• SharePoint: numatytasis šakninės svetainės pagrindinis svetainių rinkinio administratorius (nenaudokite IIS AppPool telkiniams).\n\nPavyzdys: SPFARM\\sp-install (3 režimas) arba CORP\\sp-install (1 režimas).",
+      "AccInstall": "Diegimo paskyra (Setup / Installer Account, pvz., sp-installer), naudojama paleisti SharePoint diegimo programą, PSConfig ir PowerShell administravimo komandas.\n\nPapildomi paskyros nustatymai (be numatytųjų AD):\n• AD: PasswordNeverExpires, CannotChangePassword; naudojant Kerberos: TrustedForDelegation + AES128/AES256/RC4 šifravimas (SharePoint OU).\n• Windows grupės: vietiniai Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows prisijungimas + dbcreator ir securityadmin vaidmenys (3 režimo laboratorijoje taip pat sysadmin).\n• SharePoint: numatytasis šakninės svetainės pagrindinis svetainių rinkinio administratorius (nenaudokite IIS AppPool telkiniams).\n\nPavyzdys: SPFARM\\sp-installer (3 režimas) arba CORP\\sp-installer (1 režimas).",
       "AccAppPool": "IIS žiniatinklio programų telkinio (Web Application Pool) tapatybė (pvz., sp-apppool), vykdanti w3wp.exe darbuotojo procesus galutinių naudotojų SharePoint svetainėms.\n\nPapildomi paskyros nustatymai (be numatytųjų AD):\n• AD: PasswordNeverExpires, CannotChangePassword; naudojant Kerberos: TrustedForDelegation, AES128/AES256/RC4 ir HTTP/<host> + HTTP/<host>.<domain> SPN (SharePoint OU).\n• Windows grupės: WSS_WPG, Performance Monitor Users, Performance Log Users (aiškiai neįtraukta į Administrators ir WSS_ADMIN_WPG).\n• SQL Server: Windows prisijungimas (CONNECT SQL 1 režime; sysadmin 3 režimo laboratorijoje) + db_owner turinio DB (suteikia SharePoint).\n• SharePoint: užregistruota kaip valdomoji paskyra (SPManagedAccount).\n\nPavyzdys: SPFARM\\sp-apppool (atskiria žiniatinklio turinio procesus nuo fermos administratoriaus teisių).",
       "AccServices": "SharePoint tarnybų programų telkinio (Service Applications Pool) tapatybė (pvz., sp-services), vykdanti MMS, Secure Store, BDC, App Management ir User Profile Service.\n\nPapildomi paskyros nustatymai (be numatytųjų AD):\n• AD: PasswordNeverExpires, CannotChangePassword; naudojant Kerberos: TrustedForDelegation + AES128/AES256/RC4 šifravimas (SharePoint OU).\n• Windows grupės: WSS_WPG, Performance Monitor Users, Performance Log Users (aiškiai neįtraukta į Administrators ir WSS_ADMIN_WPG).\n• SQL Server: Windows prisijungimas (CONNECT SQL 1 režime; sysadmin 3 režimo laboratorijoje).\n• SharePoint: užregistruota kaip valdomoji paskyra telkiniui „SharePoint Web Services Default“.\n\nPavyzdys: SPFARM\\sp-services (gerosios praktikos atskyrimas nuo sp-apppool ir sp-farm).",
       "AccSearch": "Atskiroji SharePoint Search tarnybos paskyra (pvz., sp-search), skirta OSearch / Host Controller tarnyboms ir Search programų telkiniui.\n\nPapildomi paskyros nustatymai (be numatytųjų AD):\n• AD: PasswordNeverExpires, CannotChangePassword; naudojant Kerberos: TrustedForDelegation + AES128/AES256/RC4 šifravimas (SharePoint OU).\n• Windows grupės: WSS_WPG, Performance Monitor Users, Performance Log Users (aiškiai neįtraukta į Administrators ir WSS_ADMIN_WPG).\n• SQL Server: Windows prisijungimas (CONNECT SQL 1 režime; sysadmin 3 režimo laboratorijoje).\n• SharePoint: užregistruota kaip valdomoji paskyra, priskirta Search Service ir „SharePoint Search Service Pool“.\n\nPavyzdys: SPFARM\\sp-search (izoliuoja paieškos apkrovas nuo kitų tarnybų programų).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Naudotojų autentifikavimo režimas naujai žiniatinklio programai.\n• Claims NTLM — rekomenduojamas standartas (veikia iš karto be SPN).\n• Claims Kerberos (Negotiate) — stipriausia apsauga ir delegavimas, būtini HTTP SPN.\n• Classic NTLM — senasis režimas tik SP 2010.\n\nPavyzdys: Claims NTLM (dažniausias) arba Claims Kerberos domenuose su sukonfigūruotu Kerberos.",
       "WizardWaDb": "SQL Server turinio duomenų bazės (Content Database) pavadinimas, kurioje saugomi visi šios žiniatinklio programos dokumentai, sąrašai ir puslapiai.\n\nPavyzdys: WSS_Content (numatytasis), WSS_Content_Intranet arba SP_Content_Portal80.",
       "WizardSiteTitle": "Šakninio svetainių rinkinio rodomas pavadinimas portalo antraštėje ir naršyklės skirtuke.\nVėliau bet kada galima pakeisti svetainės nustatymuose.\n\nPavyzdys: SharePoint Intranet, Įmonės portalas arba SP2013 Lab.",
-      "WizardSiteAdmin1": "Pagrindinis svetainių rinkinio administratorius (Primary Site Collection Administrator), turintis visišką naujos šakninės svetainės kontrolę.\nPaprastai diegimo paskyra (sp-install) arba paskirtas SharePoint administratorius formatu DOMENAS\\naudotojas.\n\nPavyzdys: SPFARM\\sp-install arba CORP\\jonas.jonaitis.",
+      "WizardSiteAdmin1": "Pagrindinis svetainių rinkinio administratorius (Primary Site Collection Administrator), turintis visišką naujos šakninės svetainės kontrolę.\nPaprastai diegimo paskyra (sp-installer) arba paskirtas SharePoint administratorius formatu DOMENAS\\naudotojas.\n\nPavyzdys: SPFARM\\sp-installer arba CORP\\jonas.jonaitis.",
       "WizardSiteAdmin2": "Pasirinktinis atsarginis svetainių rinkinio administratorius (Secondary Site Collection Administrator).\nRekomenduojama gamyboje, jei pagrindinio administratoriaus paskyra būtų užrakinta ar nepasiekiama; laboratorijose galima palikti tuščią.\n\nPavyzdys: Tuščia laboratorijose arba SPFARM\\Administrator / CORP\\sp-admin2 gamyboje.",
       "WizardSiteTemplate": "Pradinis šakninio svetainių rinkinio šablonas, apibrėžiantis išdėstymą, bibliotekas ir suaktyvintas funkcijas.\n• STS#0 — Klasikinė komandos svetainė (palaikoma visose SP 2010–SE versijose).\n• STS#3 / SITEPAGEPUBLISHING#0 — Modernūs šablonai (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Publikavimo, Dokumentų centro, Wiki šablonai (SharePoint Server).\n\nPavyzdys: STS#0 - Team Site (Classic) SP 2010–2016 arba STS#3 SP 2019/SE.",
       "WizardSiteLang": "Naujai kuriamo šakninio svetainių rinkinio sąsajos kalba (LCID).\nPastaba: Pasirinkta kalba jau turi būti įdiegta SharePoint (kaip bazinė kalba arba kalbos paketas), kitaip svetainės kūrimas nepavyks.\n\nPavyzdys: 1033 - English (en-US) (visada pasiekiama) arba 1063 - Lietuvių (lt-LT) įdiegus lietuvišką kalbos paketą.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Trumpasis Active Directory domeno NetBIOS pavadinimas (iki 15 simbolių, didžiosios raidės, be taškų), naudojamas DOMENAS\\naudotojas prisijungimuose.\nBet koks pakeitimas automatiškai atnaujina prefiksą visuose SharePoint ir SQL paskyrų laukuose žemiau (nepriklausomai nuo to, kuriuose įdėtuosiuose AD OU yra paskyros).\n\nPavyzdys: SPFARM (domenui spfarm.local) arba CORP (domenui corp.company.local).",
       "AdPromoteDc": "Įdiegia Active Directory Domain Services (AD DS) + DNS ir 3 režime automatiškai paaukština šį serverį iki domeno valdiklio (DC), kai kompiuteris yra WORKGROUP darbo grupėje.\nAtžymėkite tik tada, jei planuojate pirmiausia rankiniu būdu prijungti serverį prie esamo išorinio AD domeno.\n\nPavyzdys: Pažymėta savarankiškoms 3 režimo laboratorijoms (po DC paaukštinimo atliekamas 1 automatinis paleidimas iš naujo).",
       "AdDsrmPassword": "Katalogų tarnybų atkūrimo režimo (DSRM) administratoriaus slaptažodis, būtinas paaukštinant domeno valdiklį.\nNaudojamas tik AD atkūrimo paleidimo metu (atskiras nuo įprastų domeno prisijungimų). Turi atitikti Windows sudėtingumo taisykles (bent 8 simboliai, didžiosios/mažosios raidės, skaitmuo, simbolis).\n\nPavyzdys: Pa$$w0rd (laboratorijose) arba stiprus saugykloje laikomas atkūrimo slaptažodis.",
-      "AccountsPassword": "Pradinis slaptažodis, naudojamas kuriant AD tarnybų paskyras (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) ir perduodamas fermos konfigūracijai.\nGamyboje kiekvienai paskyrai nustatykite unikalų slaptažodį arba naudokite gMSA, kur palaikoma.\n\nPavyzdys: q1! (numatytasis laboratorijos slaptažodis 3 režimo vietiniam AD) arba politiką atitinkantis įmonės slaptažodis.",
+      "AccountsPassword": "Pradinis slaptažodis, naudojamas kuriant AD tarnybų paskyras (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) ir perduodamas fermos konfigūracijai.\nGamyboje kiekvienai paskyrai nustatykite unikalų slaptažodį arba naudokite gMSA, kur palaikoma.\n\nPavyzdys: q1! (numatytasis laboratorijos slaptažodis 3 režimo vietiniam AD) arba politiką atitinkantis įmonės slaptažodis.",
       "UseSqlGmsa": "Sukonfigūruoja SQL Server Engine ir Agent veikti naudojant grupines valdomąsias tarnybų paskyras (gMSA su „$“ pabaigoje, pvz., SPFARM\\sql-engine$) su automatiniu AD slaptažodžio keitimu.\nReikalauja Active Directory (WS 2012+) ir KDS šakninio rakto. Pašalina rankinės SQL tarnybų slaptažodžių priežiūros poreikį.\n\nPavyzdys: Įjunkite sustiprinto saugumo AD aplinkose automatiniam SQL slaptažodžių valdymui; paprastose laboratorijose palikite atžymėtą.",
       "SpAuthMode": "Tikslinis Windows autentifikavimo protokolas SharePoint žiniatinklio programoms ir diagnostikai.\n• NTLM — paprasčiausia sąranka, nereikia SPN nei delegavimo.\n• Kerberos (Negotiate) — mažesnė DC apkrova ir dvigubo šuolio (double-hop) delegavimas į SQL/BI, būtini HTTP SPN.\n\nPavyzdys: NTLM greitam paleidimui arba Kerberos (Negotiate), kai naudojami deleguoti BI/SQL ryšiai.",
       "SqlAuthMode": "Tikslinis autentifikavimo protokolas SharePoint ir SQL Server ryšiams.\nPasirinkus Kerberos, įrankis patikrina / užregistruoja MSSQLSvc SPN paskyroje sql-engine ir patikrina SQL sys.dm_exec_connections, ar auth_scheme = KERBEROS.\n\nPavyzdys: NTLM (vietiniam SQL tame pačiame serveryje) arba Kerberos (rekomenduojama nuotoliniams domeno SQL serveriams).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "Žymimas SharePoint kalbų paketų sąrašas.\nSpustelėkite bet kurią eilutę, kad įjungtumėte arba išjungtumėte to kalbos paketo ir jo Proofing Tools atsisiuntimą.\n\nPavyzdys: Pažymėkite Lietuvių (lt-LT) ir Vokiečių (de-DE), tada spustelėkite „Taikyti ir uždaryti“.",
       "ElevAdminUser": "Paskyros su vietinio administratoriaus teisėmis pavadinimas, naudojamas diegimo proceso teisėms pakelti (UAC).\nPalaiko tiek vietinę (.\\Administrator), tiek domeno (DOMENAS\\naudotojas) sintaksę.\n\nPavyzdys: .\\Administrator (vietinis administratorius) arba SPFARM\\Administrator (domeno administratorius).",
       "ElevAdminPass": "Aukščiau nurodytos Windows administratoriaus paskyros slaptažodis, naudojamas tik paleidžiant procesą pakeltomis teisėmis.\n\nPavyzdys: Vietinės Administrator paskyros slaptažodis (pvz., q1! laboratorinėje VM).",
-      "SharePointAdOu": "Tikslinis Active Directory organizacinis vienetas (OU), kuriame bus kuriamos NAUJOS SharePoint tarnybų paskyros (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nPalaiko bet kokio gylio įdėtuosius OU kelius (pvz., OU=SharePoint,OU=ServiceAccounts) arba pilnus DN. Esamos paskyros randamos visame domeno pomedyje ir niekada nėra perkeliamos iš savo dabartinių OU ar saugos grupių.\n\nPavyzdys: OU=SharePoint,OU=ServiceAccounts arba OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Tikslinis Active Directory organizacinis vienetas (OU), kuriame bus kuriamos NAUJOS SharePoint tarnybų paskyros (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nPalaiko bet kokio gylio įdėtuosius OU kelius (pvz., OU=SharePoint,OU=ServiceAccounts) arba pilnus DN. Esamos paskyros randamos visame domeno pomedyje ir niekada nėra perkeliamos iš savo dabartinių OU ar saugos grupių.\n\nPavyzdys: OU=SharePoint,OU=ServiceAccounts arba OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Atskiras Active Directory organizacinis vienetas (OU) arba konteineris NAUJOMS SQL Server tarnybų paskyroms (sql-engine / sql-agent, standartinėms arba gMSA) — nepriklausomas nuo SharePoint paskyrų.\nPalaiko įdėtuosius OU ir integruotą gMSA konteinerį (CN=Managed Service Accounts). Esamos SQL paskyros bet kuriame OU aptinkamos automatiškai per viso domeno pomedžio paiešką.\n\nPavyzdys: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra arba CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Atidaro specialų Active Directory domeno (FQDN, NetBIOS, atskiri įdėtieji OU SharePoint ir SQL), visų tarnybų paskyrų (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), slaptažodžių, fermos slaptosios frazės ir NTLM / Kerberos (SPN) diagnostikos konfigūravimo langą.\n\nPavyzdys: Spustelėkite prieš diegdami 1 arba 3 režime, kad pritaikytumėte AD domeną, OU kelius, paskyrų pavadinimus ir slaptažodžius, įjungtumėte SQL gMSA arba perjungtumėte autentifikavimą į Kerberos.",
-      "AccKerbBtnVerify": "Paleidžia tik skaitomą diagnostinę patikrą (NEATLIEKA jokių pakeitimų AD, SQL, registre ar konfigūracijos failuose) naudodama dabartines formos reikšmes ir viršuje pateikia [PASS]/[WARN]/[FAIL] ataskaitą.\n\nTikrina:\n• AD domeną, DNS, AD DS/DNS funkcijas (3 režimas) ir KDS šakninį raktą (gMSA),\n• visų 8 paskyrų buvimą, aktyvumą ir prisijungimą slaptažodžiu visame AD (bei vietinio administratoriaus teises sp-install ir jų nebuvimą sp-crawl),\n• DisableLoopbackCheck, tiesioginį SQL ryšį ir SQL vaidmenis (dbcreator/securityadmin/sysadmin),\n• SPN (MSSQLSvc/*, HTTP/*), dubliuotus SPN (setspn -X) ir realų SQL auth_scheme (NTLM/KERBEROS).\n\nPavyzdys: Spustelėkite paredagavę paskyras, slaptažodžius ar perjungę į Kerberos, kad prieš išsaugodami pamatytumėte, kas veikia, o ko trūksta.",
-      "AccKerbBtnProvision": "Išsaugo dabartinę konfigūraciją į sp_accounts_config.json, nedelsiant parengia Windows/AD/SQL ir automatiškai pakartoja pilną patikrą (šis langas lieka atidarytas).\n\nAtliekami veiksmai:\n• Registras: nustato DisableLoopbackCheck=1 ir DisableStrictNameChecking=1,\n• AD (kai prijungta prie domeno): sukuria trūkstamą KDS šakninį raktą (gMSA/DC), trūkstamus OU, tarnybų paskyras arba SQL gMSA paskyras bei Kerberos delegavimą / šifravimą (išskyrus sp-crawl); esamos paskyros lieka savo OU,\n• Windows grupės: prideda sp-install ir sp-farm į Administrators, o atitinkamas SP paskyras į WSS_WPG/WSS_ADMIN_WPG,\n• SPN ir SQL: užregistruoja MSSQLSvc/* ir HTTP/* (Kerberos), o jei SQL pasiekiamas — sukuria prisijungimus ir suteikia vaidmenis (dbcreator/securityadmin; 3 režime taip pat sysadmin).\n\nWORKGROUP aplinkoje tik išsaugo konfigūraciją (DC paaukštinimas ir parengimas vyksta 3 režimo 1 žingsnyje). Išjungta 2 režime.\n\nPavyzdys: Spustelėkite prie domeno prijungtame serveryje (1 režime arba 3 režime po DC paaukštinimo), kad iškart sukurtumėte trūkstamas AD paskyras, SPN ir SQL prisijungimus.",
+      "BtnAccountsKerberos": "Atidaro specialų Active Directory domeno (FQDN, NetBIOS, atskiri įdėtieji OU SharePoint ir SQL), visų tarnybų paskyrų (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), slaptažodžių, fermos slaptosios frazės ir NTLM / Kerberos (SPN) diagnostikos konfigūravimo langą.\n\nPavyzdys: Spustelėkite prieš diegdami 1 arba 3 režime, kad pritaikytumėte AD domeną, OU kelius, paskyrų pavadinimus ir slaptažodžius, įjungtumėte SQL gMSA arba perjungtumėte autentifikavimą į Kerberos.",
+      "AccKerbBtnVerify": "Paleidžia tik skaitomą diagnostinę patikrą (NEATLIEKA jokių pakeitimų AD, SQL, registre ar konfigūracijos failuose) naudodama dabartines formos reikšmes ir viršuje pateikia [PASS]/[WARN]/[FAIL] ataskaitą.\n\nTikrina:\n• AD domeną, DNS, AD DS/DNS funkcijas (3 režimas) ir KDS šakninį raktą (gMSA),\n• visų 8 paskyrų buvimą, aktyvumą ir prisijungimą slaptažodžiu visame AD (bei vietinio administratoriaus teises sp-installer ir jų nebuvimą sp-crawl),\n• DisableLoopbackCheck, tiesioginį SQL ryšį ir SQL vaidmenis (dbcreator/securityadmin/sysadmin),\n• SPN (MSSQLSvc/*, HTTP/*), dubliuotus SPN (setspn -X) ir realų SQL auth_scheme (NTLM/KERBEROS).\n\nPavyzdys: Spustelėkite paredagavę paskyras, slaptažodžius ar perjungę į Kerberos, kad prieš išsaugodami pamatytumėte, kas veikia, o ko trūksta.",
+      "AccKerbBtnProvision": "Išsaugo dabartinę konfigūraciją į sp_accounts_config.json, nedelsiant parengia Windows/AD/SQL ir automatiškai pakartoja pilną patikrą (šis langas lieka atidarytas).\n\nAtliekami veiksmai:\n• Registras: nustato DisableLoopbackCheck=1 ir DisableStrictNameChecking=1,\n• AD (kai prijungta prie domeno): sukuria trūkstamą KDS šakninį raktą (gMSA/DC), trūkstamus OU, tarnybų paskyras arba SQL gMSA paskyras bei Kerberos delegavimą / šifravimą (išskyrus sp-crawl); esamos paskyros lieka savo OU,\n• Windows grupės: prideda sp-installer ir sp-farm į Administrators, o atitinkamas SP paskyras į WSS_WPG/WSS_ADMIN_WPG,\n• SPN ir SQL: užregistruoja MSSQLSvc/* ir HTTP/* (Kerberos), o jei SQL pasiekiamas — sukuria prisijungimus ir suteikia vaidmenis (dbcreator/securityadmin; 3 režime taip pat sysadmin).\n\nWORKGROUP aplinkoje tik išsaugo konfigūraciją (DC paaukštinimas ir parengimas vyksta 3 režimo 1 žingsnyje). Išjungta 2 režime.\n\nPavyzdys: Spustelėkite prie domeno prijungtame serveryje (1 režime arba 3 režime po DC paaukštinimo), kad iškart sukurtumėte trūkstamas AD paskyras, SPN ir SQL prisijungimus.",
       "AccKerbBtnSave": "Išsaugo visus šio lango nustatymus (AD domeną, OU, visas 8 paskyras, slaptažodžius, fermos slaptąją frazę, gMSA, NTLM/Kerberos režimus, SQL egzempliorių ir žiniatinklio pagrindinį kompiuterį) į config\\state\\sp_accounts_config.json, atnaujina pagrindinį diegimo programos langą ir uždaro šį dialogo langą.\n\nKitaip nei „Sukurti AD paskyras, SPN ir SQL“, dabar NEATLIEKA jokių pakeitimų AD, SQL ar registre — išsaugotos reikšmės bus pritaikytos automatiškai vėlesniuose diegimo žingsniuose (AD DS, SQL, PSConfig). Išjungta 2 režime (Autonominis).\n\nPavyzdys: Spustelėkite 3 režime prieš pradedant diegimą (dar esant WORKGROUP) arba 1 režime, kai AD/SQL paskyros jau egzistuoja ir norite jas tik išsaugoti diegimo programai.",
       "AccKerbBtnCancel": "Uždaro paskyrų konfigūravimo langą neišsaugant neįrašytų formos laukų pakeitimų ir neatnaujinant laukų pagrindiniame diegimo programos lange.\n\nPastaba: Jei anksčiau jau spustelėjote „Sukurti AD paskyras, SPN ir SQL“, ta konfigūracija jau buvo išsaugota, o AD/SQL/registre jau pritaikyti pakeitimai nėra atšaukiami.\n\nPavyzdys: Spustelėkite norėdami išeiti iš peržiūros (pvz., 2 režime Autonominis) arba atmesti atsitiktinius paskyrų pavadinimų ir slaptažodžių pakeitimus.",
       "AccKerbChkRelaxPwd": "Pasirinktinė parinktis tik izoliuotai 3 režimo laboratorijai (vietiniam AD DS domeno valdikliui). Pažymėjus, diegimo programa gali sušvelninti vietinio DC numatytąją domeno slaptažodžių politiką, jei įvestas tarnybų paskyrų slaptažodis neatitinka AD sudėtingumo reikalavimų. Saugumo sumetimais pagal numatytuosius nustatymus išjungta ir visam laikui užblokuota 1 režime (esamame gamybiniame domene).\n\nPavyzdys: Palikite atžymėtą naudojant stiprų slaptažodį (pvz., Pa$$w0rd!2026) arba aiškiai įjunkite tik vienkartinėje 3 režimo laboratorijos VM.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "UEFI Secure Boot DBX atšaukimų duomenų bazės saugos naujinimas sistemai Windows Server 2012 R2. Blokuoja žinomų pažeidžiamų paleidyklų vykdymą paleidžiant sistemą.",
       "kb5031419": "Galutinis mėnesinis saugos ir kokybės naujinimų paketas (Security Monthly Quality Rollup) sistemai Windows Server 2012 R2. Įdiegia kaupiamąsias saugos ir patikimumo pataisas OS branduoliui, IIS, SMB, Kerberos ir pagrindinėms Windows tarnyboms.",
       "kb5029915": ".NET Framework 3.5 saugos ir kokybės naujinimų paketas sistemai Windows Server 2012 R2. Ištaiso saugos spragas ir vykdymo aplinkos klaidas .NET 3.5, kurį naudoja WIF 3.5 ir senesni SharePoint komponentai.",
-      "kb5131083": "2026-11 priežiūros dėklo naujinimas (SSU) sistemai Windows Server 2016, atnaujinantis Windows priežiūros variklį (CBS). Kad diegimas būtų patikimas, turi būti pritaikytas prieš naujausią kaupiamąjį naujinimą.",
-      "kb5131291": "2026-11 kaupiamasis naujinimas sistemai Windows Server 2016. Įdiegia visas kaupiamąsias saugos ir kokybės pataisas Windows branduoliui, IIS, AD DS, Kerberos ir tinklui.",
+      "kb5134638": "2026-12 priežiūros dėklo naujinimas (SSU) sistemai Windows Server 2016, atnaujinantis Windows priežiūros variklį (CBS). Kad diegimas būtų patikimas, turi būti pritaikytas prieš naujausią kaupiamąjį naujinimą.",
+      "kb5143581": "2026-12 kaupiamasis naujinimas sistemai Windows Server 2016. Įdiegia visas kaupiamąsias saugos ir kokybės pataisas Windows branduoliui, IIS, AD DS, Kerberos ir tinklui.",
       "kb5005112": "Tarpinis priežiūros dėklo naujinimas (Bridge SSU) sistemai Windows Server 2019. Privalomas parengiamasis žingsnis, leidžiantis šviežiems WS2019 atvaizdams įdiegti šiuolaikinius naujausius kaupiamuosius naujinimus (LCU).",
-      "kb5136490": "2026-11 kaupiamasis naujinimas sistemai Windows Server 2019. Pritaiko visus kaupiamuosius saugos ir patikimumo patobulinimus OS branduoliui, IIS, Kerberos ir Active Directory.",
+      "kb5143582": "2026-12 kaupiamasis naujinimas sistemai Windows Server 2019. Pritaiko visus kaupiamuosius saugos ir patikimumo patobulinimus OS branduoliui, IIS, Kerberos ir Active Directory.",
       "kb974405": "Įdiegia Windows Identity Foundation (WIF) sistemai Windows 7 SP1 x64 (Server WIF funkcijos kliento atitikmuo). Suteikia SharePoint 2010/2013 reikalingą pretenzijomis (Claims) pagrįstą autentifikavimą.",
       "kb976462": "SharePoint 2010 būtina WCF Data Services karštoji pataisa sistemai Windows 7 SP1 x64. Užtikrina tinkamą REST/OData duomenų tarnybų (ListData.svc) veikimą kūrimo aplinkose sistemoje Windows 7.",
       "kb4490628": "2019-03 tarpinis priežiūros dėklo naujinimas (Bridge SSU) sistemai Windows 7 SP1 x64. Būtinas parengiamasis komponentas prieš diegiant SHA-2 kodo pasirašymo palaikymą ir vėlesnius paketus.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Neprisijungus įdiegia Microsoft .NET Framework 4.8 vykdymo aplinką. Suteikia visišką TLS 1.2 palaikymą, šiuolaikines API PowerShell/SSMS/SQL Server ir atnaujintą CLR, reikalingą SharePoint.",
       "kb3191564": "Įdiegia Windows Management Framework 5.1 (PowerShell 5.1) sistemose Windows Server 2012 R2 ir Windows 8.1. Suteikia šiuolaikinį PowerShell variklį, būtiną diegimo automatizavimui ir fermos valdymo scenarijams.",
       "kb5031003": "Galutinis .NET Framework 4.8 saugos ir kokybės naujinimų paketas sistemai Windows Server 2012 R2. Pritaiko kaupiamąsias CLR ir ASP.NET saugos bei patikimumo pataisas.",
-      "kb5127684": "2026-10 kaupiamasis .NET Framework 4.8 naujinimas sistemai Windows Server 2016. Atnaujina .NET 4.8 ir ASP.NET vykdymo aplinkas naujausiomis saugos ir patikimumo pataisomis.",
-      "kb5127685": "2026-10 kaupiamasis .NET Framework 3.5 ir 4.8 naujinimas sistemai Windows Server 2019. Suteikia kaupiamąsias saugos ir kokybės pataisas abiem SharePoint naudojamoms .NET vykdymo aplinkoms.",
+      "kb5137295": "2026-12 kaupiamasis .NET Framework 4.8 naujinimas sistemai Windows Server 2016. Atnaujina .NET 4.8 ir ASP.NET vykdymo aplinkas naujausiomis saugos ir patikimumo pataisomis.",
+      "kb5137289": "2026-12 kaupiamasis .NET Framework 3.5 ir 4.8 naujinimas sistemai Windows Server 2019. Suteikia kaupiamąsias saugos ir kokybės pataisas abiem SharePoint naudojamoms .NET vykdymo aplinkoms.",
       "kb4532941": "2020-01 .NET Framework 4.8 saugos ir kokybės naujinimų paketas sistemai Windows 7 SP1 x64. Ištaiso saugos problemas ir pagerina .NET 4.8 vykdymo aplinkos stabilumą.",
       "kb5020878": "2022-12 .NET Framework 4.8 saugos ir kokybės naujinimų paketas sistemai Windows 8.1 x64. Pritaiko galutines saugos ir kokybės pataisas .NET 4.8 vykdymo aplinkai.",
-      "kb5136487": "2026-11 kaupiamasis naujinimas sistemai Windows Server 2022 (21H2). Įdiegia kaupiamąsias saugos ir patikimumo pataisas Windows branduoliui, IIS, Kerberos ir Active Directory.",
-      "kb5127687": "2026-10 kaupiamasis .NET Framework 3.5 ir 4.8 naujinimas sistemai Windows Server 2022. Atnaujina abi .NET vykdymo aplinkas naujausiomis ASP.NET ir CLR saugos bei stabilumo pataisomis.",
+      "kb5143584": "2026-12 kaupiamasis naujinimas sistemai Windows Server 2022 (21H2). Įdiegia kaupiamąsias saugos ir patikimumo pataisas Windows branduoliui, IIS, Kerberos ir Active Directory.",
+      "kb5137287": "2026-12 kaupiamasis .NET Framework 3.5 ir 4.8 naujinimas sistemai Windows Server 2022. Atnaujina abi .NET vykdymo aplinkas naujausiomis ASP.NET ir CLR saugos bei stabilumo pataisomis.",
       "kb5066791": "2025-10 kaupiamasis naujinimas sistemai Windows 10 22H2 x64. Atnaujina Windows 10 kliento OS iki naujausio saugos ir patikimumo pataisų lygio.",
       "kb5066135": "2025-10 kaupiamasis .NET Framework 3.5 ir 4.8 naujinimas sistemai Windows 10 22H2 x64. Pateikia kaupiamąsias saugos ir kokybės pataisas .NET vykdymo aplinkoms.",
       "kb5043080": "2024-09 kontrolinio taško kaupiamasis naujinimas (Checkpoint Cumulative Update) sistemai Windows 24H2 (WS2025 / Windows 11). Privalomas bazinis taškas prieš diegiant vėlesnius 24H2 kaupiamuosius naujinimus.",
-      "kb5136489": "2026-11 kaupiamasis naujinimas sistemai Windows Server 2025 (24H2). Įdiegia kaupiamąsias saugos ir kokybės pataisas IIS, AD DS, tinklui ir OS branduoliui.",
-      "kb5132061": "2026-11 kaupiamasis naujinimas sistemai Windows 11 (24H2 / 25H2) x64. Pritaiko kaupiamuosius saugos ir patikimumo patobulinimus kliento OS.",
-      "kb5127690": "2026-10 kaupiamasis .NET Framework 3.5 ir 4.8.1 naujinimas sistemai Windows Server 2025 / Windows 11 24H2. Atnaujina abi .NET vykdymo aplinkas dabartinėmis saugos ir patikimumo pataisomis.",
+      "kb5143580": "2026-12 kaupiamasis naujinimas sistemai Windows Server 2025 (24H2). Įdiegia kaupiamąsias saugos ir kokybės pataisas IIS, AD DS, tinklui ir OS branduoliui.",
+      "kb5143579": "2026-12 kaupiamasis naujinimas sistemai Windows 11 (24H2 / 25H2) x64. Pritaiko kaupiamuosius saugos ir patikimumo patobulinimus kliento OS.",
+      "kb5137282": "2026-12 kaupiamasis .NET Framework 3.5 ir 4.8.1 naujinimas sistemai Windows Server 2025 / Windows 11 24H2. Atnaujina abi .NET vykdymo aplinkas dabartinėmis saugos ir patikimumo pataisomis.",
       "prep-7zip": "Išskleidžia nešiojamąją 7-Zip archyvavimo priemonę (7z.exe) į aplanką InstallersUnpacked\\7zip. Tolesni paruošimo žingsniai ją naudoja ISO atvaizdams, save išskleidžiantiems EXE paketams ir CAB archyvams išpakuoti.",
       "prereq-sqlncli-2008r2": "Įdiegia Microsoft SQL Server 2008 R2 SP3 Native Client su TLS 1.2 palaikymu (KB4057113). Būtinas SharePoint 2010 saugiam ryšiui su SQL Server duomenų bazėmis.",
       "prereq-sqlclr-2008r2": "Įdiegia SQL Server 2008 R2 SP3 System CLR Types (SQL geometry, geography ir hierarchyid duomenų tipus). Būtinas SharePoint 2010 ataskaitų ir BI komponentų priklausomas komponentas.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Įdiegia AppFabric 1.1 7-ąjį kaupiamąjį naujinimą (KB3092423). Naujausias Microsoft AppFabric paketas, šalinantis atminties nutekėjimus, Distributed Cache strigimus ir klasterio patikimumo klaidas.",
       "prereq-appfabric-hf": "Įdiegia AppFabric 1.1 .NET 4.6+ šiukšlių surinkimo (Garbage Collection) karštąją pataisą (KB3199763). Užkerta kelią Distributed Cache tarnybos strigimams ir gedimams veikiant su .NET Framework 4.6 arba 4.8.",
       "prereq-vcredist2012": "Įdiegia Microsoft Visual C++ 2012 Update 4 Redistributable (x64). Būtinas prigimtiniams C++ komponentams (įskaitant paieškos ir indeksavimo variklius) SharePoint Server 2016 ir 2019.",
-      "prereq-vcredist-v14": "Įdiegia naujausią bendrąją Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37029.0). Visiškai atgal suderinama v14 vykdymo aplinka, pakeičianti senesnius VC++ 2015/2017/2019/2022 paketus SharePoint Server 2016, 2019 ir SE su naujausiomis saugos pataisomis ir be SQL Server konfliktų.",
+      "prereq-vcredist-v14": "Įdiegia naujausią bendrąją Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37025.0). Visiškai atgal suderinama v14 vykdymo aplinka, pakeičianti senesnius VC++ 2015/2017/2019/2022 paketus SharePoint Server 2016, 2019 ir SE su naujausiomis saugos pataisomis ir be SQL Server konfliktų.",
       "install-adds-environment": "Sukonfigūruoja 3 režimo Active Directory aplinką: paaukština šį kompiuterį iki naujo AD DS + DNS miško domeno valdiklio (DC), sukuria KDS šakninį raktą (gMSA), sukuria SharePoint/SQL OU ir tarnybų paskyras bei užregistruoja Kerberos SPN.",
       "prep-sql-installer": "Išskleidžia atsisiųstą Microsoft SQL Server diegimo laikmeną arba ISO į InstallersUnpacked, paruošdamas failus automatiniam vietinio SHAREPOINT egzemplioriaus diegimui.",
       "sql-install": "Vykdo automatinį vietinio Microsoft SQL Server egzemplioriaus (SHAREPOINT) diegimą pagal sugeneruotą SETUP.INI (rūšiavimas Latin1_General_CI_AS_KS_WS, įjungtas TCP/IP, sukonfigūruotos tarnybų paskyros ir pasirinktinis SQL Agent).",

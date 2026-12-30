@@ -1,5 +1,5 @@
 {
-  "version": "3.0.8",
-  "releaseDate": "2026-11-30",
-  "description": "Added mandatory pre-unpack and pre-execution integrity verification (official Microsoft SHA-256 + offline-tolerant Microsoft Authenticode signature checks) for offline/manual packages, SQL installers/CUs/SSMS, and Windows MSU updates; removed non-official fixed hash on multi-edition sql2014-full-iso and fixed KB5029185 byte size"
+  "version": "3.1.0",
+  "releaseDate": "2026-12-30",
+  "description": "December 2026 security & CU refresh (SPSSE KB5002953 16.0.20326.20440, CVE-2026-105519 Windows OOB LCUs, CVE-2026-142748 .NET updates, SQL 2017/2022/2025 Dec 2026 GDRs, 7-Zip 26.07, VC++ v14 14.52.37025.0), 50-language self-compiling SPAdminExtensions.wsp (CreateSiteWithDb, RenameSiteAndDb, KerberosDiagnostics + delegated SPN editor, Foundation Services Ribbon, CA MUI), automatic SP-HTTPS-Redirect IIS site, consolidated 3-tab Farm Configuration Wizard with Stage-2 Extra Options, standalone GUI+CLI AD/Kerberos tool, SQL Diagnostics DB inventory, elevated Edge CA shortcuts, and Distributed Cache / Search / Usage Proxy reliability fixes"
 }

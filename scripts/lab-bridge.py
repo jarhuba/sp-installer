@@ -1624,7 +1624,7 @@ if (-not $candUser) {{
     }}
 }}
 if (-not $candUser) {{
-    foreach ($localCand in @('sp-install', 'sp_install', 'Administrator')) {{
+    foreach ($localCand in @('sp-installer', 'sp-install', 'sp_install', 'Administrator')) {{
         $uObj = Get-WmiObject Win32_UserAccount -Filter "LocalAccount=True AND Name='$localCand'" -ErrorAction SilentlyContinue
         if ($uObj) {{ $candUser = $localCand; $candDom = $env:COMPUTERNAME; break }}
     }}

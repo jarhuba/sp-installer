@@ -39,7 +39,7 @@ $ErrorActionPreference = "Continue"
 
 $scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Definition }
 $projectRoot = Split-Path -Parent $scriptDir
-foreach ($modRel in @("modules\SPInstaller.Core.ps1", "modules\SPInstaller.State.ps1", "modules\SPInstaller.Catalog.ps1", "modules\SPInstaller.SqlDiagnostics.ps1")) {
+foreach ($modRel in @("modules\SPInstaller.Core.ps1", "modules\SPInstaller.State.ps1", "modules\SPInstaller.Catalog.ps1", "modules\SPInstaller.SqlDiagnostics.ps1", "modules\SPInstaller.ConfigWizard.ps1")) {
     $modPath = Join-Path $scriptDir $modRel
     if (Test-Path -LiteralPath $modPath) { . $modPath }
 }
@@ -180,6 +180,10 @@ $cfgAppPoolAccount  = ""
 $cfgServicesAccount = ""
 $cfgSearchAccount   = ""
 $cfgCrawlAccount    = ""
+$cfgAppPoolPass     = ""
+$cfgServicesPass    = ""
+$cfgSearchPass      = ""
+$cfgUseSinglePass   = $false
 $cfgSpAuthMode      = "NTLM"
 
 $accJsonPath = Join-Path $StateDir "sp_accounts_config.json"
@@ -209,8 +213,83 @@ if (Test-Path -LiteralPath $accJsonPath) {
             if (-not [string]::IsNullOrWhiteSpace($aCrawl))  { $cfgCrawlAccount    = $aCrawl }
             if (-not [string]::IsNullOrWhiteSpace($aPwd))    { $cfgPass            = $aPwd }
             if (-not [string]::IsNullOrWhiteSpace($aSpAuth)) { $cfgSpAuthMode      = $aSpAuth.Trim() }
+            if ($accObj.PSObject.Properties['UseSinglePassword'] -and $null -ne $accObj.UseSinglePassword) { $cfgUseSinglePass = [bool]$accObj.UseSinglePassword }
+            if ($accObj.PSObject.Properties['AppPoolPassword'])  { $aAppPw  = & $unwrapPost $accObj.AppPoolPassword;  if (-not [string]::IsNullOrEmpty($aAppPw))  { $cfgAppPoolPass  = $aAppPw } }
+            if ($accObj.PSObject.Properties['ServicesPassword']) { $aSvcPw  = & $unwrapPost $accObj.ServicesPassword; if (-not [string]::IsNullOrEmpty($aSvcPw))  { $cfgServicesPass = $aSvcPw } }
+            if ($accObj.PSObject.Properties['SearchPassword'])   { $aSrchPw = & $unwrapPost $accObj.SearchPassword;   if (-not [string]::IsNullOrEmpty($aSrchPw)) { $cfgSearchPass   = $aSrchPw } }
         }
     } catch { $null = $_ }
+}
+if ($cfgUseSinglePass -or [string]::IsNullOrEmpty($cfgAppPoolPass))  { $cfgAppPoolPass  = $cfgPass }
+if ($cfgUseSinglePass -or [string]::IsNullOrEmpty($cfgServicesPass)) { $cfgServicesPass = $cfgPass }
+if ($cfgUseSinglePass -or [string]::IsNullOrEmpty($cfgSearchPass))   { $cfgSearchPass   = $cfgPass }
+
+# Read active SharePoint ConfigDB DSN early (available for prefix inference & Step 3 SQL permission checks)
+$sqlServerTarget = "localhost\SHAREPOINT"
+$configDbName = "SharePoint_Config"
+try {
+    $regCfgDbEarly = Get-ItemProperty -LiteralPath "HKLM:\SOFTWARE\Microsoft\Shared Tools\Web Server Extensions\$spHive.0\Secure\ConfigDB" -ErrorAction SilentlyContinue
+    if ($regCfgDbEarly -and $regCfgDbEarly.dsn) {
+        $dsnStrEarly = [string]$regCfgDbEarly.dsn
+        if ($dsnStrEarly -match '(?i)Data Source=([^;]+)') {
+            $dsnSrvEarly = $matches[1].Trim()
+            $aliasValEarly = (Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\MSSQLServer\Client\ConnectTo" -Name $dsnSrvEarly -ErrorAction SilentlyContinue).$dsnSrvEarly
+            if ($aliasValEarly -and $aliasValEarly -match '^DBMSSOCN,(.+)$') {
+                $sqlServerTarget = $matches[1].Trim()
+            } else {
+                $sqlServerTarget = $dsnSrvEarly
+            }
+        }
+        if ($dsnStrEarly -match '(?i)Initial Catalog=([^;]+)') {
+            $configDbName = $matches[1].Trim()
+        }
+    }
+} catch { $null = $_ }
+
+# Load saved sp_farm_config.json (if present) so Web App, Content DB prefix, port, auth & site settings are always honored
+$farmCfgObjPost = $null
+$farmCfgJsonPathPost = Join-Path $StateDir "sp_farm_config.json"
+if (Test-Path -LiteralPath $farmCfgJsonPathPost) {
+    try {
+        $farmCfgObjPost = Get-Content -LiteralPath $farmCfgJsonPathPost -Raw -Encoding UTF8 | ConvertFrom-Json
+    } catch { $farmCfgObjPost = $null }
+}
+$postWebAppCfg = if (Get-Command Resolve-SPPostConfigWebAppConfig -ErrorAction SilentlyContinue) {
+    Resolve-SPPostConfigWebAppConfig -FarmConfig $farmCfgObjPost -InstallMode $InstallMode -SpAuthMode $cfgSpAuthMode -ComputerName $env:COMPUTERNAME -ActiveConfigDbName $configDbName
+} else {
+    [PSCustomObject]@{
+        HasFarmConfig             = $false
+        HasStage2                 = $false
+        HasCustomWebAppConfig     = $false
+        ConfigDbName              = $configDbName
+        AdminContentDbName        = ""
+        RawPrefix                 = ""
+        SqlPrefix                 = ""
+        CreateWebApp              = $true
+        WebAppName                = "SharePoint - 80"
+        AppPoolName               = "SharePoint - 80"
+        ContentDbName             = "WSS_Content"
+        Port                      = 80
+        UseHttps                  = $false
+        HostHeader                = ""
+        WebAppUrl                 = "http://$($env:COMPUTERNAME.ToLower())"
+        WebAppAuth                = $(if ($InstallMode -ne "2" -and ($cfgSpAuthMode -match 'Kerberos|Negotiate')) { "ClaimsKerberos" } else { "ClaimsNTLM" })
+        AppPoolAccount            = ""
+        SiteTitle                 = "$env:COMPUTERNAME - SharePoint Team Site"
+        SitePrimaryAdmin          = ""
+        SiteSecondaryAdmin        = ""
+        HasExplicitSecondaryAdmin = $false
+        SiteTemplate              = "STS#0"
+        SiteLcid                  = 0
+        CaPort                    = 8080
+        CaAuth                    = "NTLM"
+    }
+}
+if ($InstallMode -ne "2" -and -not [string]::IsNullOrWhiteSpace($postWebAppCfg.AppPoolAccount) -and [string]::IsNullOrWhiteSpace($cfgAppPoolAccount)) {
+    $cfgAppPoolAccount = $postWebAppCfg.AppPoolAccount
+}
+if ($InstallMode -ne "2" -and $postWebAppCfg.WebAppAuth -eq "ClaimsKerberos") {
+    $cfgSpAuthMode = "Kerberos"
 }
 
 # ------------------------------------------------------------------------------
@@ -481,6 +560,30 @@ try {
         if ($np -gt $cp) { $sqlLoginRoles[$normL] = $RoleProf }
     }
 
+    if ($InstallMode -eq "1") {
+        # Mode 1 (Complete Farm / External or Shared SQL):
+        # Strictly preserve least-privilege SQL logins and database roles provisioned by SharePoint (PSConfig & Stage-2).
+        # Never pre-create unused service logins (AppPool/Services/Search), never grant server roles to FarmAccount,
+        # and never modify db_owner across shared SQL databases belonging to other farms.
+        $connStrM1 = if (Get-Command New-SPSqlSafeConnectionString -ErrorAction SilentlyContinue) {
+            New-SPSqlSafeConnectionString -ServerInstance $sqlServerTarget -Database "master" -ConnectTimeout 5
+        } else {
+            $csbM1 = New-Object System.Data.SqlClient.SqlConnectionStringBuilder
+            $csbM1["Data Source"] = $sqlServerTarget
+            $csbM1["Initial Catalog"] = "master"
+            $csbM1["Integrated Security"] = $true
+            $csbM1["TrustServerCertificate"] = $true
+            $csbM1["Connect Timeout"] = 5
+            $csbM1.ConnectionString
+        }
+        $connM1 = New-Object System.Data.SqlClient.SqlConnection($connStrM1)
+        try {
+            $connM1.Open()
+            Write-PostConfigLog "Mode 1 (External/Shared SQL): verified connectivity to '$sqlServerTarget'; preserving SharePoint-provisioned least-privilege SQL logins and DB roles (no extra logins or server roles added)." "Success"
+        } finally {
+            $connM1.Dispose()
+        }
+    } else {
     if ($InstallMode -eq "2") {
         & $addSqlRole $sysSidName "SetupAdmin"
         & $addSqlRole $netSidName "SetupAdmin"
@@ -488,19 +591,12 @@ try {
         & $addSqlRole $curUserSql "SetupAdmin"
         foreach ($aa in @($adminAccountsForSp.ToArray())) { & $addSqlRole $aa "SetupAdmin" }
     } elseif ($InstallMode -eq "3") {
+        # Mode 3 (Local Single-Server Farm SQL): local setup admins only; SharePoint creates Farm/AppPool/Services/Search logins automatically
         & $addSqlRole $sysSidName "SetupAdmin"
         & $addSqlRole $builtinAdminsSql "SetupAdmin"
         & $addSqlRole $curUserSql "SetupAdmin"
         foreach ($aa in @($adminAccountsForSp.ToArray())) { & $addSqlRole $aa "SetupAdmin" }
-        & $addSqlRole $netSidName "ConnectOnly"
-    } else {
-        # Mode 1 (Remote SQL): never escalate to sysadmin
-        & $addSqlRole $curUserSql "FarmRoles"
     }
-    & $addSqlRole $cfgAccount "FarmRoles"
-    & $addSqlRole $cfgAppPoolAccount "ConnectOnly"
-    & $addSqlRole $cfgServicesAccount "ConnectOnly"
-    & $addSqlRole $cfgSearchAccount "ConnectOnly"
 
     $connStr = if (Get-Command New-SPSqlSafeConnectionString -ErrorAction SilentlyContinue) {
         New-SPSqlSafeConnectionString -ServerInstance $sqlServerTarget -Database "master" -ConnectTimeout 5
@@ -568,13 +664,27 @@ IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = N'$safeLogin')
             $cmdDbs = $conn.CreateCommand()
             try {
                 $safeCfgDbLit = $configDbName.Replace("'", "''")
+                $extraDbClauses = New-Object System.Collections.Generic.List[string]
+                if ($postWebAppCfg) {
+                    if (-not [string]::IsNullOrWhiteSpace($postWebAppCfg.AdminContentDbName)) {
+                        $extraDbClauses.Add("OR d.name = N'$($postWebAppCfg.AdminContentDbName.Replace("'", "''"))'")
+                    }
+                    if (-not [string]::IsNullOrWhiteSpace($postWebAppCfg.ContentDbName)) {
+                        $extraDbClauses.Add("OR d.name = N'$($postWebAppCfg.ContentDbName.Replace("'", "''"))'")
+                    }
+                    if (-not [string]::IsNullOrWhiteSpace($postWebAppCfg.SqlPrefix)) {
+                        $likeEscPref = $postWebAppCfg.SqlPrefix.Replace("[", "[[]").Replace("%", "[%]").Replace("_", "[_]").Replace("'", "''")
+                        $extraDbClauses.Add("OR d.name LIKE N'${likeEscPref}%'")
+                    }
+                }
+                $extraDbSql = if ($extraDbClauses.Count -gt 0) { "`n      " + ($extraDbClauses -join "`n      ") } else { "" }
                 $cmdDbs.CommandText = @"
 SELECT d.name
 FROM sys.databases AS d
 WHERE d.database_id > 4
   AND d.state_desc = 'ONLINE'
   AND (
-      d.name = N'$safeCfgDbLit'
+      d.name = N'$safeCfgDbLit'$extraDbSql
       OR d.name LIKE N'SharePoint[_]%'
       OR d.name LIKE N'WSS[_]%'
       OR d.name LIKE N'StateService%'
@@ -604,7 +714,7 @@ WHERE d.database_id > 4
             }
         } catch { $null = $_ }
 
-        # Grant db_owner on SharePoint DBs only to FarmRoles / SetupAdmin accounts (not ConnectOnly AppPool/Search/Services)
+        # Grant db_owner on local Mode 2/3 SharePoint DBs only to local SetupAdmin accounts
         foreach ($dbName in $targetSpDbs) {
             $safeDb = $dbName.Replace("]", "]]")
             foreach ($login in $sqlLoginRoles.Keys) {
@@ -631,6 +741,7 @@ BEGIN CATCH EXEC sp_addrolemember N'db_owner', N'$safeLogin'; END CATCH
         Write-PostConfigLog "Verified least-privilege SQL Server logins and database roles across $($targetSpDbs.Count) SharePoint database(s)." "Success"
     } finally {
         $conn.Dispose()
+    }
     }
 } catch {
     Write-PostConfigLog "Note: SQL permission check skipped or completed with warning: $($_.Exception.Message)" "Warning"
@@ -688,23 +799,65 @@ if ($spHive -eq "14" -and [Environment]::Version.Major -ge 4) {
         }
         $sp2010HelperPath = Join-Path $runtimeHelperDir ("sp2010_postconfig_" + [Guid]::NewGuid().ToString("N") + ".ps1")
         $adminListJoined = ($adminAccountsForSp -join "|")
-        $env:SP2010_INSTALL_MODE    = [string]$InstallMode
-        $env:SP2010_CFG_ACCOUNT     = [string]$cfgAccount
-        $env:SP2010_APPPOOL_ACCOUNT = [string]$cfgAppPoolAccount
-        $env:SP2010_SVC_ACCOUNT     = if (-not [string]::IsNullOrWhiteSpace($cfgSearchAccount)) { [string]$cfgSearchAccount } else { [string]$cfgServicesAccount }
-        $env:SP2010_CFG_PASS        = [string]$cfgPass
-        $env:SP2010_SP_AUTH_MODE    = [string]$cfgSpAuthMode
-        $env:SP2010_IS_DC           = if ($isDcPost) { "1" } else { "0" }
-        $env:SP2010_ADMIN_LIST      = [string]$adminListJoined
+        $env:SP2010_INSTALL_MODE     = [string]$InstallMode
+        $env:SP2010_CFG_ACCOUNT      = [string]$cfgAccount
+        $env:SP2010_APPPOOL_ACCOUNT  = [string]$cfgAppPoolAccount
+        $env:SP2010_SVC_ACCOUNT      = if (-not [string]::IsNullOrWhiteSpace($cfgSearchAccount)) { [string]$cfgSearchAccount } else { [string]$cfgServicesAccount }
+        $env:SP2010_CFG_PASS         = [string]$cfgPass
+        $env:SP2010_APPPOOL_PASS     = [string]$cfgAppPoolPass
+        $env:SP2010_SEARCH_PASS      = [string]$cfgSearchPass
+        $env:SP2010_SP_AUTH_MODE     = [string]$cfgSpAuthMode
+        $env:SP2010_IS_DC            = if ($isDcPost) { "1" } else { "0" }
+        $env:SP2010_ADMIN_LIST       = [string]$adminListJoined
+        $env:SP2010_STATE_DIR        = [string]$StateDir
+        $env:SP2010_WA_CREATE        = if ($postWebAppCfg.CreateWebApp) { "1" } else { "0" }
+        $env:SP2010_WA_CUSTOM        = if ($postWebAppCfg.HasCustomWebAppConfig) { "1" } else { "0" }
+        $env:SP2010_WA_NAME          = [string]$postWebAppCfg.WebAppName
+        $env:SP2010_WA_APPPOOL       = [string]$postWebAppCfg.AppPoolName
+        $env:SP2010_WA_DB            = [string]$postWebAppCfg.ContentDbName
+        $env:SP2010_WA_PORT          = [string]$postWebAppCfg.Port
+        $env:SP2010_WA_HTTPS         = if ($postWebAppCfg.UseHttps) { "1" } else { "0" }
+        $env:SP2010_WA_HOST          = [string]$postWebAppCfg.HostHeader
+        $env:SP2010_WA_URL           = [string]$postWebAppCfg.WebAppUrl
+        $env:SP2010_WA_AUTH          = [string]$postWebAppCfg.WebAppAuth
+        $env:SP2010_SITE_TITLE       = [string]$postWebAppCfg.SiteTitle
+        $env:SP2010_SITE_ADMIN1      = [string]$postWebAppCfg.SitePrimaryAdmin
+        $env:SP2010_SITE_ADMIN2      = [string]$postWebAppCfg.SiteSecondaryAdmin
+        $env:SP2010_SITE_HAS_ADMIN2  = if ($postWebAppCfg.HasExplicitSecondaryAdmin) { "1" } else { "0" }
+        $env:SP2010_SITE_TEMPLATE    = [string]$postWebAppCfg.SiteTemplate
+        $env:SP2010_SITE_LCID        = [string]$postWebAppCfg.SiteLcid
+        $env:SP2010_CA_PORT          = [string]$postWebAppCfg.CaPort
+        $env:SP2010_CA_AUTH          = [string]$postWebAppCfg.CaAuth
         $sp2010HelperCode = @'
 $InstallMode    = if ($env:SP2010_INSTALL_MODE) { [string]$env:SP2010_INSTALL_MODE } else { "2" }
 $CfgAccount     = [string]$env:SP2010_CFG_ACCOUNT
 $AppPoolAccount = [string]$env:SP2010_APPPOOL_ACCOUNT
 $SvcAccount     = [string]$env:SP2010_SVC_ACCOUNT
 $CfgPass        = [string]$env:SP2010_CFG_PASS
+$AppPoolPass    = if (-not [string]::IsNullOrEmpty([string]$env:SP2010_APPPOOL_PASS)) { [string]$env:SP2010_APPPOOL_PASS } else { $CfgPass }
+$SearchPass     = if (-not [string]::IsNullOrEmpty([string]$env:SP2010_SEARCH_PASS)) { [string]$env:SP2010_SEARCH_PASS } else { $CfgPass }
 $SpAuthMode     = if ($env:SP2010_SP_AUTH_MODE) { [string]$env:SP2010_SP_AUTH_MODE } else { "NTLM" }
 $IsDcHost       = ($env:SP2010_IS_DC -eq "1")
 $AdminListPipe  = [string]$env:SP2010_ADMIN_LIST
+$StateDir       = [string]$env:SP2010_STATE_DIR
+$WaCreate       = ($env:SP2010_WA_CREATE -ne "0")
+$WaCustom       = ($env:SP2010_WA_CUSTOM -eq "1")
+$WaName         = if (-not [string]::IsNullOrEmpty([string]$env:SP2010_WA_NAME)) { [string]$env:SP2010_WA_NAME } else { "SharePoint - 80" }
+$WaAppPool      = if (-not [string]::IsNullOrEmpty([string]$env:SP2010_WA_APPPOOL)) { [string]$env:SP2010_WA_APPPOOL } else { $WaName }
+$WaDb           = if (-not [string]::IsNullOrEmpty([string]$env:SP2010_WA_DB)) { [string]$env:SP2010_WA_DB } else { "WSS_Content" }
+$WaPort         = 80; $null = [int]::TryParse([string]$env:SP2010_WA_PORT, [ref]$WaPort); if ($WaPort -lt 1 -or $WaPort -gt 65535) { $WaPort = 80 }
+$WaHttps        = ($env:SP2010_WA_HTTPS -eq "1")
+$WaHost         = [string]$env:SP2010_WA_HOST
+$WaUrl          = [string]$env:SP2010_WA_URL
+$WaAuth         = if (-not [string]::IsNullOrEmpty([string]$env:SP2010_WA_AUTH)) { [string]$env:SP2010_WA_AUTH } else { "ClaimsNTLM" }
+$SiteTitle      = if (-not [string]::IsNullOrEmpty([string]$env:SP2010_SITE_TITLE)) { [string]$env:SP2010_SITE_TITLE } else { "$env:COMPUTERNAME - SharePoint Team Site" }
+$SiteAdmin1     = [string]$env:SP2010_SITE_ADMIN1
+$SiteAdmin2     = [string]$env:SP2010_SITE_ADMIN2
+$SiteHasAdmin2  = ($env:SP2010_SITE_HAS_ADMIN2 -eq "1")
+$SiteTemplate   = if (-not [string]::IsNullOrEmpty([string]$env:SP2010_SITE_TEMPLATE)) { [string]$env:SP2010_SITE_TEMPLATE } else { "STS#0" }
+$SiteLcidCfg    = 0; $null = [int]::TryParse([string]$env:SP2010_SITE_LCID, [ref]$SiteLcidCfg)
+$CaPort         = 8080; $null = [int]::TryParse([string]$env:SP2010_CA_PORT, [ref]$CaPort); if ($CaPort -lt 1 -or $CaPort -gt 65535) { $CaPort = 8080 }
+$CaAuth         = if ([string]$env:SP2010_CA_AUTH -match 'Kerberos|Negotiate') { "Negotiate" } else { "NTLM" }
 $ErrorActionPreference = "Continue"
 function Write-Sp2010Out([string]$Msg, [string]$Lvl = "Info") {
     [Console]::Out.WriteLine("[SP2010LOG|$Lvl] $Msg")
@@ -722,12 +875,12 @@ try {
     if (Get-Command Get-SPServiceInstance -ErrorAction SilentlyContinue) {
         $searchTargetUser = if (Test-NonEmpty $SvcAccount) { $SvcAccount } else { $CfgAccount }
         $searchManaged2010 = $null
-        if (($IsDcHost -or $InstallMode -ne "2") -and (Test-NonEmpty $searchTargetUser) -and (Test-NonEmpty $CfgPass) -and $searchTargetUser -notmatch '(?i)Network\s*Service|Local\s*Service|SYSTEM$') {
+        if (($IsDcHost -or $InstallMode -ne "2") -and (Test-NonEmpty $searchTargetUser) -and (Test-NonEmpty $SearchPass) -and $searchTargetUser -notmatch '(?i)Network\s*Service|Local\s*Service|SYSTEM$') {
             if (Get-Command Get-SPManagedAccount -ErrorAction SilentlyContinue) {
                 $searchManaged2010 = Get-SPManagedAccount -Identity $searchTargetUser -ErrorAction SilentlyContinue
                 if (-not $searchManaged2010) {
                     try {
-                        $secP2010 = ConvertTo-SecureString -String $CfgPass -AsPlainText -Force
+                        $secP2010 = ConvertTo-SecureString -String $SearchPass -AsPlainText -Force
                         $cred2010 = New-Object System.Management.Automation.PSCredential($searchTargetUser, $secP2010)
                         $searchManaged2010 = New-SPManagedAccount -Credential $cred2010 -ErrorAction SilentlyContinue
                     } catch { $null = $_ }
@@ -757,8 +910,8 @@ try {
                                     $pi2010.Update()
                                     $pi2010.Deploy()
                                     Write-Sp2010Out "Assigned domain ManagedAccount '$($searchManaged2010.Username)' to '$tName' on Domain Controller." "Success"
-                                } elseif ((Test-NonEmpty $searchTargetUser) -and (Test-NonEmpty $CfgPass)) {
-                                    $secDirect = ConvertTo-SecureString -String $CfgPass -AsPlainText -Force
+                                } elseif ((Test-NonEmpty $searchTargetUser) -and (Test-NonEmpty $SearchPass)) {
+                                    $secDirect = ConvertTo-SecureString -String $SearchPass -AsPlainText -Force
                                     $pi2010.CurrentIdentityType = [Microsoft.SharePoint.Administration.IdentityType]::SpecificUser
                                     $pi2010.Username = $searchTargetUser
                                     $pi2010.SetPassword($secDirect)
@@ -791,16 +944,56 @@ try {
         }
     }
     if (Get-Command Get-SPDatabase -ErrorAction SilentlyContinue) {
-        foreach ($db in @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { $_.NeedsUpgrade -eq $true })) {
-            Write-Sp2010Out "Upgrading database schema: $($db.Name)..." "Info"
-            try {
-                if (($db -is [Microsoft.SharePoint.Administration.SPContentDatabase]) -and (Get-Command Upgrade-SPContentDatabase -ErrorAction SilentlyContinue)) {
-                    Upgrade-SPContentDatabase -Identity $db -Confirm:$false -ErrorAction SilentlyContinue | Out-Null
-                } else {
-                    $db.Upgrade($true)
+        $dbsNeedUpg14 = @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { $_.NeedsUpgrade -eq $true -or $_.NeedsUpgradeIncludeChildren -eq $true -or ([string]$_.IsBackwardsCompatible -eq 'False') })
+        foreach ($db in $dbsNeedUpg14) {
+            if (($db -is [Microsoft.SharePoint.Administration.SPContentDatabase]) -and (Get-Command Upgrade-SPContentDatabase -ErrorAction SilentlyContinue)) {
+                Write-Sp2010Out "Upgrading content database schema: $($db.Name)..." "Info"
+                try {
+                    Upgrade-SPContentDatabase -Identity $db -Confirm:$false -ErrorAction Stop | Out-Null
+                    Write-Sp2010Out "Upgraded content database schema: $($db.Name)" "Success"
+                } catch {
+                    Write-Sp2010Out "Note upgrading content database '$($db.Name)': $($_.Exception.Message)" "Warning"
                 }
-            } catch {
-                Write-Sp2010Out "Note upgrading database '$($db.Name)': $($_.Exception.Message)" "Warning"
+            }
+        }
+        $nonContentUpg14 = @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { (-not ($_ -is [Microsoft.SharePoint.Administration.SPContentDatabase])) -and ($_.NeedsUpgrade -eq $true -or $_.NeedsUpgradeIncludeChildren -eq $true -or ([string]$_.IsBackwardsCompatible -eq 'False')) })
+        $upgradableNc14 = @()
+        $lockedNc14 = @()
+        foreach ($nc14 in $nonContentUpg14) {
+            $canOpen14 = $true
+            try {
+                $ds14 = [string]$nc14.NormalizedDataSource
+                if ([string]::IsNullOrEmpty($ds14)) { $ds14 = [string]$nc14.Server.Name }
+                $csb14 = New-Object System.Data.SqlClient.SqlConnectionStringBuilder
+                $csb14["Data Source"] = $ds14; $csb14["Initial Catalog"] = [string]$nc14.Name; $csb14["Integrated Security"] = $true; $csb14["Connect Timeout"] = 5; $csb14["Pooling"] = $false
+                $c14 = New-Object System.Data.SqlClient.SqlConnection($csb14.ConnectionString)
+                try { $c14.Open() } finally { $c14.Close(); $c14.Dispose() }
+            } catch { $canOpen14 = $false }
+            if ($canOpen14) { $upgradableNc14 += $nc14 } else { $lockedNc14 += $nc14 }
+        }
+        if ($lockedNc14.Count -gt 0) {
+            $lkNames14 = (($lockedNc14 | ForEach-Object { [string]$_.Name }) -join ", ")
+            Write-Sp2010Out "Skipping PSConfig B2B for farm-owned DB(s) without Setup Account SQL login access: $lkNames14." "Warning"
+        }
+        if ($upgradableNc14.Count -gt 0) {
+            $ncNames14 = (($upgradableNc14 | ForEach-Object { [string]$_.Name }) -join ", ")
+            Write-Sp2010Out "Service database(s) require B2B schema upgrade: $ncNames14" "Info"
+            $psCfg14Exe = Join-Path $env:CommonProgramFiles "Microsoft Shared\Web Server Extensions\14\BIN\psconfig.exe"
+            if (Test-Path -LiteralPath $psCfg14Exe) {
+                Write-Sp2010Out "Running PSConfig B2B upgrade (psconfig.exe -cmd upgrade -inplace b2b -wait -force)..." "Info"
+                $null = & $psCfg14Exe -cmd upgrade -inplace b2b -wait -force 2>&1
+                if ($LASTEXITCODE -eq 0) {
+                    Write-Sp2010Out "PSConfig B2B database schema upgrade completed." "Success"
+                } else {
+                    Write-Sp2010Out "Note: PSConfig B2B upgrade exited with code $LASTEXITCODE." "Warning"
+                }
+            } elseif (Get-Command Upgrade-SPFarm -ErrorAction SilentlyContinue) {
+                try {
+                    Upgrade-SPFarm -Confirm:$false -ErrorAction Stop | Out-Null
+                    Write-Sp2010Out "Upgrade-SPFarm completed." "Success"
+                } catch {
+                    Write-Sp2010Out "Note running Upgrade-SPFarm: $($_.Exception.Message)" "Warning"
+                }
             }
         }
     }
@@ -828,8 +1021,8 @@ try {
 
 if ((-not (Test-NonEmpty $centralAdminUrl)) -and (Get-Command New-SPCentralAdministration -ErrorAction SilentlyContinue)) {
     try {
-        Write-Sp2010Out "Central Administration Web Application was not found - provisioning on port 8080..." "Warning"
-        $null = New-SPCentralAdministration -Port 8080 -WindowsAuthProvider "NTLM" -ErrorAction SilentlyContinue
+        Write-Sp2010Out "Central Administration Web Application was not found - provisioning on port $CaPort..." "Warning"
+        $null = New-SPCentralAdministration -Port $CaPort -WindowsAuthProvider $CaAuth -ErrorAction SilentlyContinue
         $caWebApp = Get-SPWebApplication -IncludeCentralAdministration -ErrorAction SilentlyContinue | Where-Object { $_.IsAdministrationWebApplication } | Select-Object -First 1
         if ($caWebApp -and $caWebApp.Url) {
             $centralAdminUrl = [string]$caWebApp.Url
@@ -855,9 +1048,13 @@ try {
     }
 } catch { $null = $_ }
 
-if (-not (Test-NonEmpty $sampleSiteUrl)) {
+if ((-not (Test-NonEmpty $sampleSiteUrl)) -and (-not $WaCreate)) {
+    Write-Sp2010Out "Skipping default Web Application & Root Site Collection provisioning (CreateWebApp=False in sp_farm_config.json)." "Info"
+}
+
+if ((-not (Test-NonEmpty $sampleSiteUrl)) -and $WaCreate) {
     $psconfigExe = "$env:CommonProgramFiles\Microsoft Shared\Web Server Extensions\14\BIN\psconfig.exe"
-    if ((Test-Path -LiteralPath $psconfigExe) -and $InstallMode -eq "2") {
+    if ((Test-Path -LiteralPath $psconfigExe) -and $InstallMode -eq "2" -and (-not $WaCustom)) {
         Write-Sp2010Out "Running PSConfig evaluation site provisioning (-cmd evalprovision -provision -cmd sampledata -install)..." "Info"
         foreach ($evalArg in @("-cmd evalprovision -provision", "-cmd sampledata -install")) {
             try {
@@ -879,8 +1076,11 @@ if (-not (Test-NonEmpty $sampleSiteUrl)) {
     if ((-not (Test-NonEmpty $sampleSiteUrl)) -and (Get-Command New-SPWebApplication -ErrorAction SilentlyContinue)) {
         try {
             $hostNameLower = $env:COMPUTERNAME.ToLower()
+            $targetWaUrl2010 = if (Test-NonEmpty $WaUrl) { $WaUrl } else { "http://$hostNameLower" }
+            $vdirFolder2010 = if (Test-NonEmpty $WaHost) { "$WaHost$WaPort" } else { "$WaPort" }
+            $vdirWebCfg2010 = "C:\inetpub\wwwroot\wss\VirtualDirectories\$vdirFolder2010\web.config"
             if (-not $contentWebApp) {
-                Write-Sp2010Out "Provisioning default SharePoint Web Application 'SharePoint - 80' on port 80..." "Info"
+                Write-Sp2010Out "Provisioning SharePoint Web Application '$WaName' on port $WaPort (Content DB: '$WaDb')..." "Info"
                 # Wait briefly if OWSTIMER is still finishing SPWebServiceInstance provisioning to avoid SPUpdatedConcurrencyException
                 try {
                     $tWssWait2010 = [datetime]::Now
@@ -896,11 +1096,11 @@ if (-not (Test-NonEmpty $sampleSiteUrl)) {
                 $defaultSvcAcct = if ($farmObj -and $farmObj.DefaultServiceAccount) { [string]$farmObj.DefaultServiceAccount.Name } else { "" }
                 $managedAcct = $null
                 if (Get-Command Get-SPManagedAccount -ErrorAction SilentlyContinue) {
-                    if ($InstallMode -ne "2" -and (Test-NonEmpty $AppPoolAccount) -and (Test-NonEmpty $CfgPass)) {
+                    if ($InstallMode -ne "2" -and (Test-NonEmpty $AppPoolAccount) -and (Test-NonEmpty $AppPoolPass)) {
                         $managedAcct = Get-SPManagedAccount -Identity $AppPoolAccount -ErrorAction SilentlyContinue
                         if (-not $managedAcct) {
                             try {
-                                $secPassAp = ConvertTo-SecureString -String $CfgPass -AsPlainText -Force
+                                $secPassAp = ConvertTo-SecureString -String $AppPoolPass -AsPlainText -Force
                                 $credObjAp = New-Object System.Management.Automation.PSCredential($AppPoolAccount, $secPassAp)
                                 $managedAcct = New-SPManagedAccount -Credential $credObjAp -ErrorAction SilentlyContinue
                             } catch { $null = $_ }
@@ -917,42 +1117,50 @@ if (-not (Test-NonEmpty $sampleSiteUrl)) {
                         } catch { $null = $_ }
                     }
                 }
+                $useKerb2010 = ($InstallMode -ne "2") -and (($WaAuth -eq "ClaimsKerberos") -or ($SpAuthMode -match 'Kerberos|Negotiate'))
                 $authProv2010 = $null
-                if ($InstallMode -ne "2" -and ($SpAuthMode -match 'Kerberos|Negotiate') -and (Get-Command New-SPAuthenticationProvider -ErrorAction SilentlyContinue)) {
+                if ($useKerb2010 -and (Get-Command New-SPAuthenticationProvider -ErrorAction SilentlyContinue)) {
                     try {
                         $authProv2010 = New-SPAuthenticationProvider -UseWindowsIntegratedAuthentication -DisableKerberos:$false
-                        Write-Sp2010Out "Configured Kerberos (Negotiate) AuthenticationProvider for Web Application 'SharePoint - 80'." "Info"
+                        Write-Sp2010Out "Configured Kerberos (Negotiate) AuthenticationProvider for Web Application '$WaName'." "Info"
+                    } catch { $null = $_ }
+                } elseif ($WaAuth -eq "ClaimsNTLM" -and $WaCustom -and (Get-Command New-SPAuthenticationProvider -ErrorAction SilentlyContinue)) {
+                    try {
+                        $authProv2010 = New-SPAuthenticationProvider -UseWindowsIntegratedAuthentication -DisableKerberos
                     } catch { $null = $_ }
                 }
-                $appPoolName = "SharePoint - 80"
+                $appPoolName = $WaAppPool
                 for ($waTry2010 = 1; $waTry2010 -le 3; $waTry2010++) {
-                    $existingWebApp80 = Get-SPWebApplication -Identity "http://$hostNameLower" -ErrorAction SilentlyContinue
+                    $existingWebApp80 = Get-SPWebApplication -Identity $targetWaUrl2010 -ErrorAction SilentlyContinue
                     if (-not $existingWebApp80) {
-                        $existingWebApp80 = Get-SPWebApplication -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq $appPoolName -or $_.Url -match ':80/|/$' } | Select-Object -First 1
+                        $existingWebApp80 = Get-SPWebApplication -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq $WaName -or $_.DisplayName -eq $appPoolName -or $_.Url -match ":$WaPort/|/$" } | Select-Object -First 1
                     }
                     if ($existingWebApp80) {
                         $contentWebApp = $existingWebApp80
                         try {
-                            if (-not (Test-Path -LiteralPath "C:\inetpub\wwwroot\wss\VirtualDirectories\80\web.config")) {
-                                Write-Sp2010Out "Web Application '$($contentWebApp.DisplayName)' exists in ConfigDB without IIS VirtualDirectory 80 — running Provision()..." "Warning"
+                            if (-not (Test-Path -LiteralPath $vdirWebCfg2010)) {
+                                Write-Sp2010Out "Web Application '$($contentWebApp.DisplayName)' exists in ConfigDB without IIS VirtualDirectory $vdirFolder2010 — running Provision()..." "Warning"
                                 $contentWebApp.Provision()
                             }
                         } catch { $null = $_ }
                         break
                     }
                     try {
-                        if ($managedAcct) {
-                            if ($authProv2010) {
-                                $contentWebApp = New-SPWebApplication -Name "SharePoint - 80" -Port 80 -ApplicationPool $appPoolName -ApplicationPoolAccount $managedAcct -DatabaseName "WSS_Content" -AuthenticationProvider $authProv2010 -ErrorAction Stop
-                            } else {
-                                $contentWebApp = New-SPWebApplication -Name "SharePoint - 80" -Port 80 -ApplicationPool $appPoolName -ApplicationPoolAccount $managedAcct -DatabaseName "WSS_Content" -ErrorAction Stop
+                        $waAcct2010 = if ($managedAcct) { $managedAcct } elseif (Test-NonEmpty $defaultSvcAcct) { $defaultSvcAcct } else { $null }
+                        if ($waAcct2010) {
+                            $waParams2010 = @{
+                                Name                   = $WaName
+                                Port                   = $WaPort
+                                ApplicationPool        = $appPoolName
+                                ApplicationPoolAccount = $waAcct2010
+                                DatabaseName           = $WaDb
+                                URL                    = $targetWaUrl2010
+                                ErrorAction            = "Stop"
                             }
-                        } elseif (Test-NonEmpty $defaultSvcAcct) {
-                            if ($authProv2010) {
-                                $contentWebApp = New-SPWebApplication -Name "SharePoint - 80" -Port 80 -ApplicationPool $appPoolName -ApplicationPoolAccount $defaultSvcAcct -DatabaseName "WSS_Content" -AuthenticationProvider $authProv2010 -ErrorAction Stop
-                            } else {
-                                $contentWebApp = New-SPWebApplication -Name "SharePoint - 80" -Port 80 -ApplicationPool $appPoolName -ApplicationPoolAccount $defaultSvcAcct -DatabaseName "WSS_Content" -ErrorAction Stop
-                            }
+                            if (Test-NonEmpty $WaHost) { $waParams2010["HostHeader"] = $WaHost }
+                            if ($WaHttps) { $waParams2010["SecureSocketsLayer"] = $true }
+                            if ($authProv2010) { $waParams2010["AuthenticationProvider"] = $authProv2010 }
+                            $contentWebApp = New-SPWebApplication @waParams2010
                         }
                         break
                     } catch {
@@ -965,9 +1173,9 @@ if (-not (Test-NonEmpty $sampleSiteUrl)) {
                             Start-Sleep -Seconds 5
                             continue
                         }
-                        $afterWebApp80 = Get-SPWebApplication -Identity "http://$hostNameLower" -ErrorAction SilentlyContinue
+                        $afterWebApp80 = Get-SPWebApplication -Identity $targetWaUrl2010 -ErrorAction SilentlyContinue
                         if (-not $afterWebApp80) {
-                            $afterWebApp80 = Get-SPWebApplication -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq $appPoolName } | Select-Object -First 1
+                            $afterWebApp80 = Get-SPWebApplication -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq $WaName -or $_.DisplayName -eq $appPoolName } | Select-Object -First 1
                         }
                         if ($afterWebApp80) {
                             $contentWebApp = $afterWebApp80
@@ -979,11 +1187,11 @@ if (-not (Test-NonEmpty $sampleSiteUrl)) {
                 }
                 if ($contentWebApp) {
                     try {
-                        if (-not (Test-Path -LiteralPath "C:\inetpub\wwwroot\wss\VirtualDirectories\80\web.config")) {
+                        if (-not (Test-Path -LiteralPath $vdirWebCfg2010)) {
                             $contentWebApp.Provision()
                         }
                     } catch { $null = $_ }
-                    if ($InstallMode -ne "2" -and ($SpAuthMode -match 'Kerberos|Negotiate')) {
+                    if ($useKerb2010) {
                         for ($kTry = 1; $kTry -le 3; $kTry++) {
                             try {
                                 $freshWa = Get-SPWebApplication -ErrorAction SilentlyContinue | Where-Object { $_.Id -eq $contentWebApp.Id } | Select-Object -First 1
@@ -1004,14 +1212,14 @@ if (-not (Test-NonEmpty $sampleSiteUrl)) {
                             }
                         }
                     }
-                    Write-Sp2010Out "Ready Web Application: $($contentWebApp.Url)" "Success"
+                    Write-Sp2010Out "Ready Web Application: $($contentWebApp.Url) (Content DB: $WaDb)" "Success"
                 }
             }
             if ($contentWebApp) {
                 try {
                     if ($contentWebApp.ContentDatabases.Count -eq 0 -and (Get-Command New-SPContentDatabase -ErrorAction SilentlyContinue)) {
-                        Write-Sp2010Out "Attaching content database 'WSS_Content' to Web Application '$($contentWebApp.DisplayName)'..." "Info"
-                        $null = New-SPContentDatabase -Name "WSS_Content" -WebApplication $contentWebApp -ErrorAction SilentlyContinue
+                        Write-Sp2010Out "Attaching content database '$WaDb' to Web Application '$($contentWebApp.DisplayName)'..." "Info"
+                        $null = New-SPContentDatabase -Name $WaDb -WebApplication $contentWebApp -ErrorAction SilentlyContinue
                     }
                 } catch { $null = $_ }
                 $targetSiteUrl = ([string]$contentWebApp.Url).TrimEnd('/')
@@ -1027,37 +1235,61 @@ if (-not (Test-NonEmpty $sampleSiteUrl)) {
                 } catch { $null = $_ }
                 $existingSite = Get-SPSite -Identity $targetSiteUrl -ErrorAction SilentlyContinue
                 if (-not $existingSite) {
-                    Write-Sp2010Out "Creating default sample Team Site collection at $targetSiteUrl..." "Info"
-                    $ownerAcct = try { [System.Security.Principal.WindowsIdentity]::GetCurrent().Name } catch { "$env:COMPUTERNAME\Administrator" }
+                    Write-Sp2010Out "Creating root Site Collection '$SiteTitle' at $targetSiteUrl..." "Info"
+                    $ownerAcct = if ((Test-NonEmpty $SiteAdmin1) -and $SiteAdmin1 -notmatch '(?i)SYSTEM$|Network\s*Service|Local\s*Service') {
+                        $SiteAdmin1
+                    } else {
+                        try { [System.Security.Principal.WindowsIdentity]::GetCurrent().Name } catch { "$env:COMPUTERNAME\Administrator" }
+                    }
                     if ($ownerAcct -match '(?i)SYSTEM$|Network\s*Service|Local\s*Service') {
                         if ((Test-NonEmpty $CfgAccount) -and $CfgAccount -notmatch '(?i)Network\s*Service|Local\s*Service|SYSTEM$') { $ownerAcct = $CfgAccount }
                         elseif ($adminAccountsForSp.Count -gt 0) { $ownerAcct = $adminAccountsForSp[0] }
                     }
+                    $effTpl2010 = $SiteTemplate
                     $templateLcid = 1033
                     try {
                         $prefBaseLcid = 0
-                        $stBaseFile14 = Join-Path $StateDir "base_sp_language.txt"
-                        $stJsonFile14 = Join-Path $StateDir "settings.json"
-                        $rawBaseCult14 = ""
-                        if (Test-Path -LiteralPath $stJsonFile14) {
-                            $rawJ14 = [System.IO.File]::ReadAllText($stJsonFile14, [System.Text.Encoding]::UTF8)
-                            if ($rawJ14 -match '"BaseSpLanguage"\s*:\s*"([^"]+)"') { $rawBaseCult14 = $matches[1].Trim() }
+                        if (Test-NonEmpty $StateDir) {
+                            $stBaseFile14 = Join-Path $StateDir "base_sp_language.txt"
+                            $stJsonFile14 = Join-Path $StateDir "settings.json"
+                            $rawBaseCult14 = ""
+                            if (Test-Path -LiteralPath $stJsonFile14) {
+                                $rawJ14 = [System.IO.File]::ReadAllText($stJsonFile14, [System.Text.Encoding]::UTF8)
+                                if ($rawJ14 -match '"BaseSpLanguage"\s*:\s*"([^"]+)"') { $rawBaseCult14 = $matches[1].Trim() }
+                            }
+                            if ((-not (Test-NonEmpty $rawBaseCult14)) -and (Test-Path -LiteralPath $stBaseFile14)) {
+                                $rawBaseCult14 = ([System.IO.File]::ReadAllText($stBaseFile14, [System.Text.Encoding]::UTF8)).Trim()
+                            }
+                            if (Test-NonEmpty $rawBaseCult14) {
+                                try { $prefBaseLcid = [int]([System.Globalization.CultureInfo]::GetCultureInfo($rawBaseCult14).LCID) } catch { $prefBaseLcid = 0 }
+                            }
                         }
-                        if ((-not (Test-NonEmpty $rawBaseCult14)) -and (Test-Path -LiteralPath $stBaseFile14)) {
-                            $rawBaseCult14 = ([System.IO.File]::ReadAllText($stBaseFile14, [System.Text.Encoding]::UTF8)).Trim()
+                        $availTmpl = @(Get-SPWebTemplate -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq $effTpl2010 })
+                        if ($availTmpl.Count -eq 0 -and $effTpl2010 -ine "STS#0") {
+                            $effTpl2010 = "STS#0"
+                            $availTmpl = @(Get-SPWebTemplate -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq "STS#0" })
                         }
-                        if (Test-NonEmpty $rawBaseCult14) {
-                            try { $prefBaseLcid = [int]([System.Globalization.CultureInfo]::GetCultureInfo($rawBaseCult14).LCID) } catch { $prefBaseLcid = 0 }
-                        }
-                        $availTmpl = @(Get-SPWebTemplate -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq "STS#0" })
                         $tmplLcids = @($availTmpl | ForEach-Object { [int]$_.LocaleId })
-                        if ($prefBaseLcid -gt 0 -and ($tmplLcids -contains $prefBaseLcid)) {
+                        if ($SiteLcidCfg -gt 0 -and ($tmplLcids -contains $SiteLcidCfg)) {
+                            $templateLcid = $SiteLcidCfg
+                        } elseif ($prefBaseLcid -gt 0 -and ($tmplLcids -contains $prefBaseLcid)) {
                             $templateLcid = $prefBaseLcid
                         } elseif ($availTmpl.Count -gt 0 -and ($tmplLcids -notcontains 1033)) {
                             $templateLcid = [int]($availTmpl[0].LocaleId)
                         }
                     } catch { $null = $_ }
-                    $createdSite = New-SPSite -Url $targetSiteUrl -OwnerAlias $ownerAcct -Template "STS#0" -Name "$env:COMPUTERNAME - SharePoint Team Site" -Language $templateLcid -ErrorAction Stop
+                    $siteParams2010 = @{
+                        Url         = $targetSiteUrl
+                        OwnerAlias  = $ownerAcct
+                        Template    = $effTpl2010
+                        Name        = $SiteTitle
+                        Language    = $templateLcid
+                        ErrorAction = "Stop"
+                    }
+                    if ($SiteHasAdmin2 -and (Test-NonEmpty $SiteAdmin2)) {
+                        $siteParams2010["SecondaryOwnerAlias"] = $SiteAdmin2
+                    }
+                    $createdSite = New-SPSite @siteParams2010
                     if ($createdSite) {
                         $sampleSiteUrl = [string]$createdSite.Url
                         Write-Sp2010Out "Created sample Team Site collection: $sampleSiteUrl" "Success"
@@ -1209,12 +1441,18 @@ try {
         if ($sp2010HelperPath) {
             Remove-Item -LiteralPath $sp2010HelperPath -Force -ErrorAction SilentlyContinue
         }
-        $env:SP2010_INSTALL_MODE = $null
-        $env:SP2010_CFG_ACCOUNT  = $null
-        $env:SP2010_SVC_ACCOUNT  = $null
-        $env:SP2010_CFG_PASS     = $null
-        $env:SP2010_IS_DC        = $null
-        $env:SP2010_ADMIN_LIST   = $null
+        foreach ($sp2010EnvKey in @(
+            "SP2010_INSTALL_MODE", "SP2010_CFG_ACCOUNT", "SP2010_APPPOOL_ACCOUNT", "SP2010_SVC_ACCOUNT",
+            "SP2010_CFG_PASS", "SP2010_APPPOOL_PASS", "SP2010_SEARCH_PASS", "SP2010_SP_AUTH_MODE",
+            "SP2010_IS_DC", "SP2010_ADMIN_LIST", "SP2010_STATE_DIR",
+            "SP2010_WA_CREATE", "SP2010_WA_CUSTOM", "SP2010_WA_NAME", "SP2010_WA_APPPOOL",
+            "SP2010_WA_DB", "SP2010_WA_PORT", "SP2010_WA_HTTPS", "SP2010_WA_HOST",
+            "SP2010_WA_URL", "SP2010_WA_AUTH", "SP2010_SITE_TITLE", "SP2010_SITE_ADMIN1",
+            "SP2010_SITE_ADMIN2", "SP2010_SITE_HAS_ADMIN2", "SP2010_SITE_TEMPLATE", "SP2010_SITE_LCID",
+            "SP2010_CA_PORT", "SP2010_CA_AUTH"
+        )) {
+            [Environment]::SetEnvironmentVariable($sp2010EnvKey, $null, "Process")
+        }
     }
 }
 
@@ -1312,12 +1550,12 @@ try {
     if (($spHive -ne "14" -or [Environment]::Version.Major -eq 2) -and (Get-Command Get-SPServiceInstance -ErrorAction SilentlyContinue)) {
         $searchSvcAcctTarget = if (-not [string]::IsNullOrWhiteSpace($cfgSearchAccount)) { $cfgSearchAccount } elseif (-not [string]::IsNullOrWhiteSpace($cfgServicesAccount)) { $cfgServicesAccount } else { $cfgAccount }
         $searchManagedAcctPost = $null
-        if (($isDcPost -or $InstallMode -ne "2") -and -not [string]::IsNullOrWhiteSpace($searchSvcAcctTarget) -and -not [string]::IsNullOrWhiteSpace($cfgPass) -and $searchSvcAcctTarget -notmatch '(?i)Network\s*Service|Local\s*Service|SYSTEM$') {
+        if (($isDcPost -or $InstallMode -ne "2") -and -not [string]::IsNullOrWhiteSpace($searchSvcAcctTarget) -and -not [string]::IsNullOrWhiteSpace($cfgSearchPass) -and $searchSvcAcctTarget -notmatch '(?i)Network\s*Service|Local\s*Service|SYSTEM$') {
             if (Get-Command Get-SPManagedAccount -ErrorAction SilentlyContinue) {
                 $searchManagedAcctPost = Get-SPManagedAccount -Identity $searchSvcAcctTarget -ErrorAction SilentlyContinue
                 if (-not $searchManagedAcctPost) {
                     try {
-                        $secSearchPass = ConvertTo-SecureString -String $cfgPass -AsPlainText -Force
+                        $secSearchPass = ConvertTo-SecureString -String $cfgSearchPass -AsPlainText -Force
                         $credSearchObj = New-Object System.Management.Automation.PSCredential($searchSvcAcctTarget, $secSearchPass)
                         $searchManagedAcctPost = New-SPManagedAccount -Credential $credSearchObj -ErrorAction SilentlyContinue
                     } catch { $null = $_ }
@@ -1360,7 +1598,7 @@ try {
         foreach ($inst in $orderedInstances) {
             $tName = [string]$inst.TypeName
             $tCls  = [string]$inst.GetType().Name
-            if ($tCls -in @('SPWebServiceInstance', 'SPWindowsTokenServiceInstance', 'SearchServiceInstance', 'SearchHostControllerServiceInstance', 'SPHelpSearchServiceInstance') -or
+            if ($tCls -in @('SPWebServiceInstance', 'SPWindowsTokenServiceInstance', 'SearchServiceInstance', 'SearchRuntimeServiceInstance', 'SearchHostControllerServiceInstance', 'SPHelpSearchServiceInstance') -or
                 $tName -match '(?i)Central Administration|Foundation Web Application|SharePoint Server Search|SharePoint Foundation Search|Search Host Controller|Claims to Windows Token') {
                 $instStatus = [string]$inst.Status
                 if (@("Disabled", "Offline") -contains $instStatus) {
@@ -1381,7 +1619,21 @@ try {
                         Start-SPServiceInstance -Identity $inst -Confirm:$false -ErrorAction SilentlyContinue | Out-Null
                     } catch { $null = $_ }
                 } elseif ($instStatus -eq "Provisioning") {
-                    Write-PostConfigLog "SharePoint Service Instance '$tName' is currently Provisioning in OWSTIMER (skipping duplicate start to avoid Event ID 6481 update conflict)." "Info"
+                    $pendingInstJobs = @(Get-SPTimerJob -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "*$($inst.Id)*" })
+                    if ($pendingInstJobs.Count -eq 0) {
+                        Write-PostConfigLog "SharePoint Service Instance '$tName' is stuck in Provisioning with no active OWSTIMER job - running synchronous Provision() to recover..." "Warning"
+                        try {
+                            $freshInst = Get-SPServiceInstance -Identity $inst.Id -ErrorAction SilentlyContinue
+                            if ($freshInst -and ([string]$freshInst.Status -eq "Provisioning")) {
+                                $freshInst.Provision()
+                                Write-PostConfigLog "Recovered SharePoint Service Instance '$tName' to Online." "Success"
+                            }
+                        } catch {
+                            Write-PostConfigLog "Note recovering stuck Provisioning instance '$tName': $($_.Exception.Message)" "Warning"
+                        }
+                    } else {
+                        Write-PostConfigLog "SharePoint Service Instance '$tName' is currently Provisioning in OWSTIMER (skipping duplicate start to avoid Event ID 6481 update conflict)." "Info"
+                    }
                 }
             }
         }
@@ -1414,13 +1666,18 @@ foreach ($optSvc in @("SPSearchHostController", "OSearch15", "OSearch16", "OSear
 }
 # Check & repair Distributed Cache (AppFabric 1.1) across all installation modes (SP2013+)
 if ($spHive -ne "14") {
-    try {
-        $repairDcScript = Join-Path $PSScriptRoot "extra\Repair-SPDistributedCache.ps1"
-        if (Test-Path -LiteralPath $repairDcScript) {
-            $null = & $repairDcScript -InstallMode $InstallMode
+    $skipDcPostCfg = [bool]($farmCfgObjPost -and $farmCfgObjPost.PSObject.Properties['SkipRegisterAsDistributedCacheHost'] -and $farmCfgObjPost.SkipRegisterAsDistributedCacheHost)
+    if ($skipDcPostCfg) {
+        Write-PostConfigLog "Skipping Distributed Cache provisioning/repair (-skipregisterasdistributedcachehost enabled in sp_farm_config.json)." "Info"
+    } else {
+        try {
+            $repairDcScript = Join-Path $PSScriptRoot "extra\Repair-SPDistributedCache.ps1"
+            if (Test-Path -LiteralPath $repairDcScript) {
+                $null = & $repairDcScript -InstallMode $InstallMode
+            }
+        } catch {
+            Write-PostConfigLog "Warning running Repair-SPDistributedCache.ps1: $($_.Exception.Message)" "Warning"
         }
-    } catch {
-        Write-PostConfigLog "Warning running Repair-SPDistributedCache.ps1: $($_.Exception.Message)" "Warning"
     }
 }
 
@@ -1430,6 +1687,14 @@ try {
         $proxies = @(Get-SPServiceApplicationProxy -ErrorAction SilentlyContinue)
         foreach ($prx in $proxies) {
             try {
+                if (($prx.GetType().Name -eq "SPUsageApplicationProxy" -or [string]$prx.TypeName -like "*Usage and Health*") -and ([string]$prx.Status -ne "Online")) {
+                    $prx.Provision()
+                    Write-PostConfigLog "Provisioned stopped Usage and Health Data Collection Proxy (Status: Online)." "Success"
+                    $defPgPost = Get-SPServiceApplicationProxyGroup -Default -ErrorAction SilentlyContinue
+                    if ($defPgPost -and (-not ($defPgPost.Proxies | Where-Object { $_.Id -eq $prx.Id }))) {
+                        $null = Add-SPServiceApplicationProxyGroupMember -Identity $defPgPost -Member $prx -ErrorAction SilentlyContinue
+                    }
+                }
                 if ($prx.PSObject.Methods['ValidateBackwardsCompatibility']) { $prx.ValidateBackwardsCompatibility() }
                 if ($prx.PSObject.Methods['Upgrade']) { $prx.Upgrade() }
                 $prx.Update()
@@ -1437,17 +1702,87 @@ try {
         }
     }
     if (Get-Command Get-SPDatabase -ErrorAction SilentlyContinue) {
-        $dbsNeedUpg = @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { $_.NeedsUpgrade -eq $true })
-        foreach ($db in $dbsNeedUpg) {
-            Write-PostConfigLog "Upgrading database schema: $($db.Name)..." "Info"
-            try {
-                if (($db -is [Microsoft.SharePoint.Administration.SPContentDatabase]) -and (Get-Command Upgrade-SPContentDatabase -ErrorAction SilentlyContinue)) {
-                    Upgrade-SPContentDatabase -Identity $db -Confirm:$false -ErrorAction SilentlyContinue | Out-Null
-                } else {
-                    $db.Upgrade($true)
+        # Ensure Setup Account can open farm-owned service DBs (SecureStore, BDC) before checking NeedsUpgrade / PSConfig B2B
+        if (Get-Command Grant-SPSetupAccountFarmDbAccess -ErrorAction SilentlyContinue) {
+            $farmDefNamePc = try { [string](Get-SPFarm -ErrorAction SilentlyContinue).DefaultServiceAccount.Name } catch { "" }
+            if ([string]::IsNullOrWhiteSpace($farmDefNamePc)) { $farmDefNamePc = $cfgAccount }
+            $curCallerPc = try { [System.Security.Principal.WindowsIdentity]::GetCurrent().Name } catch { "" }
+            foreach ($chkDb in @(Get-SPDatabase -ErrorAction SilentlyContinue)) {
+                if (-not (Test-SPDatabaseCallerSqlAccess -Database $chkDb)) {
+                    $grRes = Grant-SPSetupAccountFarmDbAccess -Database $chkDb -SetupAccount $curCallerPc -FarmAccount $farmDefNamePc -FarmPassword $cfgPass
+                    if ($grRes -and $grRes.Success -and $grRes.Changed) {
+                        Write-PostConfigLog $grRes.Message "Success"
+                    }
                 }
-            } catch {
-                Write-PostConfigLog "Note upgrading database '$($db.Name)': $($_.Exception.Message)" "Warning"
+            }
+        }
+        $dbsNeedUpg = @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { $_.NeedsUpgrade -eq $true -or $_.NeedsUpgradeIncludeChildren -eq $true -or ([string]$_.IsBackwardsCompatible -eq 'False') })
+        foreach ($db in $dbsNeedUpg) {
+            if (($db -is [Microsoft.SharePoint.Administration.SPContentDatabase]) -and (Get-Command Upgrade-SPContentDatabase -ErrorAction SilentlyContinue)) {
+                Write-PostConfigLog "Upgrading content database schema: $($db.Name)..." "Info"
+                try {
+                    Upgrade-SPContentDatabase -Identity $db -Confirm:$false -ErrorAction Stop | Out-Null
+                    Write-PostConfigLog "Upgraded content database schema: $($db.Name)" "Success"
+                } catch {
+                    Write-PostConfigLog "Note upgrading content database '$($db.Name)': $($_.Exception.Message)" "Warning"
+                }
+            } elseif ($db.GetType().Name -eq 'StateDatabase') {
+                try {
+                    $farmDefAcctPc = (Get-SPFarm -ErrorAction SilentlyContinue).DefaultServiceAccount
+                    if ($farmDefAcctPc -and (-not [string]::IsNullOrEmpty([string]$farmDefAcctPc.Name)) -and $db.PSObject.Methods['GrantAccessToProcessIdentity']) {
+                        $db.GrantAccessToProcessIdentity([string]$farmDefAcctPc.Name)
+                    }
+                } catch { $null = $_ }
+                if (([string]$db.IsBackwardsCompatible -eq 'False') -and (Get-Command Initialize-SPStateServiceDatabase -ErrorAction SilentlyContinue)) {
+                    try { $null = Initialize-SPStateServiceDatabase -Identity $db -ErrorAction SilentlyContinue } catch { $null = $_ }
+                }
+            }
+        }
+        $nonContentUpg = @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { (-not ($_ -is [Microsoft.SharePoint.Administration.SPContentDatabase])) -and ($_.NeedsUpgrade -eq $true -or $_.NeedsUpgradeIncludeChildren -eq $true -or ([string]$_.IsBackwardsCompatible -eq 'False')) })
+        $upgradableNc = @()
+        $lockedNc = @()
+        foreach ($ncDb in $nonContentUpg) {
+            if (-not (Get-Command Test-SPDatabaseCallerSqlAccess -ErrorAction SilentlyContinue) -or (Test-SPDatabaseCallerSqlAccess -Database $ncDb)) {
+                $upgradableNc += $ncDb
+            } else {
+                $lockedNc += $ncDb
+            }
+        }
+        if ($lockedNc.Count -gt 0) {
+            $lkNamesPc = (($lockedNc | ForEach-Object { [string]$_.Name }) -join ", ")
+            $curAcctHint = try { [System.Security.Principal.WindowsIdentity]::GetCurrent().Name } catch { "SetupAccount" }
+            Write-PostConfigLog "Skipping PSConfig B2B for farm-owned database(s) not openable by '$curAcctHint': $lkNamesPc. Grant db_owner in SQL before running future CU PSConfig." "Warning"
+        }
+        if ($upgradableNc.Count -gt 0) {
+            $ncNames = (($upgradableNc | ForEach-Object { [string]$_.Name }) -join ", ")
+            Write-PostConfigLog "Service database(s) require build-to-build schema upgrade: $ncNames" "Info"
+            $psCfgPcExe = Join-Path $env:CommonProgramFiles "Microsoft Shared\Web Server Extensions\$spHive\BIN\psconfig.exe"
+            if (Test-Path -LiteralPath $psCfgPcExe) {
+                Write-PostConfigLog "Running PSConfig B2B upgrade (psconfig.exe -cmd upgrade -inplace b2b -wait -force)..." "Info"
+                $null = & $psCfgPcExe -cmd upgrade -inplace b2b -wait -force 2>&1
+                if ($LASTEXITCODE -eq 0) {
+                    Write-PostConfigLog "PSConfig B2B database schema upgrade completed cleanly." "Success"
+                } else {
+                    Write-PostConfigLog "Note: PSConfig B2B upgrade exited with code $LASTEXITCODE." "Warning"
+                    if (Get-Command Upgrade-SPFarm -ErrorAction SilentlyContinue) {
+                        try { Upgrade-SPFarm -Confirm:$false -ErrorAction SilentlyContinue | Out-Null } catch { $null = $_ }
+                    }
+                }
+            } elseif (Get-Command Upgrade-SPFarm -ErrorAction SilentlyContinue) {
+                try {
+                    Upgrade-SPFarm -Confirm:$false -ErrorAction Stop | Out-Null
+                    Write-PostConfigLog "Upgrade-SPFarm completed." "Success"
+                } catch {
+                    Write-PostConfigLog "Note running Upgrade-SPFarm: $($_.Exception.Message)" "Warning"
+                }
+            }
+            foreach ($stRemPc in @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { $_.GetType().Name -eq 'StateDatabase' -and ([string]$_.IsBackwardsCompatible -eq 'False') })) {
+                try {
+                    $stRemPc.Provision()
+                    Write-PostConfigLog "Re-provisioned StateDatabase schema: $($stRemPc.Name)" "Success"
+                } catch {
+                    Write-PostConfigLog "Note re-provisioning StateDatabase '$($stRemPc.Name)': $($_.Exception.Message)" "Warning"
+                }
             }
         }
     }
@@ -1503,6 +1838,62 @@ try {
     }
 } catch { $null = $_ }
 
+# Ensure IIS & SharePoint Web Services (STS on localhost:32843) are started BEFORE Step 5/7 site verification/provisioning
+# (prevents Event ID 8306 'no endpoint listening at .../SecurityTokenServiceApplication/securitytoken.svc' if PSConfig stopped IIS)
+try {
+    $w3SvcPre = Get-Service -Name "W3SVC" -ErrorAction SilentlyContinue
+    if ($w3SvcPre -and $w3SvcPre.Status -ne "Running") {
+        Start-Service -Name "W3SVC" -ErrorAction SilentlyContinue
+        Start-Sleep -Seconds 2
+    }
+    Import-Module WebAdministration -ErrorAction SilentlyContinue
+    $startedStsIis = $false
+    foreach ($prePool in @(Get-ChildItem IIS:\AppPools -ErrorAction SilentlyContinue)) {
+        if ($prePool.Name -match '(?i)SharePoint|SecurityTokenService' -or ($postWebAppCfg -and -not [string]::IsNullOrWhiteSpace($postWebAppCfg.AppPoolName) -and $prePool.Name -ieq $postWebAppCfg.AppPoolName)) {
+            if ($prePool.state -ne "Started") {
+                try {
+                    Start-WebAppPool -Name $prePool.Name -ErrorAction SilentlyContinue
+                    Write-PostConfigLog "Started IIS Application Pool before site check: $($prePool.Name)" "Info"
+                    if ($prePool.Name -match '(?i)SecurityTokenService|SharePoint Web Services') { $startedStsIis = $true }
+                } catch { $null = $_ }
+            }
+        }
+    }
+    foreach ($preSite in @(Get-ChildItem IIS:\Sites -ErrorAction SilentlyContinue)) {
+        if ($preSite.Name -match '(?i)^SharePoint Web Services$|^SharePoint Central Administration' -or ($postWebAppCfg -and -not [string]::IsNullOrWhiteSpace($postWebAppCfg.WebAppName) -and $preSite.Name -ieq $postWebAppCfg.WebAppName)) {
+            if ($preSite.state -ne "Started") {
+                try {
+                    Start-Website -Name $preSite.Name -ErrorAction SilentlyContinue
+                    Write-PostConfigLog "Started IIS Web Site before site check: $($preSite.Name)" "Info"
+                    if ($preSite.Name -match '(?i)^SharePoint Web Services$') { $startedStsIis = $true }
+                } catch { $null = $_ }
+            }
+        }
+    }
+    if ($startedStsIis) {
+        $stsDeadline = [datetime]::UtcNow.AddSeconds(15)
+        while ([datetime]::UtcNow -lt $stsDeadline) {
+            $stsUp = $false
+            try {
+                $stsReq = [System.Net.HttpWebRequest]::Create("http://localhost:32843/SecurityTokenServiceApplication/securitytoken.svc")
+                $stsReq.Timeout = 3000
+                try {
+                    $stsResp = $stsReq.GetResponse()
+                    $stsResp.Close()
+                    $stsUp = $true
+                } catch [System.Net.WebException] {
+                    if ($_.Exception.Response) {
+                        try { $_.Exception.Response.Close() } catch { $null = $_ }
+                        $stsUp = $true
+                    }
+                }
+            } catch { $stsUp = $false }
+            if ($stsUp) { break }
+            Start-Sleep -Seconds 2
+        }
+    }
+} catch { $null = $_ }
+
 # ------------------------------------------------------------------------------
 # 5. VERIFY OR PROVISION DEFAULT SAMPLE SITE (Port 80 Web Application & Root Site Collection)
 #    (In Stand-alone mode, psconfig -cmd standaloneconfig runs '-cmd evalprovision -provision'
@@ -1521,16 +1912,67 @@ if (-not ($spHive -eq "14" -and [Environment]::Version.Major -ge 4)) {
         }
     } catch { $null = $_ }
 
-# If Central Administration Web Application is still not provisioned, provision it on port 8080
+# If Central Administration Web Application is still not provisioned, provision it on the configured CA port
 if ([string]::IsNullOrWhiteSpace($centralAdminUrl) -and (Get-Command New-SPCentralAdministration -ErrorAction SilentlyContinue)) {
     try {
-        Write-PostConfigLog "Central Administration Web Application was not found - provisioning on port 8080..." "Warning"
-        $null = New-SPCentralAdministration -Port 8080 -WindowsAuthProvider "NTLM" -ErrorAction SilentlyContinue
+        $caPortPost = if ($postWebAppCfg -and $postWebAppCfg.CaPort -ge 1 -and $postWebAppCfg.CaPort -le 65535) { [int]$postWebAppCfg.CaPort } else { 8080 }
+        $caAuthPost = if ($postWebAppCfg -and $postWebAppCfg.CaAuth -match 'Kerberos|Negotiate') { "Negotiate" } else { "NTLM" }
+        Write-PostConfigLog "Central Administration Web Application was not found - provisioning on port $caPortPost..." "Warning"
+        $null = New-SPCentralAdministration -Port $caPortPost -WindowsAuthProvider $caAuthPost -ErrorAction SilentlyContinue
         $caWebApp = Get-SPWebApplication -IncludeCentralAdministration -ErrorAction SilentlyContinue | Where-Object { $_.IsAdministrationWebApplication } | Select-Object -First 1
         if ($caWebApp -and $caWebApp.Url) {
             $centralAdminUrl = [string]$caWebApp.Url
         }
     } catch { $null = $_ }
+}
+
+# Enable Central Administration MUI (Multilingual User Interface) for all installed SharePoint Language Packs (Hive 15/16)
+if ((-not [string]::IsNullOrWhiteSpace($centralAdminUrl)) -and $spHive -ne "14") {
+    try {
+        $caSiteMui = Get-SPSite -Identity $centralAdminUrl -ErrorAction SilentlyContinue
+        if ($caSiteMui) {
+            try {
+                $caWebMui = $caSiteMui.RootWeb
+                if ($caWebMui) {
+                    try {
+                        $compatMui = if ($spHive -eq "16") { 16 } else { 15 }
+                        $lpsMui = @([Microsoft.SharePoint.SPLanguageSettings]::GetGlobalInstalledLanguages($compatMui))
+                        $muiUpd = $false
+                        if ($lpsMui.Count -gt 1 -and (-not $caWebMui.IsMultilingual)) {
+                            $caWebMui.IsMultilingual = $true
+                            $muiUpd = $true
+                        }
+                        $curLcids = @([int]$caWebMui.Language)
+                        foreach ($scM in @($caWebMui.SupportedUICultures)) {
+                            if ($scM -and $scM.LCID) { $curLcids += [int]$scM.LCID }
+                        }
+                        $addedMui = @()
+                        foreach ($lpM in $lpsMui) {
+                            if ($lpM -and $lpM.LCID -and ($curLcids -notcontains [int]$lpM.LCID)) {
+                                try {
+                                    $ciM = [System.Globalization.CultureInfo]::GetCultureInfo([int]$lpM.LCID)
+                                    $caWebMui.AddSupportedUICulture($ciM)
+                                    $addedMui += $ciM.Name
+                                    $muiUpd = $true
+                                } catch { $null = $_ }
+                            }
+                        }
+                        if ($muiUpd) {
+                            $caWebMui.Update()
+                            $addedStr = if ($addedMui.Count -gt 0) { " (added UI cultures: $($addedMui -join ', '))" } else { "" }
+                            Write-PostConfigLog "Enabled Central Administration MUI on $centralAdminUrl$addedStr." "Success"
+                        }
+                    } finally {
+                        $caWebMui.Dispose()
+                    }
+                }
+            } finally {
+                $caSiteMui.Dispose()
+            }
+        }
+    } catch {
+        Write-PostConfigLog "Note enabling Central Administration MUI: $($_.Exception.Message)" "Warning"
+    }
 }
 
 # Check existing content web applications and root site collection
@@ -1552,9 +1994,12 @@ try {
     }
 } catch { $null = $_ }
 
-# If no sample site exists yet, try psconfig -cmd evalprovision -provision / -cmd sampledata -install first,
-# and then ensure Web Application + Root Site Collection via New-SPWebApplication / New-SPSite
-if ([string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
+# If no sample site exists yet, honor sp_farm_config.json (CreateWebApp, WebAppName, ContentDbName, prefix, port, auth, site title/admins/template/LCID)
+if ([string]::IsNullOrWhiteSpace($sampleSiteUrl) -and (-not $postWebAppCfg.CreateWebApp)) {
+    Write-PostConfigLog "Skipping default Web Application & Root Site Collection provisioning (CreateWebApp=False in sp_farm_config.json)." "Info"
+}
+
+if ([string]::IsNullOrWhiteSpace($sampleSiteUrl) -and $postWebAppCfg.CreateWebApp) {
     $psconfigExe = $null
     foreach ($hiveTry in @("16", "15", "14")) {
         $candExe = "$env:CommonProgramFiles\Microsoft Shared\Web Server Extensions\$hiveTry\BIN\psconfig.exe"
@@ -1564,7 +2009,7 @@ if ([string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
         }
     }
 
-    if ($psconfigExe -and $InstallMode -eq "2") {
+    if ($psconfigExe -and $InstallMode -eq "2" -and (-not $postWebAppCfg.HasCustomWebAppConfig)) {
         Write-PostConfigLog "Running PSConfig evaluation site provisioning (-cmd evalprovision -provision -cmd sampledata -install)..." "Info"
         foreach ($evalArg in @("-cmd evalprovision -provision", "-cmd sampledata -install")) {
             try {
@@ -1583,13 +2028,25 @@ if ([string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
         } catch { $null = $_ }
     }
 
-    # If still no Content Web Application or Root Site Collection (typical in Single-Server Farm / Complete modes), provision via PowerShell
+    # If still no Content Web Application or Root Site Collection (typical in Single-Server Farm / Complete modes or custom DB prefix), provision via PowerShell
     if ([string]::IsNullOrWhiteSpace($sampleSiteUrl) -and (Get-Command New-SPWebApplication -ErrorAction SilentlyContinue)) {
         try {
-            $hostNameLower = $env:COMPUTERNAME.ToLower()
+            $hostNameLower   = $env:COMPUTERNAME.ToLower()
+            $targetWaName    = $postWebAppCfg.WebAppName
+            $targetAppPool   = $postWebAppCfg.AppPoolName
+            $targetContentDb = $postWebAppCfg.ContentDbName
+            $targetWaPort    = [int]$postWebAppCfg.Port
+            $targetWaHttps   = [bool]$postWebAppCfg.UseHttps
+            $targetWaHost    = [string]$postWebAppCfg.HostHeader
+            $targetWaUrl     = if (-not [string]::IsNullOrWhiteSpace($postWebAppCfg.WebAppUrl)) { [string]$postWebAppCfg.WebAppUrl } else { "http://$hostNameLower" }
+            $targetWaAuth    = [string]$postWebAppCfg.WebAppAuth
+            $useKerb15       = ($InstallMode -ne "2") -and (($targetWaAuth -eq "ClaimsKerberos") -or ($cfgSpAuthMode -match 'Kerberos|Negotiate'))
+            $vdirFolder15    = if (-not [string]::IsNullOrWhiteSpace($targetWaHost)) { "$targetWaHost$targetWaPort" } else { "$targetWaPort" }
+            $vdirWebCfg15    = "C:\inetpub\wwwroot\wss\VirtualDirectories\$vdirFolder15\web.config"
+
             if (-not $contentWebApp) {
-                Set-PostConfigProgress -Percent 64.0 -StatusText "PostConfig (5/7): Provisioning Web Application 'SharePoint - 80'..."
-                Write-PostConfigLog "Provisioning default SharePoint Web Application 'SharePoint - 80' on port 80..." "Info"
+                Set-PostConfigProgress -Percent 64.0 -StatusText "PostConfig (5/7): Provisioning Web Application '$targetWaName' (DB: $targetContentDb)..."
+                Write-PostConfigLog "Provisioning SharePoint Web Application '$targetWaName' on port $targetWaPort (Content DB: '$targetContentDb')..." "Info"
 
                 # Wait briefly if OWSTIMER is still finishing SPWebServiceInstance provisioning to avoid SPUpdatedConcurrencyException
                 try {
@@ -1609,11 +2066,11 @@ if ([string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
                 # Ensure Managed Account exists if running in Farm mode (prefer dedicated AppPoolAccount if provisioned)
                 $managedAcct = $null
                 if (Get-Command Get-SPManagedAccount -ErrorAction SilentlyContinue) {
-                    if (-not [string]::IsNullOrWhiteSpace($cfgAppPoolAccount) -and -not [string]::IsNullOrWhiteSpace($cfgPass)) {
+                    if (-not [string]::IsNullOrWhiteSpace($cfgAppPoolAccount)) {
                         $managedAcct = Get-SPManagedAccount -Identity $cfgAppPoolAccount -ErrorAction SilentlyContinue
-                        if (-not $managedAcct) {
+                        if (-not $managedAcct -and -not [string]::IsNullOrWhiteSpace($cfgAppPoolPass)) {
                             try {
-                                $secPassAp = ConvertTo-SecureString -String $cfgPass -AsPlainText -Force
+                                $secPassAp = ConvertTo-SecureString -String $cfgAppPoolPass -AsPlainText -Force
                                 $credObjAp = New-Object System.Management.Automation.PSCredential($cfgAppPoolAccount, $secPassAp)
                                 $managedAcct = New-SPManagedAccount -Credential $credObjAp -ErrorAction SilentlyContinue
                             } catch { $null = $_ }
@@ -1631,18 +2088,18 @@ if ([string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
                     }
                 }
 
-                $appPoolName = "SharePoint - 80"
+                $appPoolName = $targetAppPool
                 for ($waTry = 1; $waTry -le 3; $waTry++) {
-                    $existingWebApp80 = Get-SPWebApplication -Identity "http://$hostNameLower" -ErrorAction SilentlyContinue
+                    $existingWebApp80 = Get-SPWebApplication -Identity $targetWaUrl -ErrorAction SilentlyContinue
                     if (-not $existingWebApp80) {
-                        $existingWebApp80 = Get-SPWebApplication -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq $appPoolName -or $_.Url -match ':80/|/$' } | Select-Object -First 1
+                        $existingWebApp80 = Get-SPWebApplication -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq $targetWaName -or $_.DisplayName -eq $appPoolName -or $_.Url -match ":$targetWaPort/|/$" } | Select-Object -First 1
                     }
                     if ($existingWebApp80) {
                         if ($existingWebApp80.ContentDatabases.Count -eq 0 -and (Get-Command Mount-SPContentDatabase -ErrorAction SilentlyContinue)) {
-                            Write-PostConfigLog "Detected Web Application '$($existingWebApp80.DisplayName)' with 0 content databases; preserving any existing SQL database (never dropping WSS_Content) and attaching/provisioning cleanly..." "Warning"
+                            Write-PostConfigLog "Detected Web Application '$($existingWebApp80.DisplayName)' with 0 content databases; preserving any existing SQL database (never dropping '$targetContentDb') and attaching/provisioning cleanly..." "Warning"
                             $contentWebApp = $existingWebApp80
                             try {
-                                if (-not (Test-Path -LiteralPath "C:\inetpub\wwwroot\wss\VirtualDirectories\80\web.config")) {
+                                if (-not (Test-Path -LiteralPath $vdirWebCfg15)) {
                                     $contentWebApp.Provision()
                                 }
                             } catch { $null = $_ }
@@ -1650,7 +2107,7 @@ if ([string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
                         } else {
                             $contentWebApp = $existingWebApp80
                             try {
-                                if (-not (Test-Path -LiteralPath "C:\inetpub\wwwroot\wss\VirtualDirectories\80\web.config")) {
+                                if (-not (Test-Path -LiteralPath $vdirWebCfg15)) {
                                     $contentWebApp.Provision()
                                 }
                             } catch { $null = $_ }
@@ -1659,24 +2116,31 @@ if ([string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
                     }
                     try {
                         $authProv2013 = $null
-                        if ($InstallMode -ne "2" -and ($cfgSpAuthMode -match 'Kerberos|Negotiate') -and (Get-Command New-SPAuthenticationProvider -ErrorAction SilentlyContinue)) {
+                        if ($useKerb15 -and (Get-Command New-SPAuthenticationProvider -ErrorAction SilentlyContinue)) {
                             try {
                                 $authProv2013 = New-SPAuthenticationProvider -UseWindowsIntegratedAuthentication -DisableKerberos:$false
-                                Write-PostConfigLog "Configured Kerberos (Negotiate) AuthenticationProvider for Web Application 'SharePoint - 80'." "Info"
+                                Write-PostConfigLog "Configured Kerberos (Negotiate) AuthenticationProvider for Web Application '$targetWaName'." "Info"
+                            } catch { $null = $_ }
+                        } elseif ($targetWaAuth -eq "ClaimsNTLM" -and (Get-Command New-SPAuthenticationProvider -ErrorAction SilentlyContinue)) {
+                            try {
+                                $authProv2013 = New-SPAuthenticationProvider -UseWindowsIntegratedAuthentication -DisableKerberos
                             } catch { $null = $_ }
                         }
-                        if ($managedAcct) {
-                            if ($authProv2013) {
-                                $contentWebApp = New-SPWebApplication -Name "SharePoint - 80" -Port 80 -ApplicationPool $appPoolName -ApplicationPoolAccount $managedAcct -DatabaseName "WSS_Content" -AuthenticationProvider $authProv2013 -ErrorAction Stop
-                            } else {
-                                $contentWebApp = New-SPWebApplication -Name "SharePoint - 80" -Port 80 -ApplicationPool $appPoolName -ApplicationPoolAccount $managedAcct -DatabaseName "WSS_Content" -ErrorAction Stop
+                        $waAcct15 = if ($managedAcct) { $managedAcct } elseif (-not [string]::IsNullOrWhiteSpace($defaultSvcAcct)) { $defaultSvcAcct } else { $null }
+                        if ($waAcct15) {
+                            $waParams15 = @{
+                                Name                   = $targetWaName
+                                Port                   = $targetWaPort
+                                ApplicationPool        = $appPoolName
+                                ApplicationPoolAccount = $waAcct15
+                                DatabaseName           = $targetContentDb
+                                URL                    = $targetWaUrl
+                                ErrorAction            = "Stop"
                             }
-                        } elseif (-not [string]::IsNullOrWhiteSpace($defaultSvcAcct)) {
-                            if ($authProv2013) {
-                                $contentWebApp = New-SPWebApplication -Name "SharePoint - 80" -Port 80 -ApplicationPool $appPoolName -ApplicationPoolAccount $defaultSvcAcct -DatabaseName "WSS_Content" -AuthenticationProvider $authProv2013 -ErrorAction Stop
-                            } else {
-                                $contentWebApp = New-SPWebApplication -Name "SharePoint - 80" -Port 80 -ApplicationPool $appPoolName -ApplicationPoolAccount $defaultSvcAcct -DatabaseName "WSS_Content" -ErrorAction Stop
-                            }
+                            if (-not [string]::IsNullOrWhiteSpace($targetWaHost)) { $waParams15["HostHeader"] = $targetWaHost }
+                            if ($targetWaHttps) { $waParams15["SecureSocketsLayer"] = $true }
+                            if ($authProv2013) { $waParams15["AuthenticationProvider"] = $authProv2013 }
+                            $contentWebApp = New-SPWebApplication @waParams15
                         }
                         break
                     } catch {
@@ -1689,9 +2153,9 @@ if ([string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
                             Start-Sleep -Seconds 5
                             continue
                         }
-                        $afterWebApp80 = Get-SPWebApplication -Identity "http://$hostNameLower" -ErrorAction SilentlyContinue
+                        $afterWebApp80 = Get-SPWebApplication -Identity $targetWaUrl -ErrorAction SilentlyContinue
                         if (-not $afterWebApp80) {
-                            $afterWebApp80 = Get-SPWebApplication -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq $appPoolName } | Select-Object -First 1
+                            $afterWebApp80 = Get-SPWebApplication -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq $targetWaName -or $_.DisplayName -eq $appPoolName } | Select-Object -First 1
                         }
                         if ($afterWebApp80) {
                             $contentWebApp = $afterWebApp80
@@ -1702,7 +2166,7 @@ if ([string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
                     }
                 }
                 if ($contentWebApp) {
-                    if ($InstallMode -ne "2" -and ($cfgSpAuthMode -match 'Kerberos|Negotiate')) {
+                    if ($useKerb15) {
                         for ($kTry15 = 1; $kTry15 -le 3; $kTry15++) {
                             try {
                                 $freshWa15 = Get-SPWebApplication -ErrorAction SilentlyContinue | Where-Object { $_.Id -eq $contentWebApp.Id } | Select-Object -First 1
@@ -1723,7 +2187,7 @@ if ([string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
                             }
                         }
                     }
-                    Write-PostConfigLog "Ready Web Application: $($contentWebApp.Url)" "Success"
+                    Write-PostConfigLog "Ready Web Application: $($contentWebApp.Url) (Content DB: $targetContentDb)" "Success"
                 }
             }
 
@@ -1752,15 +2216,15 @@ if ([string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
             if ($contentWebApp) {
                 try {
                     if ($contentWebApp.ContentDatabases.Count -eq 0) {
-                        Write-PostConfigLog "Attaching content database 'WSS_Content' to Web Application '$($contentWebApp.DisplayName)'..." "Info"
+                        Write-PostConfigLog "Attaching content database '$targetContentDb' to Web Application '$($contentWebApp.DisplayName)'..." "Info"
                         $mountedDb = $null
                         if (Get-Command Mount-SPContentDatabase -ErrorAction SilentlyContinue) {
-                            $mountedDb = Mount-SPContentDatabase -Name "WSS_Content" -WebApplication $contentWebApp -ErrorAction SilentlyContinue
+                            $mountedDb = Mount-SPContentDatabase -Name $targetContentDb -WebApplication $contentWebApp -ErrorAction SilentlyContinue
                         }
                         if (-not $mountedDb -and $contentWebApp.ContentDatabases.Count -eq 0 -and (Get-Command New-SPContentDatabase -ErrorAction SilentlyContinue)) {
-                            $null = New-SPContentDatabase -Name "WSS_Content" -WebApplication $contentWebApp -ErrorAction SilentlyContinue
+                            $null = New-SPContentDatabase -Name $targetContentDb -WebApplication $contentWebApp -ErrorAction SilentlyContinue
                             if ($contentWebApp.ContentDatabases.Count -eq 0) {
-                                $null = New-SPContentDatabase -Name "WSS_Content_Main" -WebApplication $contentWebApp -ErrorAction SilentlyContinue
+                                $null = New-SPContentDatabase -Name "${targetContentDb}_Main" -WebApplication $contentWebApp -ErrorAction SilentlyContinue
                             }
                         }
                     }
@@ -1778,21 +2242,31 @@ if ([string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
                 } catch { $null = $_ }
                 $existingSite = Get-SPSite -Identity $targetSiteUrl -ErrorAction SilentlyContinue
                 if (-not $existingSite) {
-                    Set-PostConfigProgress -Percent 76.0 -StatusText "PostConfig (5/7): Creating default sample Team Site ($targetSiteUrl)..."
-                    Write-PostConfigLog "Creating default sample Team Site collection at $targetSiteUrl..." "Info"
-                    $ownerAcct = try { [System.Security.Principal.WindowsIdentity]::GetCurrent().Name } catch { "$env:COMPUTERNAME\Administrator" }
+                    $targetSiteTitle = $postWebAppCfg.SiteTitle
+                    Set-PostConfigProgress -Percent 76.0 -StatusText "PostConfig (5/7): Creating root Site Collection '$targetSiteTitle' ($targetSiteUrl)..."
+                    Write-PostConfigLog "Creating root Site Collection '$targetSiteTitle' at $targetSiteUrl..." "Info"
+                    $ownerAcct = if (-not [string]::IsNullOrWhiteSpace($postWebAppCfg.SitePrimaryAdmin) -and $postWebAppCfg.SitePrimaryAdmin -notmatch '(?i)SYSTEM$|Network\s*Service|Local\s*Service') {
+                        $postWebAppCfg.SitePrimaryAdmin
+                    } else {
+                        try { [System.Security.Principal.WindowsIdentity]::GetCurrent().Name } catch { "$env:COMPUTERNAME\Administrator" }
+                    }
                     if ($ownerAcct -match '(?i)SYSTEM$|Network\s*Service|Local\s*Service') {
                         if (-not [string]::IsNullOrWhiteSpace($cfgAccount) -and $cfgAccount -notmatch '(?i)Network\s*Service|Local\s*Service|SYSTEM$') { $ownerAcct = $cfgAccount }
                         elseif ($adminAccountsForSp.Count -gt 0) { $ownerAcct = $adminAccountsForSp[0] }
                     }
-                    $farmUser  = if (-not [string]::IsNullOrWhiteSpace($cfgAccount) -and $cfgAccount -ine $netSvcName -and $cfgAccount -notmatch '(?i)Network\s*Service') {
-                        if ($cfgAccount -match '^\.\\(.+)$') { "$env:COMPUTERNAME\$($matches[1])" } else { $cfgAccount }
+                    $secondaryOwner = if ($postWebAppCfg.HasExplicitSecondaryAdmin) {
+                        if (-not [string]::IsNullOrWhiteSpace($postWebAppCfg.SiteSecondaryAdmin)) { $postWebAppCfg.SiteSecondaryAdmin } else { $null }
                     } else {
-                        $ownerAcct
+                        $farmUser = if (-not [string]::IsNullOrWhiteSpace($cfgAccount) -and $cfgAccount -ine $netSvcName -and $cfgAccount -notmatch '(?i)Network\s*Service') {
+                            if ($cfgAccount -match '^\.\\(.+)$') { "$env:COMPUTERNAME\$($matches[1])" } else { $cfgAccount }
+                        } else {
+                            $ownerAcct
+                        }
+                        if ($farmUser -ine $ownerAcct) { $farmUser } else { $null }
                     }
-                    $secondaryOwner = if ($farmUser -ine $ownerAcct) { $farmUser } else { $null }
 
-                    # Pick installed template language (prefer active BaseSpLanguage LCID, fallback to 1033, then first available)
+                    # Pick installed template and language (prefer sp_farm_config.json SiteLcid -> BaseSpLanguage -> 1033 -> first available)
+                    $effTpl15 = if (-not [string]::IsNullOrWhiteSpace($postWebAppCfg.SiteTemplate)) { $postWebAppCfg.SiteTemplate } else { "STS#0" }
                     $templateLcid = 1033
                     try {
                         $prefBaseLcid15 = 0
@@ -1809,9 +2283,15 @@ if ([string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
                         if (-not [string]::IsNullOrWhiteSpace($rawBaseCult15)) {
                             try { $prefBaseLcid15 = [int]([System.Globalization.CultureInfo]::GetCultureInfo($rawBaseCult15).LCID) } catch { $prefBaseLcid15 = 0 }
                         }
-                        $availTmpl = @(Get-SPWebTemplate -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq "STS#0" })
+                        $availTmpl = @(Get-SPWebTemplate -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq $effTpl15 })
+                        if ($availTmpl.Count -eq 0 -and $effTpl15 -ine "STS#0") {
+                            $effTpl15 = "STS#0"
+                            $availTmpl = @(Get-SPWebTemplate -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq "STS#0" })
+                        }
                         $tmplLcids15 = @($availTmpl | ForEach-Object { [int]$_.LocaleId })
-                        if ($prefBaseLcid15 -gt 0 -and ($tmplLcids15 -contains $prefBaseLcid15)) {
+                        if ($postWebAppCfg.SiteLcid -gt 0 -and ($tmplLcids15 -contains [int]$postWebAppCfg.SiteLcid)) {
+                            $templateLcid = [int]$postWebAppCfg.SiteLcid
+                        } elseif ($prefBaseLcid15 -gt 0 -and ($tmplLcids15 -contains $prefBaseLcid15)) {
                             $templateLcid = $prefBaseLcid15
                         } elseif ($availTmpl.Count -gt 0 -and ($tmplLcids15 -notcontains 1033)) {
                             $templateLcid = [int]($availTmpl[0].LocaleId)
@@ -1821,8 +2301,8 @@ if ([string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
                     $newSiteParams = @{
                         Url          = $targetSiteUrl
                         OwnerAlias   = $ownerAcct
-                        Template     = "STS#0"
-                        Name         = "$env:COMPUTERNAME - SharePoint Team Site"
+                        Template     = $effTpl15
+                        Name         = $targetSiteTitle
                         Language     = $templateLcid
                         ErrorAction  = "Stop"
                     }
@@ -1835,7 +2315,7 @@ if ([string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
                             if ($createdSite) {
                                 $sampleSiteUrl = [string]$createdSite.Url
                                 try { $createdSite.Dispose() } catch { $null = $_ }
-                                Write-PostConfigLog "Created sample Team Site collection: $sampleSiteUrl" "Success"
+                                Write-PostConfigLog "Created root Site Collection: $sampleSiteUrl (Content DB: $targetContentDb, Template: $effTpl15, LCID: $templateLcid)" "Success"
                             }
                             break
                         } catch {
@@ -2011,7 +2491,7 @@ try {
     if (Get-Command Get-ChildItem -ErrorAction SilentlyContinue) {
         $pools = @(Get-ChildItem IIS:\AppPools -ErrorAction SilentlyContinue)
         foreach ($pool in $pools) {
-            if ($pool.Name -match '(?i)SharePoint|SecurityTokenService') {
+            if ($pool.Name -match '(?i)SharePoint|SecurityTokenService' -or ($postWebAppCfg -and -not [string]::IsNullOrWhiteSpace($postWebAppCfg.AppPoolName) -and $pool.Name -ieq $postWebAppCfg.AppPoolName)) {
                 if ($pool.state -ne "Started") {
                     try {
                         Start-WebAppPool -Name $pool.Name -ErrorAction SilentlyContinue
@@ -2021,18 +2501,34 @@ try {
             }
         }
         $sites = @(Get-ChildItem IIS:\Sites -ErrorAction SilentlyContinue)
-        $hasSp80Site = $null -ne ($sites | Where-Object { $_.Name -match '(?i)SharePoint - 80' } | Select-Object -First 1)
-        if ($hasSp80Site) {
+        $cfgWaIisName = if ($postWebAppCfg -and -not [string]::IsNullOrWhiteSpace($postWebAppCfg.WebAppName)) { $postWebAppCfg.WebAppName } else { "SharePoint - 80" }
+        $isSpContentIisSite = {
+            param($SiteObj)
+            if (-not $SiteObj) { return $false }
+            $sn = [string]$SiteObj.Name
+            if ($sn -match '(?i)Central Administration|SharePoint Web Services|^Default Web Site$|^SP-HTTPS-Redirect$') { return $false }
+            return ($sn -ieq $cfgWaIisName) -or ($sn -match '(?i)SharePoint - 80') -or ($sn -match '(?i)SharePoint')
+        }
+        $spPort80Site = $sites | Where-Object {
+            (& $isSpContentIisSite $_) -and (
+                ($_.Name -match '(?i)SharePoint - 80') -or
+                (($_.Name -ieq $cfgWaIisName) -and ($postWebAppCfg.Port -eq 80)) -or
+                ($_.bindings -and ($_.bindings.Collection | Where-Object { $_.bindingInformation -match ':80:' }))
+            )
+        } | Select-Object -First 1
+        if ($spPort80Site) {
             $defIisSite = $sites | Where-Object { $_.Name -ieq 'Default Web Site' -and $_.state -eq 'Started' } | Select-Object -First 1
             if ($defIisSite) {
                 try {
                     Stop-Website -Name $defIisSite.Name -ErrorAction SilentlyContinue
-                    Write-PostConfigLog "Stopped IIS 'Default Web Site' so 'SharePoint - 80' owns TCP port 80 cleanly." "Info"
+                    Write-PostConfigLog "Stopped IIS 'Default Web Site' so '$($spPort80Site.Name)' owns TCP port 80 cleanly." "Info"
                 } catch { $null = $_ }
             }
         }
+        $wantIisKerberos = ($InstallMode -ne "2") -and (($cfgSpAuthMode -match 'Kerberos|Negotiate') -or ($postWebAppCfg -and $postWebAppCfg.WebAppAuth -eq 'ClaimsKerberos'))
         foreach ($site in $sites) {
-            if ($site.Name -match '(?i)SharePoint') {
+            $isTargetSpSite = ($site.Name -match '(?i)SharePoint') -or ($site.Name -ieq $cfgWaIisName)
+            if ($isTargetSpSite) {
                 if ($site.state -ne "Started") {
                     try {
                         Start-Website -Name $site.Name -ErrorAction SilentlyContinue
@@ -2046,10 +2542,14 @@ try {
                         $centralAdminUrl = "http://$($env:COMPUTERNAME.ToLower()):$($matches[1])/"
                     }
                 }
-                if ([string]::IsNullOrWhiteSpace($sampleSiteUrl) -and $site.Name -match '(?i)SharePoint - 80') {
-                    $sampleSiteUrl = "http://$($env:COMPUTERNAME.ToLower())/"
+                if ([string]::IsNullOrWhiteSpace($sampleSiteUrl) -and $postWebAppCfg.CreateWebApp -and (& $isSpContentIisSite $site)) {
+                    $sampleSiteUrl = if ($site.Name -ieq $cfgWaIisName -and -not [string]::IsNullOrWhiteSpace($postWebAppCfg.WebAppUrl)) {
+                        $postWebAppCfg.WebAppUrl.TrimEnd('/') + "/"
+                    } else {
+                        "http://$($env:COMPUTERNAME.ToLower())/"
+                    }
                 }
-                if ($InstallMode -ne "2" -and ($cfgSpAuthMode -match 'Kerberos|Negotiate') -and $site.Name -match '(?i)SharePoint - 80') {
+                if ($wantIisKerberos -and (& $isSpContentIisSite $site)) {
                     try {
                         # Use Microsoft.Web.Administration.ServerManager.GetApplicationHostConfiguration() so CLR 2.0 (SP2010) web.config
                         # is never parsed under CLR 4.0 (avoids duplicate 'scriptResourceHandler' section error in Set-WebConfigurationProperty).
@@ -2084,6 +2584,67 @@ try {
                         Write-PostConfigLog "Note configuring useAppPoolCredentials on '$($site.Name)': $($_.Exception.Message)" "Warning"
                     }
                 }
+            }
+        }
+        # Ensure SP-HTTPS-Redirect IIS site (HTTP :80 -> HTTPS :443 for HTTPS HNSC/WebApp hostnames, or editable example.<domain> placeholder)
+        if (Get-Command Ensure-SPHttpsRedirectSite -ErrorAction SilentlyContinue) {
+            try {
+                $httpOwnedHosts = New-Object 'System.Collections.Generic.List[string]'
+                $httpsTargetHosts = New-Object 'System.Collections.Generic.List[string]'
+                if (-not [string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
+                    if ($sampleSiteUrl -match '(?i)^http://([^/:]+)') {
+                        $hHttp0 = $matches[1].Trim().ToLower()
+                        if (-not $httpOwnedHosts.Contains($hHttp0)) { $httpOwnedHosts.Add($hHttp0) }
+                    } elseif ($sampleSiteUrl -match '(?i)^https://([^/:]+)') {
+                        $hHttps0 = $matches[1].Trim().ToLower()
+                        if (-not $httpsTargetHosts.Contains($hHttps0)) { $httpsTargetHosts.Add($hHttps0) }
+                    }
+                }
+                if ($postWebAppCfg -and -not [string]::IsNullOrWhiteSpace($postWebAppCfg.WebAppUrl)) {
+                    if ($postWebAppCfg.WebAppUrl -match '(?i)^https://([^/:]+)') {
+                        $hCfgHttps = $matches[1].Trim().ToLower()
+                        if (-not $httpsTargetHosts.Contains($hCfgHttps)) { $httpsTargetHosts.Add($hCfgHttps) }
+                    }
+                }
+                if (Get-Command Get-SPSite -ErrorAction SilentlyContinue) {
+                    try {
+                        foreach ($spScanSite in @(Get-SPSite -Limit All -ErrorAction SilentlyContinue)) {
+                            try {
+                                $su = [string]$spScanSite.Url
+                                if ($su -match '(?i)^http://([^/:]+)') {
+                                    $sh = $matches[1].Trim().ToLower()
+                                    if (-not $httpOwnedHosts.Contains($sh)) { $httpOwnedHosts.Add($sh) }
+                                } elseif ($su -match '(?i)^https://([^/:]+)') {
+                                    $shs = $matches[1].Trim().ToLower()
+                                    if (-not $httpsTargetHosts.Contains($shs)) { $httpsTargetHosts.Add($shs) }
+                                }
+                            } finally {
+                                try { $spScanSite.Dispose() } catch { $null = $_ }
+                            }
+                        }
+                    } catch { $null = $_ }
+                }
+                if (Get-Command Get-SPAlternateURL -ErrorAction SilentlyContinue) {
+                    try {
+                        foreach ($aamItem in @(Get-SPAlternateURL -ErrorAction SilentlyContinue)) {
+                            $au = [string]$aamItem.IncomingUrl
+                            if ($au -match '(?i)^http://([^/:]+)') {
+                                $ah = $matches[1].Trim().ToLower()
+                                if (-not $httpOwnedHosts.Contains($ah)) { $httpOwnedHosts.Add($ah) }
+                            }
+                        }
+                    } catch { $null = $_ }
+                }
+                $filteredHttpsHosts = @($httpsTargetHosts | Where-Object { -not $httpOwnedHosts.Contains($_) })
+                $redirRuntime = if ($spHive -eq "14") { "v2.0" } else { "v4.0" }
+                $redirRes = Ensure-SPHttpsRedirectSite -HttpsHostNames $filteredHttpsHosts -NoticeSeconds 2 -RuntimeVersion $redirRuntime
+                if ($redirRes -and $redirRes.Success) {
+                    Write-PostConfigLog "Verified HTTP->HTTPS redirect site '$($redirRes.SiteName)' ($($redirRes.PhysicalPath); bindings: $($redirRes.BoundHosts -join ', '); notice=$($redirRes.NoticeSeconds)s)." "Success"
+                } elseif ($redirRes) {
+                    Write-PostConfigLog "Note configuring SP-HTTPS-Redirect IIS site: $($redirRes.Message)" "Warning"
+                }
+            } catch {
+                Write-PostConfigLog "Note configuring SP-HTTPS-Redirect IIS site: $($_.Exception.Message)" "Warning"
             }
         }
     }
@@ -2137,9 +2698,11 @@ try {
         if ($csIntranet -and $csIntranet.PartOfDomain -and -not [string]::IsNullOrWhiteSpace([string]$csIntranet.Domain)) {
             $domIntLow = ([string]$csIntranet.Domain).Trim().ToLower()
             $hostsForIntranet += "$hostLower.$domIntLow"
+            if ($domIntLow -ne $hostLower) { $hostsForIntranet += $domIntLow }
             $edgeExtraHosts += "*.$domIntLow"
         }
     } catch { $null = $_ }
+    $hostsForIntranet = @($hostsForIntranet | Select-Object -Unique)
 
     # Apply ZoneMap (Domains + EscDomains) and Zone 1 (1A00 = 0 Automatic Logon) across HKLM, HKCU, and all loaded user hives
     $inetSettingsRoots = New-Object System.Collections.Generic.List[string]
@@ -2215,27 +2778,53 @@ try {
                 break
             }
         }
+        $edgeFallbackExe = ""
+        foreach ($ec in @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe")) {
+            if (-not [string]::IsNullOrWhiteSpace($ec) -and (Test-Path -LiteralPath $ec -PathType Leaf -ErrorAction SilentlyContinue)) { $edgeFallbackExe = $ec; break }
+        }
+        $edgeCaProfDir = "$(if ($env:ProgramData) { $env:ProgramData } else { 'C:\ProgramData' })\SharePoint-CA-Edge"
+        $setLnkRunAs = {
+            param([string]$PathToLnk)
+            try {
+                $lb = [System.IO.File]::ReadAllBytes($PathToLnk)
+                if ($lb.Length -gt 0x15) { $lb[0x15] = $lb[0x15] -bor 0x20; [System.IO.File]::WriteAllBytes($PathToLnk, $lb) }
+            } catch { $null = $_ }
+        }
         if (-not [string]::IsNullOrWhiteSpace($centralAdminUrl)) {
             $caLnkPath = "$env:PUBLIC\Desktop\SharePoint Central Administration.lnk"
             if (Test-Path -LiteralPath $caLnkPath) { Remove-Item -LiteralPath $caLnkPath -Force -ErrorAction SilentlyContinue }
             $caLnk = $wsh.CreateShortcut($caLnkPath)
-            $caLnk.TargetPath = $explorerExe
-            $caLnk.Arguments = $centralAdminUrl
-            $caLnk.WorkingDirectory = $sysRoot
+            if ($edgeFallbackExe) {
+                $caLnk.TargetPath = $edgeFallbackExe
+                $caLnk.Arguments = "--user-data-dir=`"$edgeCaProfDir`" --do-not-de-elevate --no-first-run --no-default-browser-check `"$centralAdminUrl`""
+                $caLnk.WorkingDirectory = Split-Path -Parent $edgeFallbackExe
+            } else {
+                $caLnk.TargetPath = $explorerExe
+                $caLnk.Arguments = $centralAdminUrl
+                $caLnk.WorkingDirectory = $sysRoot
+            }
             $caLnk.IconLocation = $spFallbackIcon
             $caLnk.Description = "SharePoint Central Administration ($centralAdminUrl)"
             $caLnk.Save()
+            if ($edgeFallbackExe) { & $setLnkRunAs $caLnkPath }
         }
         if (-not [string]::IsNullOrWhiteSpace($sampleSiteUrl)) {
             $siteLnkPath = "$env:PUBLIC\Desktop\SharePoint Sample Site.lnk"
             if (Test-Path -LiteralPath $siteLnkPath) { Remove-Item -LiteralPath $siteLnkPath -Force -ErrorAction SilentlyContinue }
             $siteLnk = $wsh.CreateShortcut($siteLnkPath)
-            $siteLnk.TargetPath = $explorerExe
-            $siteLnk.Arguments = $sampleSiteUrl
-            $siteLnk.WorkingDirectory = $sysRoot
+            if ($edgeFallbackExe) {
+                $siteLnk.TargetPath = $edgeFallbackExe
+                $siteLnk.Arguments = "--user-data-dir=`"$edgeCaProfDir`" --do-not-de-elevate --no-first-run --no-default-browser-check `"$sampleSiteUrl`""
+                $siteLnk.WorkingDirectory = Split-Path -Parent $edgeFallbackExe
+            } else {
+                $siteLnk.TargetPath = $explorerExe
+                $siteLnk.Arguments = $sampleSiteUrl
+                $siteLnk.WorkingDirectory = $sysRoot
+            }
             $siteLnk.IconLocation = $spFallbackIcon
             $siteLnk.Description = "SharePoint Sample Site ($sampleSiteUrl)"
             $siteLnk.Save()
+            if ($edgeFallbackExe) { & $setLnkRunAs $siteLnkPath }
         }
     }
     if (Get-Command Ensure-SPAdminDesktopShortcuts -ErrorAction SilentlyContinue) {
@@ -2264,8 +2853,17 @@ if ($LaunchBrowser) {
     foreach ($u in ($urlsToOpen | Select-Object -Unique)) {
         try {
             Write-PostConfigLog "Launching browser for: $u" "Success"
-            Start-Process $u -ErrorAction SilentlyContinue | Out-Null
-            Start-Sleep -Seconds 1
+            if (Get-Command Resolve-SPElevatedBrowserTarget -ErrorAction SilentlyContinue) {
+                $bTarget = Resolve-SPElevatedBrowserTarget -Url $u
+                if ($bTarget -and (-not [string]::IsNullOrWhiteSpace($bTarget.TargetPath)) -and ($bTarget.TargetPath -notmatch '(?i)\\explorer\.exe$')) {
+                    Start-Process -FilePath $bTarget.TargetPath -ArgumentList $bTarget.Arguments -WorkingDirectory $bTarget.WorkingDirectory -ErrorAction SilentlyContinue | Out-Null
+                } else {
+                    Start-Process $u -ErrorAction SilentlyContinue | Out-Null
+                }
+            } else {
+                Start-Process $u -ErrorAction SilentlyContinue | Out-Null
+            }
+            Start-Sleep -Seconds 2
         } catch { $null = $_ }
     }
 }

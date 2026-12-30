@@ -379,32 +379,32 @@
           "releaseDate": "2019-04-18"
         },
         {
-          "kb": "KB5131083",
-          "build": "10.0.14393.9685",
-          "ubr": 9685,
+          "kb": "KB5134638",
+          "build": "10.0.14393.9773",
+          "ubr": 9773,
           "type": "SSU",
-          "title": "November 2026 Servicing Stack Update for Windows Server 2016",
-          "releaseDate": "2026-11-10",
-          "notes": "Required before applying November 2026 Cumulative Update KB5131291 on older WS2016 builds."
+          "title": "December 2026 Servicing Stack Update for Windows Server 2016",
+          "releaseDate": "2026-12-08",
+          "notes": "Required before applying December 2026 OOB Cumulative Update KB5143581 on older WS2016 builds."
         },
         {
-          "kb": "KB5131291",
-          "build": "10.0.14393.9688",
-          "ubr": 9688,
+          "kb": "KB5143581",
+          "build": "10.0.14393.9784",
+          "ubr": 9784,
           "type": "CumulativeUpdate",
-          "title": "November 2026 Cumulative Update for Windows Server 2016 (OS Build 14393.9688)",
-          "releaseDate": "2026-11-10",
+          "title": "December 2026 OOB Cumulative Update for Windows Server 2016 (OS Build 14393.9784, supersedes KB5134786)",
+          "releaseDate": "2026-12-10",
           "requiresKb": [
-            "KB5131083"
+            "KB5134638"
           ]
         },
         {
-          "kb": "KB5127684",
-          "build": "4.8.4811.0",
-          "ubr": 9600,
+          "kb": "KB5137295",
+          "build": "4.8.4813.0",
+          "ubr": 9752,
           "type": "DotNetCumulativeUpdate",
-          "title": "October 2026 Cumulative Update for .NET Framework 4.8 for Windows Server 2016",
-          "releaseDate": "2026-10-13",
+          "title": "December 2026 Cumulative Update for .NET Framework 4.8 for Windows Server 2016",
+          "releaseDate": "2026-12-23",
           "requiresKb": [
             "KB4486129"
           ]
@@ -486,23 +486,23 @@
           "releaseDate": "2021-08-10"
         },
         {
-          "kb": "KB5136490",
-          "build": "10.0.17763.9488",
-          "ubr": 9488,
+          "kb": "KB5143582",
+          "build": "10.0.17763.9625",
+          "ubr": 9625,
           "type": "CumulativeUpdate",
-          "title": "November 2026 OOB Cumulative Update for Windows Server 2019 (OS Build 17763.9488, supersedes KB5131085)",
-          "releaseDate": "2026-11-13",
+          "title": "December 2026 OOB Cumulative Update for Windows Server 2019 (OS Build 17763.9625, supersedes KB5134640)",
+          "releaseDate": "2026-12-10",
           "requiresKb": [
             "KB5005112"
           ]
         },
         {
-          "kb": "KB5127685",
-          "build": "4.8.4811.0",
-          "ubr": 9376,
+          "kb": "KB5137289",
+          "build": "4.8.4813.0",
+          "ubr": 9620,
           "type": "DotNetCumulativeUpdate",
-          "title": "October 2026 Cumulative Update for .NET Framework 3.5 and 4.8 for Windows Server 2019 (WU KB5128923)",
-          "releaseDate": "2026-10-13",
+          "title": "December 2026 Cumulative Update for .NET Framework 3.5 and 4.8 for Windows Server 2019 (WU KB5139772)",
+          "releaseDate": "2026-12-08",
           "requiresKb": [
             "KB4486153"
           ]
@@ -570,20 +570,20 @@
       ],
       "updates": [
         {
-          "kb": "KB5136487",
-          "build": "10.0.20348.5873",
-          "ubr": 5873,
+          "kb": "KB5143584",
+          "build": "10.0.20348.6019",
+          "ubr": 6019,
           "type": "CumulativeUpdate",
-          "title": "November 2026 OOB Cumulative Update for Microsoft Server Operating System version 21H2 (OS Build 20348.5873, supersedes KB5131090)",
-          "releaseDate": "2026-11-13"
+          "title": "December 2026 OOB Cumulative Update for Microsoft Server Operating System version 21H2 (OS Build 20348.6019, supersedes KB5133464)",
+          "releaseDate": "2026-12-10"
         },
         {
-          "kb": "KB5127687",
-          "build": "4.8.4811.0",
-          "ubr": 5761,
+          "kb": "KB5137287",
+          "build": "4.8.4813.0",
+          "ubr": 6015,
           "type": "DotNetCumulativeUpdate",
-          "title": "October 2026 Cumulative Update for .NET Framework 3.5 and 4.8 for Windows Server 2022",
-          "releaseDate": "2026-10-13"
+          "title": "December 2026 Cumulative Update for .NET Framework 3.5 and 4.8 for Windows Server 2022 (WU KB5139776)",
+          "releaseDate": "2026-12-08"
         }
       ]
     },
@@ -641,23 +641,23 @@
           "releaseDate": "2024-09-10"
         },
         {
-          "kb": "KB5136489",
-          "build": "10.0.26100.33828",
-          "ubr": 33828,
+          "kb": "KB5143580",
+          "build": "10.0.26100.34034",
+          "ubr": 34034,
           "type": "CumulativeUpdate",
-          "title": "November 2026 OOB Cumulative Update for Windows Server 2025 (OS Build 26100.33828, supersedes KB5131080)",
-          "releaseDate": "2026-11-13",
+          "title": "December 2026 OOB Cumulative Update for Windows Server 2025 (OS Build 26100.34034, supersedes KB5134635)",
+          "releaseDate": "2026-12-10",
           "requiresKb": [
             "KB5043080"
           ]
         },
         {
-          "kb": "KB5127690",
-          "build": "4.8.9363.0",
-          "ubr": 33650,
+          "kb": "KB5137282",
+          "build": "4.8.9366.0",
+          "ubr": 34030,
           "type": "DotNetCumulativeUpdate",
-          "title": "October 2026 Cumulative Update for .NET Framework 3.5 and 4.8.1 for Windows Server 2025",
-          "releaseDate": "2026-10-13"
+          "title": "December 2026 Cumulative Update for .NET Framework 3.5 and 4.8.1 for Windows Server 2025",
+          "releaseDate": "2026-12-08"
         }
       ]
     },
@@ -818,23 +818,23 @@
           "releaseDate": "2024-09-10"
         },
         {
-          "kb": "KB5132061",
-          "build": "10.0.26100.9974",
-          "ubr": 9974,
+          "kb": "KB5143579",
+          "build": "10.0.26100.10251",
+          "ubr": 10251,
           "type": "CumulativeUpdate",
-          "title": "November 2026 Cumulative Update for Windows 11 Version 24H2 / 25H2 (OS Build 26100.9974 / 26200.9974)",
-          "releaseDate": "2026-11-10",
+          "title": "December 2026 OOB Cumulative Update for Windows 11 Version 24H2 / 25H2 / 26H2 (OS Build 26100.10251 / 26200.10251 / 26300.10251, supersedes KB5135566)",
+          "releaseDate": "2026-12-10",
           "requiresKb": [
             "KB5043080"
           ]
         },
         {
-          "kb": "KB5127690",
-          "build": "4.8.9363.0",
-          "ubr": 9711,
+          "kb": "KB5137282",
+          "build": "4.8.9366.0",
+          "ubr": 10248,
           "type": "DotNetCumulativeUpdate",
-          "title": "October 2026 Cumulative Update for .NET Framework 3.5 and 4.8.1 for Windows 11 Version 24H2 / 25H2",
-          "releaseDate": "2026-10-13"
+          "title": "December 2026 Cumulative Update for .NET Framework 3.5 and 4.8.1 for Windows 11 Version 24H2 / 25H2 / 26H2",
+          "releaseDate": "2026-12-08"
         }
       ]
     },
@@ -1249,11 +1249,11 @@
         "coreTitlePl": "SharePoint Server Subscription Edition RTM",
         "coreTitleEn": "SharePoint Server Subscription Edition RTM",
         "lpHotfixId": "",
-        "cuBuild": "16.0.20326.20278",
-        "cuHotfixId": "KB5002945",
+        "cuBuild": "16.0.20326.20440",
+        "cuHotfixId": "KB5002953",
         "cuLocHotfixId": "",
-        "cuTitlePl": "SharePoint Server Subscription Edition Unified CU (Core + LP) — November 2026 (KB5002945)",
-        "cuTitleEn": "SharePoint Server Subscription Edition Unified CU (Core + LP) — November 2026 (KB5002945)",
+        "cuTitlePl": "SharePoint Server Subscription Edition Unified CU (Core + LP) — December 2026 (KB5002953)",
+        "cuTitleEn": "SharePoint Server Subscription Edition Unified CU (Core + LP) — December 2026 (KB5002953)",
         "requiresDotNet35": false,
         "requiresWif": false,
         "requiresIis6Compat": false
@@ -1813,12 +1813,12 @@
           "majorVersion": 14,
           "instancePrefix": "MSSQL14",
           "rtmBuild": "14.0.1000.169",
-          "cuBuild": "14.0.3570.2",
-          "cuKb": "KB5132746",
-          "cuCatalogId": "sql2017-cu31-gdr-kb5132746",
-          "cuFileName": "SQLServer2017-KB5132746-x64.exe",
-          "cuLabelPl": "CU31 + GDR KB5132746",
-          "cuLabelEn": "CU31 + GDR KB5132746",
+          "cuBuild": "14.0.3580.5",
+          "cuKb": "KB5136062",
+          "cuCatalogId": "sql2017-cu31-gdr-kb5136062",
+          "cuFileName": "SQLServer2017-KB5136062-x64.exe",
+          "cuLabelPl": "CU31 + GDR KB5136062",
+          "cuLabelEn": "CU31 + GDR KB5136062",
           "expressCatalogId": "sql2017-express-adv",
           "expressFileName": "SQLEXPRADV_2017_x64_ENU.exe",
           "expressUnpackedDir": "SQLEXPR_2017_x64_ENU",
@@ -1906,12 +1906,12 @@
           "majorVersion": 16,
           "instancePrefix": "MSSQL16",
           "rtmBuild": "16.0.1000.6",
-          "cuBuild": "16.0.4325.4",
-          "cuKb": "KB5125472",
-          "cuCatalogId": "sql2022-cu28-kb5125472",
-          "cuFileName": "SQLServer2022-KB5125472-x64.exe",
-          "cuLabelPl": "CU28 KB5125472",
-          "cuLabelEn": "CU28 KB5125472",
+          "cuBuild": "16.0.4335.5",
+          "cuKb": "KB5133578",
+          "cuCatalogId": "sql2022-cu28-gdr-kb5133578",
+          "cuFileName": "SQLServer2022-KB5133578-x64.exe",
+          "cuLabelPl": "CU28 + GDR KB5133578",
+          "cuLabelEn": "CU28 + GDR KB5133578",
           "expressCatalogId": "sql2022-express-adv",
           "expressFileName": "SQLEXPRADV_2022_x64_ENU.exe",
           "expressUnpackedDir": "SQLEXPR_2022_x64_ENU",
@@ -1920,22 +1920,22 @@
           "fullUnpackedDir": "SQLFULL_2022_x64_ENU"
         },
         "osUpdateSteps": [
-          "kb5131083",
-          "kb5131291",
+          "kb5134638",
+          "kb5143581",
           "install-netfx48",
-          "kb5127684"
+          "kb5137295"
         ],
         "rebootCheckNet48Deps": [
           "enable-netfx35",
-          "kb5131083",
-          "kb5131291",
+          "kb5134638",
+          "kb5143581",
           "install-netfx48"
         ],
         "rebootCheckOsUpdatesDeps": [
-          "kb5131083",
-          "kb5131291",
+          "kb5134638",
+          "kb5143581",
           "install-netfx48",
-          "kb5127684"
+          "kb5137295"
         ],
         "excludedSteps": [
           "role-app-server"
@@ -1995,12 +1995,12 @@
           "majorVersion": 17,
           "instancePrefix": "MSSQL17",
           "rtmBuild": "17.0.1000.7",
-          "cuBuild": "17.0.5065.9",
-          "cuKb": "KB5129223",
-          "cuCatalogId": "sql2025-cu11-kb5129223",
-          "cuFileName": "SQLServer2025-KB5129223-x64.exe",
-          "cuLabelPl": "CU11 KB5129223",
-          "cuLabelEn": "CU11 KB5129223",
+          "cuBuild": "17.0.5075.4",
+          "cuKb": "KB5133577",
+          "cuCatalogId": "sql2025-cu11-gdr-kb5133577",
+          "cuFileName": "SQLServer2025-KB5133577-x64.exe",
+          "cuLabelPl": "CU11 + GDR KB5133577",
+          "cuLabelEn": "CU11 + GDR KB5133577",
           "expressCatalogId": "sql2025-express-adv",
           "expressFileName": "SQLEXPR_2025_x64_ENU.exe",
           "expressUnpackedDir": "SQLEXPR_2025_x64_ENU",
@@ -2010,21 +2010,21 @@
         },
         "osUpdateSteps": [
           "kb5005112",
-          "kb5136490",
+          "kb5143582",
           "install-netfx48",
-          "kb5127685"
+          "kb5137289"
         ],
         "rebootCheckNet48Deps": [
           "enable-netfx35",
           "kb5005112",
-          "kb5136490",
+          "kb5143582",
           "install-netfx48"
         ],
         "rebootCheckOsUpdatesDeps": [
           "kb5005112",
-          "kb5136490",
+          "kb5143582",
           "install-netfx48",
-          "kb5127685"
+          "kb5137289"
         ],
         "excludedSteps": [
           "role-app-server"
@@ -2084,12 +2084,12 @@
           "majorVersion": 17,
           "instancePrefix": "MSSQL17",
           "rtmBuild": "17.0.1000.7",
-          "cuBuild": "17.0.5065.9",
-          "cuKb": "KB5129223",
-          "cuCatalogId": "sql2025-cu11-kb5129223",
-          "cuFileName": "SQLServer2025-KB5129223-x64.exe",
-          "cuLabelPl": "CU11 KB5129223",
-          "cuLabelEn": "CU11 KB5129223",
+          "cuBuild": "17.0.5075.4",
+          "cuKb": "KB5133577",
+          "cuCatalogId": "sql2025-cu11-gdr-kb5133577",
+          "cuFileName": "SQLServer2025-KB5133577-x64.exe",
+          "cuLabelPl": "CU11 + GDR KB5133577",
+          "cuLabelEn": "CU11 + GDR KB5133577",
           "expressCatalogId": "sql2025-express-adv",
           "expressFileName": "SQLEXPR_2025_x64_ENU.exe",
           "expressUnpackedDir": "SQLEXPR_2025_x64_ENU",
@@ -2098,15 +2098,15 @@
           "fullUnpackedDir": "SQLFULL_2025_x64_ENU"
         },
         "osUpdateSteps": [
-          "kb5136487",
-          "kb5127687"
+          "kb5143584",
+          "kb5137287"
         ],
         "rebootCheckNet48Deps": [
           "enable-netfx35"
         ],
         "rebootCheckOsUpdatesDeps": [
-          "kb5136487",
-          "kb5127687"
+          "kb5143584",
+          "kb5137287"
         ],
         "excludedSteps": [
           "role-app-server",
@@ -2167,12 +2167,12 @@
           "majorVersion": 17,
           "instancePrefix": "MSSQL17",
           "rtmBuild": "17.0.1000.7",
-          "cuBuild": "17.0.5065.9",
-          "cuKb": "KB5129223",
-          "cuCatalogId": "sql2025-cu11-kb5129223",
-          "cuFileName": "SQLServer2025-KB5129223-x64.exe",
-          "cuLabelPl": "CU11 KB5129223",
-          "cuLabelEn": "CU11 KB5129223",
+          "cuBuild": "17.0.5075.4",
+          "cuKb": "KB5133577",
+          "cuCatalogId": "sql2025-cu11-gdr-kb5133577",
+          "cuFileName": "SQLServer2025-KB5133577-x64.exe",
+          "cuLabelPl": "CU11 + GDR KB5133577",
+          "cuLabelEn": "CU11 + GDR KB5133577",
           "expressCatalogId": "sql2025-express-adv",
           "expressFileName": "SQLEXPR_2025_x64_ENU.exe",
           "expressUnpackedDir": "SQLEXPR_2025_x64_ENU",
@@ -2182,16 +2182,16 @@
         },
         "osUpdateSteps": [
           "kb5043080",
-          "kb5136489",
-          "kb5127690"
+          "kb5143580",
+          "kb5137282"
         ],
         "rebootCheckNet48Deps": [
           "enable-netfx35"
         ],
         "rebootCheckOsUpdatesDeps": [
           "kb5043080",
-          "kb5136489",
-          "kb5127690"
+          "kb5143580",
+          "kb5137282"
         ],
         "excludedSteps": [
           "role-app-server",
@@ -2357,12 +2357,12 @@
           "majorVersion": 14,
           "instancePrefix": "MSSQL14",
           "rtmBuild": "14.0.1000.169",
-          "cuBuild": "14.0.3570.2",
-          "cuKb": "KB5132746",
-          "cuCatalogId": "sql2017-cu31-gdr-kb5132746",
-          "cuFileName": "SQLServer2017-KB5132746-x64.exe",
-          "cuLabelPl": "CU31 + GDR KB5132746",
-          "cuLabelEn": "CU31 + GDR KB5132746",
+          "cuBuild": "14.0.3580.5",
+          "cuKb": "KB5136062",
+          "cuCatalogId": "sql2017-cu31-gdr-kb5136062",
+          "cuFileName": "SQLServer2017-KB5136062-x64.exe",
+          "cuLabelPl": "CU31 + GDR KB5136062",
+          "cuLabelEn": "CU31 + GDR KB5136062",
           "expressCatalogId": "sql2017-express-adv",
           "expressFileName": "SQLEXPRADV_2017_x64_ENU.exe",
           "expressUnpackedDir": "SQLEXPR_2017_x64_ENU",
@@ -2472,12 +2472,12 @@
           "majorVersion": 16,
           "instancePrefix": "MSSQL16",
           "rtmBuild": "16.0.1000.6",
-          "cuBuild": "16.0.4325.4",
-          "cuKb": "KB5125472",
-          "cuCatalogId": "sql2022-cu28-kb5125472",
-          "cuFileName": "SQLServer2022-KB5125472-x64.exe",
-          "cuLabelPl": "CU28 KB5125472",
-          "cuLabelEn": "CU28 KB5125472",
+          "cuBuild": "16.0.4335.5",
+          "cuKb": "KB5133578",
+          "cuCatalogId": "sql2022-cu28-gdr-kb5133578",
+          "cuFileName": "SQLServer2022-KB5133578-x64.exe",
+          "cuLabelPl": "CU28 + GDR KB5133578",
+          "cuLabelEn": "CU28 + GDR KB5133578",
           "expressCatalogId": "sql2022-express-adv",
           "expressFileName": "SQLEXPRADV_2022_x64_ENU.exe",
           "expressUnpackedDir": "SQLEXPR_2022_x64_ENU",
@@ -2574,12 +2574,12 @@
           "majorVersion": 17,
           "instancePrefix": "MSSQL17",
           "rtmBuild": "17.0.1000.7",
-          "cuBuild": "17.0.5065.9",
-          "cuKb": "KB5129223",
-          "cuCatalogId": "sql2025-cu11-kb5129223",
-          "cuFileName": "SQLServer2025-KB5129223-x64.exe",
-          "cuLabelPl": "CU11 KB5129223",
-          "cuLabelEn": "CU11 KB5129223",
+          "cuBuild": "17.0.5075.4",
+          "cuKb": "KB5133577",
+          "cuCatalogId": "sql2025-cu11-gdr-kb5133577",
+          "cuFileName": "SQLServer2025-KB5133577-x64.exe",
+          "cuLabelPl": "CU11 + GDR KB5133577",
+          "cuLabelEn": "CU11 + GDR KB5133577",
           "expressCatalogId": "sql2025-express-adv",
           "expressFileName": "SQLEXPR_2025_x64_ENU.exe",
           "expressUnpackedDir": "SQLEXPR_2025_x64_ENU",
@@ -2589,16 +2589,16 @@
         },
         "osUpdateSteps": [
           "kb5043080",
-          "kb5132061",
-          "kb5127690"
+          "kb5143579",
+          "kb5137282"
         ],
         "rebootCheckNet48Deps": [
           "enable-netfx35"
         ],
         "rebootCheckOsUpdatesDeps": [
           "kb5043080",
-          "kb5132061",
-          "kb5127690"
+          "kb5143579",
+          "kb5137282"
         ],
         "excludedSteps": [
           "role-app-server",

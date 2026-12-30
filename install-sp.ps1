@@ -114,6 +114,9 @@ if ([IntPtr]::Size -eq 4) {
 if (Get-Command Disable-SPConsoleQuickEdit -ErrorAction SilentlyContinue) {
     Disable-SPConsoleQuickEdit
 }
+if (Get-Command Set-SPConsoleWindowLayout -ErrorAction SilentlyContinue) {
+    Set-SPConsoleWindowLayout
+}
 
 $currentIdentity = [Security.Principal.WindowsIdentity]::GetCurrent()
 $currentPrincipal = [Security.Principal.WindowsPrincipal]$currentIdentity
@@ -190,7 +193,8 @@ if ($isRunningFromNetworkNow -or $isRunningFromLegacyDesktop) {
                 Write-Host "==========================================================================" -ForegroundColor Yellow
                 Write-EarlyConsole -Key "ConsoleSyncNewVersionFmt" -Default "[SP-INSTALLER] New version found on network share ({0}): Local v{1} [{2}] -> Remote v{3} [{4}]" -FormatArgs @($resolvedSourceNet, $locVerObj.Version, $locVerObj.BuildSignature, $netVerObj.Version, $netVerObj.BuildSignature) -Color Yellow
                 $hasInProgressState = (Test-Path -LiteralPath (Join-Path $CanonicalLocalRoot "config\state\progress.json") -ErrorAction SilentlyContinue)
-                $shouldCleanOnUpdate = (-not $AutoStart -and -not $hasInProgressState)
+                $isMajorVerChange = ($netVerObj.Version -ne $locVerObj.Version)
+                $shouldCleanOnUpdate = ($isMajorVerChange -and (-not $AutoStart) -and (-not $hasInProgressState))
                 Write-EarlyConsole -Key "ConsoleSyncUpdatingFmt" -Default "  Updating local files in {0} (CleanState={1})..." -FormatArgs @($CanonicalLocalRoot, $shouldCleanOnUpdate) -Color Cyan
                 Write-Host "==========================================================================" -ForegroundColor Yellow
                 $syncRes = Sync-SPInstallerLocalCopy -SourceRoot $InitScriptDir -LocalWorkRoot $CanonicalLocalRoot -ForceCopyAll -CleanOnUpdate:$shouldCleanOnUpdate
@@ -202,7 +206,12 @@ if ($isRunningFromNetworkNow -or $isRunningFromLegacyDesktop) {
                 }
             }
         } elseif ($isElevatedAdmin -and $PSVersionTable.PSVersion.Major -lt 3) {
-            $null = & "$env:windir\System32\robocopy.exe" $InitScriptDir $CanonicalLocalRoot /E /XO /XD "DL" "InstallersUnpacked" "SharePointFundation2010" "SharePointServer2010" "SharePointFundation2013" "SharePointServer2013" "SharePointServer2016" "SharePointServer2019" "SharePointServerSE" "SharePoint2013Fundation" "SharePointUnpacked" ".git" "logs" "runtime" (Join-Path $InitScriptDir "config\state") /R:2 /W:1 /NFL /NDL /NJH /NJS /NP
+            $rcArgsUpd = @($InitScriptDir, $CanonicalLocalRoot, "/E", "/XO", "/XD", "DL", "InstallersUnpacked", "SharePointFundation2010", "SharePointServer2010", "SharePointFundation2013", "SharePointServer2013", "SharePointServer2016", "SharePointServer2019", "SharePointServerSE", "SharePoint2013Fundation", "SharePointUnpacked", ".git", "logs", "runtime", (Join-Path $InitScriptDir "config\state"))
+            if (Test-Path -LiteralPath (Join-Path $CanonicalLocalRoot "config\license-override.ini") -ErrorAction SilentlyContinue) {
+                $rcArgsUpd += @("/XF", "license-override.ini")
+            }
+            $rcArgsUpd += @("/R:2", "/W:1", "/NFL", "/NDL", "/NJH", "/NJS", "/NP")
+            $null = & "$env:windir\System32\robocopy.exe" @rcArgsUpd
             if ($LASTEXITCODE -lt 8) { $SkipUpdateCheck = $true }
         }
         Write-Host "==========================================================================" -ForegroundColor Cyan
@@ -233,7 +242,12 @@ if ($isRunningFromNetworkNow -or $isRunningFromLegacyDesktop) {
                 if (-not (Test-Path -LiteralPath $CanonicalLocalRoot -ErrorAction SilentlyContinue)) {
                     New-Item -ItemType Directory -Path $CanonicalLocalRoot -Force -ErrorAction SilentlyContinue | Out-Null
                 }
-                $null = & "$env:windir\System32\robocopy.exe" $InitScriptDir $CanonicalLocalRoot /E /XD "DL" "InstallersUnpacked" "SharePointFundation2010" "SharePointServer2010" "SharePointFundation2013" "SharePointServer2013" "SharePointServer2016" "SharePointServer2019" "SharePointServerSE" "SharePoint2013Fundation" "SharePointUnpacked" ".git" "logs" "runtime" (Join-Path $InitScriptDir "config\state") /R:2 /W:1 /NFL /NDL /NJH /NJS /NP
+                $rcArgsFirst = @($InitScriptDir, $CanonicalLocalRoot, "/E", "/XD", "DL", "InstallersUnpacked", "SharePointFundation2010", "SharePointServer2010", "SharePointFundation2013", "SharePointServer2013", "SharePointServer2016", "SharePointServer2019", "SharePointServerSE", "SharePoint2013Fundation", "SharePointUnpacked", ".git", "logs", "runtime", (Join-Path $InitScriptDir "config\state"))
+                if (Test-Path -LiteralPath (Join-Path $CanonicalLocalRoot "config\license-override.ini") -ErrorAction SilentlyContinue) {
+                    $rcArgsFirst += @("/XF", "license-override.ini")
+                }
+                $rcArgsFirst += @("/R:2", "/W:1", "/NFL", "/NDL", "/NJH", "/NJS", "/NP")
+                $null = & "$env:windir\System32\robocopy.exe" @rcArgsFirst
                 $firstSyncOk = ($LASTEXITCODE -lt 8)
                 if ($firstSyncOk -and $isRunningFromNetworkNow -and $resolvedSourceNet) {
                     try {
@@ -289,7 +303,8 @@ elseif ($isElevatedAdmin -and (-not $SkipUpdateCheck) -and $PSVersionTable.PSVer
                     Write-Host "==========================================================================" -ForegroundColor Yellow
                     Write-EarlyConsole -Key "ConsoleSyncNewVersionFmt" -Default "[SP-INSTALLER] New version found on network share ({0}): Local v{1} [{2}] -> Remote v{3} [{4}]" -FormatArgs @($remNetRoot, $locVerObj.Version, $locVerObj.BuildSignature, $netVerObj.Version, $netVerObj.BuildSignature) -Color Yellow
                     $hasInProgressState = (Test-Path -LiteralPath (Join-Path $CanonicalLocalRoot "config\state\progress.json") -ErrorAction SilentlyContinue)
-                    $shouldCleanOnUpdate = (-not $AutoStart -and -not $hasInProgressState)
+                    $isMajorVerChange = ($netVerObj.Version -ne $locVerObj.Version)
+                    $shouldCleanOnUpdate = ($isMajorVerChange -and (-not $AutoStart) -and (-not $hasInProgressState))
                     Write-EarlyConsole -Key "ConsoleSyncUpdatingFmt" -Default "  Updating local files in {0} (CleanState={1})..." -FormatArgs @($CanonicalLocalRoot, $shouldCleanOnUpdate) -Color Cyan
                     Write-Host "==========================================================================" -ForegroundColor Yellow
                     $syncRes = Sync-SPInstallerLocalCopy -SourceRoot $remNetRoot -LocalWorkRoot $CanonicalLocalRoot -ForceCopyAll -CleanOnUpdate:$shouldCleanOnUpdate

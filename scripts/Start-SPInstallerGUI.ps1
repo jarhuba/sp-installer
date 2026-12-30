@@ -87,6 +87,9 @@ if (Test-Path -LiteralPath $initCoreModuleGui -ErrorAction SilentlyContinue) {
 if (Get-Command Disable-SPConsoleQuickEdit -ErrorAction SilentlyContinue) {
     Disable-SPConsoleQuickEdit
 }
+if (Get-Command Set-SPConsoleWindowLayout -ErrorAction SilentlyContinue) {
+    Set-SPConsoleWindowLayout
+}
 
 function Resolve-EarlyCanonicalNetworkPath {
     param([string]$PathToResolve)
@@ -1220,15 +1223,15 @@ function Resolve-SPEffectiveInstallMode {
                     try { Get-Content -LiteralPath $accJsonPathCoerce -Raw -Encoding UTF8 | ConvertFrom-Json } catch { $null }
                 } else { $null }
                 if (-not $accObjCoerce -and $domSt.IsDomainJoined) {
-                    $accHelperPath = Join-Path $ScriptDir "scripts\Show-SPAccountsKerberosGUI.ps1"
-                    if (-not (Get-Command Get-SPAccountsConfiguration -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $accHelperPath)) {
-                        try { . $accHelperPath -ReturnResultOnly } catch { $null = $_ }
+                    $accModCoerce = Join-Path $ScriptDir "scripts\modules\SPInstaller.Accounts.ps1"
+                    if (-not (Get-Command Get-SPAccountsConfiguration -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $accModCoerce)) {
+                        try { . $accModCoerce } catch { $null = $_ }
                     }
                     if (Get-Command Get-SPAccountsConfiguration -ErrorAction SilentlyContinue) {
                         $accObjCoerce = try { Get-SPAccountsConfiguration -RootPath $ScriptDir -Mode "3" } catch { $null }
                     }
                 }
-                $newSrv = "sql-single-server-farm (localhost\SHAREPOINT)"
+                $newSrv = "sql-server (localhost\SHAREPOINT)"
                 $oldUsr = if ($existingLines.Count -gt 2) { (& $unwrapPlainCoerce $existingLines[2]).Trim() } else { "" }
                 $accUsrCoerce = if ($accObjCoerce) { (& $unwrapPlainCoerce $accObjCoerce.FarmAccount).Trim() } else { "" }
                 $newUsr = if (-not [string]::IsNullOrWhiteSpace($accUsrCoerce)) {
@@ -1725,28 +1728,28 @@ function Test-CachedHotFixInstalled {
         }
         elseif ($curBuildNum -eq 14393) {
             if ($normalizedKb -eq "KB5005698" -and $curUbr -ge 4648) { return $true }
-            if ($normalizedKb -eq "KB5131083" -and $curUbr -ge 9685) { return $true }
-            if ($normalizedKb -eq "KB5131291" -and $curUbr -ge 9688) { return $true }
-            if ($normalizedKb -eq "KB5127684" -and $clrVer -and $clrVer -ge [version]"4.8.4811.0") { return $true }
+            if ($normalizedKb -eq "KB5134638" -and $curUbr -ge 9773) { return $true }
+            if ($normalizedKb -eq "KB5143581" -and $curUbr -ge 9784) { return $true }
+            if ($normalizedKb -eq "KB5137295" -and $clrVer -and $clrVer -ge [version]"4.8.4813.0") { return $true }
         }
         elseif ($curBuildNum -eq 17763) {
             if ($normalizedKb -eq "KB5005112" -and $curUbr -ge 2114) { return $true }
-            if ($normalizedKb -eq "KB5136490" -and $curUbr -ge 9488) { return $true }
-            if ($normalizedKb -in @("KB5127685", "KB5128923") -and $clrVer -and $clrVer -ge [version]"4.8.4811.0") { return $true }
+            if ($normalizedKb -eq "KB5143582" -and $curUbr -ge 9625) { return $true }
+            if ($normalizedKb -in @("KB5137289", "KB5139772") -and $clrVer -and $clrVer -ge [version]"4.8.4813.0") { return $true }
         }
         elseif ($curBuildNum -in @(19041, 19042, 19043, 19044, 19045)) {
             if ($normalizedKb -eq "KB5066791" -and $curUbr -ge 6456) { return $true }
             if ($normalizedKb -eq "KB5066135" -and $clrVer -and $clrVer -ge [version]"4.8.9310.0") { return $true }
         }
         elseif ($curBuildNum -eq 20348) {
-            if ($normalizedKb -eq "KB5136487" -and $curUbr -ge 5873) { return $true }
-            if ($normalizedKb -eq "KB5127687" -and $clrVer -and $clrVer -ge [version]"4.8.4811.0") { return $true }
+            if ($normalizedKb -eq "KB5143584" -and $curUbr -ge 6019) { return $true }
+            if ($normalizedKb -in @("KB5137287", "KB5139776") -and $clrVer -and $clrVer -ge [version]"4.8.4813.0") { return $true }
         }
         elseif ($curBuildNum -ge 26100) {
             if ($normalizedKb -eq "KB5043080" -and $curUbr -ge 1742) { return $true }
-            if ($normalizedKb -eq "KB5136489" -and $curUbr -ge 33828) { return $true }
-            if ($normalizedKb -eq "KB5132061" -and $curUbr -ge 9974) { return $true }
-            if ($normalizedKb -eq "KB5127690" -and $clrVer -and $clrVer -ge [version]"4.8.9363.0") { return $true }
+            if ($normalizedKb -eq "KB5143580" -and $curUbr -ge 34034) { return $true }
+            if ($normalizedKb -eq "KB5143579" -and $curUbr -ge 10251) { return $true }
+            if ($normalizedKb -eq "KB5137282" -and $clrVer -and $clrVer -ge [version]"4.8.9366.0") { return $true }
         }
     } catch { $null = $_ }
     return $false
@@ -1823,9 +1826,9 @@ function Test-SPUpdateNeedsReapplyAfterFeatures {
     $kbNorm = if ($KbId -match '^(?i)KB') { $KbId.Trim().ToUpper() } else { "KB$($KbId.Trim().ToUpper())" }
 
     # Dedicated .NET 3.5 / .NET 3.5 & 4.8 / 4.8.1 rollups across all supported Windows OS versions (Win7 SP1 .. WS2025 / Win11)
-    $dotNet35Rollups = @("KB5029915", "KB5020862", "KB4532945", "KB5127685", "KB5128923", "KB5066135", "KB5127687", "KB5127690")
-    $osRollupsWithNet35 = @("KB5131291") # WS2016 OS LCU carries .NET 3.5 payloads
-    $legacyOsRollupsForAdds = @("KB5031419", "KB5131291") # WS2012R2 / WS2016 OS rollups after AD DS/DNS role install
+    $dotNet35Rollups = @("KB5029915", "KB5020862", "KB4532945", "KB5137289", "KB5139772", "KB5066135", "KB5137287", "KB5139776", "KB5137282")
+    $osRollupsWithNet35 = @("KB5143581") # WS2016 OS LCU carries .NET 3.5 payloads
+    $legacyOsRollupsForAdds = @("KB5031419", "KB5143581") # WS2012R2 / WS2016 OS rollups after AD DS/DNS role install
 
     $isDedicatedNet35Kb = ($dotNet35Rollups -contains $kbNorm)
     $isAnyNet35Kb = ($isDedicatedNet35Kb -or ($osRollupsWithNet35 -contains $kbNorm))
@@ -1893,14 +1896,14 @@ function Complete-SPUpdateReapplyMarker {
         if (-not (Test-Path -LiteralPath $StateDir -ErrorAction SilentlyContinue)) {
             New-Item -ItemType Directory -Path $StateDir -Force -ErrorAction SilentlyContinue | Out-Null
         }
-        if ($kbNorm -in @("KB5029915", "KB5020862", "KB4532945", "KB5127685", "KB5128923", "KB5066135", "KB5127687", "KB5127690", "KB5131291")) {
+        if ($kbNorm -in @("KB5029915", "KB5020862", "KB4532945", "KB5137289", "KB5139772", "KB5066135", "KB5137287", "KB5139776", "KB5137282", "KB5143581")) {
             [System.IO.File]::WriteAllText((Join-Path $StateDir "dotnet35_reapplied_$kbNorm.done"), $nowIso, [System.Text.Encoding]::UTF8)
             $flag35 = Join-Path $StateDir "netfx35_reapply_dotnet_cu.flag"
             if (Test-Path -LiteralPath $flag35 -ErrorAction SilentlyContinue) {
                 Remove-Item -LiteralPath $flag35 -Force -ErrorAction SilentlyContinue
             }
         }
-        if ($kbNorm -in @("KB5031419", "KB5131291")) {
+        if ($kbNorm -in @("KB5031419", "KB5143581")) {
             [System.IO.File]::WriteAllText((Join-Path $StateDir "adds_reapplied_$kbNorm.done"), $nowIso, [System.Text.Encoding]::UTF8)
             $flagAd = Join-Path $StateDir "adds_reapply_os_rollup.flag"
             if (Test-Path -LiteralPath $flagAd -ErrorAction SilentlyContinue) {
@@ -2573,9 +2576,9 @@ function Get-ProgressStepState {
             if (Test-Path $sqlExe) {
                 $v = try { [version](Get-Item $sqlExe).VersionInfo.ProductVersion } catch { $null }
                 if ($v) {
-                    if (($v.Major -eq 17 -and $v -ge [version]"17.0.5065.0") -or
-                        ($v.Major -eq 16 -and $v -ge [version]"16.0.4325.0") -or
-                        ($v.Major -eq 14 -and $v -ge [version]"14.0.3570.0") -or
+                    if (($v.Major -eq 17 -and $v -ge [version]"17.0.5075.0") -or
+                        ($v.Major -eq 16 -and $v -ge [version]"16.0.4335.0") -or
+                        ($v.Major -eq 14 -and $v -ge [version]"14.0.3580.0") -or
                         ($v.Major -eq 13 -and $v -ge [version]"13.0.6500.0") -or
                         ($v.Major -eq 12 -and $v -ge [version]"12.0.6449.0")) {
                         return @{ Status = "ok"; Reason = "" }
@@ -2690,18 +2693,18 @@ function Get-ProgressStepState {
                 @("reboot-check-net48", "kb5031003")
             } elseif ($initOsBuild -ge 26100) {
                 if ($initOsProdType -eq 1) {
-                    @("reboot-check-roles", "kb5043080", "kb5132061", "kb5127690")
+                    @("reboot-check-roles", "kb5043080", "kb5143579", "kb5137282")
                 } else {
-                    @("reboot-check-roles", "kb5043080", "kb5136489", "kb5127690")
+                    @("reboot-check-roles", "kb5043080", "kb5143580", "kb5137282")
                 }
             } elseif ($initOsBuild -ge 20348) {
-                @("reboot-check-roles", "kb5136487", "kb5127687")
+                @("reboot-check-roles", "kb5143584", "kb5137287")
             } elseif ($initOsBuild -ge 19041) {
                 @("reboot-check-roles", "kb5066791", "kb5066135")
             } elseif ($initOsBuild -ge 17763) {
-                @("reboot-check-roles", "kb5005112", "kb5136490", "install-netfx48", "kb5127685")
+                @("reboot-check-roles", "kb5005112", "kb5143582", "install-netfx48", "kb5137289")
             } else {
-                @("reboot-check-roles", "kb5131083", "kb5131291", "install-netfx48", "kb5127684")
+                @("reboot-check-roles", "kb5134638", "kb5143581", "install-netfx48", "kb5137295")
             }
             $edOsUpdChk = Get-ActiveSpEdition
             $allDone = $true
@@ -2808,8 +2811,8 @@ function Get-ProgressStepState {
                 if ($kbId -eq "KB976462" -and $initOsBuild -eq 7601 -and ([Environment]::OSVersion.ServicePack -match "Service Pack 1")) {
                     return @{ Status = "applied_by_system"; Reason = "Built into Windows 7 SP1" }
                 }
-                if ($kbId -in @("KB5043080", "KB5132061", "KB5127690") -and $initOsProdType -eq 1 -and $initOsBuild -ge 22000 -and $initOsBuild -lt 26100) {
-                    return @{ Status = "applied_by_system"; Reason = "Targets Windows 11 24H2/25H2 (Build 26100+)" }
+                if ($kbId -in @("KB5043080", "KB5143579", "KB5137282") -and $initOsProdType -eq 1 -and $initOsBuild -ge 22000 -and $initOsBuild -lt 26100) {
+                    return @{ Status = "applied_by_system"; Reason = "Targets Windows 11 24H2/25H2/26H2 (Build 26100+)" }
                 }
                 if (Test-CachedHotFixInstalled -KbId $kbId) {
                     if (Test-SPUpdateNeedsReapplyAfterFeatures -KbId $kbId) {
@@ -3245,7 +3248,7 @@ function Invoke-InstallationPipeline {
         $pipeMode = if ($pipeSettings -and $pipeSettings.InstallMode) { [string]$pipeSettings.InstallMode } else { "" }
         $pipeAuth = Test-SPLicenseOverrideAuthorized -OsCode $pipeOs -EditionCode $pipeEd -ModeInput $pipeMode -StateDir $StateDir -RootPath $ScriptDir
         if (-not $pipeAuth.IsAuthorized) {
-            $blockMsg = "Installation blocked due to Microsoft licensing restrictions ($pipeEd on $pipeOs, Mode '$pipeMode'). Unlocking requires manually uncommenting ALLOW_UNSUPPORTED_LICENSE_VARIANTS in config\license-override.ini and confirming the unlock password."
+            $blockMsg = "Installation blocked due to Microsoft licensing restrictions ($pipeEd on $pipeOs, Mode '$pipeMode'). Unlocking requires manually uncommenting ALLOW_UNSUPPORTED_LICENSE_VARIANTS in config\license-override.ini."
             Write-InstallLog $blockMsg "Error"
             if ($script:GUIController) {
                 $script:GUIController.IsRunning = $false
@@ -3473,29 +3476,29 @@ function Invoke-InstallationPipeline {
                 "kb5005698" {
                     $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5005698-x64.msu" -HotfixId "KB5005698" -Name "SSU WS2016 (KB5005698)"
                 }
-                "kb5131083" {
-                    $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5131083-x64_e58efc0fc4de2972bf79a59ba35dc0e533b68728.msu" -HotfixId "KB5131083" -Name "2026-11 SSU WS2016 (KB5131083)"
+                "kb5134638" {
+                    $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5134638-x64_1c509c9ac726c349e6699e40467cd1f30cb6568d.msu" -HotfixId "KB5134638" -Name "2026-12 SSU WS2016 (KB5134638)"
                 }
-                "kb5131291" {
-                    $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5131291-x64_d8d8e50d7311255186cfec29c7851d690d50dc06.msu" -HotfixId "KB5131291" -Name "2026-11 Cumulative Update WS2016 (KB5131291)"
+                "kb5143581" {
+                    $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5143581-x64_a44a2f58c9a7b0d1d7a623987553c969d24fec47.msu" -HotfixId "KB5143581" -Name "2026-12 OOB Cumulative Update WS2016 (KB5143581)"
                 }
-                "kb5127684" {
-                    $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5127684-x64-ndp48_8d929ad165d692757d1942abb859f352cdd8d00f.msu" -HotfixId "KB5127684" -Name "2026-10 .NET Framework 4.8 Cumulative Update WS2016 (KB5127684)"
+                "kb5137295" {
+                    $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5137295-x64-ndp48_fea0fe9da54b84c464436d8a5fe0adc6df2d1bf0.msu" -HotfixId "KB5137295" -Name "2026-12 .NET Framework 4.8 Cumulative Update WS2016 (KB5137295)"
                 }
                 "kb5005112" {
                     $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5005112-x64.msu" -HotfixId "KB5005112" -Name "Bridge SSU WS2019 (KB5005112)"
                 }
-                "kb5136490" {
-                    $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5136490-x64_54372dedcb0fe875848b3b3477f5ce5c213189b0.msu" -HotfixId "KB5136490" -Name "2026-11 Cumulative Update WS2019 (KB5136490)"
+                "kb5143582" {
+                    $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5143582-x64_a3fdd1b89a3ac5080ad6cf1168696b93db34c5fc.msu" -HotfixId "KB5143582" -Name "2026-12 OOB Cumulative Update WS2019 (KB5143582)"
                 }
-                "kb5127685" {
-                    $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5127685-x64-ndp48_bf787eddacc3f63fa93c0b2ab51c4a422b3bd316.msu" -HotfixId "KB5127685" -Name "2026-10 .NET Framework 3.5 & 4.8 Cumulative Update WS2019 (KB5127685 / KB5128923)"
+                "kb5137289" {
+                    $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5137289-x64-ndp48_5d3b4f017d57280abb45c0854871a2cf447a75b4.msu" -HotfixId "KB5137289" -Name "2026-12 .NET Framework 3.5 & 4.8 Cumulative Update WS2019 (KB5137289 / KB5139772)"
                 }
-                "kb5136487" {
-                    $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5136487-x64_ca79fbc4a5343a56548f064ec951d91158a5e702.msu" -HotfixId "KB5136487" -Name "2026-11 Cumulative Update WS2022 (KB5136487)"
+                "kb5143584" {
+                    $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5143584-x64_435762a5ca9b4dacca31e05e72690ae41b3b19c0.msu" -HotfixId "KB5143584" -Name "2026-12 OOB Cumulative Update WS2022 (KB5143584)"
                 }
-                "kb5127687" {
-                    $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5127687-x64-ndp48_ea99577fc39bf62051a7a4c0bdf4ddd69820e62d.msu" -HotfixId "KB5127687" -Name "2026-10 .NET Framework 3.5 & 4.8 Cumulative Update WS2022 (KB5127687)"
+                "kb5137287" {
+                    $stepSucceeded = Install-SingleMsu -MsuFile "windows10.0-kb5137287-x64-ndp48_f158b8233dc919e1e05eee762672afcd5d8b2904.msu" -HotfixId "KB5137287" -Name "2026-12 .NET Framework 3.5 & 4.8 Cumulative Update WS2022 (KB5137287)"
                 }
                 "kb5043080" {
                     if ($osProdType -eq 1 -and $osBuild -lt 26100) {
@@ -3505,23 +3508,23 @@ function Invoke-InstallationPipeline {
                         $stepSucceeded = Install-SingleMsu -MsuFile "windows11.0-kb5043080-x64_953449672073f8fb99badb4cc6d5d7849b9c83e8.msu" -HotfixId "KB5043080" -Name "2024-09 Checkpoint Cumulative Update 24H2 (KB5043080)"
                     }
                 }
-                "kb5136489" {
-                    $stepSucceeded = Install-SingleMsu -MsuFile "windows11.0-kb5136489-x64_258bf1c4013bd40f3f019fb11e41b5acc403614f.msu" -HotfixId "KB5136489" -Name "2026-11 Cumulative Update WS2025 (KB5136489)"
+                "kb5143580" {
+                    $stepSucceeded = Install-SingleMsu -MsuFile "windows11.0-kb5143580-x64_bb20f6fca5282bdfa7e60318a930a73da82e53e8.msu" -HotfixId "KB5143580" -Name "2026-12 OOB Cumulative Update WS2025 (KB5143580)"
                 }
-                "kb5132061" {
+                "kb5143579" {
                     if ($osProdType -eq 1 -and $osBuild -lt 26100) {
-                        Write-InstallLog "Cumulative update KB5132061 targets Windows 11 24H2/25H2 (Build 26100+) - skipping on Build $osBuild." "Success"
+                        Write-InstallLog "Cumulative update KB5143579 targets Windows 11 24H2/25H2/26H2 (Build 26100+) - skipping on Build $osBuild." "Success"
                         $stepSucceeded = $true
                     } else {
-                        $stepSucceeded = Install-SingleMsu -MsuFile "windows11.0-kb5132061-x64_aedc878e9e078df2ec7e2cfb98dd5b21831cdbcc.msu" -HotfixId "KB5132061" -Name "2026-11 Cumulative Update Windows 11 24H2/25H2 (KB5132061)"
+                        $stepSucceeded = Install-SingleMsu -MsuFile "windows11.0-kb5143579-x64_16114f4c9d6d0654c57d06cad1034f866d0f7c0a.msu" -HotfixId "KB5143579" -Name "2026-12 OOB Cumulative Update Windows 11 24H2/25H2/26H2 (KB5143579)"
                     }
                 }
-                "kb5127690" {
+                "kb5137282" {
                     if ($osProdType -eq 1 -and $osBuild -lt 26100) {
-                        Write-InstallLog ".NET update KB5127690 targets Windows 11 24H2/25H2 (Build 26100+) - skipping on Build $osBuild." "Success"
+                        Write-InstallLog ".NET update KB5137282 targets Windows 11 24H2/25H2/26H2 (Build 26100+) - skipping on Build $osBuild." "Success"
                         $stepSucceeded = $true
                     } else {
-                        $stepSucceeded = Install-SingleMsu -MsuFile "windows11.0-kb5127690-x64-ndp481_2799c97224d973d4b106f7b02cf27a493c38ed95.msu" -HotfixId "KB5127690" -Name "2026-10 .NET Framework 3.5 & 4.8.1 Cumulative Update (KB5127690)"
+                        $stepSucceeded = Install-SingleMsu -MsuFile "windows11.0-kb5137282-x64-ndp481_bbcebf76a7279994641423104869a95bfff81be6.msu" -HotfixId "KB5137282" -Name "2026-12 .NET Framework 3.5 & 4.8.1 Cumulative Update (KB5137282)"
                     }
                 }
                 "kb5066791" {
@@ -3953,12 +3956,34 @@ $script:GUIController.StartButton.Add_Click({
             return
         }
     }
+    if ($c.PSObject.Methods["IsMode3PreConfigRequiredAndMissing"] -and $c.IsMode3PreConfigRequiredAndMissing()) {
+        $isPlGate = ($c.CurrentLanguage -like "pl*")
+        $gateTitle = if ($isPlGate) { "Wymagana wst$([char]0x0119)pna konfiguracja (Tryb 3)" } else { "Pre-Configuration Required (Mode 3)" }
+        $gateMsg = if ($isPlGate) {
+            "Tryb 3 (Farma pojedynczego serwera) wymaga wcze$([char]0x015B)niejszej, prawid$([char]0x0142)owej konfiguracji w Kreatorze Konfiguracji Produkt$([char]0x00F3)w (alias SQL, konta AD/SQL, bazy, port CA) przed uruchomieniem instalacji.`n`nCzy chcesz otworzy$([char]0x0107) Kreator Konfiguracji teraz?"
+        } else {
+            "Mode 3 (Single-Server Farm) requires completing and validating settings in the SharePoint Products Configuration Wizard (SQL alias, AD/SQL accounts, databases, CA port) before starting installation.`n`nDo you want to open the Configuration Wizard now?"
+        }
+        $ansPre = [System.Windows.Forms.MessageBox]::Show(
+            $gateMsg,
+            $gateTitle,
+            [System.Windows.Forms.MessageBoxButtons]::YesNo,
+            [System.Windows.Forms.MessageBoxIcon]::Warning
+        )
+        if ($ansPre -eq [System.Windows.Forms.DialogResult]::Yes) {
+            $okPre = $c.OpenPreConfigWizard()
+            if (-not $okPre) { return }
+        } else {
+            $c.SelectTab(0)
+            return
+        }
+    }
     if ($c.PSObject.Methods["SaveModeStateQuiet"]) {
         $c.SaveModeStateQuiet()
     }
     Sync-SPPipelineRuntimeStateFromGui
     $c.RefreshInstallReadiness()
-    $allCheckedPrepared = ($c.ChkAcceptEula -and $c.ChkAcceptEula.Checked)
+    $allCheckedPrepared = ($c.ChkAcceptEula -and $c.ChkAcceptEula.Checked) -and (-not ($c.PSObject.Methods["IsMode3PreConfigRequiredAndMissing"] -and $c.IsMode3PreConfigRequiredAndMissing()))
     if ($allCheckedPrepared -and $c.GridSteps -and $c.GridSteps.Rows.Count -gt 0) {
         foreach ($row in $c.GridSteps.Rows) {
             if ([bool]$row.Cells[0].Value -and $row.Tag -and (-not $row.Tag.IsDynamicRestart)) {

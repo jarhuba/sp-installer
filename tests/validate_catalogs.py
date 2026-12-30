@@ -508,20 +508,10 @@ def check_license_override_hygiene() -> None:
         fail(f"[LIC-OVR-TEMPLATE] {ovr_path} missing commented template line '# ALLOW_UNSUPPORTED_LICENSE_VARIANTS = I_ACCEPT_FULL_LICENSE_RESPONSIBILITY'")
 
     state_ps1 = open("scripts/modules/SPInstaller.State.ps1", encoding="utf-8-sig").read()
-    m_pwd = re.search(r"\$script:SPLicenseOverrideUnlockPassword\s*=\s*'([^']+)'", state_ps1)
-    if not m_pwd or not m_pwd.group(1):
-        fail("[LIC-OVR-PWD] Missing $script:SPLicenseOverrideUnlockPassword in scripts/modules/SPInstaller.State.ps1")
-        return
-    unlock_pwd = m_pwd.group(1)
-    doc_check_files = sorted(glob.glob("doc/**/*", recursive=True) + glob.glob("config/licenses/**/*", recursive=True) + [ovr_path])
-    for df in doc_check_files:
-        if not os.path.isfile(df):
-            continue
-        dtxt = open(df, encoding="utf-8-sig", errors="ignore").read()
-        if unlock_pwd in dtxt:
-            fail(f"[LIC-OVR-DOC-LEAK] Unlock password must NOT appear in documentation/config file: {df}")
+    if "$script:SPLicenseOverrideUnlockPassword" in state_ps1:
+        fail("[LIC-OVR-PWD] Legacy $script:SPLicenseOverrideUnlockPassword must remain removed from scripts/modules/SPInstaller.State.ps1")
 
-    print(f"[OK] Checked {ovr_path} (locked by default) and verified unlock password is absent from docs/licenses.")
+    print(f"[OK] Checked {ovr_path} (locked by default, file-only unlock persisted in settings).")
 
 
 def main() -> int:

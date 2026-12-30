@@ -1485,8 +1485,6 @@ function Initialize-SPGuiTabDownloadMethods {
         return $info
     }
 
-    # Synchronize SQL Client alias in 32/64-bit registry and format TxtSrv field as "alias (target)" for Mode 1 & Mode 3
-
     $controller | Add-Member -MemberType ScriptMethod -Name "Refresh7zStatus" -Value {
         $t = $this.CurrentStrings
         if (-not $t) { return }
@@ -2240,7 +2238,7 @@ function Initialize-SPGuiTabDownloadMethods {
         }
         if ($cat -eq "proofing_tools") { return 8.0 }
         if ($id -in @("msipc-client", "msipc-client-sp2016", "msipc-client-sp2019")) { return 26.0 }
-        if ($id -eq "7zip-2603-x64-installer") { return 6.0 }
+        if ($id -eq "7zip-2607-x64-installer") { return 6.0 }
         if ($id -in @("sqlncli-2008r2-sp3", "sqlncli-2012-package", "sqlncli-2012-sp2016", "sqlncli-2012-sp2019")) { return 5.0 }
         if ($id -in @("sync-framework-v1-package", "sync-framework-v1-sp2010", "sync-framework-v1-sp2016", "sync-framework-v1-sp2019")) { return 2.0 }
         if ($id -eq "uls-viewer") { return 2.0 }
@@ -2935,7 +2933,7 @@ function Initialize-SPGuiTabDownloadMethods {
 
         $res = $null
         switch ($id) {
-            "7zip-2603-x64-installer" {
+            "7zip-2607-x64-installer" {
                 $rdy = [bool]($this.FindExistingPath("InstallersUnpacked\7zip\7z.exe"))
                 $res = @{
                     Id              = $id
@@ -3573,7 +3571,7 @@ function Initialize-SPGuiTabDownloadMethods {
         $ctx = if ($null -ne $ModeCtx) { $ModeCtx } else { $this.GetModeRequirementContext() }
         $id = [string]$it.id
         $cat = [string]$it.category
-        if ($id -eq "7zip-2603-x64-installer" -or $id -eq "uls-viewer") {
+        if ($id -eq "7zip-2607-x64-installer" -or $id -eq "uls-viewer") {
             return $true
         }
         if (($cat -eq $ctx.ActivePrereqCat -or $cat -eq "sharepoint_prerequisites") -and $script:SPModeReqPrereqIdSet.ContainsKey($id)) {
@@ -3684,15 +3682,15 @@ function Initialize-SPGuiTabDownloadEvents {
             if (-not (Test-Path $targetDl)) { New-Item -ItemType Directory -Path $targetDl -Force | Out-Null }
 
             [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-            $7zArch = $c.FindExistingPath("DL\tools\7z2603-x64.exe")
-            if (-not $7zArch) { $7zArch = $c.FindExistingPath("DL\7z2603-x64.exe") }
+            $7zArch = $c.FindExistingPath("DL\tools\7z2607-x64.exe")
+            if (-not $7zArch) { $7zArch = $c.FindExistingPath("DL\7z2607-x64.exe") }
             if (-not $7zArch) {
                 $toolsDlDir = Join-Path $targetDl "tools"
                 if (-not (Test-Path $toolsDlDir)) { New-Item -ItemType Directory -Path $toolsDlDir -Force | Out-Null }
-                $7zArch = Join-Path $toolsDlDir "7z2603-x64.exe"
+                $7zArch = Join-Path $toolsDlDir "7z2607-x64.exe"
             }
-            $expected7zSha2 = "0859C524B8A63551848F0C246ABDDCB1D0B7B656B0FBFE879F8D85E61A9E6EDD"
-            $7zArchUrl = "https://github.com/ip7z/7zip/releases/download/26.03/7z2603-x64.exe"
+            $expected7zSha2 = "8E060D5A418D7F546BFE731676C8ECCF7955F529F17B15A33BF4059200C37E49"
+            $7zArchUrl = "https://github.com/ip7z/7zip/releases/download/26.07/7z2607-x64.exe"
             if (-not (Test-Path -LiteralPath $7zArch)) {
                 $7zPart = "$7zArch.part"
                 $wc2 = New-Object System.Net.WebClient
@@ -3704,13 +3702,13 @@ function Initialize-SPGuiTabDownloadEvents {
                 $dlSha2 = (Get-FileHash -LiteralPath $7zPart -Algorithm SHA256).Hash
                 if ($dlSha2 -ine $expected7zSha2) {
                     Remove-Item -LiteralPath $7zPart -Force -ErrorAction SilentlyContinue
-                    throw "7z2603-x64.exe SHA-256 verification failed (expected $expected7zSha2, got $dlSha2)."
+                    throw "7z2607-x64.exe SHA-256 verification failed (expected $expected7zSha2, got $dlSha2)."
                 }
                 Move-Item -LiteralPath $7zPart -Destination $7zArch -Force
             } else {
                 $existingSha2 = (Get-FileHash -LiteralPath $7zArch -Algorithm SHA256).Hash
                 if ($existingSha2 -ine $expected7zSha2) {
-                    throw "7z2603-x64.exe SHA-256 mismatch at '$7zArch' (expected $expected7zSha2, got $existingSha2). Refusing to execute."
+                    throw "7z2607-x64.exe SHA-256 mismatch at '$7zArch' (expected $expected7zSha2, got $existingSha2). Refusing to execute."
                 }
             }
 
@@ -3719,7 +3717,7 @@ function Initialize-SPGuiTabDownloadEvents {
 
             $run7zArch = $7zArch
             if ($7zArch.StartsWith("\\")) {
-                $tmp7z = Join-Path $env:TEMP "7z2603-x64.exe"
+                $tmp7z = Join-Path $env:TEMP "7z2607-x64.exe"
                 Copy-Item -LiteralPath $7zArch -Destination $tmp7z -Force -ErrorAction SilentlyContinue
                 if (Test-Path -LiteralPath $tmp7z) { $run7zArch = $tmp7z }
             }
@@ -3849,16 +3847,16 @@ try {
 
         $7zExe = $c.FindExistingPath("InstallersUnpacked\7zip\7z.exe")
 
-        # Ensure full 7z.exe is unpacked if 7z2603-x64.exe exists in DL
+        # Ensure full 7z.exe is unpacked if 7z2607-x64.exe exists in DL
         if (-not $7zExe) {
-            $7zArch = $c.FindExistingPath("DL\tools\7z2603-x64.exe")
-            if (-not $7zArch) { $7zArch = $c.FindExistingPath("DL\7z2603-x64.exe") }
+            $7zArch = $c.FindExistingPath("DL\tools\7z2607-x64.exe")
+            if (-not $7zArch) { $7zArch = $c.FindExistingPath("DL\7z2607-x64.exe") }
             $7zFullDir = Join-Path ($c.GetWriteUnpackedDir()) "7zip"
             if ($7zArch) {
                 if (-not (Test-Path $7zFullDir)) { New-Item -ItemType Directory -Path $7zFullDir -Force | Out-Null }
                 $run7zArch = $7zArch
                 if ($7zArch.StartsWith("\\")) {
-                    $tmp7z = Join-Path $env:TEMP "7z2603-x64.exe"
+                    $tmp7z = Join-Path $env:TEMP "7z2607-x64.exe"
                     Copy-Item -LiteralPath $7zArch -Destination $tmp7z -Force -ErrorAction SilentlyContinue
                     if (Test-Path -LiteralPath $tmp7z) { $run7zArch = $tmp7z }
                 }

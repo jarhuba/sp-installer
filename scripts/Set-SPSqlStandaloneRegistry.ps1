@@ -207,10 +207,10 @@ function Get-TrueSqlEngineVersion {
             }
         } catch { $null = $_ }
     }
-    if ($instanceId -like "MSSQL17.*")    { return "17.0.5065.9" }
-    if ($instanceId -like "MSSQL16.*")    { return "16.0.4325.4" }
+    if ($instanceId -like "MSSQL17.*")    { return "17.0.5075.4" }
+    if ($instanceId -like "MSSQL16.*")    { return "16.0.4335.5" }
     if ($instanceId -like "MSSQL15.*")    { return "15.0.4385.2" }
-    if ($instanceId -like "MSSQL14.*")    { return "14.0.3570.2" }
+    if ($instanceId -like "MSSQL14.*")    { return "14.0.3580.5" }
     if ($instanceId -like "MSSQL13.*")    { return "13.0.6500.1" }
     if ($instanceId -like "MSSQL12.*")    { return "12.0.6449.1" }
     if ($instanceId -like "MSSQL11.*")    { return "11.0.7001.0" }

@@ -51,11 +51,11 @@ if (-not $isAdmin) {
 }
 
 $hiveInfo = if (Get-Command Get-SPInstalledHiveInfo -ErrorAction SilentlyContinue) { Get-SPInstalledHiveInfo } else { $null }
-if ($hiveInfo -and $hiveInfo.IsFoundation) {
+if ($hiveInfo -and $hiveInfo.IsFoundation -and $hiveInfo.Hive -eq "14") {
     $skipMsg = if (Get-Command Get-SPText -ErrorAction SilentlyContinue) {
-        Get-SPText -Key "ConsoleFoundationSkipStateSvc" -Default "Detected SharePoint Foundation ({0}). State Service Application is a SharePoint Server feature and is not applicable to Foundation." -FormatArgs @("Hive $($hiveInfo.Hive)")
+        Get-SPText -Key "ConsoleFoundationSkipStateSvc" -Default "Detected SharePoint Foundation 2010 ({0}). State Service Application is not available on SPF 2010." -FormatArgs @("Hive $($hiveInfo.Hive)")
     } else {
-        "Detected SharePoint Foundation (Hive $($hiveInfo.Hive)). State Service Application is a SharePoint Server feature and is not applicable to Foundation."
+        "Detected SharePoint Foundation 2010 (Hive $($hiveInfo.Hive)). State Service Application is not available on SPF 2010."
     }
     Write-Host "[INFO] $skipMsg" -ForegroundColor Yellow
     exit 0

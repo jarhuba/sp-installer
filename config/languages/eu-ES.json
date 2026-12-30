@@ -830,48 +830,48 @@
         "Name": "Sistemaren berrabiarazte-egiaztapena (SharePoint CU {0} eguneratzearen ondoren)",
         "Phase": "Sistemaren berrabiaraztea"
       },
-      "kb5131083": {
-        "Name": "2026-11 Zerbitzu-pilaren eguneratzea — SSU Windows Server 2016 x64-rako (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Zerbitzu-pilaren eguneratzea — SSU Windows Server 2016 x64-rako (KB5134638)",
         "Phase": "SEaren eguneratzeak"
       },
-      "kb5131291": {
-        "Name": "2026-11 Windows Server 2016 x64-rako eguneratze metatua (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Windows Server 2016 x64-rako eguneratze metatua (KB5143581)",
         "Phase": "SEaren eguneratzeak"
       },
-      "kb5127684": {
-        "Name": "2026-10 .NET Framework 4.8 eguneratze metatua Windows Server 2016 x64-n (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 .NET Framework 4.8 eguneratze metatua Windows Server 2016 x64-n (KB5137295)",
         "Phase": "SEaren eguneratzeak"
       },
-      "kb5136490": {
-        "Name": "2026-11 Windows Server 2019 x64-rako eguneratze metatua (KB5136490 — KB5131085 ordezkatzen du)",
+      "kb5143582": {
+        "Name": "2026-12 Windows Server 2019 x64-rako eguneratze metatua (KB5143582 — KB5134640 ordezkatzen du)",
         "Phase": "SEaren eguneratzeak"
       },
-      "kb5127685": {
-        "Name": "2026-10 .NET Framework 3.5 eta 4.8 eguneratze metatua Windows Server 2019 x64-n (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 .NET Framework 3.5 eta 4.8 eguneratze metatua Windows Server 2019 x64-n (KB5137289 / KB5139772)",
         "Phase": "SEaren eguneratzeak"
       },
-      "kb5136487": {
-        "Name": "2026-11 Windows Server 2022 21H2 x64-rako eguneratze metatua (KB5136487 — KB5131090 ordezkatzen du)",
+      "kb5143584": {
+        "Name": "2026-12 Windows Server 2022 21H2 x64-rako eguneratze metatua (KB5143584 — KB5133464 ordezkatzen du)",
         "Phase": "SEaren eguneratzeak"
       },
-      "kb5127687": {
-        "Name": "2026-10 .NET Framework 3.5 eta 4.8 eguneratze metatua Windows Server 2022 x64-n (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 .NET Framework 3.5 eta 4.8 eguneratze metatua Windows Server 2022 x64-n (KB5137287)",
         "Phase": "SEaren eguneratzeak"
       },
       "kb5043080": {
         "Name": "2024-09 Kontrol-puntuko eguneratze metatua 24H2 x64 sistemetarako (KB5043080)",
         "Phase": "SEaren eguneratzeak"
       },
-      "kb5136489": {
-        "Name": "2026-11 Windows Server 2025 24H2 x64-rako eguneratze metatua (KB5136489 — KB5131080 ordezkatzen du)",
+      "kb5143580": {
+        "Name": "2026-12 Windows Server 2025 24H2 x64-rako eguneratze metatua (KB5143580 — KB5134635 ordezkatzen du)",
         "Phase": "SEaren eguneratzeak"
       },
-      "kb5132061": {
-        "Name": "2026-11 Windows 11 24H2 / 25H2 x64-rako eguneratze metatua (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Windows 11 24H2 / 25H2 x64-rako eguneratze metatua (KB5143579)",
         "Phase": "SEaren eguneratzeak"
       },
-      "kb5127690": {
-        "Name": "2026-10 .NET Framework 3.5 eta 4.8.1 eguneratze metatua 24H2 / 25H2 x64-n (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 .NET Framework 3.5 eta 4.8.1 eguneratze metatua 24H2 / 25H2 x64-n (KB5137282)",
         "Phase": "SEaren eguneratzeak"
       },
       "kb4490628": {
@@ -977,6 +977,17 @@
     "SqlDiagStep4": "4. SQL prestutasuna",
     "SqlDiagSection1Title": "1. SQL Server parametroak (Sarea, Bertsioa, 'model' txantiloi-DB, MAXDOP, Paralelismoa, RAM)",
     "SqlDiagSection2Title": "2. SQL Server-eko kontuak eta baimenak (Instalazio-kontua eta Etxaldeko zerbitzu-kontua)",
+    "SqlDiagTabParams": "1. SQL parametroak eta kontuak",
+    "SqlDiagTabDatabasesFmt": "2. Dauden datu-baseak eta grangak ({0})",
+    "SqlDiagSection3Title": "SQL Server-en dauden erabiltzaile datu-baseak (Jabea eta atzemandako granga-kontuak)",
+    "SqlDiagColDbType": "Mota",
+    "SqlDiagColDbName": "Datu-basea",
+    "SqlDiagColDbOwner": "Jabea (Sortzailea)",
+    "SqlDiagColDbAccounts": "Atzemandako granga / DB kontuak",
+    "SqlDiagColDbCompatSize": "Baterag. / Tamaina",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "Ez da erabiltzaile datu-baserik aurkitu SQL Server instantzia honetan (instantzia garbia).",
+    "SqlDiagDbNotConnected": "Konektatu SQL Server-era dauden datu-baseak, jabeak eta granga-kontuak ikusteko.",
     "SqlDiagColCat": "Kat.",
     "SqlDiagColParam": "SQL parametroa / Sarea",
     "SqlDiagColCurrent": "Uneko balioa",
@@ -997,6 +1008,9 @@
     "SqlDiagStatusWarn": "⚠ ABISUA",
     "SqlDiagStatusFail": "✕ HUTSEGITEA",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (auto)",
+    "SqlDiagStatusOkOpt": "✓ OK (auk.)",
+    "SqlDiagStatusCheck": "? EGIAZTATU",
     "SqlDiagPillMode1": "[M1: FARM] Osoa / Etxaldea",
     "SqlDiagPillMode2": "[M2: AUTO] Autonomoa",
     "SqlDiagPillMode3": "[M3: 1-SRV] Zerbitzari bakarreko etxaldea",
@@ -1011,6 +1025,19 @@
     "SqlDiagMsgApplyingFmt": "Konfigurazioa SQL Server-en aplikatzen ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] '{0}' kontua eta SQL parametroak behar bezala konfiguratu dira (MAXDOP=1, model=120)!",
     "SqlDiagMsgApplyErrPrefix": "[X] Errorea",
+    "SqlDiagTipRowHint": "ℹ Pasatu sagua lerro baten gainetik xehetasunak, SQL aurreko egoera eta balio posibleak ikusteko",
+    "SqlDiagTipSecAssessment": "Ebaluazioa",
+    "SqlDiagTipSecBefore": "SQL-n aplikatu aurretik",
+    "SqlDiagTipSecCurrent": "Uneko balioa",
+    "SqlDiagTipSecApplyEffect": "SQL-n aplikatzearen ekintza",
+    "SqlDiagTipSecPossible": "Beste balio posible batzuk",
+    "SqlDiagTipStateChanged": "ALDATUTA SQL-n aplikatzean",
+    "SqlDiagTipStateUnchanged": "Aldaketarik gabe (balioa berdina zen)",
+    "SqlDiagTipStateNotRun": "Saio honetan oraindik exekutatu gabe (hasierako egoera)",
+    "SqlDiagTipStateNotManaged": "Ez da aldatzen SQL-n aplikatzean",
+    "SqlDiagMsgApplyChangedFmt": "[OK] SQL-n aplikatzea osatuta — aldatuta ({0}): {1}. Pasatu sagua lerroen gainetik aurretik/ondoren ikusteko.",
+    "SqlDiagMsgApplyNoChange": "[OK] SQL-n aplikatzea osatuta — 0 aldaketa (hautatutako SQL ezarpen guztiak konfiguratuta zeuden).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Motorreko aldaketarik gabe osatuta — MAXDOP, model eta Cost/CLR aldatzeko sysadmin behar da.",
     "SqlDiagProgressStep1": "1/4 urratsa: Sarea, IP helbideak, TCP ataka eta SQL bezeroaren aliasa...",
     "SqlDiagProgressStep2": "2/4 urratsa: SQL bertsioa, 'model' DB bateragarritasun-maila (120), MAXDOP eta paralelismoa...",
     "SqlDiagProgressStep3": "3/4 urratsa: Kontuaren baimenak SQL Server-en egiaztatzen (dbcreator, securityadmin)...",
@@ -1172,7 +1199,7 @@
     "AccKerbColRole": "Kontuaren rola",
     "AccKerbColAccount": "Kontua (DOMEINUA\\erabiltzailea edo gMSA$)",
     "AccKerbColDesc": "Beharrezko baimenak eta helburua",
-    "AccKerbRoleInstall": "Instalazio-kontua (sp-install):",
+    "AccKerbRoleInstall": "Instalazio-kontua (sp-installer):",
     "AccKerbDescInstall": "Tokiko administratzailea + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Etxalde-kontua (sp-farm):",
     "AccKerbDescFarm": "ConfigDB, Administrazio Zentrala eta SPTimerV4 zerbitzu-kontua",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Osagaien deskarga-zerrenda [v] hautaketa-lauki indibidualekin.\nAktibatu edo desaktibatu lehen zutabeko laukiak fitxategi zehatzak eskuz sartzeko edo baztertzeko. Egin eskuin-klik errenkada batean KB artikulua irekitzeko edo deskarga-URLa kopiatzeko.\n\nAdibidea: Desmarkatu SSMS eskuz ostalari honetan SQL kudeaketa-tresnarik behar ez baduzu.",
       "ExtractShowAll": "Dagoeneko erauzita eta prest dauden paketeak ere erakusten ditu, oraindik erauzi behar direnekin batera.\nLehenespenez desmarkatuta dago, ikuspegia prestatzeko zain dauden elementuetan zentratuta mantentzeko.\n\nAdibidea: Markatu erauzitako instalatzaile guztien helburuko karpetak eta prestasun-egoera egiaztatzeko.",
       "AutoLogon": "Automatikoki hasten du saioa uneko Windows kontuarekin Windows eguneratzeek, AD DS maila-igoerak eta SharePoint Setup-ek eskatutako berrabiarazteen ondoren.\nInstalazioak irauten duen bitartean Winlogon AutoAdminLogon aldi baterako ezartzen du eta amaitzean automatikoki garbitzen du, guztiz automatikoak diren exekuzioetarako.\n\nAdibidea: Gaitu makina birtualetan (3. moduak hainbat berrabiarazte behar ditu), sartu ondoan uneko kontuaren pasahitza eta utzi instalazioa bere kabuz bukatzen.",
-      "AutoLogonPassword": "Unean saioa hasita duen Windows erabiltzailearen pasahitza, instalazioko berrabiarazteetan AutoLogon mekanismoak bakarrik erabiltzen duena.\nBat etorri behar du erabiltzaile interaktibo aktiboaren uneko Windows pasahitzarekin.\n\nAdibidea: sp-install edo Administrator kontuaren pasahitza (adib. q1! laborategiko VM batean).",
+      "AutoLogonPassword": "Unean saioa hasita duen Windows erabiltzailearen pasahitza, instalazioko berrabiarazteetan AutoLogon mekanismoak bakarrik erabiltzen duena.\nBat etorri behar du erabiltzaile interaktibo aktiboaren uneko Windows pasahitzarekin.\n\nAdibidea: sp-installer edo Administrator kontuaren pasahitza (adib. q1! laborategiko VM batean).",
       "InstallStepsSelect": "Instalazio-urratsen hautaketa-zutabea [v].\nMarkatu edo desmarkatu exekuzioan sartu beharreko urratsak (beharrezko mendekotasunak automatikoki markatzen dira eta jada burututako urratsak saltatzen dira). Egin klik [v] zutabe-goiburuan urrats guztiak batera txandakatzeko.\n\nAdibidea: Desmarkatu SSMS edo ULS Viewer zerbitzari honetan kudeaketa-tresnarik behar ez baduzu.",
       "WizardRunLive": "PSConfig eta mantentze-komandoak zuzenean exekutatzen ditu leiho honetako 2. fitxan, denbora errealeko aurrerapenarekin eta PSCDiagnostics errore-analisi automatikoarekin.\nDesmarkatu PSConfig.exe kontsola-leiho klasiko bereizi batean abiarazteko.\n\nAdibidea: Markatuta (gomendatua) 1–10 urratsen aurrerapena jarraitzeko eta jatorrizko kausa berehala diagnostikatzeko.",
       "WizardOpNewFarm": "SharePoint zerbitzari-etxalde guztiz berria sortzen du (psconfig -cmd configdb -create).\nKonfigurazio-datu-base berria (SharePoint_Config) eta Administrazio Zentralaren eduki-datu-basea hornitzen ditu helburuko SQL Server-ean. Erabili etxaldeko lehen zerbitzarian.\n\nAdibidea: 3. moduko Zerbitzari bakarreko etxalde berri baten hasierako konfigurazioa edo zerbitzari anitzeko etxaldeko lehen nodoa.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Administrazio Zentralerako Windows autentifikazio-hornitzailea (NTLM edo Negotiate/Kerberos).\nNTLM berehala dabil SPNik gabe. Negotiate (Kerberos) aukerak segurtasun eta delegazio sendoagoa eskaintzen du, baina Active Directoryn HTTP SPN baliodunak eskatzen ditu.\n\nAdibidea: NTLM (lehenetsi seguruena) edo Negotiate (Kerberos) Kerberos zorrotza duten inguruneetan.",
       "WizardSkipHelp": "'psconfig -cmd helpcollections -installall' urratsa saltatzen du (SharePoint-en laguntza-bilduma integratuen instalazioa).\nGutxi gorabehera 1–3 minutu aurrezten ditu etxaldearen konfigurazioan. Egokia laborategiko berreraikitze azkarretarako; ekoizpenean utzi desmarkatuta.\n\nAdibidea: Markatuta proba-VM azkarretarako; desmarkatuta ekoizpeneko hedapen osoetarako.",
       "WizardSaveJson": "Etxaldearen konfigurazio-parametroak berrerabil daitekeen JSON erantzun-fitxategi batean (sp_farm_config.json) gordetzen ditu egoera-direktorioan.\nGeroago DB izen, ataka eta kontu berberak berriro kargatzeko aukera ematen du 'Kargatu JSON...' bidez.\n\nAdibidea: Markatuta garapen, aurre-ekoizpen eta ekoizpen artean hedapen errepikagarriak estandarizatzean.",
-      "AccInstall": "Instalazio-kontua (Setup Account, adib. sp-install), SharePoint Setup, PSConfig eta PowerShell administrazioa exekutatzeko erabilia.\n\nKontuaren ezarpen gehigarriak (AD erabiltzaile lehenetsiaz gain):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberosekin: TrustedForDelegation + AES128/AES256/RC4 zifraketa (SharePoint OU).\n• Windows taldeak: tokiko Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows saio-hasiera + dbcreator eta securityadmin rolak (baita sysadmin ere 3. moduko laborategian).\n• SharePoint: erro-guneko gune-bildumako administratzaile nagusi lehenetsia (mantendu IIS AppPool-etatik bereizita).\n\nAdibidea: SPFARM\\sp-install (3. modua) edo CORP\\sp-install (1. modua).",
+      "AccInstall": "Instalazio-kontua (Setup Account, adib. sp-installer), SharePoint Setup, PSConfig eta PowerShell administrazioa exekutatzeko erabilia.\n\nKontuaren ezarpen gehigarriak (AD erabiltzaile lehenetsiaz gain):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberosekin: TrustedForDelegation + AES128/AES256/RC4 zifraketa (SharePoint OU).\n• Windows taldeak: tokiko Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows saio-hasiera + dbcreator eta securityadmin rolak (baita sysadmin ere 3. moduko laborategian).\n• SharePoint: erro-guneko gune-bildumako administratzaile nagusi lehenetsia (mantendu IIS AppPool-etatik bereizita).\n\nAdibidea: SPFARM\\sp-installer (3. modua) edo CORP\\sp-installer (1. modua).",
       "AccAppPool": "IIS web-aplikazioen multzoaren identitatea (adib. sp-apppool), azken erabiltzaileen SharePoint guneak zerbitzatzen dituzten w3wp.exe lan-prozesuak exekutatzen dituena.\n\nKontuaren ezarpen gehigarriak (AD erabiltzaile lehenetsiaz gain):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberosekin: TrustedForDelegation, AES128/AES256/RC4 eta HTTP/<host> + HTTP/<host>.<domain> SPNak (SharePoint OU).\n• Windows taldeak: WSS_WPG, Performance Monitor Users, Performance Log Users (esplizituki baztertuta Administrators eta WSS_ADMIN_WPG taldeetatik).\n• SQL Server: Windows saio-hasiera (CONNECT SQL 1. moduan; sysadmin 3. moduko laborategian) + db_owner eduki-datu-baseetan (SharePoint-ek emana).\n• SharePoint: Kudeatutako kontu (SPManagedAccount) gisa erregistratua.\n\nAdibidea: SPFARM\\sp-apppool (web-edukien prozesuak etxalde-administratzailearen pribilegioetatik bereizten ditu).",
       "AccServices": "SharePoint zerbitzu-aplikazioen multzoaren identitatea (adib. sp-services), MMS, Secure Store, BDC, App Management eta User Profile Service exekutatzen dituena.\n\nKontuaren ezarpen gehigarriak (AD erabiltzaile lehenetsiaz gain):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberosekin: TrustedForDelegation + AES128/AES256/RC4 zifraketa (SharePoint OU).\n• Windows taldeak: WSS_WPG, Performance Monitor Users, Performance Log Users (esplizituki baztertuta Administrators eta WSS_ADMIN_WPG taldeetatik).\n• SQL Server: Windows saio-hasiera (CONNECT SQL 1. moduan; sysadmin 3. moduko laborategian).\n• SharePoint: Kudeatutako kontu gisa erregistratua 'SharePoint Web Services Default' multzorako.\n\nAdibidea: SPFARM\\sp-services (sp-apppool eta sp-farm kontuetatik bereizteko praktika ona).",
       "AccSearch": "SharePoint Search Service-ren kontu dedikatua (adib. sp-search), OSearch / Host Controller zerbitzuetarako eta Search aplikazio-multzorako.\n\nKontuaren ezarpen gehigarriak (AD erabiltzaile lehenetsiaz gain):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberosekin: TrustedForDelegation + AES128/AES256/RC4 zifraketa (SharePoint OU).\n• Windows taldeak: WSS_WPG, Performance Monitor Users, Performance Log Users (esplizituki baztertuta Administrators eta WSS_ADMIN_WPG taldeetatik).\n• SQL Server: Windows saio-hasiera (CONNECT SQL 1. moduan; sysadmin 3. moduko laborategian).\n• SharePoint: Kudeatutako kontu gisa erregistratua, Search Service-ri eta 'SharePoint Search Service Pool' multzoari esleitua.\n\nAdibidea: SPFARM\\sp-search (bilaketa-kargak beste zerbitzu-aplikazioetatik isolatzen ditu).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Web-aplikazio berriaren erabiltzaile-autentifikazio modua.\n• Claims NTLM — gomendatutako estandarra (berehala dabil SPNik gabe).\n• Claims Kerberos (Negotiate) — segurtasun eta delegazio sendoena, HTTP SPNak eskatzen ditu.\n• Classic NTLM — modu zaharkitua, SP 2010erako soilik.\n\nAdibidea: Claims NTLM (ohikoena) edo Claims Kerberos Kerberos konfiguratutako domeinuetan.",
       "WizardWaDb": "Web-aplikazio honetako dokumentu, zerrenda eta orri guztiak gordetzen dituen SQL Server eduki-datu-basearen izena.\n\nAdibidea: WSS_Content (lehenetsia), WSS_Content_Intranet edo SP_Content_Portal80.",
       "WizardSiteTitle": "Atariaren goiburuan eta arakatzailearen fitxan agertzen den erroko gune-bildumaren izenburua.\nGeroago edozein unetan alda daiteke Gunearen ezarpenetan.\n\nAdibidea: SharePoint Intranet, Atari Korporatiboa edo SP2013 Lab.",
-      "WizardSiteAdmin1": "Erro-gune berriaren gaineko kontrol osoa duen gune-bildumako administratzaile nagusia.\nNormalean instalazio-kontua (sp-install) edo izendatutako SharePoint administratzaile bat DOMEINUA\\erabiltzailea formatuan.\n\nAdibidea: SPFARM\\sp-install edo CORP\\john.doe.",
+      "WizardSiteAdmin1": "Erro-gune berriaren gaineko kontrol osoa duen gune-bildumako administratzaile nagusia.\nNormalean instalazio-kontua (sp-installer) edo izendatutako SharePoint administratzaile bat DOMEINUA\\erabiltzailea formatuan.\n\nAdibidea: SPFARM\\sp-installer edo CORP\\john.doe.",
       "WizardSiteAdmin2": "Gune-bildumako ordezko administratzaile aukerakoa.\nEkoizpenean gomendatua administratzaile nagusiaren kontua blokeatu edo eskuragarri ez badago; laborategietan hutsik utz daiteke.\n\nAdibidea: Hutsik laborategietan, edo SPFARM\\Administrator / CORP\\sp-admin2 ekoizpenean.",
       "WizardSiteTemplate": "Erroko gune-bildumaren hasierako txantiloia, diseinua, liburutegiak eta aktibatutako eginbideak definitzen dituena.\n• STS#0 — Talde-gune klasikoa (SP 2010–SE bertsio guztietan onartua).\n• STS#3 / SITEPAGEPUBLISHING#0 — Txantiloi modernoak (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Argitalpena, Dokumentu-zentroa, Wiki (SharePoint Server).\n\nAdibidea: STS#0 - Team Site (Classic) SP 2010–2016rako, edo STS#3 SP 2019/SErako.",
       "WizardSiteLang": "Sortu berri den erroko gune-bildumaren erabiltzaile-interfazearen hizkuntza (LCID).\nOharra: Hautatutako hizkuntzak dagoeneko SharePoint-en instalatuta egon behar du (oinarrizko hizkuntza edo hizkuntza-pakete gisa), bestela gunearen sorrerak huts egingo du.\n\nAdibidea: 1033 - English (en-US) (beti erabilgarri) edo 1045 - Polski (pl-PL) polonierazko hizkuntza-paketea instalatu ondoren.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Active Directory domeinuaren NetBIOS izen laburra (gehienez 15 karaktere, maiuskulak, punturik gabe), DOMEINUA\\erabiltzailea saio-hasieretan erabilia.\nEdozein aldaketak automatikoki eguneratzen du aurrizkia beheko SharePoint eta SQL kontu-eremu guztietan (kontuak zein AD OU habiaratutan dauden kontuan hartu gabe).\n\nAdibidea: SPFARM (spfarm.local-erako) edo CORP (corp.company.local-erako).",
       "AdPromoteDc": "Active Directory Domain Services (AD DS) + DNS instalatzen ditu eta 3. moduan zerbitzari hau automatikoki domeinu-kontrolatzaile mailara igotzen du uneko egoera WORKGROUP denean.\nDesmarkatu soilik zerbitzaria lehenik eskuz kanpoko AD domeinu batera batzeko asmoa baduzu.\n\nAdibidea: Markatuta 3. moduko laborategi autonomoetan (DC maila-igoeraren ondoren berrabiarazte automatiko 1 abiarazten du).",
       "AdDsrmPassword": "Domeinu-kontrolatzaile bat mailaz igotzean beharrezkoa den Directory Services Restore Mode (DSRM) administratzaile-pasahitza.\nAD berreskuratzeko abiaraztean soilik erabiltzen da (domeinuko ohiko saio-hasieretatik bereizia). Windows-en konplexutasun-arauak bete behar ditu (8+ karaktere, maiuskula/minuskula/zifra/sinboloa).\n\nAdibidea: Pa$$w0rd (laborategietan) edo ganga seguruan gordetako berreskuratze-pasahitz sendoa.",
-      "AccountsPassword": "AD zerbitzu-kontuak (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) hornitzean erabilitako eta etxaldearen konfiguraziora pasatutako hasierako pasahitza.\nEkoizpenean, ezarri pasahitz bakarrak kontu bakoitzeko edo erabili gMSA onartzen den lekuan.\n\nAdibidea: q1! (3. moduko tokiko ADko laborategiko pasahitz lehenetsia) edo enpresako politikarekin bat datorren pasahitza.",
+      "AccountsPassword": "AD zerbitzu-kontuak (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) hornitzean erabilitako eta etxaldearen konfiguraziora pasatutako hasierako pasahitza.\nEkoizpenean, ezarri pasahitz bakarrak kontu bakoitzeko edo erabili gMSA onartzen den lekuan.\n\nAdibidea: q1! (3. moduko tokiko ADko laborategiko pasahitz lehenetsia) edo enpresako politikarekin bat datorren pasahitza.",
       "UseSqlGmsa": "SQL Server Engine eta Agent taldean kudeatutako zerbitzu-kontuen pean exekutatzeko konfiguratzen ditu (gMSA, '$' amaierarekin, adib. SPFARM\\sql-engine$), AD pasahitz-errotazio automatikoarekin.\nActive Directory (WS 2012+) eta KDS erro-gako bat behar ditu. SQL zerbitzuen pasahitzen eskuzko mantentzea kentzen du.\n\nAdibidea: Gaitu AD ingurune gotortuetan eskuzko esku-hartzerik gabeko SQL pasahitzetarako; utzi desmarkatuta laborategi sinpleetan.",
       "SpAuthMode": "SharePoint web-aplikazioetarako eta diagnostikoetarako helburuko Windows autentifikazio-protokoloa.\n• NTLM — konfiguraziorik sinpleena, ez du SPNik edo delegaziorik behar.\n• Kerberos (Negotiate) — DC karga txikiagoa eta SQL/BIra double-hop delegazioa onartzen du; HTTP SPNak eskatzen ditu.\n\nAdibidea: NTLM konfigurazio azkarrerako, edo Kerberos (Negotiate) delegatutako BI/SQL konexioak erabiltzean.",
       "SqlAuthMode": "SharePoint-etik SQL Server-erako konexioen helburuko autentifikazio-protokoloa.\nKerberos gisa ezartzean, tresnak MSSQLSvc SPNak egiaztatzen/erregistratzen ditu sql-engine kontuan eta SQL sys.dm_exec_connections aztertzen du auth_scheme = KERBEROS egiaztatzeko.\n\nAdibidea: NTLM (zerbitzari bereko tokiko SQLrako) edo Kerberos (domeinuko urruneko SQL zerbitzarietarako gomendatua).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "SharePoint hizkuntza-paketeen hautaketa-zerrenda.\nEgin klik edozein errenkadatan hizkuntza-pakete hori bere zuzenketa-tresnekin batera deskargatzea txandakatzeko.\n\nAdibidea: Markatu Polish (pl-PL) eta German (de-DE), eta egin klik 'Aplikatu eta itxi' botoian.",
       "ElevAdminUser": "Instalatzailearen prozesua goratzeko (UAC) erabilitako tokiko Administratzaile pribilegioak dituen kontu-izena.\nTokiko (.\\Administrator) zein domeinuko (DOMEINUA\\erabiltzailea) sintaxia onartzen du.\n\nAdibidea: .\\Administrator (tokiko administratzailea) edo SPFARM\\Administrator (domeinuko administratzailea).",
       "ElevAdminPass": "Goian zehaztutako Windows Administrator kontuaren pasahitza, goratutako prozesua abiarazteko bakarrik erabilia.\n\nAdibidea: Tokiko Administrator pasahitza (adib. q1! laborategiko VM batean).",
-      "SharePointAdOu": "Active Directory-ko helburuko antolakuntza-unitatea (OU), non SharePoint zerbitzu-kontu BERRIAK (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) sortuko diren.\nNahi adina habiaratutako OU bide (adib. OU=SharePoint,OU=ServiceAccounts) edo DN osoak onartzen ditu. Lehendik dauden kontuak domeinuko azpizuhaitz osoan detektatzen dira eta ez dira inoiz beren uneko OU edo segurtasun-taldeetatik mugitzen.\n\nAdibidea: OU=SharePoint,OU=ServiceAccounts edo OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Active Directory-ko helburuko antolakuntza-unitatea (OU), non SharePoint zerbitzu-kontu BERRIAK (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) sortuko diren.\nNahi adina habiaratutako OU bide (adib. OU=SharePoint,OU=ServiceAccounts) edo DN osoak onartzen ditu. Lehendik dauden kontuak domeinuko azpizuhaitz osoan detektatzen dira eta ez dira inoiz beren uneko OU edo segurtasun-taldeetatik mugitzen.\n\nAdibidea: OU=SharePoint,OU=ServiceAccounts edo OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Active Directory-ko antolakuntza-unitate (OU) edo edukiontzi bereizia SQL Server zerbitzu-kontu BERRIETARAKO (sql-engine / sql-agent, estandarrak edo gMSA) — SharePoint kontuetatik aparte.\nHabiaratutako OUak eta barneko gMSA edukiontzia (CN=Managed Service Accounts) onartzen ditu. Edozein OUtan dauden SQL kontuak automatikoki detektatzen dira domeinu osoko azpizuhaitz-bilaketaren bidez.\n\nAdibidea: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra edo CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Active Directory domeinua (FQDN, NetBIOS, SharePoint eta SQLrako OU habiaratu bereiziak), zerbitzu-kontu guztiak (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), pasahitzak, etxaldearen pasa-esaldia eta NTLM / Kerberos (SPN) diagnostikoak konfiguratzeko leiho dedikatua irekitzen du.\n\nAdibidea: Egin klik 1. edo 3. moduan instalatu aurretik AD domeinua, OU bideak eta kontuen izenak/pasahitzak pertsonalizatzeko, SQL gMSA gaitzeko edo Kerberosera aldatzeko.",
-      "AccKerbBtnVerify": "Irakurtzeko soilik den egiaztapen diagnostikoa exekutatzen du (EZ du aldaketarik egiten ADn, SQLn, erregistroan edo konfigurazio-fitxategietan) uneko inprimaki-balioekin, eta [PASS]/[WARN]/[FAIL] txostena erakusten du goian.\n\nEgiaztatzen du:\n• AD domeinua, DNS, AD DS/DNS eginbideak (3. modua) eta KDS erro-gakoa (gMSA),\n• 8 kontuen existentzia, egoera gaitua eta pasahitz bidezko saio-hasiera AD osoan (baita tokiko Admin sp-install-en eta admin ez izatea sp-crawl-en),\n• DisableLoopbackCheck, zuzeneko SQL konexioa eta SQL rolak (dbcreator/securityadmin/sysadmin),\n• SPNak (MSSQLSvc/*, HTTP/*), bikoiztutako SPNak (setspn -X) eta SQL auth_scheme aktiboa (NTLM/KERBEROS).\n\nAdibidea: Egin klik kontuak edo pasahitzak editatu edo Kerberosera aldatu ondoren, gorde aurretik zer dagoen ondo eta zer falta den egiaztatzeko.",
-      "AccKerbBtnProvision": "Uneko konfigurazioa sp_accounts_config.json fitxategian gordetzen du, Windows/AD/SQL berehala hornitzen ditu eta egiaztapen osoa automatikoki berriro exekutatzen du (leihoa irekita mantenduz).\n\nBurututako ekintzak:\n• Erregistroa: DisableLoopbackCheck=1 eta DisableStrictNameChecking=1 ezartzen ditu,\n• AD (domeinura batuta dagoenean): falta den KDS erro-gakoa (gMSA/DC), falta diren OUak, zerbitzu-erabiltzaileak edo SQL gMSA kontuak eta Kerberos delegazioa/zifraketa sortzen ditu (sp-crawl izan ezik); lehendik dauden kontuak beren OUetan geratzen dira,\n• Windows taldeak: sp-install eta sp-farm Administrators taldean gehitzen ditu eta dagozkion SP kontuak WSS_WPG/WSS_ADMIN_WPG taldeetan,\n• SPNak eta SQL: MSSQLSvc/* eta HTTP/* (Kerberos) erregistratzen ditu, eta SQL eskuragarri badago — saio-hasierak sortu eta rolak esleitzen ditu (dbcreator/securityadmin; baita sysadmin ere 3. moduan).\n\nWORKGROUP egoeran konfigurazioa soilik gordetzen du (DC maila-igoera eta hornidura 3. moduko 1. urratsean exekutatzen dira). 2. moduan desgaituta.\n\nAdibidea: Egin klik domeinura batutako zerbitzari batean (1. modua, edo 3. modua DC maila-igoeraren ondoren) falta diren AD kontuak, SPNak eta SQL saio-hasierak berehala sortzeko.",
+      "BtnAccountsKerberos": "Active Directory domeinua (FQDN, NetBIOS, SharePoint eta SQLrako OU habiaratu bereiziak), zerbitzu-kontu guztiak (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), pasahitzak, etxaldearen pasa-esaldia eta NTLM / Kerberos (SPN) diagnostikoak konfiguratzeko leiho dedikatua irekitzen du.\n\nAdibidea: Egin klik 1. edo 3. moduan instalatu aurretik AD domeinua, OU bideak eta kontuen izenak/pasahitzak pertsonalizatzeko, SQL gMSA gaitzeko edo Kerberosera aldatzeko.",
+      "AccKerbBtnVerify": "Irakurtzeko soilik den egiaztapen diagnostikoa exekutatzen du (EZ du aldaketarik egiten ADn, SQLn, erregistroan edo konfigurazio-fitxategietan) uneko inprimaki-balioekin, eta [PASS]/[WARN]/[FAIL] txostena erakusten du goian.\n\nEgiaztatzen du:\n• AD domeinua, DNS, AD DS/DNS eginbideak (3. modua) eta KDS erro-gakoa (gMSA),\n• 8 kontuen existentzia, egoera gaitua eta pasahitz bidezko saio-hasiera AD osoan (baita tokiko Admin sp-installer-en eta admin ez izatea sp-crawl-en),\n• DisableLoopbackCheck, zuzeneko SQL konexioa eta SQL rolak (dbcreator/securityadmin/sysadmin),\n• SPNak (MSSQLSvc/*, HTTP/*), bikoiztutako SPNak (setspn -X) eta SQL auth_scheme aktiboa (NTLM/KERBEROS).\n\nAdibidea: Egin klik kontuak edo pasahitzak editatu edo Kerberosera aldatu ondoren, gorde aurretik zer dagoen ondo eta zer falta den egiaztatzeko.",
+      "AccKerbBtnProvision": "Uneko konfigurazioa sp_accounts_config.json fitxategian gordetzen du, Windows/AD/SQL berehala hornitzen ditu eta egiaztapen osoa automatikoki berriro exekutatzen du (leihoa irekita mantenduz).\n\nBurututako ekintzak:\n• Erregistroa: DisableLoopbackCheck=1 eta DisableStrictNameChecking=1 ezartzen ditu,\n• AD (domeinura batuta dagoenean): falta den KDS erro-gakoa (gMSA/DC), falta diren OUak, zerbitzu-erabiltzaileak edo SQL gMSA kontuak eta Kerberos delegazioa/zifraketa sortzen ditu (sp-crawl izan ezik); lehendik dauden kontuak beren OUetan geratzen dira,\n• Windows taldeak: sp-installer eta sp-farm Administrators taldean gehitzen ditu eta dagozkion SP kontuak WSS_WPG/WSS_ADMIN_WPG taldeetan,\n• SPNak eta SQL: MSSQLSvc/* eta HTTP/* (Kerberos) erregistratzen ditu, eta SQL eskuragarri badago — saio-hasierak sortu eta rolak esleitzen ditu (dbcreator/securityadmin; baita sysadmin ere 3. moduan).\n\nWORKGROUP egoeran konfigurazioa soilik gordetzen du (DC maila-igoera eta hornidura 3. moduko 1. urratsean exekutatzen dira). 2. moduan desgaituta.\n\nAdibidea: Egin klik domeinura batutako zerbitzari batean (1. modua, edo 3. modua DC maila-igoeraren ondoren) falta diren AD kontuak, SPNak eta SQL saio-hasierak berehala sortzeko.",
       "AccKerbBtnSave": "Leiho honetako ezarpen guztiak (AD domeinua, OUak, 8 kontuak, pasahitzak, Etxaldearen pasa-esaldia, gMSA, NTLM/Kerberos moduak, SQL instantzia eta web ostalaria) config\\state\\sp_accounts_config.json fitxategian gordetzen ditu, instalatzailearen leiho nagusia eguneratzen du eta elkarrizketa-koadro hau ixten du.\n\n'Hornitu AD kontuak, SPNak eta SQL' aukerarekin ez bezala, EZ du aldaketarik egiten orain ADn, SQLn edo erregistroan — gordetako balioak automatikoki aplikatuko dira hurrengo instalazio-urratsetan (AD DS, SQL, PSConfig). 2. moduan (Stand-alone) desgaituta.\n\nAdibidea: Egin klik 3. moduan instalazioa hasi aurretik (WORKGROUP egoeran) edo 1. moduan AD/SQL kontuak dagoeneko existitzen direnean eta instalatzailearentzat gorde soilik nahi dituzunean.",
       "AccKerbBtnCancel": "Kontuen konfigurazio-leihoa ixten du inprimaki-eremuetan gordetzeke dauden aldaketak gorde gabe eta instalatzailearen leiho nagusiko eremuak eguneratu gabe.\n\nOharra: Aurretik 'Hornitu AD kontuak, SPNak eta SQL' klikatu baduzu, konfigurazio hori dagoeneko gordeta dago eta ADn/SQLn/erregistroan aplikatutako aldaketak ez dira desegiten.\n\nAdibidea: Egin klik irakurtzeko soilik den ikuskapenetik irteteko (adib. 2. modua Stand-alone) edo kontu-izen eta pasahitzetako nahi gabeko aldaketak baztertzeko.",
       "AccKerbChkRelaxPwd": "3. moduko laborategi isolatu baterako (tokiko AD DS domeinu-kontrolatzailea) berariazko aukera borondatezkoa. Markatuta dagoenean, instalatzaileak tokiko DCko Default Domain Password Policy malgu dezake sartutako zerbitzu-kontuen pasahitzak AD konplexutasuna betetzen ez badu. Segurtasunagatik lehenespenez desgaituta dago eta betiko blokeatuta 1. moduan (lehendik dagoen ekoizpen-domeinua).\n\nAdibidea: Utzi desmarkatuta pasahitz sendo batekin (adib. Pa$$w0rd!2026), edo gaitu esplizituki 3. moduko erabilera bakarreko laborategiko VM batean soilik.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Windows Server 2012 R2n UEFI Secure Boot DBX baliogabetze-datu-basearen segurtasun-eguneratzea. Sistema abiaraztean ahultasun ezagunak dituzten abio-kargatzaileak exekutatzea blokeatzen du.",
       "kb5031419": "Windows Server 2012 R2rako hileko segurtasun- eta kalitate-bilduma osoa (azkena). Segurtasun- eta fidagarritasun-adabaki metatuak instalatzen ditu SOaren nukleoan, IISn, SMBn, Kerberosen eta Windows-en oinarrizko zerbitzuetan.",
       "kb5029915": "Windows Server 2012 R2n .NET Framework 3.5erako segurtasun- eta kalitate-bilduma. WIF 3.5ek eta SharePoint osagai zaharrek erabiltzen duten .NET 3.5eko segurtasun-ahultasunak eta exekuzio-erroreak konpontzen ditu.",
-      "kb5131083": "Windows Server 2016rako 2026-11ko Servicing Stack Update (SSU), Windows-en mantentze-motorra (CBS) eguneratzen duena. Azken eguneratze metatuaren aurretik aplikatu behar da instalazio fidagarria bermatzeko.",
-      "kb5131291": "Windows Server 2016rako 2026-11ko eguneratze metatua. Windows-en nukleo, IIS, AD DS, Kerberos eta sarerako segurtasun- eta kalitate-konponketa metatu guztiak instalatzen ditu.",
+      "kb5134638": "Windows Server 2016rako 2026-12ko Servicing Stack Update (SSU), Windows-en mantentze-motorra (CBS) eguneratzen duena. Azken eguneratze metatuaren aurretik aplikatu behar da instalazio fidagarria bermatzeko.",
+      "kb5143581": "Windows Server 2016rako 2026-12ko eguneratze metatua. Windows-en nukleo, IIS, AD DS, Kerberos eta sarerako segurtasun- eta kalitate-konponketa metatu guztiak instalatzen ditu.",
       "kb5005112": "Windows Server 2019rako Bridge Servicing Stack Update (SSU). Derrigorrezko aurreko urratsa, WS2019 irudi berriei azken eguneratze metatu modernoak (LCU) instalatzeko aukera ematen diena.",
-      "kb5136490": "Windows Server 2019rako 2026-11ko eguneratze metatua. SOaren nukleoan, IISn, Kerberosen eta Active Directoryn segurtasun- eta fidagarritasun-hobekuntza metatu guztiak aplikatzen ditu.",
+      "kb5143582": "Windows Server 2019rako 2026-12ko eguneratze metatua. SOaren nukleoan, IISn, Kerberosen eta Active Directoryn segurtasun- eta fidagarritasun-hobekuntza metatu guztiak aplikatzen ditu.",
       "kb974405": "Windows 7 SP1 x64rako Windows Identity Foundation (WIF) instalatzen du (Server WIF eginbidearen bezero-baliokidea). SharePoint 2010/2013k eskatzen duen Claims bidezko autentifikazioa eskaintzen du.",
       "kb976462": "SharePoint 2010ek eskatzen duen Windows 7 SP1 x64rako WCF Data Services adabakia. Windows 7 garapen-instalazioetan REST/OData datu-zerbitzuen (ListData.svc) funtzionamendu egokia ahalbidetzen du.",
       "kb4490628": "Windows 7 SP1 x64rako 2019-03ko Bridge Servicing Stack Update (SSU). Beharrezko aurrebaldintza SHA-2 kode-sinaduraren euskarria eta ondorengo bildumak instalatu aurretik.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Microsoft .NET Framework 4.8 exekuzio-ingurunea lineaz kanpo instalatzen du. TLS 1.2 euskarri osoa, PowerShell/SSMS/SQL Server-erako API modernoak eta SharePoint-ek eskatzen duen CLR eguneratua eskaintzen ditu.",
       "kb3191564": "Windows Management Framework 5.1 (PowerShell 5.1) instalatzen du Windows Server 2012 R2 eta Windows 8.1en. Instalatzailearen automatizazioak eta etxaldea kudeatzeko scriptek behar duten PowerShell motor modernoa eskaintzen du.",
       "kb5031003": "Windows Server 2012 R2n .NET Framework 4.8rako azken segurtasun- eta kalitate-bilduma. CLR eta ASP.NET segurtasun- eta fidagarritasun-adabaki metatuak aplikatzen ditu.",
-      "kb5127684": "Windows Server 2016n .NET Framework 4.8rako 2026-10eko eguneratze metatua. .NET 4.8 eta ASP.NET exekuzio-inguruneak azken segurtasun- eta fidagarritasun-konponketekin eguneratzen ditu.",
-      "kb5127685": "Windows Server 2019n .NET Framework 3.5 eta 4.8rako 2026-10eko eguneratze metatua. SharePoint-ek erabiltzen dituen bi .NET exekuzio-inguruneetarako segurtasun- eta kalitate-konponketa metatuak ematen ditu.",
+      "kb5137295": "Windows Server 2016n .NET Framework 4.8rako 2026-12eko eguneratze metatua. .NET 4.8 eta ASP.NET exekuzio-inguruneak azken segurtasun- eta fidagarritasun-konponketekin eguneratzen ditu.",
+      "kb5137289": "Windows Server 2019n .NET Framework 3.5 eta 4.8rako 2026-12eko eguneratze metatua. SharePoint-ek erabiltzen dituen bi .NET exekuzio-inguruneetarako segurtasun- eta kalitate-konponketa metatuak ematen ditu.",
       "kb4532941": "Windows 7 SP1 x64n .NET Framework 4.8rako segurtasun- eta kalitate-bilduma (2020-01). Segurtasun-arazoak konpontzen ditu eta .NET 4.8 exekuzio-ingurunearen egonkortasuna hobetzen du.",
       "kb5020878": "Windows 8.1 x64n .NET Framework 4.8rako segurtasun- eta kalitate-bilduma (2022-12). Azken segurtasun- eta kalitate-konponketak aplikatzen dizkio .NET 4.8 exekuzio-inguruneari.",
-      "kb5136487": "Windows Server 2022 (21H2)rako 2026-11ko eguneratze metatua. Windows nukleoan, IISn, Kerberosen eta Active Directoryn segurtasun- eta fidagarritasun-adabaki metatuak instalatzen ditu.",
-      "kb5127687": "Windows Server 2022n .NET Framework 3.5 eta 4.8rako 2026-10eko eguneratze metatua. Bi .NET exekuzio-inguruneak ASP.NET eta CLR segurtasun- eta egonkortasun-adabaki berrienekin eguneratzen ditu.",
+      "kb5143584": "Windows Server 2022 (21H2)rako 2026-12ko eguneratze metatua. Windows nukleoan, IISn, Kerberosen eta Active Directoryn segurtasun- eta fidagarritasun-adabaki metatuak instalatzen ditu.",
+      "kb5137287": "Windows Server 2022n .NET Framework 3.5 eta 4.8rako 2026-12eko eguneratze metatua. Bi .NET exekuzio-inguruneak ASP.NET eta CLR segurtasun- eta egonkortasun-adabaki berrienekin eguneratzen ditu.",
       "kb5066791": "Windows 10 22H2 x64 bertsiorako 2025-10eko eguneratze metatua. Windows 10 bezero-sistema eragilea segurtasun- eta fidagarritasun-adabakien azken mailara eramaten du.",
       "kb5066135": "Windows 10 22H2 x64n .NET Framework 3.5 eta 4.8rako 2025-10eko eguneratze metatua. .NET exekuzio-inguruneetarako segurtasun- eta kalitate-konponketa metatuak eskaintzen ditu.",
       "kb5043080": "Windows 24H2 (WS2025 / Windows 11)rako 2024-09ko kontrol-puntuko eguneratze metatua (Checkpoint Cumulative Update). Ondorengo 24H2 eguneratze metatuak instalatu aurretik derrigorrezko oinarrizko kontrol-puntua.",
-      "kb5136489": "Windows Server 2025 (24H2)rako 2026-11ko eguneratze metatua. IIS, AD DS, sare eta SOaren nukleoan segurtasun- eta kalitate-adabaki metatuak instalatzen ditu.",
-      "kb5132061": "Windows 11 (24H2 / 25H2) x64rako 2026-11ko eguneratze metatua. Bezero-sistema eragilean segurtasun- eta fidagarritasun-hobekuntza metatuak aplikatzen ditu.",
-      "kb5127690": "Windows Server 2025 / Windows 11 24H2n .NET Framework 3.5 eta 4.8.1erako 2026-10eko eguneratze metatua. Bi .NET exekuzio-inguruneak egungo segurtasun- eta fidagarritasun-adabakiekin eguneratzen ditu.",
+      "kb5143580": "Windows Server 2025 (24H2)rako 2026-12ko eguneratze metatua. IIS, AD DS, sare eta SOaren nukleoan segurtasun- eta kalitate-adabaki metatuak instalatzen ditu.",
+      "kb5143579": "Windows 11 (24H2 / 25H2) x64rako 2026-12ko eguneratze metatua. Bezero-sistema eragilean segurtasun- eta fidagarritasun-hobekuntza metatuak aplikatzen ditu.",
+      "kb5137282": "Windows Server 2025 / Windows 11 24H2n .NET Framework 3.5 eta 4.8.1erako 2026-12eko eguneratze metatua. Bi .NET exekuzio-inguruneak egungo segurtasun- eta fidagarritasun-adabakiekin eguneratzen ditu.",
       "prep-7zip": "7-Zip (7z.exe) artxibo-tresna eramangarria InstallersUnpacked\\7zip karpetan deskonprimitzen du. Ondorengo prestaketa-urratsek erabiltzen dute ISO irudiak, berez erauzten diren EXE paketeak eta CAB artxiboak erauzteko.",
       "prereq-sqlncli-2008r2": "Microsoft SQL Server 2008 R2 SP3 Native Client instalatzen du TLS 1.2 euskarriarekin (KB4057113). SharePoint 2010ek behar du SQL Server datu-baseekin segurtasunez komunikatzeko.",
       "prereq-sqlclr-2008r2": "SQL Server 2008 R2 SP3 System CLR Types (geometry, geography eta hierarchyid SQL datu-motak) instalatzen du. SharePoint 2010eko txosten eta BI osagaietarako derrigorrezko aurrebaldintza.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "AppFabric 1.1erako Cumulative Update 7 (KB3092423) instalatzen du. AppFabric-erako Microsoft-en azken bilduma, memoria-ihesak, Distributed Cache blokeoak eta kluster-fidagarritasun arazoak konpontzen dituena.",
       "prereq-appfabric-hf": "AppFabric 1.1 .NET 4.6+ Garbage Collection adabakia (KB3199763) instalatzen du. .NET Framework 4.6 edo 4.8 gainean exekutatzean Distributed Cache zerbitzuaren akatsak eta geldialdiak saihesten ditu.",
       "prereq-vcredist2012": "Microsoft Visual C++ 2012 Update 4 Redistributable (x64) instalatzen du. SharePoint Server 2016 eta 2019ko jatorrizko C++ osagaiek (bilaketa- eta indexazio-motorrak barne) behar dute.",
-      "prereq-vcredist-v14": "Microsoft Visual C++ v14 Redistributable bateratu berriena (2015–2026, x64 — 14.52.37029.0) instalatzen du. Atzerantz guztiz bateragarria den v14 exekuzio-ingurunea, SharePoint Server 2016, 2019 eta SErako VC++ 2015/2017/2019/2022 zaharrak ordezkatzen dituena segurtasun-konponketa berrienekin eta SQL Server gatazkarik gabe.",
+      "prereq-vcredist-v14": "Microsoft Visual C++ v14 Redistributable bateratu berriena (2015–2026, x64 — 14.52.37025.0) instalatzen du. Atzerantz guztiz bateragarria den v14 exekuzio-ingurunea, SharePoint Server 2016, 2019 eta SErako VC++ 2015/2017/2019/2022 zaharrak ordezkatzen dituena segurtasun-konponketa berrienekin eta SQL Server gatazkarik gabe.",
       "install-adds-environment": "3. moduko Active Directory ingurunea konfiguratzen du: ostalari hau AD DS + DNS baso berri baten domeinu-kontrolatzaile mailara igotzen du, KDS erro-gakoa sortzen du (gMSArako), SharePoint/SQL OUak eta zerbitzu-kontuak sortzen ditu eta Kerberos SPNak erregistratzen ditu.",
       "prep-sql-installer": "Deskargatutako Microsoft SQL Server instalazio-euskarria edo ISOa InstallersUnpacked karpetan erauzten du, tokiko SHAREPOINT instantziaren instalazio automatikorako fitxategiak prestatuz.",
       "sql-install": "Tokiko Microsoft SQL Server instantziaren (SHAREPOINT) instalazio automatikoa exekutatzen du sortutako SETUP.INI erabiliz (Latin1_General_CI_AS_KS_WS ordenazioa, TCP/IP gaituta, zerbitzu-kontuak konfiguratuta eta aukerako SQL Agent).",

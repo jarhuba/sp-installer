@@ -3,7 +3,7 @@
 *Nawigacja: [README](README.md) | [Changelog instalatora](CHANGELOG.md) | [SPF2010](CU-CHANGELOG-SPF2010.md) · [SPS2010](CU-CHANGELOG-SPS2010.md) · [SPF2013](CU-CHANGELOG-SPF2013.md) · [SPS2013](CU-CHANGELOG-SPS2013.md) · [SPS2016](CU-CHANGELOG-SPS2016.md) · [SPS2019](CU-CHANGELOG-SPS2019.md) · **SPSSE***
 
 > [!IMPORTANT]
-> **Status cyklu życia:** SharePoint Server Subscription Edition objęty jest **ciągłym modelem wsparcia *Modern Lifecycle Policy*** (aktywnie rozwijany i wspierany na **Windows Server 2019, Windows Server 2022 oraz Windows Server 2025**). Nowe funkcje dostarczane są dwa razy w roku w półrocznych wydaniach **Feature Update (`YYH1` wiosną i `YYH2` jesienią)** w ramach pierścieni *Early Release* i *Standard Release*, a poprawki bezpieczeństwa i jakości ukazują się co miesiąc. Katalog [`config/links-sp-server-se.json`](../config/links-sp-server-se.json) w `sp-installer` integruje zunifikowany pakiet **listopad 2026 Unified CU (`26H2`) — kompilacja `16.0.20326.20278` (`KB5002945`, `uber-subscription-kb5002945-fullfile-x64-glb.exe`)**.
+> **Status cyklu życia:** SharePoint Server Subscription Edition objęty jest **ciągłym modelem wsparcia *Modern Lifecycle Policy*** (aktywnie rozwijany i wspierany na **Windows Server 2019, Windows Server 2022 oraz Windows Server 2025**). Nowe funkcje dostarczane są dwa razy w roku w półrocznych wydaniach **Feature Update (`YYH1` wiosną i `YYH2` jesienią)** w ramach pierścieni *Early Release* i *Standard Release*, a poprawki bezpieczeństwa i jakości ukazują się co miesiąc. Katalog [`config/links-sp-server-se.json`](../config/links-sp-server-se.json) w `sp-installer` integruje zunifikowany pakiet **grudzień 2026 Unified CU (`26H2`) — kompilacja `16.0.20326.20440` (`KB5002953`, `uber-subscription-kb5002953-fullfile-x64-glb.exe`)**.
 
 ---
 
@@ -17,7 +17,7 @@
 | Przełom w pakietowaniu CU (`23H1`, marzec 2023) | Przejście z dwóch plików (`sts` + `wssloc`) na **pojedynczy zunifikowany instalator *Unified („Uber”) CU***: `uber-subscription-kb*-fullfile-x64-glb.exe` (rdzeń + wszystkie pakiety językowe w jednym pliku!) |
 | Przełom w komunikacji SQL (`25H1`, marzec 2025) | Przejście na sterownik **`Microsoft.Data.SqlClient`** z obsługą **TDS 8.0 / TLS 1.3** do SQL Servera oraz obowiązkowym parametrem **`-dbencryption` (`Optional` / `Mandatory` / `Strict`)** w `psconfig.exe` |
 | Polityka wsparcia | **Modern Lifecycle Policy — wsparcie aktywne i ciągłe** |
-| **Aktualne CU w `sp-installer`** | **Listopad 2026 (`26H2`) — `16.0.20326.20278` (`KB5002945`, `uber-subscription-kb5002945-fullfile-x64-glb.exe`)** |
+| **Aktualne CU w `sp-installer`** | **Grudzień 2026 (`26H2`) — `16.0.20326.20440` (`KB5002953`, `uber-subscription-kb5002953-fullfile-x64-glb.exe`)** |
 
 ---
 
@@ -28,7 +28,8 @@ W SharePoint Server Subscription Edition trzeci człon numeru kompilacji (`16.0.
 
 | Data wydania | Wersja / Pierścień | Kompilacja (`Build`) | Artykuł KB | Najważniejsze nowości funkcjonalne (*Feature Updates*) i poprawki bezpieczeństwa (CVE) |
 |---|---|---|---|---|
-| **2026-11** *(Aktualne w `sp-installer`)* | **Version `26H2` + Nov 2026 PU** | **`16.0.20326.20278`** | **`KB5002945`** *(Unified Uber)* | **Aktualny pakiet zintegrowany w `sp-installer`.** Zawiera wszystkie funkcje `26H2` oraz listopadowe poprawki bezpieczeństwa, stabilności Modern UI, OIDC i wyszukiwania `OSearch16`. |
+| **2026-12** *(Aktualne w `sp-installer`)* | **Version `26H2` + Dec 2026 PU** | **`16.0.20326.20440`** | **`KB5002953`** *(Unified Uber)* | **Aktualny pakiet zintegrowany w `sp-installer`.** Zawiera wszystkie funkcje `26H2` oraz grudniowe (8.12.2026) krytyczne poprawki bezpieczeństwa (w tym RCE i EoP) oraz stabilności farmy i wyszukiwania `OSearch16`. |
+| **2026-11** | Version `26H2` + Nov 2026 PU | `16.0.20326.20278` | `KB5002945` *(Unified Uber)* | Listopadowe poprawki bezpieczeństwa, stabilności Modern UI, OIDC i wyszukiwania `OSearch16`. |
 | **2026-10** | Version `26H2` + Oct 2026 PU | `16.0.20326.20190` | `KB5002927` *(Unified Uber)* | Październikowe poprawki bezpieczeństwa, niezawodności skanowania treści AMSI oraz wyszukiwania hybrydowego. |
 | **2026-09** | **Feature Update `26H2`** | **`16.0.20326.20136`** | **`KB5002908`** *(Unified Uber)* | **Półroczna aktualizacja funkcjonalna `26H2`:** domyślne przełączenie **skanowania treści żądań AMSI w tryb *Full Mode*** (pełna inspekcja ciał żądań HTTP POST i przesyłanych strumieni), przełącznik wykluczania globalnego oświadczenia `"Everyone"` z podpowiedzi *People Pickera* oraz mechanizm dławienia (*throttling*) nadmiarowych zapytań People Pickera do Active Directory. |
 | **2026-06 – 2026-08** | **Feature Update `26H1`** + PUs | `16.0.19725.20434` – `20522` | m.in. `KB5002882`, `KB5002893` | **Aktualizacja funkcjonalna `26H1`:** natywna obsługa **zaszyfrowanych tokenów JWE (*JSON Web Encryption*)** wystawianych przez **Microsoft Entra ID** w uwierzytelnianiu OIDC 1.0, przeciąganie i upuszczanie (*drag-and-drop*) składników Web Part między strefami na klasycznych stronach publikowania (*Publishing Pages*) oraz ulepszenia dostępności (WCAG) w nowoczesnym *Text Web Part*. |
@@ -46,17 +47,17 @@ W SharePoint Server Subscription Edition trzeci człon numeru kompilacji (`16.0.
 
 ## 3. Specyfika instalacji i utrzymania CU `SPSSE` w `sp-installer`
 
-1. **Pojedynczy pakiet *Unified („Uber”) CU* (`KB5002945`)**:
-   - Od wersji `23H1` administratorzy i instalator `sp-installer` wdrażają **wyłącznie jeden plik aktualizacyjny** (`uber-subscription-kb5002945-fullfile-x64-glb.exe`, `1 664,25 MB`) po zainstalowaniu obrazu bazowego ISO (`officeserverSE_*.iso`) oraz wszystkich wybranych pakietów językowych ISO (`serverlanguagepackSE_*.iso`, do 49 języków).
+1. **Pojedynczy pakiet *Unified („Uber”) CU* (`KB5002953`)**:
+   - Od wersji `23H1` administratorzy i instalator `sp-installer` wdrażają **wyłącznie jeden plik aktualizacyjny** (`uber-subscription-kb5002953-fullfile-x64-glb.exe`, `1 665,89 MB`) po zainstalowaniu obrazu bazowego ISO (`officeserverSE_*.iso`) oraz wszystkich wybranych pakietów językowych ISO (`serverlanguagepackSE_*.iso`, do 49 języków).
 2. **Wymagania `SPSSE` zautomatyzowane przez `sp-installer`**:
    - **Akceptacja licencji CLI (`/IAcceptTheLicenseTerms`)**: instalator `setup.exe` w `SPSSE` zwraca błąd `30203` (`ProductLicenseNotAccepted`), jeśli oprócz wpisu `AcceptEula="yes"` w `config.xml` nie zostanie przekazany argument `/IAcceptTheLicenseTerms` — `sp-installer` dodaje go automatycznie zarówno dla rdzenia, jak i wszystkich pakietów językowych.
-   - **Parametr `-dbencryption` w `PSConfig` (wymagany od `25H1`)**: po zainstalowaniu `KB5002945` (`26H2`) wywołanie `psconfig.exe -cmd configdb -create` lub `-connect` bez parametru `-dbencryption` kończy się wyjątkiem `ArgumentNullException: Parameter name: encrypt`. Kreator `Show-SPConfigWizard.ps1` oraz `SPInstaller.ConfigWizard.ps1` przekazują domyślnie `-dbencryption Optional` (z możliwością wyboru `Mandatory` lub `Strict`).
+   - **Parametr `-dbencryption` w `PSConfig` (wymagany od `25H1`)**: po zainstalowaniu `KB5002953` (`26H2`) wywołanie `psconfig.exe -cmd configdb -create` lub `-connect` bez parametru `-dbencryption` kończy się wyjątkiem `ArgumentNullException: Parameter name: encrypt`. Kreator `Show-SPConfigWizard.ps1` oraz `SPInstaller.ConfigWizard.ps1` przekazują domyślnie `-dbencryption Optional` (z możliwością wyboru `Mandatory` lub `Strict`).
    - **Wbudowany Distributed Cache i ochrona `Add-PSSnapin`**: `sp-installer` pomija instalację przestarzałego AppFabric 1.1 na `SPSSE` oraz chroni skrypty przed podwójnym wywołaniem `Add-PSSnapin Microsoft.SharePoint.PowerShell` (`An item with the same key has already been added`).
 3. **Weryfikacja wersji i pierścienia wydawniczego po aktualizacji**:
    ```powershell
    if (-not (Get-Command Get-SPFarm -ErrorAction SilentlyContinue)) {
        Add-PSSnapin Microsoft.SharePoint.PowerShell
    }
-   (Get-SPFarm).BuildVersion         # Oczekiwane po pełnej instalacji: 16.0.20326.20278
+   (Get-SPFarm).BuildVersion         # Oczekiwane po pełnej instalacji: 16.0.20326.20440
    (Get-SPFarmConfig).FeatureReleaseRing
    ```

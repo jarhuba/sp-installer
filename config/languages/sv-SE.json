@@ -845,48 +845,48 @@
         "Name": "Kontroll av systemomstart (efter SharePoint CU-uppdatering {0})",
         "Phase": "Systemomstart"
       },
-      "kb5131083": {
-        "Name": "2026-11 Servicestacksuppdatering — SSU för Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Servicestacksuppdatering — SSU för Windows Server 2016 x64 (KB5134638)",
         "Phase": "OS-uppdateringar"
       },
-      "kb5131291": {
-        "Name": "2026-11 Kumulativ uppdatering för Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Kumulativ uppdatering för Windows Server 2016 x64 (KB5143581)",
         "Phase": "OS-uppdateringar"
       },
-      "kb5127684": {
-        "Name": "2026-10 Kumulativ uppdatering för .NET Framework 4.8 på Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Kumulativ uppdatering för .NET Framework 4.8 på Windows Server 2016 x64 (KB5137295)",
         "Phase": "OS-uppdateringar"
       },
-      "kb5136490": {
-        "Name": "2026-11 Kumulativ uppdatering för Windows Server 2019 x64 (KB5136490 — ersätter KB5131085)",
+      "kb5143582": {
+        "Name": "2026-12 Kumulativ uppdatering för Windows Server 2019 x64 (KB5143582 — ersätter KB5134640)",
         "Phase": "OS-uppdateringar"
       },
-      "kb5127685": {
-        "Name": "2026-10 Kumulativ uppdatering för .NET Framework 3.5 och 4.8 på Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Kumulativ uppdatering för .NET Framework 3.5 och 4.8 på Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "OS-uppdateringar"
       },
-      "kb5136487": {
-        "Name": "2026-11 Kumulativ uppdatering för Windows Server 2022 21H2 x64 (KB5136487 — ersätter KB5131090)",
+      "kb5143584": {
+        "Name": "2026-12 Kumulativ uppdatering för Windows Server 2022 21H2 x64 (KB5143584 — ersätter KB5133464)",
         "Phase": "OS-uppdateringar"
       },
-      "kb5127687": {
-        "Name": "2026-10 Kumulativ uppdatering för .NET Framework 3.5 och 4.8 på Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Kumulativ uppdatering för .NET Framework 3.5 och 4.8 på Windows Server 2022 x64 (KB5137287)",
         "Phase": "OS-uppdateringar"
       },
       "kb5043080": {
         "Name": "2024-09 Kumulativ kontrollpunktsuppdatering för 24H2 x64-system (KB5043080)",
         "Phase": "OS-uppdateringar"
       },
-      "kb5136489": {
-        "Name": "2026-11 Kumulativ uppdatering för Windows Server 2025 24H2 x64 (KB5136489 — ersätter KB5131080)",
+      "kb5143580": {
+        "Name": "2026-12 Kumulativ uppdatering för Windows Server 2025 24H2 x64 (KB5143580 — ersätter KB5134635)",
         "Phase": "OS-uppdateringar"
       },
-      "kb5132061": {
-        "Name": "2026-11 Kumulativ uppdatering för Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Kumulativ uppdatering för Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "OS-uppdateringar"
       },
-      "kb5127690": {
-        "Name": "2026-10 Kumulativ uppdatering för .NET Framework 3.5 och 4.8.1 på 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 Kumulativ uppdatering för .NET Framework 3.5 och 4.8.1 på 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "OS-uppdateringar"
       },
       "kb4490628": {
@@ -1002,6 +1002,17 @@
     "SqlDiagStep4": "4. SQL-beredskap",
     "SqlDiagSection1Title": "1. SQL Server-parametrar (Nätverk, Version, Malldatabas 'model', MAXDOP, Parallellitet, RAM)",
     "SqlDiagSection2Title": "2. Konton och behörigheter på SQL Server (Installationskonto och tjänstkonto för servergrupp)",
+    "SqlDiagTabParams": "1. SQL-parametrar och konton",
+    "SqlDiagTabDatabasesFmt": "2. Befintliga databaser och farmer ({0})",
+    "SqlDiagSection3Title": "Befintliga användardatabaser på SQL Server (Ägare och identifierade farmkonton)",
+    "SqlDiagColDbType": "Typ",
+    "SqlDiagColDbName": "Databas",
+    "SqlDiagColDbOwner": "Ägare (Skapare)",
+    "SqlDiagColDbAccounts": "Identifierade farm- / DB-konton",
+    "SqlDiagColDbCompatSize": "Kompat. / Storlek",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "Inga användardatabaser hittades på den här SQL Server-instansen (ren instans).",
+    "SqlDiagDbNotConnected": "Anslut till SQL Server för att granska befintliga databaser, ägare och farmkonton.",
     "SqlDiagColCat": "Kat.",
     "SqlDiagColParam": "SQL-parameter / Nätverk",
     "SqlDiagColCurrent": "Aktuellt värde",
@@ -1022,6 +1033,9 @@
     "SqlDiagStatusWarn": "⚠ VARNING",
     "SqlDiagStatusFail": "✕ FEL",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (auto)",
+    "SqlDiagStatusOkOpt": "✓ OK (valfri)",
+    "SqlDiagStatusCheck": "? KONTROLL",
     "SqlDiagPillMode1": "[M1: FARM] Fullständig / Servergrupp",
     "SqlDiagPillMode2": "[M2: AUTO] Fristående",
     "SqlDiagPillMode3": "[M3: 1-SRV] Enkelservergrupp",
@@ -1036,6 +1050,19 @@
     "SqlDiagMsgApplyingFmt": "Tillämpar konfiguration på SQL Server ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] Konfigurerade kontot '{0}' och SQL-parametrarna (MAXDOP=1, model=120)!",
     "SqlDiagMsgApplyErrPrefix": "[X] Fel",
+    "SqlDiagTipRowHint": "ℹ Håll muspekaren över en rad för detaljer, läge före SQL-ändring och möjliga värden",
+    "SqlDiagTipSecAssessment": "Bedömning",
+    "SqlDiagTipSecBefore": "Före SQL-tillämpning",
+    "SqlDiagTipSecCurrent": "Aktuellt värde",
+    "SqlDiagTipSecApplyEffect": "Åtgärd vid SQL-tillämpning",
+    "SqlDiagTipSecPossible": "Andra möjliga värden",
+    "SqlDiagTipStateChanged": "ÄNDRAD av SQL-tillämpning",
+    "SqlDiagTipStateUnchanged": "Oförändrad (värdet var redan detsamma)",
+    "SqlDiagTipStateNotRun": "Inte körd ännu i denna session (utgångsläge)",
+    "SqlDiagTipStateNotManaged": "Ändras inte av SQL-tillämpning",
+    "SqlDiagMsgApplyChangedFmt": "[OK] SQL-tillämpning klar — ändrade ({0}): {1}. Håll över rader för att jämföra före/efter.",
+    "SqlDiagMsgApplyNoChange": "[OK] SQL-tillämpning klar — 0 ändringar (alla valda SQL-inställningar var redan konfigurerade).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Klar utan motorändringar — ändring av MAXDOP, model och Cost/CLR kräver sysadmin.",
     "SqlDiagProgressStep1": "Steg 1/4: Nätverk, IP-adresser, TCP-port och SQL-klientalias...",
     "SqlDiagProgressStep2": "Steg 2/4: SQL-version, kompatibilitetsnivå för 'model'-DB (120), MAXDOP och parallellitet...",
     "SqlDiagProgressStep3": "Steg 3/4: Verifierar kontobehörigheter på SQL Server (dbcreator, securityadmin)...",
@@ -1322,7 +1349,7 @@
     "AccKerbColRole": "Kontoroll",
     "AccKerbColAccount": "Konto (DOMÄN\\användare eller gMSA$)",
     "AccKerbColDesc": "Nödvändiga behörigheter och syfte",
-    "AccKerbRoleInstall": "Installationskonto (sp-install):",
+    "AccKerbRoleInstall": "Installationskonto (sp-installer):",
     "AccKerbDescInstall": "Lokal administratör + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Servergruppskonto (sp-farm):",
     "AccKerbDescFarm": "Tjänstkonto för ConfigDB, Centraladministration och SPTimerV4",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Lista över komponenter att ladda ned med enskilda [v]-kryssrutor.\nVäxla kryssrutor i den första kolumnen för att manuellt inkludera eller hoppa över specifika filer. Högerklicka på en rad för att öppna dess KB-artikel eller kopiera nedladdnings-URL:en.\n\nExempel: Avmarkera SSMS manuellt om du inte behöver SQL-hanteringsverktyg på den här värden.",
       "ExtractShowAll": "Visar paket som redan är uppackade och klara vid sidan av dem som fortfarande behöver extraheras.\nAvmarkerat som standard för att hålla vyn fokuserad på väntande förberedelseobjekt.\n\nExempel: Markera för att granska målmappar och status för alla uppackade installationsprogram.",
       "AutoLogon": "Loggar automatiskt in det aktuella Windows-kontot efter omstarter som krävs av Windows-uppdateringar, AD DS-befordran och SharePoint Setup.\nAktiverar tillfälligt Winlogon AutoAdminLogon under installationen och rensar bort det automatiskt när allt är klart för obevakad körning från början till slut.\n\nExempel: Aktivera på virtuella datorer (Läge 3 kräver flera omstarter), ange kontots aktuella lösenord bredvid och låt installationen löpa automatiskt.",
-      "AutoLogonPassword": "Lösenord för den för närvarande inloggade Windows-användaren, som uteslutande används av AutoLogon-mekanismen mellan installationsomstarter.\nMåste stämma överens med den aktiva interaktiva användarens nuvarande Windows-lösenord.\n\nExempel: Lösenord för sp-install eller Administrator (t.ex. q1! i en virtuell labbdator).",
+      "AutoLogonPassword": "Lösenord för den för närvarande inloggade Windows-användaren, som uteslutande används av AutoLogon-mekanismen mellan installationsomstarter.\nMåste stämma överens med den aktiva interaktiva användarens nuvarande Windows-lösenord.\n\nExempel: Lösenord för sp-installer eller Administrator (t.ex. q1! i en virtuell labbdator).",
       "InstallStepsSelect": "Urvalskolumn för installationssteg [v].\nMarkera eller avmarkera steg som ska ingå i körningen (nödvändiga beroenden markeras automatiskt och redan slutförda steg hoppas över). Klicka på kolumnrubriken [v] för att växla alla steg samtidigt.\n\nExempel: Avmarkera SSMS eller ULS Viewer om du inte behöver administrationsverktyg på den här servern.",
       "WizardRunLive": "Kör PSConfig och underhållskommandon direkt på Flik 2 i det här fönstret med förloppsvisning i realtid och automatisk felanalys via PSCDiagnostics.\nAvmarkera för att starta PSConfig.exe i ett separat klassiskt konsolfönster.\n\nExempel: Markerat (rekommenderas) för steg 1–10-spårning och omedelbar grundorsaksdiagnostik.",
       "WizardOpNewFarm": "Skapar en helt ny SharePoint-servergrupp (psconfig -cmd configdb -create).\nEtablerar en ny konfigurationsdatabas (SharePoint_Config) och innehållsdatabas för Centraladministration på mål-SQL Server. Används på den första servern i en servergrupp.\n\nExempel: Första konfigurationen av en ny Enkelservergrupp (Läge 3) eller första noden i en flerservergrupp.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Windows-autentiseringsprovider för Centraladministration (NTLM eller Negotiate/Kerberos).\nNTLM fungerar direkt utan SPN:er. Negotiate (Kerberos) ger starkare säkerhet och delegering men kräver giltiga HTTP-SPN:er i Active Directory.\n\nExempel: NTLM (säkraste standardvalet) eller Negotiate (Kerberos) i strikta Kerberos-miljöer.",
       "WizardSkipHelp": "Hoppar över 'psconfig -cmd helpcollections -installall' (installation av SharePoints inbyggda hjälpsamlingar).\nSparar ungefär 1–3 minuter vid konfiguration av servergruppen. Smidigt vid snabba labbombyggnader; lämna avmarkerat i produktion.\n\nExempel: Markerat för snabba test-VM:ar; avmarkerat för fullständiga produktionsdistributioner.",
       "WizardSaveJson": "Sparar parametrarna för servergruppskonfigurationen till en återanvändbar JSON-svarsfil (sp_farm_config.json) i tillståndskatalogen.\nGör att du senare kan läsa in exakt samma databasnamn, portar och konton igen via 'Läs in JSON...'.\n\nExempel: Markerat vid standardisering av repeterbara distributioner i dev, staging och prod.",
-      "AccInstall": "Installationskonto (Setup Account, t.ex. sp-install) som används för att köra SharePoint Setup, PSConfig och PowerShell-administration.\n\nYtterligare kontoinställningar (utöver standard-AD-användare):\n• AD: PasswordNeverExpires, CannotChangePassword; med Kerberos: TrustedForDelegation + AES128/AES256/RC4-kryptering (SharePoint OU).\n• Windows-grupper: lokala Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows-inloggning + rollerna dbcreator och securityadmin (även sysadmin i Läge 3-labb).\n• SharePoint: standardmässig primär webbplatssamlingsadministratör för rotwebbplatsen (håll skilt från IIS-programpooler).\n\nExempel: SPFARM\\sp-install (Läge 3) eller CORP\\sp-install (Läge 1).",
+      "AccInstall": "Installationskonto (Setup Account, t.ex. sp-installer) som används för att köra SharePoint Setup, PSConfig och PowerShell-administration.\n\nYtterligare kontoinställningar (utöver standard-AD-användare):\n• AD: PasswordNeverExpires, CannotChangePassword; med Kerberos: TrustedForDelegation + AES128/AES256/RC4-kryptering (SharePoint OU).\n• Windows-grupper: lokala Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows-inloggning + rollerna dbcreator och securityadmin (även sysadmin i Läge 3-labb).\n• SharePoint: standardmässig primär webbplatssamlingsadministratör för rotwebbplatsen (håll skilt från IIS-programpooler).\n\nExempel: SPFARM\\sp-installer (Läge 3) eller CORP\\sp-installer (Läge 1).",
       "AccAppPool": "Identitet för IIS-webbprogrampoolen (t.ex. sp-apppool) som kör arbetsprocesserna w3wp.exe för slutanvändarnas SharePoint-webbplatser.\n\nYtterligare kontoinställningar (utöver standard-AD-användare):\n• AD: PasswordNeverExpires, CannotChangePassword; med Kerberos: TrustedForDelegation, AES128/AES256/RC4 samt SPN:erna HTTP/<host> + HTTP/<host>.<domain> (SharePoint OU).\n• Windows-grupper: WSS_WPG, Performance Monitor Users, Performance Log Users (uttryckligen undantaget från Administrators och WSS_ADMIN_WPG).\n• SQL Server: Windows-inloggning (CONNECT SQL i Läge 1; sysadmin i Läge 3-labb) + db_owner på innehållsdatabaser (beviljas av SharePoint).\n• SharePoint: registrerat som hanterat konto (SPManagedAccount).\n\nExempel: SPFARM\\sp-apppool (skiljer webbinnehållsprocesser från servergruppens administratörsbehörigheter).",
       "AccServices": "Identitet för SharePoints tjänstprogrampool (t.ex. sp-services) som kör MMS, Secure Store, BDC, App Management och User Profile Service.\n\nYtterligare kontoinställningar (utöver standard-AD-användare):\n• AD: PasswordNeverExpires, CannotChangePassword; med Kerberos: TrustedForDelegation + AES128/AES256/RC4-kryptering (SharePoint OU).\n• Windows-grupper: WSS_WPG, Performance Monitor Users, Performance Log Users (uttryckligen undantaget från Administrators och WSS_ADMIN_WPG).\n• SQL Server: Windows-inloggning (CONNECT SQL i Läge 1; sysadmin i Läge 3-labb).\n• SharePoint: registrerat som hanterat konto för poolen 'SharePoint Web Services Default'.\n\nExempel: SPFARM\\sp-services (rekommenderad separation från sp-apppool och sp-farm).",
       "AccSearch": "Dedikerat tjänstkonto för SharePoint Search (t.ex. sp-search) för tjänsterna OSearch / Host Controller och Search-programpoolen.\n\nYtterligare kontoinställningar (utöver standard-AD-användare):\n• AD: PasswordNeverExpires, CannotChangePassword; med Kerberos: TrustedForDelegation + AES128/AES256/RC4-kryptering (SharePoint OU).\n• Windows-grupper: WSS_WPG, Performance Monitor Users, Performance Log Users (uttryckligen undantaget från Administrators och WSS_ADMIN_WPG).\n• SQL Server: Windows-inloggning (CONNECT SQL i Läge 1; sysadmin i Läge 3-labb).\n• SharePoint: registrerat som hanterat konto, tilldelat Search Service och 'SharePoint Search Service Pool'.\n\nExempel: SPFARM\\sp-search (isolerar sökbelastning från övriga tjänstprogram).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Användarautentiseringsläge för det nya webbprogrammet.\n• Claims NTLM — rekommenderad standard (fungerar direkt utan SPN:er).\n• Claims Kerberos (Negotiate) — starkast säkerhet och delegering, kräver HTTP-SPN:er.\n• Classic NTLM — äldre läge endast för SP 2010.\n\nExempel: Claims NTLM (vanligast) eller Claims Kerberos i Kerberos-konfigurerade domäner.",
       "WizardWaDb": "Namn på SQL Server-innehållsdatabasen (Content Database) som lagrar alla dokument, listor och sidor för det här webbprogrammet.\n\nExempel: WSS_Content (standard), WSS_Content_Intranet eller SP_Content_Portal80.",
       "WizardSiteTitle": "Visningsrubrik för rotwebbplatssamlingen som visas i portalens sidhuvud och webbläsarfliken.\nKan ändras när som helst senare i Webbplatsinställningar.\n\nExempel: SharePoint Intranet, Företagsportal eller SP2013 Labb.",
-      "WizardSiteAdmin1": "Primär webbplatssamlingsadministratör (Primary Site Collection Administrator) med fullständig behörighet på den nya rotwebbplatsen.\nVanligtvis installationskontot (sp-install) eller en namngiven SharePoint-administratör i formatet DOMÄN\\användare.\n\nExempel: SPFARM\\sp-install eller CORP\\erik.andersson.",
+      "WizardSiteAdmin1": "Primär webbplatssamlingsadministratör (Primary Site Collection Administrator) med fullständig behörighet på den nya rotwebbplatsen.\nVanligtvis installationskontot (sp-installer) eller en namngiven SharePoint-administratör i formatet DOMÄN\\användare.\n\nExempel: SPFARM\\sp-installer eller CORP\\erik.andersson.",
       "WizardSiteAdmin2": "Valfri sekundär webbplatssamlingsadministratör (Secondary Site Collection Administrator).\nRekommenderas i produktion om det primära administratörskontot låses eller är otillgängligt; kan lämnas tomt i labb.\n\nExempel: Tomt i labb eller SPFARM\\Administrator / CORP\\sp-admin2 i produktion.",
       "WizardSiteTemplate": "Startmall för rotwebbplatssamlingen som styr layout, bibliotek och aktiverade funktioner.\n• STS#0 — Klassisk gruppwebbplats (stöds i alla versioner SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — Moderna mallar (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Publicering, Dokumentcenter, Wiki (SharePoint Server).\n\nExempel: STS#0 - Team Site (Classic) för SP 2010–2016 eller STS#3 för SP 2019/SE.",
       "WizardSiteLang": "Gränssnittsspråk (LCID) för den nyskapade rotwebbplatssamlingen.\nObs: Det valda språket måste redan vara installerat i SharePoint (som basspråk eller språkpaket), annars misslyckas skapandet av webbplatsen.\n\nExempel: 1033 - English (en-US) (alltid tillgängligt) eller 1053 - Svenska (sv-SE) efter installation av det svenska språkpaketet.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Kort NetBIOS-namn för Active Directory-domänen (max 15 tecken, versaler, inga punkter), som används i DOMÄN\\användare-inloggningar.\nVarje ändring uppdaterar automatiskt prefixet i alla SharePoint- och SQL-kontofält nedan (oavsett i vilka kapslade AD-OU:er kontona ligger).\n\nExempel: SPFARM (för spfarm.local) eller CORP (för corp.company.local).",
       "AdPromoteDc": "Installerar Active Directory Domain Services (AD DS) + DNS och befordrar automatiskt den här servern till domänkontrollant (DC) i Läge 3 när den befinner sig i en arbetsgrupp (WORKGROUP).\nAvmarkera endast om du planerar att manuellt ansluta servern till en befintlig extern AD-domän först.\n\nExempel: Markerat för fristående Läge 3-labb (utlöser 1 automatisk omstart efter DC-befordran).",
       "AdDsrmPassword": "Administratörslösenord för återställningsläge för katalogtjänster (DSRM — Directory Services Restore Mode) som krävs vid befordran av en domänkontrollant.\nAnvänds endast vid återställningsstart av AD (skilt från vanliga domäninloggningar). Måste uppfylla Windows komplexitetsregler (minst 8 tecken, versaler/gemener, siffra, symbol).\n\nExempel: Pa$$w0rd (i labb) eller ett starkt återställningslösenord lagrat i valv.",
-      "AccountsPassword": "Startlösenord som används vid etablering av AD-tjänstkonton (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) och skickas till servergruppskonfigurationen.\nI produktion bör du ange unika lösenord per konto eller använda gMSA där det stöds.\n\nExempel: q1! (standardlösenord i lokalt AD för Läge 3) eller ett lösenord som uppfyller företagets policy.",
+      "AccountsPassword": "Startlösenord som används vid etablering av AD-tjänstkonton (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) och skickas till servergruppskonfigurationen.\nI produktion bör du ange unika lösenord per konto eller använda gMSA där det stöds.\n\nExempel: q1! (standardlösenord i lokalt AD för Läge 3) eller ett lösenord som uppfyller företagets policy.",
       "UseSqlGmsa": "Konfigurerar SQL Server Engine och Agent att köras under grupp-hanterade tjänstkonton (gMSA som slutar med '$', t.ex. SPFARM\\sql-engine$) med automatisk lösenordsrotation i AD.\nKräver Active Directory (WS 2012+) och en KDS-rotnyckel. Eliminerar manuellt underhåll av SQL-tjänstlösenord.\n\nExempel: Aktivera i härdade AD-miljöer för automatiska SQL-lösenord; lämna avmarkerat för enkla labb.",
       "SpAuthMode": "Målprotokoll för Windows-autentisering för SharePoint-webbprogram och diagnostik.\n• NTLM — enklast konfiguration, kräver inga SPN:er eller delegering.\n• Kerberos (Negotiate) — lägre DC-belastning och stöd för dubbelhoppsdelegering (double-hop) till SQL/BI, kräver HTTP-SPN:er.\n\nExempel: NTLM för snabb konfiguration eller Kerberos (Negotiate) vid delegerade BI-/SQL-anslutningar.",
       "SqlAuthMode": "Målprotokoll för autentisering av anslutningar från SharePoint till SQL Server.\nNär Kerberos väljs verifierar/registrerar verktyget MSSQLSvc-SPN:er på sql-engine och kontrollerar auth_scheme = KERBEROS i SQL sys.dm_exec_connections.\n\nExempel: NTLM (för lokal SQL på samma server) eller Kerberos (rekommenderas för fjärranslutna domän-SQL-servrar).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "Lista med kryssrutor över språkpaket för SharePoint.\nKlicka på en rad för att växla nedladdning av det språkpaketet tillsammans med tillhörande Proofing Tools.\n\nExempel: Markera Svenska (sv-SE) och Tyska (de-DE) och klicka sedan på 'Verkställ och stäng'.",
       "ElevAdminUser": "Kontonamn med lokal administratörsbehörighet som används för att höja behörigheten (UAC) för installationsprocessen.\nStöder både lokal (.\\Administrator) och domän- (DOMÄN\\användare) syntax.\n\nExempel: .\\Administrator (lokal administratör) eller SPFARM\\Administrator (domänadministratör).",
       "ElevAdminPass": "Lösenord för Windows-administratörskontot som anges ovan, används uteslutande för att starta den upphöjda processen.\n\nExempel: Lösenord för lokalt Administrator-konto (t.ex. q1! i en labb-VM).",
-      "SharePointAdOu": "Målorganisationsenhet (OU) i Active Directory där NYA SharePoint-tjänstkonton (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) skapas.\nStöder godtyckligt kapslade OU-sökvägar (t.ex. OU=SharePoint,OU=ServiceAccounts) eller fullständiga DN. Befintliga konton hittas i hela domänens underträd och flyttas aldrig från sina nuvarande OU:er eller säkerhetsgrupper.\n\nExempel: OU=SharePoint,OU=ServiceAccounts eller OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Målorganisationsenhet (OU) i Active Directory där NYA SharePoint-tjänstkonton (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) skapas.\nStöder godtyckligt kapslade OU-sökvägar (t.ex. OU=SharePoint,OU=ServiceAccounts) eller fullständiga DN. Befintliga konton hittas i hela domänens underträd och flyttas aldrig från sina nuvarande OU:er eller säkerhetsgrupper.\n\nExempel: OU=SharePoint,OU=ServiceAccounts eller OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Separat organisationsenhet (OU) eller behållare i Active Directory för NYA SQL Server-tjänstkonton (sql-engine / sql-agent, standard eller gMSA) — oberoende av SharePoint-konton.\nStöder kapslade OU:er och den inbyggda gMSA-behållaren (CN=Managed Service Accounts). Befintliga SQL-konton i valfri OU hittas automatiskt via sökning i hela domänunderträdet.\n\nExempel: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra eller CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Öppnar det dedikerade konfigurationsfönstret för Active Directory-domänen (FQDN, NetBIOS, separata kapslade OU:er för SharePoint och SQL), alla tjänstkonton (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), lösenord, servergruppens lösenfras och NTLM / Kerberos (SPN)-diagnostik.\n\nExempel: Klicka före installation i Läge 1 eller Läge 3 för att anpassa AD-domän, OU-sökvägar, kontonamn/-lösenord, aktivera SQL gMSA eller växla autentisering till Kerberos.",
-      "AccKerbBtnVerify": "Kör en skrivskyddad diagnostikkontroll (gör INGA ändringar i AD, SQL, registret eller konfigurationsfiler) med aktuella formulärvärden och skriver ut en [PASS]/[WARN]/[FAIL]-rapport ovan.\n\nKontrollerar:\n• AD-domän, DNS, AD DS/DNS-funktioner (Läge 3) och KDS-rotnyckel (gMSA),\n• förekomst, aktiverat tillstånd och lösenordsinloggning för alla 8 konton i AD (plus lokal administratör för sp-install och icke-administratör för sp-crawl),\n• DisableLoopbackCheck, direkt SQL-anslutning och SQL-roller (dbcreator/securityadmin/sysadmin),\n• SPN:er (MSSQLSvc/*, HTTP/*), dubbletter av SPN:er (setspn -X) och faktisk SQL auth_scheme (NTLM/KERBEROS).\n\nExempel: Klicka efter att du redigerat konton, lösenord eller bytt till Kerberos för att kontrollera vad som passerar och vad som saknas innan du sparar.",
-      "AccKerbBtnProvision": "Sparar aktuell konfiguration i sp_accounts_config.json, etablerar omedelbart Windows/AD/SQL och kör automatiskt om fullständig verifiering (håller fönstret öppet).\n\nÅtgärder som utförs:\n• Register: ställer in DisableLoopbackCheck=1 och DisableStrictNameChecking=1,\n• AD (när domänansluten): skapar saknad KDS-rotnyckel (gMSA/DC), saknade OU:er, tjänstanvändare eller SQL gMSA-konton samt Kerberos-delegering/-kryptering (utom sp-crawl); befintliga konton ligger kvar i sina OU:er,\n• Windows-grupper: lägger till sp-install och sp-farm i Administrators samt berättigade SP-konton i WSS_WPG/WSS_ADMIN_WPG,\n• SPN:er och SQL: registrerar MSSQLSvc/* och HTTP/* (Kerberos), och om SQL går att nå — skapar inloggningar och tilldelar roller (dbcreator/securityadmin; även sysadmin i Läge 3).\n\nI WORKGROUP sparas bara konfigurationen (DC-befordran och etablering körs i Läge 3 Steg 1). Inaktiverad i Läge 2.\n\nExempel: Klicka på en domänansluten server (Läge 1, eller Läge 3 efter DC-befordran) för att omedelbart skapa saknade AD-konton, SPN:er och SQL-inloggningar.",
+      "BtnAccountsKerberos": "Öppnar det dedikerade konfigurationsfönstret för Active Directory-domänen (FQDN, NetBIOS, separata kapslade OU:er för SharePoint och SQL), alla tjänstkonton (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), lösenord, servergruppens lösenfras och NTLM / Kerberos (SPN)-diagnostik.\n\nExempel: Klicka före installation i Läge 1 eller Läge 3 för att anpassa AD-domän, OU-sökvägar, kontonamn/-lösenord, aktivera SQL gMSA eller växla autentisering till Kerberos.",
+      "AccKerbBtnVerify": "Kör en skrivskyddad diagnostikkontroll (gör INGA ändringar i AD, SQL, registret eller konfigurationsfiler) med aktuella formulärvärden och skriver ut en [PASS]/[WARN]/[FAIL]-rapport ovan.\n\nKontrollerar:\n• AD-domän, DNS, AD DS/DNS-funktioner (Läge 3) och KDS-rotnyckel (gMSA),\n• förekomst, aktiverat tillstånd och lösenordsinloggning för alla 8 konton i AD (plus lokal administratör för sp-installer och icke-administratör för sp-crawl),\n• DisableLoopbackCheck, direkt SQL-anslutning och SQL-roller (dbcreator/securityadmin/sysadmin),\n• SPN:er (MSSQLSvc/*, HTTP/*), dubbletter av SPN:er (setspn -X) och faktisk SQL auth_scheme (NTLM/KERBEROS).\n\nExempel: Klicka efter att du redigerat konton, lösenord eller bytt till Kerberos för att kontrollera vad som passerar och vad som saknas innan du sparar.",
+      "AccKerbBtnProvision": "Sparar aktuell konfiguration i sp_accounts_config.json, etablerar omedelbart Windows/AD/SQL och kör automatiskt om fullständig verifiering (håller fönstret öppet).\n\nÅtgärder som utförs:\n• Register: ställer in DisableLoopbackCheck=1 och DisableStrictNameChecking=1,\n• AD (när domänansluten): skapar saknad KDS-rotnyckel (gMSA/DC), saknade OU:er, tjänstanvändare eller SQL gMSA-konton samt Kerberos-delegering/-kryptering (utom sp-crawl); befintliga konton ligger kvar i sina OU:er,\n• Windows-grupper: lägger till sp-installer och sp-farm i Administrators samt berättigade SP-konton i WSS_WPG/WSS_ADMIN_WPG,\n• SPN:er och SQL: registrerar MSSQLSvc/* och HTTP/* (Kerberos), och om SQL går att nå — skapar inloggningar och tilldelar roller (dbcreator/securityadmin; även sysadmin i Läge 3).\n\nI WORKGROUP sparas bara konfigurationen (DC-befordran och etablering körs i Läge 3 Steg 1). Inaktiverad i Läge 2.\n\nExempel: Klicka på en domänansluten server (Läge 1, eller Läge 3 efter DC-befordran) för att omedelbart skapa saknade AD-konton, SPN:er och SQL-inloggningar.",
       "AccKerbBtnSave": "Sparar alla inställningar från det här fönstret (AD-domän, OU:er, alla 8 konton, lösenord, Farm Passphrase, gMSA, NTLM-/Kerberos-lägen, SQL-instans och webbvärd) till config\\state\\sp_accounts_config.json, uppdaterar huvudinstallationsfönstret och stänger dialogrutan.\n\nTill skillnad från 'Etablera AD-konton, SPN:er och SQL' görs INGA ändringar i AD, SQL eller registret just nu — de sparade värdena tillämpas automatiskt i efterföljande installationssteg (AD DS, SQL, PSConfig). Inaktiverad i Läge 2 (Stand-alone).\n\nExempel: Klicka i Läge 3 innan installationen startas (medan servern är i WORKGROUP) eller i Läge 1 när AD-/SQL-konton redan finns och du bara vill spara dem för installationsprogrammet.",
       "AccKerbBtnCancel": "Stänger kontokonfigurationsfönstret utan att spara osparade ändringar i formulärfälten och utan att uppdatera fälten i huvudinstallationsfönstret.\n\nObs: Om du redan klickat på 'Etablera AD-konton, SPN:er och SQL' tidigare sparades den konfigurationen redan och ändringar som redan utförts i AD/SQL/registret återställs inte.\n\nExempel: Klicka för att avsluta skrivskyddad granskning (t.ex. Läge 2 Stand-alone) eller kasta oavsiktliga ändringar av kontonamn och lösenord.",
       "AccKerbChkRelaxPwd": "Valfritt alternativ strikt avsett för ett isolerat Läge 3-labb (lokal AD DS-domänkontrollant). När det är markerat får installationsprogrammet lätta på den lokala DC:ns standardprincip för domänlösenord om det angivna tjänstkontolösenordet inte uppfyller AD-komplexitetskraven. Avmarkerat som standard av säkerhetsskäl och permanent blockerat i Läge 1 (befintlig produktionsdomän).\n\nExempel: Lämna avmarkerat med ett starkt lösenord (t.ex. Pa$$w0rd!2026) eller aktivera uttryckligen enbart på en tillfällig Läge 3-labb-VM.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Säkerhetsuppdatering för återkallningsdatabasen UEFI Secure Boot DBX på Windows Server 2012 R2. Blockerar kända sårbara starthanterare från att köras vid systemstart.",
       "kb5031419": "Slutlig månatlig säkerhets- och kvalitetssamling för Windows Server 2012 R2. Installerar kumulativa säkerhets- och tillförlitlighetskorrigeringar för OS-kärnan, IIS, SMB, Kerberos och kärntjänster i Windows.",
       "kb5029915": "Säkerhets- och kvalitetssamling för .NET Framework 3.5 på Windows Server 2012 R2. Åtgärdar säkerhetsrisker och körningsfel i .NET 3.5 som används av WIF 3.5 och äldre SharePoint-komponenter.",
-      "kb5131083": "Servicestacksuppdatering (SSU, 2026-11) för Windows Server 2016 som uppdaterar Windows-servicemotorn (CBS). Måste installeras före den senaste kumulativa uppdateringen för tillförlitlig installation.",
-      "kb5131291": "Kumulativ uppdatering (2026-11) för Windows Server 2016. Installerar alla kumulativa säkerhets- och kvalitetskorrigeringar för Windows-kärnan, IIS, AD DS, Kerberos och nätverk.",
+      "kb5134638": "Servicestacksuppdatering (SSU, 2026-12) för Windows Server 2016 som uppdaterar Windows-servicemotorn (CBS). Måste installeras före den senaste kumulativa uppdateringen för tillförlitlig installation.",
+      "kb5143581": "Kumulativ uppdatering (2026-12) för Windows Server 2016. Installerar alla kumulativa säkerhets- och kvalitetskorrigeringar för Windows-kärnan, IIS, AD DS, Kerberos och nätverk.",
       "kb5005112": "Bridge-servicestacksuppdatering (Bridge SSU) för Windows Server 2019. Obligatoriskt förhandskrav som gör att nya WS2019-avbildningar kan installera moderna kumulativa uppdateringar (LCU).",
-      "kb5136490": "Kumulativ uppdatering (2026-11) för Windows Server 2019. Tillämpar alla kumulativa säkerhets- och tillförlitlighetsförbättringar för OS-kärnan, IIS, Kerberos och Active Directory.",
+      "kb5143582": "Kumulativ uppdatering (2026-12) för Windows Server 2019. Tillämpar alla kumulativa säkerhets- och tillförlitlighetsförbättringar för OS-kärnan, IIS, Kerberos och Active Directory.",
       "kb974405": "Installerar Windows Identity Foundation (WIF) för Windows 7 SP1 x64 (klientmotsvarigheten till serverfunktionen WIF). Ger anspråksbaserad autentisering (Claims) som krävs av SharePoint 2010/2013.",
       "kb976462": "Snabbkorrigering för WCF Data Services för Windows 7 SP1 x64 som krävs av SharePoint 2010. Möjliggör korrekt funktion för REST-/OData-datatjänster (ListData.svc) i utvecklingsinstallationer på Windows 7.",
       "kb4490628": "Bridge-servicestacksuppdatering (Bridge SSU, 2019-03) för Windows 7 SP1 x64. Nödvändigt förhandskrav före installation av SHA-2-kodsigneringsstöd och senare samlade uppdateringar.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Installerar körningsmiljön Microsoft .NET Framework 4.8 offline. Ger fullt stöd för TLS 1.2, moderna API:er för PowerShell/SSMS/SQL Server samt uppdaterad CLR som krävs av SharePoint.",
       "kb3191564": "Installerar Windows Management Framework 5.1 (PowerShell 5.1) på Windows Server 2012 R2 och Windows 8.1. Tillhandahåller den moderna PowerShell-motor som krävs av installationsautomatisering och servergruppsskript.",
       "kb5031003": "Slutlig säkerhets- och kvalitetssamling för .NET Framework 4.8 på Windows Server 2012 R2. Tillämpar kumulativa säkerhets- och tillförlitlighetskorrigeringar för CLR och ASP.NET.",
-      "kb5127684": "Kumulativ uppdatering (2026-10) för .NET Framework 4.8 på Windows Server 2016. Uppdaterar .NET 4.8- och ASP.NET-körningsmiljöerna med de senaste säkerhets- och tillförlitlighetskorrigeringarna.",
-      "kb5127685": "Kumulativ uppdatering (2026-10) för .NET Framework 3.5 och 4.8 på Windows Server 2019. Levererar kumulativa säkerhets- och kvalitetskorrigeringar för båda .NET-körningsmiljöerna som används av SharePoint.",
+      "kb5137295": "Kumulativ uppdatering (2026-12) för .NET Framework 4.8 på Windows Server 2016. Uppdaterar .NET 4.8- och ASP.NET-körningsmiljöerna med de senaste säkerhets- och tillförlitlighetskorrigeringarna.",
+      "kb5137289": "Kumulativ uppdatering (2026-12) för .NET Framework 3.5 och 4.8 på Windows Server 2019. Levererar kumulativa säkerhets- och kvalitetskorrigeringar för båda .NET-körningsmiljöerna som används av SharePoint.",
       "kb4532941": "Säkerhets- och kvalitetssamling (2020-01) för .NET Framework 4.8 på Windows 7 SP1 x64. Åtgärdar säkerhetsproblem och förbättrar stabiliteten i .NET 4.8-körningsmiljön.",
       "kb5020878": "Säkerhets- och kvalitetssamling (2022-12) för .NET Framework 4.8 på Windows 8.1 x64. Tillämpar slutliga säkerhets- och kvalitetskorrigeringar för .NET 4.8-körningsmiljön.",
-      "kb5136487": "Kumulativ uppdatering (2026-11) för Windows Server 2022 (21H2). Installerar kumulativa säkerhets- och tillförlitlighetskorrigeringar för Windows-kärnan, IIS, Kerberos och Active Directory.",
-      "kb5127687": "Kumulativ uppdatering (2026-10) för .NET Framework 3.5 och 4.8 på Windows Server 2022. Uppdaterar båda .NET-körningsmiljöerna med aktuella säkerhets- och stabilitetskorrigeringar för ASP.NET och CLR.",
+      "kb5143584": "Kumulativ uppdatering (2026-12) för Windows Server 2022 (21H2). Installerar kumulativa säkerhets- och tillförlitlighetskorrigeringar för Windows-kärnan, IIS, Kerberos och Active Directory.",
+      "kb5137287": "Kumulativ uppdatering (2026-12) för .NET Framework 3.5 och 4.8 på Windows Server 2022. Uppdaterar båda .NET-körningsmiljöerna med aktuella säkerhets- och stabilitetskorrigeringar för ASP.NET och CLR.",
       "kb5066791": "Kumulativ uppdatering (2025-10) för Windows 10 version 22H2 x64. Uppdaterar klientoperativsystemet Windows 10 till senaste säkerhets- och tillförlitlighetsnivån.",
       "kb5066135": "Kumulativ uppdatering (2025-10) för .NET Framework 3.5 och 4.8 på Windows 10 22H2 x64. Levererar kumulativa säkerhets- och kvalitetskorrigeringar för .NET-körningsmiljöerna.",
       "kb5043080": "Kontrollpunktsuppdatering (Checkpoint Cumulative Update, 2024-09) för Windows 24H2 (WS2025 / Windows 11). Obligatorisk baslinjekontrollpunkt som krävs före installation av efterföljande kumulativa 24H2-uppdateringar.",
-      "kb5136489": "Kumulativ uppdatering (2026-11) för Windows Server 2025 (24H2). Installerar kumulativa säkerhets- och kvalitetskorrigeringar för IIS, AD DS, nätverk och OS-kärnan.",
-      "kb5132061": "Kumulativ uppdatering (2026-11) för Windows 11 (24H2 / 25H2) x64. Tillämpar kumulativa säkerhets- och tillförlitlighetsförbättringar på klientoperativsystemet.",
-      "kb5127690": "Kumulativ uppdatering (2026-10) för .NET Framework 3.5 och 4.8.1 på Windows Server 2025 / Windows 11 24H2. Uppdaterar båda .NET-körningsmiljöerna med aktuella säkerhets- och tillförlitlighetskorrigeringar.",
+      "kb5143580": "Kumulativ uppdatering (2026-12) för Windows Server 2025 (24H2). Installerar kumulativa säkerhets- och kvalitetskorrigeringar för IIS, AD DS, nätverk och OS-kärnan.",
+      "kb5143579": "Kumulativ uppdatering (2026-12) för Windows 11 (24H2 / 25H2) x64. Tillämpar kumulativa säkerhets- och tillförlitlighetsförbättringar på klientoperativsystemet.",
+      "kb5137282": "Kumulativ uppdatering (2026-12) för .NET Framework 3.5 och 4.8.1 på Windows Server 2025 / Windows 11 24H2. Uppdaterar båda .NET-körningsmiljöerna med aktuella säkerhets- och tillförlitlighetskorrigeringar.",
       "prep-7zip": "Packar upp det portabla arkiveringsverktyget 7-Zip (7z.exe) till InstallersUnpacked\\7zip. Efterföljande förberedelsesteg använder det för att extrahera ISO-avbildningar, självuppackande EXE-paket och CAB-arkiv.",
       "prereq-sqlncli-2008r2": "Installerar Microsoft SQL Server 2008 R2 SP3 Native Client med TLS 1.2-stöd (KB4057113). Krävs av SharePoint 2010 för säker kommunikation med SQL Server-databaser.",
       "prereq-sqlclr-2008r2": "Installerar SQL Server 2008 R2 SP3 System CLR Types (SQL-datatyperna geometry, geography och hierarchyid). Nödvändigt förhandskrav för rapporterings- och BI-komponenter i SharePoint 2010.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Installerar Cumulative Update 7 för AppFabric 1.1 (KB3092423). Senaste Microsoft-samlingen för AppFabric som åtgärdar minnesläckor, hängningar i Distributed Cache och klustertillförlitlighet.",
       "prereq-appfabric-hf": "Installerar snabbkorrigeringen för Garbage Collection i AppFabric 1.1 på .NET 4.6+ (KB3199763). Förhindrar krascher och låsningar i tjänsten Distributed Cache vid körning på .NET Framework 4.6 eller 4.8.",
       "prereq-vcredist2012": "Installerar Microsoft Visual C++ 2012 Update 4 Redistributable (x64). Krävs av inbyggda C++-komponenter (inklusive sök- och indexeringsmotorer) i SharePoint Server 2016 och 2019.",
-      "prereq-vcredist-v14": "Installerar den senaste enhetliga Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37029.0). Fullt bakåtkompatibel v14-körningsmiljö som ersätter äldre VC++ 2015/2017/2019/2022 för SharePoint Server 2016, 2019 och SE med aktuella säkerhetskorrigeringar och utan SQL Server-konflikter.",
+      "prereq-vcredist-v14": "Installerar den senaste enhetliga Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37025.0). Fullt bakåtkompatibel v14-körningsmiljö som ersätter äldre VC++ 2015/2017/2019/2022 för SharePoint Server 2016, 2019 och SE med aktuella säkerhetskorrigeringar och utan SQL Server-konflikter.",
       "install-adds-environment": "Konfigurerar Active Directory-miljön i Läge 3: befordrar värden till domänkontrollant i en ny AD DS + DNS-skog, skapar KDS-rotnyckel (för gMSA), skapar SharePoint-/SQL-OU:er och tjänstkonton samt registrerar Kerberos-SPN:er.",
       "prep-sql-installer": "Extraherar nedladdade Microsoft SQL Server-installationsmedier eller ISO-filen till InstallersUnpacked och förbereder filerna för obevakad installation av den lokala SHAREPOINT-instansen.",
       "sql-install": "Kör en obevakad installation av den lokala Microsoft SQL Server-instansen (SHAREPOINT) med genererad SETUP.INI (sorteringsordningen Latin1_General_CI_AS_KS_WS, TCP/IP aktiverat, konfigurerade tjänstkonton och valfri SQL Agent).",

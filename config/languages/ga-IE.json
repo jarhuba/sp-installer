@@ -830,48 +830,48 @@
         "Name": "Seiceáil Atosaithe Córais (tar éis Nuashonrú CU SharePoint {0})",
         "Phase": "Atosú Córais"
       },
-      "kb5131083": {
-        "Name": "2026-11 Nuashonrú Cruaiche Seirbhísithe — SSU do Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Nuashonrú Cruaiche Seirbhísithe — SSU do Windows Server 2016 x64 (KB5134638)",
         "Phase": "Nuashonruithe OS"
       },
-      "kb5131291": {
-        "Name": "2026-11 Nuashonrú Carnach do Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Nuashonrú Carnach do Windows Server 2016 x64 (KB5143581)",
         "Phase": "Nuashonruithe OS"
       },
-      "kb5127684": {
-        "Name": "2026-10 Nuashonrú Carnach do .NET Framework 4.8 ar Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Nuashonrú Carnach do .NET Framework 4.8 ar Windows Server 2016 x64 (KB5137295)",
         "Phase": "Nuashonruithe OS"
       },
-      "kb5136490": {
-        "Name": "2026-11 Nuashonrú Carnach do Windows Server 2019 x64 (KB5136490 — in ionad KB5131085)",
+      "kb5143582": {
+        "Name": "2026-12 Nuashonrú Carnach do Windows Server 2019 x64 (KB5143582 — in ionad KB5134640)",
         "Phase": "Nuashonruithe OS"
       },
-      "kb5127685": {
-        "Name": "2026-10 Nuashonrú Carnach do .NET Framework 3.5 & 4.8 ar Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Nuashonrú Carnach do .NET Framework 3.5 & 4.8 ar Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "Nuashonruithe OS"
       },
-      "kb5136487": {
-        "Name": "2026-11 Nuashonrú Carnach do Windows Server 2022 21H2 x64 (KB5136487 — in ionad KB5131090)",
+      "kb5143584": {
+        "Name": "2026-12 Nuashonrú Carnach do Windows Server 2022 21H2 x64 (KB5143584 — in ionad KB5133464)",
         "Phase": "Nuashonruithe OS"
       },
-      "kb5127687": {
-        "Name": "2026-10 Nuashonrú Carnach do .NET Framework 3.5 & 4.8 ar Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Nuashonrú Carnach do .NET Framework 3.5 & 4.8 ar Windows Server 2022 x64 (KB5137287)",
         "Phase": "Nuashonruithe OS"
       },
       "kb5043080": {
         "Name": "2024-09 Nuashonrú Carnach Seicphointe do Chórais 24H2 x64 (KB5043080)",
         "Phase": "Nuashonruithe OS"
       },
-      "kb5136489": {
-        "Name": "2026-11 Nuashonrú Carnach do Windows Server 2025 24H2 x64 (KB5136489 — in ionad KB5131080)",
+      "kb5143580": {
+        "Name": "2026-12 Nuashonrú Carnach do Windows Server 2025 24H2 x64 (KB5143580 — in ionad KB5134635)",
         "Phase": "Nuashonruithe OS"
       },
-      "kb5132061": {
-        "Name": "2026-11 Nuashonrú Carnach do Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Nuashonrú Carnach do Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "Nuashonruithe OS"
       },
-      "kb5127690": {
-        "Name": "2026-10 Nuashonrú Carnach do .NET Framework 3.5 & 4.8.1 ar 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 Nuashonrú Carnach do .NET Framework 3.5 & 4.8.1 ar 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "Nuashonruithe OS"
       },
       "kb4490628": {
@@ -977,6 +977,17 @@
     "SqlDiagStep4": "4. Ullmhacht SQL",
     "SqlDiagSection1Title": "1. Paraiméadair SQL Server (Líonra, Leagan, Bunachar Teimpléid 'model', MAXDOP, Comhthreomhaireacht, RAM)",
     "SqlDiagSection2Title": "2. Cuntais & Ceadanna ar SQL Server (Cuntas Suiteála agus Cuntas Seirbhíse na Feirme)",
+    "SqlDiagTabParams": "1. Paraiméadair SQL & Cuntais",
+    "SqlDiagTabDatabasesFmt": "2. Bunachair Shonraí & Feirmeacha Reatha ({0})",
+    "SqlDiagSection3Title": "Bunachair Shonraí Úsáideora ar SQL Server (Úinéir & Cuntais Fheirme Braite)",
+    "SqlDiagColDbType": "Cineál",
+    "SqlDiagColDbName": "Bunachar Sonraí",
+    "SqlDiagColDbOwner": "Úinéir (Cruthaitheoir)",
+    "SqlDiagColDbAccounts": "Cuntais Fheirme / DB Braite",
+    "SqlDiagColDbCompatSize": "Comhoir. / Méid",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "Níor aimsíodh aon bhunachair shonraí úsáideora ar an ásc SQL Server seo.",
+    "SqlDiagDbNotConnected": "Ceangail le SQL Server chun bunachair shonraí reatha, úinéirí agus cuntais fheirme a iniúchadh.",
     "SqlDiagColCat": "Cat.",
     "SqlDiagColParam": "Paraiméadar SQL / Líonra",
     "SqlDiagColCurrent": "Luach Reatha",
@@ -997,6 +1008,9 @@
     "SqlDiagStatusWarn": "⚠ RABHADH",
     "SqlDiagStatusFail": "✕ TEIP",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (uath.)",
+    "SqlDiagStatusOkOpt": "✓ OK (rogh.)",
+    "SqlDiagStatusCheck": "? SEICEÁIL",
     "SqlDiagPillMode1": "[M1: FARM] Iomlán / Feirm",
     "SqlDiagPillMode2": "[M2: AUTO] Neamhspleách",
     "SqlDiagPillMode3": "[M3: 1-SRV] Feirm Freastalaí Aonair",
@@ -1011,6 +1025,19 @@
     "SqlDiagMsgApplyingFmt": "Cumraíocht á cur i bhfeidhm ar SQL Server ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] Cumraíodh an cuntas '{0}' agus paraiméadair SQL (MAXDOP=1, model=120) go rathúil!",
     "SqlDiagMsgApplyErrPrefix": "[X] Earráid",
+    "SqlDiagTipRowHint": "ℹ Cuir an cúrsóir thar ró le haghaidh sonraí, staid roimh SQL agus luachanna eile",
+    "SqlDiagTipSecAssessment": "Measúnú",
+    "SqlDiagTipSecBefore": "Roimh chur i bhfeidhm ar SQL",
+    "SqlDiagTipSecCurrent": "Luach reatha",
+    "SqlDiagTipSecApplyEffect": "Gníomh ar SQL",
+    "SqlDiagTipSecPossible": "Luachanna féideartha eile",
+    "SqlDiagTipStateChanged": "ATHRAITHE ag cur i bhfeidhm ar SQL",
+    "SqlDiagTipStateUnchanged": "Gan athrú (bhí an luach mar a chéile cheana)",
+    "SqlDiagTipStateNotRun": "Níor ritheadh fós sa seisiún seo (staid tosaigh)",
+    "SqlDiagTipStateNotManaged": "Ní athraítear le cur i bhfeidhm ar SQL",
+    "SqlDiagMsgApplyChangedFmt": "[OK] Cur i bhfeidhm ar SQL críochnaithe — athraithe ({0}): {1}. Cuir an cúrsóir thar rónna chun comparáid a dhéanamh.",
+    "SqlDiagMsgApplyNoChange": "[OK] Cur i bhfeidhm ar SQL críochnaithe — 0 athrú (bhí na socruithe SQL roghnaithe cumraithe cheana féin).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Críochnaithe gan athruithe innill — teastaíonn sysadmin chun MAXDOP, model agus Cost/CLR a athrú.",
     "SqlDiagProgressStep1": "Céim 1/4: Líonra, seoltaí IP, port TCP, agus ailias SQL Client...",
     "SqlDiagProgressStep2": "Céim 2/4: Leagan SQL, leibhéal comhoiriúnachta bunachair 'model' (120), MAXDOP, agus Comhthreomhaireacht...",
     "SqlDiagProgressStep3": "Céim 3/4: Ceadanna cuntais á bhfíorú ar SQL Server (dbcreator, securityadmin)...",
@@ -1172,7 +1199,7 @@
     "AccKerbColRole": "Ról an Chuntais",
     "AccKerbColAccount": "Cuntas (DOMAIN\\user nó gMSA$)",
     "AccKerbColDesc": "Ceadanna Riachtanacha & Cuspóir",
-    "AccKerbRoleInstall": "Cuntas Suiteála (sp-install):",
+    "AccKerbRoleInstall": "Cuntas Suiteála (sp-installer):",
     "AccKerbDescInstall": "Riarthóir Áitiúil + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Cuntas na Feirme (sp-farm):",
     "AccKerbDescFarm": "Cuntas seirbhíse ConfigDB, Riarachán Lárnach & SPTimerV4",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Liosta íoslódála comhpháirteanna le ticbhoscaí roghnúcháin aonair [v].\nScoránaigh ticbhoscaí sa chéad cholún chun comhaid áirithe a chur san áireamh nó a scipeáil de láimh. Deaschliceáil ar ró chun a alt KB a oscailt nó an URL íoslódála a chóipeáil.\n\nSampla: Díthicáil SSMS de láimh mura bhfuil uirlisí bainistíochta SQL de dhíth ort ar an óstach seo.",
       "ExtractShowAll": "Taispeánann sé pacáistí atá díphacáilte agus réidh cheana féin taobh leo siúd a dteastaíonn eastóscadh uathu fós.\nDíthicáilte mar réamhshocrú chun an radharc a choinneáil dírithe ar mhíreanna ullmhúcháin atá ar feitheamh.\n\nSampla: Ticáil chun spriocfhillteáin agus stádas ullmhachta gach suiteálaí díphacáilte a iniúchadh.",
       "AutoLogon": "Sínigh isteach cuntas reatha Windows go huathoibríoch tar éis atosuithe a éilíonn Windows Updates, ardú AD DS, agus Suiteáil SharePoint.\nSocraíonn sé Winlogon AutoAdminLogon go sealadach le linn na suiteála agus glanann sé suas go huathoibríoch é ar chríochnú do rití gan mhaoirseacht ó thús go deireadh.\n\nSampla: Cumasaigh ar mheaisíní fíorúla (éilíonn Mód 3 roinnt atosuithe), cuir pasfhocal an chuntais reatha in aice leis, agus lig don tsuiteáil rith go huathoibríoch.",
-      "AutoLogonPassword": "Pasfhocal an úsáideora Windows atá logáilte isteach faoi láthair, a úsáideann an mheicníocht AutoLogon amháin trasna atosuithe suiteála.\nCaithfidh sé teacht le pasfhocal reatha Windows an úsáideora idirghníomhaigh ghníomhaigh.\n\nSampla: Pasfhocal do sp-install nó Administrator (m.sh. q1! i VM saotharlainne).",
+      "AutoLogonPassword": "Pasfhocal an úsáideora Windows atá logáilte isteach faoi láthair, a úsáideann an mheicníocht AutoLogon amháin trasna atosuithe suiteála.\nCaithfidh sé teacht le pasfhocal reatha Windows an úsáideora idirghníomhaigh ghníomhaigh.\n\nSampla: Pasfhocal do sp-installer nó Administrator (m.sh. q1! i VM saotharlainne).",
       "InstallStepsSelect": "Colún roghnúcháin céimeanna suiteála [v].\nTicáil nó díthicáil céimeanna le cur san áireamh sa rith (ticáiltear spleáchais riachtanacha go huathoibríoch agus scipeáiltear céimeanna críochnaithe cheana). Cliceáil ar cheanntásc cholún [v] chun gach céim a scoránú in éineacht.\n\nSampla: Díthicáil SSMS nó ULS Viewer mura bhfuil uirlisí riaracháin uait ar an bhfreastalaí seo.",
       "WizardRunLive": "Ritheann sé PSConfig agus orduithe cothabhála beo taobh istigh de Chluaisín 2 den fhuinneog seo le dul chun cinn fíor-ama agus anailís uathoibríoch earráidí PSCDiagnostics.\nDíthicáil chun PSConfig.exe a sheoladh i bhfuinneog chonsóil chlasaiceach ar leith.\n\nSampla: Ticáilte (molta) le haghaidh rianú dul chun cinn céimeanna 1–10 agus diagnóisic láithreach bunchúise.",
       "WizardOpNewFarm": "Cruthaíonn sé feirm fhreastalaí SharePoint úrnua (psconfig -cmd configdb -create).\nSoláthraíonn sé bunachar cumraíochta nua (SharePoint_Config) agus bunachar ábhair Riaracháin Lárnaigh ar an sprioc-SQL Server. Úsáid ar chéad fhreastalaí feirme.\n\nSampla: Socrú tosaigh Feirme Freastalaí Aonair Mhód 3 nua nó an chéad nód d'fheirm ilfhreastalaí.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Soláthraí fíordheimhnithe Windows do Riarachán Lárnach (NTLM nó Negotiate/Kerberos).\nOibríonn NTLM láithreach gan SPNanna. Tugann Negotiate (Kerberos) slándáil agus tarmligean níos láidre ach éilíonn sé SPNanna HTTP bailí in Active Directory.\n\nSampla: NTLM (an réamhshocrú is sábháilte) nó Negotiate (Kerberos) i dtimpeallachtaí dochta Kerberos.",
       "WizardSkipHelp": "Scipeálann sé 'psconfig -cmd helpcollections -installall' (suiteáil bailiúchán cabhrach ionsuite SharePoint).\nSábhálann sé tuairim is 1–3 nóiméad le linn chumraíocht na feirme. Áisiúil d'atógálacha gasta saotharlainne; fág díthicáilte i dtáirgeadh.\n\nSampla: Ticáilte do VManna tástála gasta; díthicáilte d'imlonnuithe iomlána táirgthe.",
       "WizardSaveJson": "Sábhálann sé paraiméadair chumraíochta na feirme i gcomhad freagartha JSON in-athúsáidte (sp_farm_config.json) sa chomhadlann staid.\nCeadaíonn sé na hainmneacha bunachair, poirt, agus cuntais chéanna a athlódáil níos déanaí trí 'Luchtaigh JSON...'.\n\nSampla: Ticáilte nuair a chaighdeánaítear imlonnuithe in-athdhéanta ar fud forbartha, stáitsithe, agus táirgthe.",
-      "AccInstall": "Cuntas Suiteála (Setup / Installer Account, m.sh. sp-install) a úsáidtear chun Suiteáil SharePoint, PSConfig, agus riarachán PowerShell a rith.\n\nSocruithe cuntais breise (thar ghnáthúsáideoir AD):\n• AD: PasswordNeverExpires, CannotChangePassword; le Kerberos: TrustedForDelegation + criptiú AES128/AES256/RC4 (OU SharePoint).\n• Grúpaí Windows: Administrators áitiúil, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: logáil isteach Windows + róil dbcreator agus securityadmin (sysadmin freisin i saotharlann Mhód 3).\n• SharePoint: Príomh-Riarthóir Bailiúcháin Suíomh réamhshocraithe don phréamhshuíomh (coinnigh scartha ó linnte IIS AppPools).\n\nSampla: SPFARM\\sp-install (Mód 3) nó CORP\\sp-install (Mód 1).",
+      "AccInstall": "Cuntas Suiteála (Setup / Installer Account, m.sh. sp-installer) a úsáidtear chun Suiteáil SharePoint, PSConfig, agus riarachán PowerShell a rith.\n\nSocruithe cuntais breise (thar ghnáthúsáideoir AD):\n• AD: PasswordNeverExpires, CannotChangePassword; le Kerberos: TrustedForDelegation + criptiú AES128/AES256/RC4 (OU SharePoint).\n• Grúpaí Windows: Administrators áitiúil, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: logáil isteach Windows + róil dbcreator agus securityadmin (sysadmin freisin i saotharlann Mhód 3).\n• SharePoint: Príomh-Riarthóir Bailiúcháin Suíomh réamhshocraithe don phréamhshuíomh (coinnigh scartha ó linnte IIS AppPools).\n\nSampla: SPFARM\\sp-installer (Mód 3) nó CORP\\sp-installer (Mód 1).",
       "AccAppPool": "Féiniúlacht linne feidhmchlár gréasáin IIS (m.sh. sp-apppool) a ritheann próisis oibrí w3wp.exe a fhreastalaíonn ar shuíomhanna SharePoint d'úsáideoirí deiridh.\n\nSocruithe cuntais breise (thar ghnáthúsáideoir AD):\n• AD: PasswordNeverExpires, CannotChangePassword; le Kerberos: TrustedForDelegation, AES128/AES256/RC4, agus SPNanna HTTP/<host> + HTTP/<host>.<domain> (OU SharePoint).\n• Grúpaí Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (eisiata go sainráite ó Administrators agus WSS_ADMIN_WPG).\n• SQL Server: logáil isteach Windows (CONNECT SQL i Mód 1; sysadmin i saotharlann Mhód 3) + db_owner ar bhunachair ábhair (deonaithe ag SharePoint).\n• SharePoint: cláraithe mar Chuntas Bainistithe (SPManagedAccount).\n\nSampla: SPFARM\\sp-apppool (scarann sé próisis ábhair ghréasáin ó phribhléidí riaracháin na feirme).",
       "AccServices": "Féiniúlacht linne feidhmchlár seirbhíse SharePoint (m.sh. sp-services) a ritheann MMS, Secure Store, BDC, App Management, agus User Profile Service.\n\nSocruithe cuntais breise (thar ghnáthúsáideoir AD):\n• AD: PasswordNeverExpires, CannotChangePassword; le Kerberos: TrustedForDelegation + criptiú AES128/AES256/RC4 (OU SharePoint).\n• Grúpaí Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (eisiata go sainráite ó Administrators agus WSS_ADMIN_WPG).\n• SQL Server: logáil isteach Windows (CONNECT SQL i Mód 1; sysadmin i saotharlann Mhód 3).\n• SharePoint: cláraithe mar Chuntas Bainistithe don linn 'SharePoint Web Services Default'.\n\nSampla: SPFARM\\sp-services (scaradh dea-chleachtais ó sp-apppool agus sp-farm).",
       "AccSearch": "Cuntas tiomnaithe Seirbhíse SharePoint Search (m.sh. sp-search) do sheirbhísí OSearch / Host Controller agus do linn feidhmchlár Search.\n\nSocruithe cuntais breise (thar ghnáthúsáideoir AD):\n• AD: PasswordNeverExpires, CannotChangePassword; le Kerberos: TrustedForDelegation + criptiú AES128/AES256/RC4 (OU SharePoint).\n• Grúpaí Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (eisiata go sainráite ó Administrators agus WSS_ADMIN_WPG).\n• SQL Server: logáil isteach Windows (CONNECT SQL i Mód 1; sysadmin i saotharlann Mhód 3).\n• SharePoint: cláraithe mar Chuntas Bainistithe, sannta do Search Service agus do 'SharePoint Search Service Pool'.\n\nSampla: SPFARM\\sp-search (scoiteann sé ualaí oibre cuardaigh ó fheidhmchláir seirbhíse eile).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Mód fíordheimhnithe úsáideora don Fheidhmchlár Gréasáin nua.\n• Claims NTLM — caighdeán molta (oibríonn sé láithreach gan SPNanna).\n• Claims Kerberos (Negotiate) — slándáil agus tarmligean is láidre, éilíonn sé SPNanna HTTP.\n• Classic NTLM — mód oidhreachta do SP 2010 amháin.\n\nSampla: Claims NTLM (is coitianta) nó Claims Kerberos i bhfearainn atá cumraithe do Kerberos.",
       "WizardWaDb": "Ainm Bhunachar Sonraí Ábhair SQL Server a stórálann gach doiciméad, liosta, agus leathanach don Fheidhmchlár Gréasáin seo.\n\nSampla: WSS_Content (réamhshocrú), WSS_Content_Intranet, nó SP_Content_Portal80.",
       "WizardSiteTitle": "Teideal taispeána phréamhbhailiúchán na suíomh a thaispeántar i gceanntásc na tairsí agus i gcluaisín an bhrabhsálaí.\nIs féidir é a athrú aon am ina dhiaidh sin i Socruithe an tSuímh.\n\nSampla: SharePoint Intranet, Tairseach Chorparáideach, nó Saotharlann SP2013.",
-      "WizardSiteAdmin1": "Príomh-Riarthóir an Bhailiúcháin Suíomh ag a bhfuil rialú iomlán ar an bpréamhshuíomh nua.\nDe ghnáth an cuntas suiteála (sp-install) nó riarthóir ainmnithe SharePoint i bhformáid FEARANN\\úsáideoir.\n\nSampla: SPFARM\\sp-install nó CORP\\sean.obrien.",
+      "WizardSiteAdmin1": "Príomh-Riarthóir an Bhailiúcháin Suíomh ag a bhfuil rialú iomlán ar an bpréamhshuíomh nua.\nDe ghnáth an cuntas suiteála (sp-installer) nó riarthóir ainmnithe SharePoint i bhformáid FEARANN\\úsáideoir.\n\nSampla: SPFARM\\sp-installer nó CORP\\sean.obrien.",
       "WizardSiteAdmin2": "Riarthóir cúltaca roghnach don Bhailiúchán Suíomh.\nMolta i dtáirgeadh ar eagla go mbeadh an príomhchuntas riarthóra faoi ghlas nó as fáil; is féidir é a fhágáil bán i saotharlanna.\n\nSampla: Bán i saotharlanna, nó SPFARM\\Administrator / CORP\\sp-admin2 i dtáirgeadh.",
       "WizardSiteTemplate": "Teimpléad tosaithe do phréamhbhailiúchán na suíomh a shainmhíníonn a leagan amach, a leabharlanna, agus a ghnéithe gníomhachtaithe.\n• STS#0 — Suíomh Foirne Clasaiceach (tacaithe ar gach leagan SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — Teimpléid nua-aimseartha (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Foilsiú, Lárionad Doiciméad, Vicí (SharePoint Server).\n\nSampla: STS#0 - Team Site (Classic) do SP 2010–2016, nó STS#3 do SP 2019/SE.",
       "WizardSiteLang": "Teanga chomhéadain úsáideora (LCID) phréamhbhailiúchán na suíomh nua-chruthaithe.\nNóta: Caithfidh an teanga roghnaithe a bheith suiteáilte in SharePoint cheana féin (mar bhunteanga nó mar Phacáiste Teanga) nó teipfidh ar chruthú an tsuímh.\n\nSampla: 1033 - English (en-US) (ar fáil i gcónaí) nó 2108 - Gaeilge (ga-IE) tar éis an Pacáiste Teanga Gaeilge a shuiteáil.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Ainm gearr NetBIOS an fhearainn Active Directory (uasmhéid 15 carachtar, ceannlitreacha, gan poncanna), a úsáidtear i logálacha isteach FEARANN\\úsáideoir.\nNuashonraíonn aon eagarthóireacht an réimír go huathoibríoch ar fud gach réimse cuntais SharePoint agus SQL thíos (is cuma cé na OUanna AD neadaithe ina bhfuil na cuntais lonnaithe).\n\nSampla: SPFARM (do spfarm.local) nó CORP (do corp.company.local).",
       "AdPromoteDc": "Suiteálann sé Active Directory Domain Services (AD DS) + DNS agus ardaíonn sé an freastalaí seo go huathoibríoch ina Rialaitheoir Fearainn i Mód 3 nuair a bhíonn sé i ngrúpa oibre (WORKGROUP).\nNá díthicáil ach má tá sé ar intinn agat ceangal de láimh le fearann AD seachtrach atá ann cheana ar dtús.\n\nSampla: Ticáilte do shaotharlanna neamhspleácha Mhód 3 (spreagann sé 1 atosú uathoibríoch tar éis ardú DC).",
       "AdDsrmPassword": "Pasfhocal riarthóra Mhód Athchóirithe Seirbhísí Eolaire (DSRM) a éilítear agus Rialaitheoir Fearainn á ardú.\nÚsáidtear é le linn tosaithe athshlánaithe AD amháin (ar leithligh ó ghnáthlogálacha fearainn). Caithfidh sé rialacha castachta Windows a chomhlíonadh (8+ carachtar, ceannlitir/litir bheag/digit/siombail).\n\nSampla: Pa$$w0rd (i saotharlanna) nó pasfhocal athshlánaithe láidir stóráilte i gcruinneachán.",
-      "AccountsPassword": "Pasfhocal tosaigh a úsáidtear agus cuntais seirbhíse AD á soláthar (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) agus a sheoltar chuig cumraíocht na feirme.\nI dtáirgeadh, socraigh pasfhocail uathúla do gach cuntas nó úsáid gMSA nuair a thacaítear leis.\n\nSampla: q1! (pasfhocal saotharlainne réamhshocraithe in AD áitiúil Mhód 3) nó pasfhocal corparáideach a chomhlíonann an polasaí.",
+      "AccountsPassword": "Pasfhocal tosaigh a úsáidtear agus cuntais seirbhíse AD á soláthar (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) agus a sheoltar chuig cumraíocht na feirme.\nI dtáirgeadh, socraigh pasfhocail uathúla do gach cuntas nó úsáid gMSA nuair a thacaítear leis.\n\nSampla: q1! (pasfhocal saotharlainne réamhshocraithe in AD áitiúil Mhód 3) nó pasfhocal corparáideach a chomhlíonann an polasaí.",
       "UseSqlGmsa": "Cumraíonn sé SQL Server Engine agus Agent chun rith faoi Group Managed Service Accounts (gMSA a chríochnaíonn le '$', m.sh. SPFARM\\sql-engine$) le rothlú uathoibríoch pasfhocail AD.\nÉilíonn sé Active Directory (WS 2012+) agus Eochair Fhréimhe KDS. Cuireann sé deireadh le cothabháil láimhe pasfhocal seirbhíse SQL.\n\nSampla: Cumasaigh i dtimpeallachtaí AD cruaite do phasfhocail SQL gan lámh a chur iontu; fág díthicáilte do shaotharlanna simplí.",
       "SpAuthMode": "Spriocphrótacal fíordheimhnithe Windows d'fheidhmchláir ghréasáin SharePoint agus diagnóisic.\n• NTLM — an socrú is simplí, ní éilíonn sé SPNanna ná tarmligean.\n• Kerberos (Negotiate) — ualach níos ísle ar DC agus tacaíonn sé le tarmligean dúbailte (double-hop) chuig SQL/BI, éilíonn sé SPNanna HTTP.\n\nSampla: NTLM do shocrú gasta, nó Kerberos (Negotiate) agus naisc BI/SQL tharmligthe á n-úsáid.",
       "SqlAuthMode": "Spriocphrótacal fíordheimhnithe do naisc ó SharePoint chuig SQL Server.\nNuair a shocraítear go Kerberos é, fíoraíonn/cláraíonn an uirlis SPNanna MSSQLSvc ar sql-engine agus seiceálann sí sys.dm_exec_connections in SQL do auth_scheme = KERBEROS.\n\nSampla: NTLM (do SQL áitiúil ar an bhfreastalaí céanna) nó Kerberos (molta d'fhreastalaithe SQL iargúlta fearainn).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "Liosta inticáilte de Phacáistí Teanga SharePoint.\nCliceáil ar aon ró chun íoslódáil an Phacáiste Teanga sin chomh maith lena Uirlisí Profála a scoránú.\n\nSampla: Ticáil Gaeilge (ga-IE) agus Gearmáinis (de-DE), agus ansin cliceáil ar 'Cuir i bhFeidhm & Dún'.",
       "ElevAdminUser": "Ainm cuntais le pribhléidí Riarthóra áitiúla a úsáidtear chun próiseas an tsuiteálaí a ardú (UAC).\nTacaíonn sé le comhréir áitiúil (.\\Administrator) agus fearainn (FEARANN\\úsáideoir) araon.\n\nSampla: .\\Administrator (riarthóir áitiúil) nó SPFARM\\Administrator (riarthóir fearainn).",
       "ElevAdminPass": "Pasfhocal do chuntas Riarthóra Windows a sonraíodh thuas, a úsáidtear chun an próiseas ardaithe a sheoladh amháin.\n\nSampla: Pasfhocal an chuntais áitiúil Administrator (m.sh. q1! ar VM saotharlainne).",
-      "SharePointAdOu": "Sprioc-Aonad Eagraíochtúil (OU) Active Directory ina gcruthófar cuntais seirbhíse NUA SharePoint (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nTacaíonn sé le conairí OU neadaithe go treallach (m.sh. OU=SharePoint,OU=ServiceAccounts) nó le DNanna iomlána. Aimsítear cuntais atá ann cheana ar fud fhochraobh iomlán an fhearainn agus ní bhogtar riamh iad as a gcuid OUanna nó grúpaí slándála reatha.\n\nSampla: OU=SharePoint,OU=ServiceAccounts nó OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Sprioc-Aonad Eagraíochtúil (OU) Active Directory ina gcruthófar cuntais seirbhíse NUA SharePoint (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nTacaíonn sé le conairí OU neadaithe go treallach (m.sh. OU=SharePoint,OU=ServiceAccounts) nó le DNanna iomlána. Aimsítear cuntais atá ann cheana ar fud fhochraobh iomlán an fhearainn agus ní bhogtar riamh iad as a gcuid OUanna nó grúpaí slándála reatha.\n\nSampla: OU=SharePoint,OU=ServiceAccounts nó OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Aonad Eagraíochtúil (OU) nó coimeádán Active Directory ar leith do chuntais seirbhíse NUA SQL Server (sql-engine / sql-agent, caighdeánach nó gMSA) — neamhspleách ar chuntais SharePoint.\nTacaíonn sé le OUanna neadaithe agus leis an gcoimeádán ionsuite gMSA (CN=Managed Service Accounts). Aimsítear cuntais SQL atá ann cheana in aon OU go huathoibríoch trí chuardach fhochraobh iomlán an fhearainn.\n\nSampla: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra, nó CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Osclaíonn sé an fhuinneog chumraíochta thiomnaithe d'fhearann Active Directory (FQDN, NetBIOS, OUanna neadaithe ar leith do SharePoint agus SQL), gach cuntas seirbhíse (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), pasfhocail, pasfhrása na feirme, agus diagnóisic NTLM / Kerberos (SPN).\n\nSampla: Cliceáil roimh shuiteáil i Mód 1 nó Mód 3 chun fearann AD, conairí OU, ainmneacha/pasfhocail cuntais a shaincheapadh, SQL gMSA a chumasú, nó fíordheimhniú a athrú go Kerberos.",
-      "AccKerbBtnVerify": "Ritheann sé seiceáil dhiagnóiseach inléite amháin (ní dhéanann sé AON athrú ar AD, SQL, an chlárlann, ná comhaid chumraíochta) ag úsáid luachanna reatha an fhoirm agus priontálann sé tuairisc [PASS]/[WARN]/[FAIL] thuas.\n\nSeiceálann sé:\n• fearann AD, DNS, gnéithe AD DS/DNS (Mód 3), agus Eochair Fhréimhe KDS (gMSA),\n• go bhfuil na 8 gcuntas uile ann, cumasaithe, agus go n-éiríonn le logáil isteach pasfhocail ar fud AD (chomh maith le Riarthóir áitiúil ar sp-install agus neamh-riarthóir ar sp-crawl),\n• DisableLoopbackCheck, nascacht bheo SQL, agus róil SQL (dbcreator/securityadmin/sysadmin),\n• SPNanna (MSSQLSvc/*, HTTP/*), SPNanna dúblacha (setspn -X), agus auth_scheme beo SQL (NTLM/KERBEROS).\n\nSampla: Cliceáil tar éis cuntais nó pasfhocail a chur in eagar nó athrú go Kerberos chun a fhíorú cad a éiríonn leis agus cad atá in easnamh roimh shábháil.",
-      "AccKerbBtnProvision": "Sábhálann sé an chumraíocht reatha chuig sp_accounts_config.json, soláthraíonn sé Windows/AD/SQL láithreach, agus athritheann sé fíorú iomlán go huathoibríoch (coinníonn sé an fhuinneog seo oscailte).\n\nGníomhartha a dhéantar:\n• Clárlann: socraíonn sé DisableLoopbackCheck=1 agus DisableStrictNameChecking=1,\n• AD (nuair atá ceangailte le fearann): cruthaíonn sé Eochair Fhréimhe KDS atá in easnamh (gMSA/DC), OUanna atá in easnamh, úsáideoirí seirbhíse nó cuntais SQL gMSA, agus tarmligean/criptiú Kerberos (seachas sp-crawl); fanann cuntais atá ann cheana ina gcuid OUanna,\n• Grúpaí Windows: cuireann sé sp-install & sp-farm le Administrators agus cuntais incháilithe SP le WSS_WPG/WSS_ADMIN_WPG,\n• SPNanna & SQL: cláraíonn sé MSSQLSvc/* agus HTTP/* (Kerberos), agus má tá SQL inrochtana — cruthaíonn sé logálacha isteach agus deonaíonn sé róil (dbcreator/securityadmin; sysadmin i Mód 3 freisin).\n\nIn WORKGROUP, ní shábhálann sé ach an chumraíocht (ritheann ardú DC agus soláthar i gCéim 1 de Mhód 3). Díchumasaithe i Mód 2.\n\nSampla: Cliceáil ar fhreastalaí atá ceangailte le fearann (Mód 1, nó Mód 3 tar éis ardú DC) chun cuntais AD, SPNanna, agus logálacha isteach SQL atá in easnamh a chruthú láithreach.",
+      "BtnAccountsKerberos": "Osclaíonn sé an fhuinneog chumraíochta thiomnaithe d'fhearann Active Directory (FQDN, NetBIOS, OUanna neadaithe ar leith do SharePoint agus SQL), gach cuntas seirbhíse (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), pasfhocail, pasfhrása na feirme, agus diagnóisic NTLM / Kerberos (SPN).\n\nSampla: Cliceáil roimh shuiteáil i Mód 1 nó Mód 3 chun fearann AD, conairí OU, ainmneacha/pasfhocail cuntais a shaincheapadh, SQL gMSA a chumasú, nó fíordheimhniú a athrú go Kerberos.",
+      "AccKerbBtnVerify": "Ritheann sé seiceáil dhiagnóiseach inléite amháin (ní dhéanann sé AON athrú ar AD, SQL, an chlárlann, ná comhaid chumraíochta) ag úsáid luachanna reatha an fhoirm agus priontálann sé tuairisc [PASS]/[WARN]/[FAIL] thuas.\n\nSeiceálann sé:\n• fearann AD, DNS, gnéithe AD DS/DNS (Mód 3), agus Eochair Fhréimhe KDS (gMSA),\n• go bhfuil na 8 gcuntas uile ann, cumasaithe, agus go n-éiríonn le logáil isteach pasfhocail ar fud AD (chomh maith le Riarthóir áitiúil ar sp-installer agus neamh-riarthóir ar sp-crawl),\n• DisableLoopbackCheck, nascacht bheo SQL, agus róil SQL (dbcreator/securityadmin/sysadmin),\n• SPNanna (MSSQLSvc/*, HTTP/*), SPNanna dúblacha (setspn -X), agus auth_scheme beo SQL (NTLM/KERBEROS).\n\nSampla: Cliceáil tar éis cuntais nó pasfhocail a chur in eagar nó athrú go Kerberos chun a fhíorú cad a éiríonn leis agus cad atá in easnamh roimh shábháil.",
+      "AccKerbBtnProvision": "Sábhálann sé an chumraíocht reatha chuig sp_accounts_config.json, soláthraíonn sé Windows/AD/SQL láithreach, agus athritheann sé fíorú iomlán go huathoibríoch (coinníonn sé an fhuinneog seo oscailte).\n\nGníomhartha a dhéantar:\n• Clárlann: socraíonn sé DisableLoopbackCheck=1 agus DisableStrictNameChecking=1,\n• AD (nuair atá ceangailte le fearann): cruthaíonn sé Eochair Fhréimhe KDS atá in easnamh (gMSA/DC), OUanna atá in easnamh, úsáideoirí seirbhíse nó cuntais SQL gMSA, agus tarmligean/criptiú Kerberos (seachas sp-crawl); fanann cuntais atá ann cheana ina gcuid OUanna,\n• Grúpaí Windows: cuireann sé sp-installer & sp-farm le Administrators agus cuntais incháilithe SP le WSS_WPG/WSS_ADMIN_WPG,\n• SPNanna & SQL: cláraíonn sé MSSQLSvc/* agus HTTP/* (Kerberos), agus má tá SQL inrochtana — cruthaíonn sé logálacha isteach agus deonaíonn sé róil (dbcreator/securityadmin; sysadmin i Mód 3 freisin).\n\nIn WORKGROUP, ní shábhálann sé ach an chumraíocht (ritheann ardú DC agus soláthar i gCéim 1 de Mhód 3). Díchumasaithe i Mód 2.\n\nSampla: Cliceáil ar fhreastalaí atá ceangailte le fearann (Mód 1, nó Mód 3 tar éis ardú DC) chun cuntais AD, SPNanna, agus logálacha isteach SQL atá in easnamh a chruthú láithreach.",
       "AccKerbBtnSave": "Sábhálann sé gach socrú ón bhfuinneog seo (fearann AD, OUanna, na 8 gcuntas uile, pasfhocail, Pasfhrása na Feirme, gMSA, móid NTLM/Kerberos, ásc SQL, agus óstach gréasáin) chuig config\\state\\sp_accounts_config.json, nuashonraíonn sé príomhfhuinneog an tsuiteálaí, agus dúnann sé an dialóg seo.\n\nMurab ionann agus 'Soláthair Cuntais AD, SPNanna & SQL', NÍ dhéanann sé aon athrú ar AD, SQL, ná an chlárlann anois — cuirfear luachanna sábháilte i bhfeidhm go huathoibríoch ag céimeanna suiteála ina dhiaidh seo (AD DS, SQL, PSConfig). Díchumasaithe i Mód 2 (Neamhspleách).\n\nSampla: Cliceáil i Mód 3 roimh thosú na suiteála (le linn WORKGROUP) nó i Mód 1 nuair atá cuntais AD/SQL ann cheana agus nach bhfuil uait ach iad a shábháil don suiteálaí.",
       "AccKerbBtnCancel": "Dúnann sé fuinneog chumraíochta na gcuntas gan athruithe neamhshábháilte sna réimsí foirm a shábháil agus gan réimsí i bpríomhfhuinneog an tsuiteálaí a nuashonrú.\n\nNóta: Má chliceáil tú ar 'Soláthair Cuntais AD, SPNanna & SQL' níos luaithe cheana, sábháladh an chumraíocht sin cheana féin agus ní rolltar siar athruithe a cuireadh i bhfeidhm ar AD/SQL/an chlárlann.\n\nSampla: Cliceáil chun imeacht as iniúchadh inléite amháin (m.sh. Mód 2 Neamhspleách) nó chun athruithe de thaisme ar ainmneacha cuntais agus pasfhocail a chaitheamh i leataobh.",
       "AccKerbChkRelaxPwd": "Rogha thoilteanach go docht do shaotharlann iargúlta Mhód 3 (Rialaitheoir Fearainn AD DS áitiúil). Nuair a bhíonn sí ticáilte, féadfaidh an suiteálaí Polasaí Pasfhocal Réamhshocraithe Fearainn an DC áitiúil a mhaolú mura gcomhlíonann an pasfhocal cuntais seirbhíse a iontráladh castacht AD. Díchumasaithe mar réamhshocrú ar chúiseanna slándála agus bactha go buan i Mód 1 (fearann táirgthe atá ann cheana).\n\nSampla: Fág díthicáilte le pasfhocal láidir (m.sh. Pa$$w0rd!2026), nó cumasaigh go sainráite ar VM saotharlainne indíolta Mhód 3 amháin.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Nuashonrú slándála do bhunachar sonraí cúlghairme UEFI Secure Boot DBX ar Windows Server 2012 R2. Cuireann sé cosc ar luchtairí tosaithe leochaileacha aitheanta rith le linn tosaithe an chórais.",
       "kb5031419": "An Rollú Míosúil Cáilíochta Slándála deiridh do Windows Server 2012 R2. Suiteálann sé paistí carnacha slándála agus iontaofachta ar fud eithne an OS, IIS, SMB, Kerberos, agus croísheirbhísí Windows.",
       "kb5029915": "Rollú Slándála agus Cáilíochta do .NET Framework 3.5 ar Windows Server 2012 R2. Paisteálann sé leochaileachtaí slándála agus fabhtanna am rite in .NET 3.5 a úsáideann WIF 3.5 agus comhpháirteanna oidhreachta SharePoint.",
-      "kb5131083": "Nuashonrú Cruaiche Seirbhísithe (SSU) 2026-11 do Windows Server 2016 a nuashonraíonn inneall seirbhísithe Windows (CBS). Caithfear é a chur i bhfeidhm roimh an Nuashonrú Carnach is déanaí le haghaidh suiteála iontaofa.",
-      "kb5131291": "Nuashonrú Carnach 2026-11 do Windows Server 2016. Suiteálann sé gach deisiúchán carnach slándála agus cáilíochta d'eithne Windows, IIS, AD DS, Kerberos, agus líonrú.",
+      "kb5134638": "Nuashonrú Cruaiche Seirbhísithe (SSU) 2026-12 do Windows Server 2016 a nuashonraíonn inneall seirbhísithe Windows (CBS). Caithfear é a chur i bhfeidhm roimh an Nuashonrú Carnach is déanaí le haghaidh suiteála iontaofa.",
+      "kb5143581": "Nuashonrú Carnach 2026-12 do Windows Server 2016. Suiteálann sé gach deisiúchán carnach slándála agus cáilíochta d'eithne Windows, IIS, AD DS, Kerberos, agus líonrú.",
       "kb5005112": "Nuashonrú Cruaiche Seirbhísithe Droichid (Bridge SSU) do Windows Server 2019. Réamhchéim éigeantach a cheadaíonn d'íomhánna úra WS2019 na Nuashonruithe Carnacha is Déanaí nua-aimseartha (LCU) a shuiteáil.",
-      "kb5136490": "Nuashonrú Carnach 2026-11 do Windows Server 2019. Cuireann sé gach feabhsúchán carnach slándála agus iontaofachta i bhfeidhm ar fud eithne an OS, IIS, Kerberos, agus Active Directory.",
+      "kb5143582": "Nuashonrú Carnach 2026-12 do Windows Server 2019. Cuireann sé gach feabhsúchán carnach slándála agus iontaofachta i bhfeidhm ar fud eithne an OS, IIS, Kerberos, agus Active Directory.",
       "kb974405": "Suiteálann sé Windows Identity Foundation (WIF) do Windows 7 SP1 x64 (comhionann cliaint ghné Server WIF). Soláthraíonn sé fíordheimhniú bunaithe ar éilimh atá riachtanach ag SharePoint 2010/2013.",
       "kb976462": "Teopaiste WCF Data Services do Windows 7 SP1 x64 atá riachtanach ag SharePoint 2010. Cumasaíonn sé oibriú ceart seirbhísí sonraí REST/OData (ListData.svc) ar shuiteálacha forbartha Windows 7.",
       "kb4490628": "Nuashonrú Cruaiche Seirbhísithe Droichid (Bridge SSU) 2019-03 do Windows 7 SP1 x64. Réamhriachtanas éigeantach roimh thacaíocht sínithe cóid SHA-2 agus rolluithe níos déanaí a shuiteáil.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Suiteálann sé am rite Microsoft .NET Framework 4.8 as líne. Soláthraíonn sé tacaíocht iomlán TLS 1.2, APIanna nua-aimseartha do PowerShell/SSMS/SQL Server, agus an CLR nuashonraithe atá riachtanach ag SharePoint.",
       "kb3191564": "Suiteálann sé Windows Management Framework 5.1 (WMF 5.1 / PowerShell 5.1) ar Windows Server 2012 R2 agus Windows 8.1. Soláthraíonn sé an t-inneall PowerShell nua-aimseartha atá riachtanach d'uathoibriú an tsuiteálaí agus do scripteanna bainistíochta feirme.",
       "kb5031003": "An Rollú Slándála agus Cáilíochta deiridh do .NET Framework 4.8 ar Windows Server 2012 R2. Cuireann sé paistí carnacha slándála agus iontaofachta CLR agus ASP.NET i bhfeidhm.",
-      "kb5127684": "Nuashonrú Carnach 2026-10 do .NET Framework 4.8 ar Windows Server 2016. Nuashonraíonn sé amanna rite .NET 4.8 agus ASP.NET leis na deisiúcháin slándála agus iontaofachta is déanaí.",
-      "kb5127685": "Nuashonrú Carnach 2026-10 do .NET Framework 3.5 & 4.8 ar Windows Server 2019. Soláthraíonn sé deisiúcháin charnacha slándála agus cáilíochta don dá am rite .NET a úsáideann SharePoint.",
+      "kb5137295": "Nuashonrú Carnach 2026-12 do .NET Framework 4.8 ar Windows Server 2016. Nuashonraíonn sé amanna rite .NET 4.8 agus ASP.NET leis na deisiúcháin slándála agus iontaofachta is déanaí.",
+      "kb5137289": "Nuashonrú Carnach 2026-12 do .NET Framework 3.5 & 4.8 ar Windows Server 2019. Soláthraíonn sé deisiúcháin charnacha slándála agus cáilíochta don dá am rite .NET a úsáideann SharePoint.",
       "kb4532941": "Rollú Slándála agus Cáilíochta 2020-01 do .NET Framework 4.8 ar Windows 7 SP1 x64. Paisteálann sé fadhbanna slándála agus feabhsaíonn sé cobhsaíocht am rite .NET 4.8.",
       "kb5020878": "Rollú Slándála agus Cáilíochta 2022-12 do .NET Framework 4.8 ar Windows 8.1 x64. Cuireann sé na deisiúcháin slándála agus cáilíochta deiridh i bhfeidhm ar am rite .NET 4.8.",
-      "kb5136487": "Nuashonrú Carnach 2026-11 do Windows Server 2022 (21H2). Suiteálann sé paistí carnacha slándála agus iontaofachta ar fud eithne Windows, IIS, Kerberos, agus Active Directory.",
-      "kb5127687": "Nuashonrú Carnach 2026-10 do .NET Framework 3.5 & 4.8 ar Windows Server 2022. Nuashonraíonn sé an dá am rite .NET le paistí reatha slándála agus cobhsaíochta ASP.NET agus CLR.",
+      "kb5143584": "Nuashonrú Carnach 2026-12 do Windows Server 2022 (21H2). Suiteálann sé paistí carnacha slándála agus iontaofachta ar fud eithne Windows, IIS, Kerberos, agus Active Directory.",
+      "kb5137287": "Nuashonrú Carnach 2026-12 do .NET Framework 3.5 & 4.8 ar Windows Server 2022. Nuashonraíonn sé an dá am rite .NET le paistí reatha slándála agus cobhsaíochta ASP.NET agus CLR.",
       "kb5066791": "Nuashonrú Carnach 2025-10 do Windows 10 Leagan 22H2 x64. Tugann sé córas oibriúcháin cliaint Windows 10 chuig a leibhéal is déanaí de phaistí slándála agus iontaofachta.",
       "kb5066135": "Nuashonrú Carnach 2025-10 do .NET Framework 3.5 & 4.8 ar Windows 10 22H2 x64. Soláthraíonn sé deisiúcháin charnacha slándála agus cáilíochta do na hamanna rite .NET.",
       "kb5043080": "Nuashonrú Carnach Seicphointe 2024-09 do Windows 24H2 (WS2025 / Windows 11). Seicphointe bonnlíne éigeantach a theastaíonn roimh nuashonruithe carnacha 24H2 ina dhiaidh sin a shuiteáil.",
-      "kb5136489": "Nuashonrú Carnach 2026-11 do Windows Server 2025 (24H2). Suiteálann sé paistí carnacha slándála agus cáilíochta ar fud IIS, AD DS, líonrú, agus eithne an OS.",
-      "kb5132061": "Nuashonrú Carnach 2026-11 do Windows 11 (24H2 / 25H2) x64. Cuireann sé feabhsúcháin charnacha slándála agus iontaofachta i bhfeidhm ar an gcóras oibriúcháin cliaint.",
-      "kb5127690": "Nuashonrú Carnach 2026-10 do .NET Framework 3.5 & 4.8.1 ar Windows Server 2025 / Windows 11 24H2. Nuashonraíonn sé an dá am rite .NET le paistí reatha slándála agus iontaofachta.",
+      "kb5143580": "Nuashonrú Carnach 2026-12 do Windows Server 2025 (24H2). Suiteálann sé paistí carnacha slándála agus cáilíochta ar fud IIS, AD DS, líonrú, agus eithne an OS.",
+      "kb5143579": "Nuashonrú Carnach 2026-12 do Windows 11 (24H2 / 25H2) x64. Cuireann sé feabhsúcháin charnacha slándála agus iontaofachta i bhfeidhm ar an gcóras oibriúcháin cliaint.",
+      "kb5137282": "Nuashonrú Carnach 2026-12 do .NET Framework 3.5 & 4.8.1 ar Windows Server 2025 / Windows 11 24H2. Nuashonraíonn sé an dá am rite .NET le paistí reatha slándála agus iontaofachta.",
       "prep-7zip": "Díphacálann sé fóntas cartlannaithe iniompartha 7-Zip (7z.exe) isteach in InstallersUnpacked\\7zip. Braitheann céimeanna ullmhúcháin ina dhiaidh sin air chun íomhánna ISO, pacáistí féin-eastósctha EXE, agus cartlanna CAB a bhaint amach.",
       "prereq-sqlncli-2008r2": "Suiteálann sé Microsoft SQL Server 2008 R2 SP3 Native Client le tacaíocht TLS 1.2 (KB4057113). Riachtanach ag SharePoint 2010 chun cumarsáid shlán a dhéanamh le bunachair sonraí SQL Server.",
       "prereq-sqlclr-2008r2": "Suiteálann sé SQL Server 2008 R2 SP3 System CLR Types (cineálacha sonraí SQL geometry, geography, agus hierarchyid). Réamhriachtanas éigeantach do chomhpháirteanna tuairiscithe agus BI SharePoint 2010.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Suiteálann sé Nuashonrú Carnach 7 do AppFabric 1.1 (KB3092423). An rollú Microsoft is déanaí do AppFabric a dheisíonn sceitheadh cuimhne, reoite Distributed Cache, agus fadhbanna iontaofachta cnuasaigh.",
       "prereq-appfabric-hf": "Suiteálann sé teopaiste Garbage Collection .NET 4.6+ do AppFabric 1.1 (KB3199763). Coscann sé tuairteálacha agus moilleanna sa tseirbhís Distributed Cache agus í ag rith ar .NET Framework 4.6 nó 4.8.",
       "prereq-vcredist2012": "Suiteálann sé Microsoft Visual C++ 2012 Update 4 Redistributable (x64). Riachtanach ag comhpháirteanna dúchasacha C++ (lena n-áirítear innill chuardaigh agus innéacsaithe) in SharePoint Server 2016 agus 2019.",
-      "prereq-vcredist-v14": "Suiteálann sé an Microsoft Visual C++ v14 Redistributable aontaithe is déanaí (2015–2026, x64 — 14.52.37029.0). Am rite v14 lán-chomhoiriúnach siar a thagann in ionad sean-VC++ 2015/2017/2019/2022 do SharePoint Server 2016, 2019, agus SE le deisiúcháin slándála reatha agus gan choinbhleachtaí SQL Server.",
+      "prereq-vcredist-v14": "Suiteálann sé an Microsoft Visual C++ v14 Redistributable aontaithe is déanaí (2015–2026, x64 — 14.52.37025.0). Am rite v14 lán-chomhoiriúnach siar a thagann in ionad sean-VC++ 2015/2017/2019/2022 do SharePoint Server 2016, 2019, agus SE le deisiúcháin slándála reatha agus gan choinbhleachtaí SQL Server.",
       "install-adds-environment": "Cumraíonn sé timpeallacht Active Directory Mhód 3: ardaíonn sé an t-óstach seo ina Rialaitheoir Fearainn foraoise nua AD DS + DNS, cruthaíonn sé eochair fhréimhe KDS (do gMSA), cruthaíonn sé OUanna agus cuntais seirbhíse SharePoint/SQL, agus cláraíonn sé SPNanna Kerberos.",
       "prep-sql-installer": "Baineann sé amach meán suiteála nó ISO Microsoft SQL Server íoslódáilte isteach in InstallersUnpacked, ag ullmhú na gcomhad do shuiteáil gan mhaoirseacht an áisc áitiúil SHAREPOINT.",
       "sql-install": "Ritheann sé suiteáil gan mhaoirseacht d'ásc áitiúil Microsoft SQL Server (SHAREPOINT) ag úsáid an chomhaid SETUP.INI ginte (comhordú Latin1_General_CI_AS_KS_WS, TCP/IP cumasaithe, cuntais seirbhíse cumraithe, agus SQL Agent roghnach).",

@@ -845,48 +845,48 @@
         "Name": "Kontrola restartu systému (po aktualizaci SharePoint CU {0})",
         "Phase": "Restart systému"
       },
-      "kb5131083": {
-        "Name": "2026-11 Aktualizace zásobníku údržby — SSU pro Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Aktualizace zásobníku údržby — SSU pro Windows Server 2016 x64 (KB5134638)",
         "Phase": "Aktualizace OS"
       },
-      "kb5131291": {
-        "Name": "2026-11 Kumulativní aktualizace pro Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Kumulativní aktualizace pro Windows Server 2016 x64 (KB5143581)",
         "Phase": "Aktualizace OS"
       },
-      "kb5127684": {
-        "Name": "2026-10 Kumulativní aktualizace pro .NET Framework 4.8 ve Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Kumulativní aktualizace pro .NET Framework 4.8 ve Windows Server 2016 x64 (KB5137295)",
         "Phase": "Aktualizace OS"
       },
-      "kb5136490": {
-        "Name": "2026-11 Kumulativní aktualizace pro Windows Server 2019 x64 (KB5136490 — nahrazuje KB5131085)",
+      "kb5143582": {
+        "Name": "2026-12 Kumulativní aktualizace pro Windows Server 2019 x64 (KB5143582 — nahrazuje KB5134640)",
         "Phase": "Aktualizace OS"
       },
-      "kb5127685": {
-        "Name": "2026-10 Kumulativní aktualizace pro .NET Framework 3.5 a 4.8 ve Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Kumulativní aktualizace pro .NET Framework 3.5 a 4.8 ve Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "Aktualizace OS"
       },
-      "kb5136487": {
-        "Name": "2026-11 Kumulativní aktualizace pro Windows Server 2022 21H2 x64 (KB5136487 — nahrazuje KB5131090)",
+      "kb5143584": {
+        "Name": "2026-12 Kumulativní aktualizace pro Windows Server 2022 21H2 x64 (KB5143584 — nahrazuje KB5133464)",
         "Phase": "Aktualizace OS"
       },
-      "kb5127687": {
-        "Name": "2026-10 Kumulativní aktualizace pro .NET Framework 3.5 a 4.8 ve Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Kumulativní aktualizace pro .NET Framework 3.5 a 4.8 ve Windows Server 2022 x64 (KB5137287)",
         "Phase": "Aktualizace OS"
       },
       "kb5043080": {
         "Name": "2024-09 Kumulativní aktualizace kontrolního bodu pro systémy 24H2 x64 (KB5043080)",
         "Phase": "Aktualizace OS"
       },
-      "kb5136489": {
-        "Name": "2026-11 Kumulativní aktualizace pro Windows Server 2025 24H2 x64 (KB5136489 — nahrazuje KB5131080)",
+      "kb5143580": {
+        "Name": "2026-12 Kumulativní aktualizace pro Windows Server 2025 24H2 x64 (KB5143580 — nahrazuje KB5134635)",
         "Phase": "Aktualizace OS"
       },
-      "kb5132061": {
-        "Name": "2026-11 Kumulativní aktualizace pro Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Kumulativní aktualizace pro Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "Aktualizace OS"
       },
-      "kb5127690": {
-        "Name": "2026-10 Kumulativní aktualizace pro .NET Framework 3.5 a 4.8.1 pro 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 Kumulativní aktualizace pro .NET Framework 3.5 a 4.8.1 pro 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "Aktualizace OS"
       },
       "kb4490628": {
@@ -1002,6 +1002,17 @@
     "SqlDiagStep4": "4. Připravenost SQL",
     "SqlDiagSection1Title": "1. Parametry SQL Serveru (Síť, Verze, Šablonová DB 'model', MAXDOP, Paralelismus, RAM)",
     "SqlDiagSection2Title": "2. Účty a oprávnění na SQL Serveru (Instalační účet a účet služeb farmy)",
+    "SqlDiagTabParams": "1. Parametry SQL a účty",
+    "SqlDiagTabDatabasesFmt": "2. Existující databáze a farmy ({0})",
+    "SqlDiagSection3Title": "Existující uživatelské databáze na SQL Serveru (Vlastník a zjištěné účty farmy)",
+    "SqlDiagColDbType": "Typ",
+    "SqlDiagColDbName": "Databáze",
+    "SqlDiagColDbOwner": "Vlastník (Tvůrce)",
+    "SqlDiagColDbAccounts": "Zjištěné účty farmy / role DB",
+    "SqlDiagColDbCompatSize": "Kompat. / Velikost",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "V této instanci SQL Serveru nebyly nalezeny žádné uživatelské databáze (čistá instance).",
+    "SqlDiagDbNotConnected": "Připojte se k SQL Serveru pro zobrazení existujících databází, vlastníků a účtů farmy.",
     "SqlDiagColCat": "Kat.",
     "SqlDiagColParam": "Parametr SQL / Síť",
     "SqlDiagColCurrent": "Aktuální hodnota",
@@ -1022,6 +1033,9 @@
     "SqlDiagStatusWarn": "⚠ VAROVÁNÍ",
     "SqlDiagStatusFail": "✕ CHYBA",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (auto)",
+    "SqlDiagStatusOkOpt": "✓ OK (vol.)",
+    "SqlDiagStatusCheck": "? OVĚŘIT",
     "SqlDiagPillMode1": "[M1: FARM] Úplná / Farma",
     "SqlDiagPillMode2": "[M2: AUTO] Samostatná (Stand-alone)",
     "SqlDiagPillMode3": "[M3: 1-SRV] Farma na jednom serveru",
@@ -1036,6 +1050,19 @@
     "SqlDiagMsgApplyingFmt": "Používání konfigurace na SQL Serveru ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] Účet '{0}' a parametry SQL (MAXDOP=1, model=120) byly úspěšně nakonfigurovány!",
     "SqlDiagMsgApplyErrPrefix": "[X] Chyba",
+    "SqlDiagTipRowHint": "ℹ Najeďte na řádek: popis, stav před 'Použít na SQL' a další možné hodnoty",
+    "SqlDiagTipSecAssessment": "Hodnocení",
+    "SqlDiagTipSecBefore": "Stav před 'Použít na SQL'",
+    "SqlDiagTipSecCurrent": "Aktuální hodnota",
+    "SqlDiagTipSecApplyEffect": "Akce 'Použít na SQL'",
+    "SqlDiagTipSecPossible": "Další možné hodnoty",
+    "SqlDiagTipStateChanged": "ZMĚNĚNO pomocí 'Použít na SQL'",
+    "SqlDiagTipStateUnchanged": "Beze změny (hodnota zůstala stejná)",
+    "SqlDiagTipStateNotRun": "V této relaci ještě nebylo spuštěno (výchozí stav)",
+    "SqlDiagTipStateNotManaged": "Nemění se pomocí 'Použít na SQL'",
+    "SqlDiagMsgApplyChangedFmt": "[OK] Použít na SQL dokončeno — změněno ({0}): {1}. Najeďte na řádek pro porovnání před/po.",
+    "SqlDiagMsgApplyNoChange": "[OK] Použít na SQL dokončeno — 0 změn (všechna vybraná nastavení SQL již byla nastavena).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Použít na SQL dokončeno bez změn parametrů engine — změna MAXDOP, model a Cost/CLR vyžaduje roli sysadmin.",
     "SqlDiagProgressStep1": "Krok 1/4: Síť, IP adresy, TCP port a alias klienta SQL...",
     "SqlDiagProgressStep2": "Krok 2/4: Verze SQL, úroveň kompatibility DB 'model' (120), MAXDOP a paralelismus...",
     "SqlDiagProgressStep3": "Krok 3/4: Ověřování oprávnění účtů na SQL Serveru (dbcreator, securityadmin)...",
@@ -1322,7 +1349,7 @@
     "AccKerbColRole": "Role účtu",
     "AccKerbColAccount": "Účet (DOMÉNA\\uživatel nebo gMSA$)",
     "AccKerbColDesc": "Požadovaná oprávnění a účel",
-    "AccKerbRoleInstall": "Instalační účet (sp-install):",
+    "AccKerbRoleInstall": "Instalační účet (sp-installer):",
     "AccKerbDescInstall": "Místní správce + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Účet farmy (sp-farm):",
     "AccKerbDescFarm": "Účet služby ConfigDB, Centrální správy a SPTimerV4",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Seznam součástí ke stažení s jednotlivými zaškrtávacími políčky [v].\nPřepínáním políček v prvním sloupci ručně zahrnete nebo přeskočíte konkrétní soubory. Kliknutím pravým tlačítkem na řádek otevřete jeho článek KB nebo zkopírujete adresu URL ke stažení.\n\nPříklad: Ručně odškrtněte SSMS, pokud na tomto hostiteli nepotřebujete nástroje pro správu SQL.",
       "ExtractShowAll": "Zobrazuje balíčky, které jsou již rozbalené a připravené, společně s těmi, které je ještě třeba extrahovat.\nVe výchozím nastavení nezaškrtnuto, aby zobrazení zůstalo zaměřené na čekající položky přípravy.\n\nPříklad: Zaškrtněte pro kontrolu cílových složek a stavu připravenosti všech rozbalených instalátorů.",
       "AutoLogon": "Automaticky přihlásí aktuální účet Windows po restartech vyžadovaných aktualizacemi Windows, povýšením AD DS a instalátorem SharePointu.\nBěhem instalace dočasně nastaví Winlogon AutoAdminLogon a po dokončení jej automaticky vyčistí pro plně bezobslužný průběh.\n\nPříklad: Povolte na virtuálních počítačích (Režim 3 vyžaduje několik restartů), vedle zadejte heslo aktuálního účtu a nechte instalaci doběhnout bez zásahu.",
-      "AutoLogonPassword": "Heslo aktuálně přihlášeného uživatele Windows, používané výhradně mechanismem AutoLogon během restartů při instalaci.\nMusí odpovídat aktuálnímu heslu Windows aktivního interaktivního uživatele.\n\nPříklad: Heslo pro sp-install nebo Administrator (např. q1! na laboratorním VM).",
+      "AutoLogonPassword": "Heslo aktuálně přihlášeného uživatele Windows, používané výhradně mechanismem AutoLogon během restartů při instalaci.\nMusí odpovídat aktuálnímu heslu Windows aktivního interaktivního uživatele.\n\nPříklad: Heslo pro sp-installer nebo Administrator (např. q1! na laboratorním VM).",
       "InstallStepsSelect": "Sloupec výběru kroků instalace [v].\nZaškrtnutím nebo odškrtnutím určíte kroky zahrnuté do spuštění (požadované závislosti se zaškrtnou automaticky a již dokončené kroky se přeskočí). Kliknutím na záhlaví [v] přepnete všechny kroky najednou.\n\nPříklad: Odškrtněte SSMS nebo ULS Viewer, pokud na tomto serveru nepotřebujete správcovské nástroje.",
       "WizardRunLive": "Spouští PSConfig a příkazy údržby živě na kartě 2 tohoto okna s průběhem v reálném čase a automatickou analýzou chyb pomocí PSCDiagnostics.\nZrušte zaškrtnutí pro spuštění PSConfig.exe v samostatném klasickém okně konzole.\n\nPříklad: Zaškrtnuto (doporučeno) pro sledování kroků 1–10 a okamžitou diagnostiku příčiny chyb.",
       "WizardOpNewFarm": "Vytvoří zcela novou serverovou farmu SharePoint (psconfig -cmd configdb -create).\nZřídí novou konfigurační databázi (SharePoint_Config) a obsahovou DB Centrální správy na cílovém SQL Serveru. Použijte na prvním serveru farmy.\n\nPříklad: Počáteční nastavení nové Farmy na jednom serveru v Režimu 3 nebo prvního uzlu víceserverové farmy.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Poskytovatel ověřování Windows pro Centrální správu (NTLM nebo Negotiate/Kerberos).\nNTLM funguje okamžitě bez záznamů SPN. Negotiate (Kerberos) poskytuje vyšší zabezpečení a delegování, ale vyžaduje platné záznamy HTTP SPN v Active Directory.\n\nPříklad: NTLM (nejbezpečnější výchozí volba) nebo Negotiate (Kerberos) v přísných prostředích s Kerberosem.",
       "WizardSkipHelp": "Přeskočí příkaz „psconfig -cmd helpcollections -installall“ (instalaci vestavěných kolekcí nápovědy SharePointu).\nUšetří přibližně 1–3 minuty během konfigurace farmy. Praktické pro rychlé přestavby laboratoří; v produkci ponechte nezaškrtnuto.\n\nPříklad: Zaškrtnuto pro rychlé testovací VM; nezaškrtnuto pro plná produkční nasazení.",
       "WizardSaveJson": "Uloží parametry konfigurace farmy do opakovaně použitelného souboru odpovědí JSON (sp_farm_config.json) ve složce stavu.\nUmožňuje později znovu načíst přesně stejné názvy DB, porty a účty pomocí „Načíst JSON...“.\n\nPříklad: Zaškrtnuto při standardizaci opakovatelných nasazení napříč dev, staging a prod.",
-      "AccInstall": "Instalační účet (Setup Account, např. sp-install) používaný ke spouštění SharePoint Setup, PSConfig a správy v PowerShellu.\n\nDalší nastavení účtu (nad rámec výchozího uživatele AD):\n• AD: PasswordNeverExpires, CannotChangePassword; s Kerberosem: TrustedForDelegation + šifrování AES128/AES256/RC4 (SharePoint OU).\n• Skupiny Windows: místní Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: přihlášení Windows + role dbcreator a securityadmin (v laboratoři Režimu 3 také sysadmin).\n• SharePoint: výchozí primární správce kolekce kořenového webu (udržujte odděleně od fondů aplikací IIS).\n\nPříklad: SPFARM\\sp-install (Režim 3) nebo CORP\\sp-install (Režim 1).",
+      "AccInstall": "Instalační účet (Setup Account, např. sp-installer) používaný ke spouštění SharePoint Setup, PSConfig a správy v PowerShellu.\n\nDalší nastavení účtu (nad rámec výchozího uživatele AD):\n• AD: PasswordNeverExpires, CannotChangePassword; s Kerberosem: TrustedForDelegation + šifrování AES128/AES256/RC4 (SharePoint OU).\n• Skupiny Windows: místní Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: přihlášení Windows + role dbcreator a securityadmin (v laboratoři Režimu 3 také sysadmin).\n• SharePoint: výchozí primární správce kolekce kořenového webu (udržujte odděleně od fondů aplikací IIS).\n\nPříklad: SPFARM\\sp-installer (Režim 3) nebo CORP\\sp-installer (Režim 1).",
       "AccAppPool": "Identita fondu webových aplikací IIS (např. sp-apppool), pod níž běží pracovní procesy w3wp.exe obsluhující uživatelské weby SharePointu.\n\nDalší nastavení účtu (nad rámec výchozího uživatele AD):\n• AD: PasswordNeverExpires, CannotChangePassword; s Kerberosem: TrustedForDelegation, AES128/AES256/RC4 a záznamy SPN HTTP/<host> + HTTP/<host>.<domain> (SharePoint OU).\n• Skupiny Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (výslovně vyloučen ze skupin Administrators a WSS_ADMIN_WPG).\n• SQL Server: přihlášení Windows (CONNECT SQL v Režimu 1; sysadmin v laboratoři Režimu 3) + db_owner na obsahových DB (uděluje SharePoint).\n• SharePoint: registrován jako spravovaný účet (SPManagedAccount).\n\nPříklad: SPFARM\\sp-apppool (odděluje procesy webového obsahu od oprávnění správce farmy).",
       "AccServices": "Identita fondu aplikací služeb SharePointu (např. sp-services), pod níž běží MMS, Secure Store, BDC, App Management a User Profile Service.\n\nDalší nastavení účtu (nad rámec výchozího uživatele AD):\n• AD: PasswordNeverExpires, CannotChangePassword; s Kerberosem: TrustedForDelegation + šifrování AES128/AES256/RC4 (SharePoint OU).\n• Skupiny Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (výslovně vyloučen ze skupin Administrators a WSS_ADMIN_WPG).\n• SQL Server: přihlášení Windows (CONNECT SQL v Režimu 1; sysadmin v laboratoři Režimu 3).\n• SharePoint: registrován jako spravovaný účet pro fond „SharePoint Web Services Default“.\n\nPříklad: SPFARM\\sp-services (osvědčené oddělení od sp-apppool a sp-farm).",
       "AccSearch": "Vyhrazený účet služby vyhledávání SharePoint Search (např. sp-search) pro služby OSearch / Host Controller a fond aplikací Search.\n\nDalší nastavení účtu (nad rámec výchozího uživatele AD):\n• AD: PasswordNeverExpires, CannotChangePassword; s Kerberosem: TrustedForDelegation + šifrování AES128/AES256/RC4 (SharePoint OU).\n• Skupiny Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (výslovně vyloučen ze skupin Administrators a WSS_ADMIN_WPG).\n• SQL Server: přihlášení Windows (CONNECT SQL v Režimu 1; sysadmin v laboratoři Režimu 3).\n• SharePoint: registrován jako spravovaný účet, přiřazen službě Search Service a fondu „SharePoint Search Service Pool“.\n\nPříklad: SPFARM\\sp-search (izoluje zátěž vyhledávání od ostatních aplikací služeb).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Režim ověřování uživatelů pro novou webovou aplikaci.\n• Claims NTLM — doporučený standard (funguje okamžitě bez SPN).\n• Claims Kerberos (Negotiate) — nejsilnější zabezpečení a delegování, vyžaduje záznamy HTTP SPN.\n• Classic NTLM — starší režim pouze pro SP 2010.\n\nPříklad: Claims NTLM (nejčastější) nebo Claims Kerberos v doménách s nakonfigurovaným Kerberosem.",
       "WizardWaDb": "Název obsahové databáze (Content Database) v SQL Serveru, ve které se ukládají všechny dokumenty, seznamy a stránky této webové aplikace.\n\nPříklad: WSS_Content (výchozí), WSS_Content_Intranet nebo SP_Content_Portal80.",
       "WizardSiteTitle": "Zobrazovaný název kořenové kolekce webů v záhlaví portálu a na kartě prohlížeče.\nLze jej kdykoli později změnit v Nastavení webu.\n\nPříklad: SharePoint Intranet, Corporate Portal nebo SP2013 Lab.",
-      "WizardSiteAdmin1": "Primární správce kolekce webů (Primary Site Collection Administrator) s úplným řízením nad novým kořenovým webem.\nObvykle instalační účet (sp-install) nebo konkrétní správce SharePointu ve formátu DOMAIN\\user.\n\nPříklad: SPFARM\\sp-install nebo CORP\\john.doe.",
+      "WizardSiteAdmin1": "Primární správce kolekce webů (Primary Site Collection Administrator) s úplným řízením nad novým kořenovým webem.\nObvykle instalační účet (sp-installer) nebo konkrétní správce SharePointu ve formátu DOMAIN\\user.\n\nPříklad: SPFARM\\sp-installer nebo CORP\\john.doe.",
       "WizardSiteAdmin2": "Volitelný záložní správce kolekce webů.\nDoporučeno v produkci pro případ zablokování nebo nedostupnosti hlavního správce; v laboratořích lze ponechat prázdné.\n\nPříklad: Prázdné v laboratořích nebo SPFARM\\Administrator / CORP\\sp-admin2 v produkci.",
       "WizardSiteTemplate": "Úvodní šablona kořenové kolekce webů určující rozložení, knihovny a aktivované funkce.\n• STS#0 — Klasický týmový web (podporováno ve všech verzích SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — Moderní šablony (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Publikování, Centrum dokumentů, Wiki (SharePoint Server).\n\nPříklad: STS#0 - Team Site (Classic) pro SP 2010–2016 nebo STS#3 pro SP 2019/SE.",
       "WizardSiteLang": "Jazyk uživatelského rozhraní (LCID) nově vytvářené kořenové kolekce webů.\nPoznámka: Vybraný jazyk již musí být v SharePointu nainstalován (jako základní jazyk nebo Language Pack), jinak vytvoření webu selže.\n\nPříklad: 1033 - English (en-US) (vždy dostupný) nebo 1029 - Čeština (cs-CZ) po instalaci českého jazykového balíčku.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Krátký název NetBIOS domény Active Directory (max. 15 znaků, velká písmena, bez teček) používaný v přihlášeních DOMAIN\\user.\nJakákoli úprava automaticky aktualizuje předponu ve všech polích účtů SharePointu a SQL níže (bez ohledu na to, v jakých vnořených AD OU se účty nacházejí).\n\nPříklad: SPFARM (pro spfarm.local) nebo CORP (pro corp.company.local).",
       "AdPromoteDc": "Nainstaluje službu Active Directory Domain Services (AD DS) + DNS a automaticky povýší tento server na řadič domény (DC) v Režimu 3, pokud je aktuálně ve WORKGROUP.\nZrušte zaškrtnutí pouze tehdy, plánujete-li server nejprve ručně připojit k existující externí doméně AD.\n\nPříklad: Zaškrtnuto pro samostatné laboratoře Režimu 3 (vyvolá 1 automatický restart po povýšení na DC).",
       "AdDsrmPassword": "Heslo správce režimu obnovení adresářových služeb (DSRM) vyžadované při povýšení řadiče domény (DC).\nPoužívá se pouze při spouštění obnovy AD (odděleně od běžných doménových přihlášení). Musí splňovat pravidla složitosti Windows (8+ znaků, velké/malé písmeno, číslice, symbol).\n\nPříklad: Pa$$w0rd (v laboratořích) nebo silné obnovovací heslo uložené v trezoru.",
-      "AccountsPassword": "Počáteční heslo používané při zřizování účtů služeb AD (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) a předávané konfiguraci farmy.\nV produkci nastavte každému účtu jedinečné heslo nebo použijte gMSA tam, kde je to podporováno.\n\nPříklad: q1! (výchozí laboratorní heslo v lokálním AD Režimu 3) nebo firemní heslo vyhovující zásadám.",
+      "AccountsPassword": "Počáteční heslo používané při zřizování účtů služeb AD (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) a předávané konfiguraci farmy.\nV produkci nastavte každému účtu jedinečné heslo nebo použijte gMSA tam, kde je to podporováno.\n\nPříklad: q1! (výchozí laboratorní heslo v lokálním AD Režimu 3) nebo firemní heslo vyhovující zásadám.",
       "UseSqlGmsa": "Nakonfiguruje SQL Server Engine a Agent pro běh pod skupinovými spravovanými účty služeb (gMSA končící na „$“, např. SPFARM\\sql-engine$) s automatickou rotací hesel v AD.\nVyžaduje Active Directory (WS 2012+) a KDS Root Key. Odstraňuje ruční správu hesel služeb SQL.\n\nPříklad: Povolte v zabezpečených prostředích AD pro bezúdržbová hesla SQL; pro jednoduché laboratoře nechte nezaškrtnuto.",
       "SpAuthMode": "Cílový ověřovací protokol Windows pro webové aplikace SharePointu a diagnostiku.\n• NTLM — nejjednodušší nastavení, nevyžaduje záznamy SPN ani delegování.\n• Kerberos (Negotiate) — nižší zátěž DC a podpora dvoustupňového delegování (double-hop) k SQL/BI, vyžaduje záznamy HTTP SPN.\n\nPříklad: NTLM pro rychlé nastavení nebo Kerberos (Negotiate) při používání delegovaných připojení BI/SQL.",
       "SqlAuthMode": "Cílový ověřovací protokol pro připojení ze SharePointu k SQL Serveru.\nPři nastavení Kerberos nástroj ověří/zaregistruje záznamy MSSQLSvc SPN na sql-engine a zkontroluje v SQL sys.dm_exec_connections hodnotu auth_scheme = KERBEROS.\n\nPříklad: NTLM (pro lokální SQL na stejném serveru) nebo Kerberos (doporučeno pro vzdálené doménové SQL servery).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "Seznam jazykových balíčků SharePointu se zaškrtávacími políčky.\nKliknutím na libovolný řádek přepnete stažení daného Language Packu spolu s jeho Proofing Tools.\n\nPříklad: Zaškrtněte Čeština (cs-CZ) a Němčina (de-DE), poté klikněte na „Použít a zavřít“.",
       "ElevAdminUser": "Název účtu s oprávněními místního správce (Administrator) používaný ke zvýšení oprávnění (UAC) procesu instalátoru.\nPodporuje místní (.\\Administrator) i doménovou (DOMAIN\\user) syntaxi.\n\nPříklad: .\\Administrator (místní správce) nebo SPFARM\\Administrator (doménový správce).",
       "ElevAdminPass": "Heslo k výše zadanému účtu Windows Administrator, používané výhradně ke spuštění procesu se zvýšenými oprávněními.\n\nPříklad: Heslo místního účtu Administrator (např. q1! na laboratorním VM).",
-      "SharePointAdOu": "Cílová organizační jednotka (OU) v Active Directory, kde budou vytvořeny NOVÉ účty služeb SharePointu (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nPodporuje libovolně vnořené cesty OU (např. OU=SharePoint,OU=ServiceAccounts) nebo úplné DN. Existující účty se vyhledávají v celém podstromu domény a nikdy se nepřesouvají ze svých stávajících OU ani skupin zabezpečení.\n\nPříklad: OU=SharePoint,OU=ServiceAccounts nebo OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Cílová organizační jednotka (OU) v Active Directory, kde budou vytvořeny NOVÉ účty služeb SharePointu (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nPodporuje libovolně vnořené cesty OU (např. OU=SharePoint,OU=ServiceAccounts) nebo úplné DN. Existující účty se vyhledávají v celém podstromu domény a nikdy se nepřesouvají ze svých stávajících OU ani skupin zabezpečení.\n\nPříklad: OU=SharePoint,OU=ServiceAccounts nebo OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Samostatná organizační jednotka (OU) nebo kontejner v Active Directory pro NOVÉ účty služeb SQL Serveru (sql-engine / sql-agent, běžné nebo gMSA) — nezávislá na účtech SharePointu.\nPodporuje vnořené OU i vestavěný kontejner gMSA (CN=Managed Service Accounts). Existující účty SQL v jakékoli OU se automaticky najdou prohledáním celého stromu domény.\n\nPříklad: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra nebo CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Otevře samostatné okno konfigurace pro doménu Active Directory (FQDN, NetBIOS, oddělené vnořené OU pro SharePoint a SQL), všechny účty služeb (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), hesla, heslovou frázi farmy a diagnostiku NTLM / Kerberos (SPN).\n\nPříklad: Klikněte před instalací v Režimu 1 nebo Režimu 3, chcete-li upravit doménu AD, cesty OU, názvy/hesla účtů, povolit SQL gMSA nebo přepnout ověřování na Kerberos.",
-      "AccKerbBtnVerify": "Spustí diagnostickou kontrolu pouze pro čtení (NEPROVÁDÍ žádné změny v AD, SQL, registru ani konfiguračních souborech) s aktuálními hodnotami formuláře a vypíše výše zprávu [PASS]/[WARN]/[FAIL].\n\nKontroluje:\n• doménu AD, DNS, funkce AD DS/DNS (Režim 3) a KDS Root Key (gMSA),\n• existenci, povolený stav a přihlášení heslem pro všech 8 účtů v AD (navíc místního správce u sp-install a nesprávcovský stav u sp-crawl),\n• DisableLoopbackCheck, živé připojení k SQL a role SQL (dbcreator/securityadmin/sysadmin),\n• záznamy SPN (MSSQLSvc/*, HTTP/*), duplicitní SPN (setspn -X) a aktivní SQL auth_scheme (NTLM/KERBEROS).\n\nPříklad: Klikněte po úpravě účtů, hesel nebo přepnutí na Kerberos, abyste před uložením ověřili, co prochází a co chybí.",
-      "AccKerbBtnProvision": "Uloží aktuální konfiguraci do sp_accounts_config.json, okamžitě zřídí nastavení Windows/AD/SQL a automaticky znovu spustí úplné ověření (ponechá toto okno otevřené).\n\nProváděné akce:\n• Registr: nastaví DisableLoopbackCheck=1 a DisableStrictNameChecking=1,\n• AD (v doméně): vytvoří chybějící KDS Root Key (gMSA/DC), chybějící OU, uživatele služeb nebo SQL gMSA účty a delegování/šifrování Kerberos (mimo sp-crawl); existující účty zůstávají ve svých OU,\n• Skupiny Windows: přidá sp-install a sp-farm do Administrators a příslušné SP účty do WSS_WPG/WSS_ADMIN_WPG,\n• SPN a SQL: zaregistruje MSSQLSvc/* a HTTP/* (Kerberos), a je-li SQL dostupný — vytvoří přihlášení a udělí role (dbcreator/securityadmin; v Režimu 3 také sysadmin).\n\nVe WORKGROUP pouze uloží konfiguraci (povýšení na DC a zřízení proběhne v Režimu 3 Kroku 1). Zakázáno v Režimu 2.\n\nPříklad: Klikněte na serveru v doméně (Režim 1 nebo Režim 3 po povýšení na DC), chcete-li ihned vytvořit chybějící účty AD, SPN a přihlášení SQL.",
+      "BtnAccountsKerberos": "Otevře samostatné okno konfigurace pro doménu Active Directory (FQDN, NetBIOS, oddělené vnořené OU pro SharePoint a SQL), všechny účty služeb (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), hesla, heslovou frázi farmy a diagnostiku NTLM / Kerberos (SPN).\n\nPříklad: Klikněte před instalací v Režimu 1 nebo Režimu 3, chcete-li upravit doménu AD, cesty OU, názvy/hesla účtů, povolit SQL gMSA nebo přepnout ověřování na Kerberos.",
+      "AccKerbBtnVerify": "Spustí diagnostickou kontrolu pouze pro čtení (NEPROVÁDÍ žádné změny v AD, SQL, registru ani konfiguračních souborech) s aktuálními hodnotami formuláře a vypíše výše zprávu [PASS]/[WARN]/[FAIL].\n\nKontroluje:\n• doménu AD, DNS, funkce AD DS/DNS (Režim 3) a KDS Root Key (gMSA),\n• existenci, povolený stav a přihlášení heslem pro všech 8 účtů v AD (navíc místního správce u sp-installer a nesprávcovský stav u sp-crawl),\n• DisableLoopbackCheck, živé připojení k SQL a role SQL (dbcreator/securityadmin/sysadmin),\n• záznamy SPN (MSSQLSvc/*, HTTP/*), duplicitní SPN (setspn -X) a aktivní SQL auth_scheme (NTLM/KERBEROS).\n\nPříklad: Klikněte po úpravě účtů, hesel nebo přepnutí na Kerberos, abyste před uložením ověřili, co prochází a co chybí.",
+      "AccKerbBtnProvision": "Uloží aktuální konfiguraci do sp_accounts_config.json, okamžitě zřídí nastavení Windows/AD/SQL a automaticky znovu spustí úplné ověření (ponechá toto okno otevřené).\n\nProváděné akce:\n• Registr: nastaví DisableLoopbackCheck=1 a DisableStrictNameChecking=1,\n• AD (v doméně): vytvoří chybějící KDS Root Key (gMSA/DC), chybějící OU, uživatele služeb nebo SQL gMSA účty a delegování/šifrování Kerberos (mimo sp-crawl); existující účty zůstávají ve svých OU,\n• Skupiny Windows: přidá sp-installer a sp-farm do Administrators a příslušné SP účty do WSS_WPG/WSS_ADMIN_WPG,\n• SPN a SQL: zaregistruje MSSQLSvc/* a HTTP/* (Kerberos), a je-li SQL dostupný — vytvoří přihlášení a udělí role (dbcreator/securityadmin; v Režimu 3 také sysadmin).\n\nVe WORKGROUP pouze uloží konfiguraci (povýšení na DC a zřízení proběhne v Režimu 3 Kroku 1). Zakázáno v Režimu 2.\n\nPříklad: Klikněte na serveru v doméně (Režim 1 nebo Režim 3 po povýšení na DC), chcete-li ihned vytvořit chybějící účty AD, SPN a přihlášení SQL.",
       "AccKerbBtnSave": "Uloží všechna nastavení z tohoto okna (doména AD, OU, všech 8 účtů, hesla, Heslová fráze farmy, gMSA, režimy NTLM/Kerberos, instance SQL a webový hostitel) do config\\state\\sp_accounts_config.json, aktualizuje hlavní okno instalátoru a zavře toto dialogové okno.\n\nNa rozdíl od „Vytvořit účty AD, SPN a SQL“ nyní NEPROVÁDÍ žádné změny v AD, SQL ani v registru — uložené hodnoty budou automaticky použity v navazujících krocích instalace (AD DS, SQL, PSConfig). Zakázáno v Režimu 2 (Samostatný).\n\nPříklad: Klikněte v Režimu 3 před spuštěním instalace (ještě ve WORKGROUP) nebo v Režimu 1, když účty AD/SQL již existují a chcete je pouze uložit pro instalátor.",
       "AccKerbBtnCancel": "Zavře okno konfigurace účtů bez uložení neuložených úprav v polích formuláře a bez aktualizace polí v hlavním okně instalátoru.\n\nPoznámka: Pokud jste již dříve klikli na „Vytvořit účty AD, SPN a SQL“, byla tato konfigurace již uložena a změny aplikované v AD/SQL/registru se nevracejí zpět.\n\nPříklad: Klikněte pro ukončení prohlížení pouze pro čtení (např. Režim 2 Samostatný) nebo zahození nechtěných úprav názvů účtů a hesel.",
       "AccKerbChkRelaxPwd": "Volitelná možnost výhradně pro izolovanou laboratoř Režimu 3 (lokální řadič domény AD DS). Při zaškrtnutí může instalátor zmírnit místní zásadu Default Domain Password Policy na lokálním DC, pokud zadané heslo účtu služby nesplňuje složitost AD. Ve výchozím nastavení zakázáno z bezpečnostních důvodů a trvale blokováno v Režimu 1 (existující produkční doména).\n\nPříklad: Ponechte nezaškrtnuto se silným heslem (např. Pa$$w0rd!2026) nebo povolte výslovně jen na testovacím virtuálním počítači Režimu 3.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Aktualizace zabezpečení databáze odvolání UEFI Secure Boot DBX pro Windows Server 2012 R2. Blokuje spouštění známých zranitelných zavaděčů při startu systému.",
       "kb5031419": "Závěrečná měsíční souhrnná aktualizace zabezpečení a kvality pro Windows Server 2012 R2. Instaluje kumulativní opravy zabezpečení a spolehlivosti jádra OS, IIS, SMB, Kerberosu a základních služeb Windows.",
       "kb5029915": "Souhrnná aktualizace zabezpečení a kvality pro .NET Framework 3.5 na Windows Server 2012 R2. Opravuje bezpečnostní zranitelnosti a chyby běhového prostředí .NET 3.5 používaného WIF 3.5 a staršími součástmi SharePointu.",
-      "kb5131083": "Aktualizace servisního zásobníku (SSU) 2026-11 pro Windows Server 2016 aktualizující servisní stroj Windows (CBS). Musí být nainstalována před nejnovější kumulativní aktualizací pro spolehlivou instalaci.",
-      "kb5131291": "Kumulativní aktualizace 2026-11 pro Windows Server 2016. Instaluje všechny kumulativní opravy zabezpečení a kvality jádra Windows, IIS, AD DS, Kerberosu a síťových funkcí.",
+      "kb5134638": "Aktualizace servisního zásobníku (SSU) 2026-12 pro Windows Server 2016 aktualizující servisní stroj Windows (CBS). Musí být nainstalována před nejnovější kumulativní aktualizací pro spolehlivou instalaci.",
+      "kb5143581": "Kumulativní aktualizace 2026-12 pro Windows Server 2016. Instaluje všechny kumulativní opravy zabezpečení a kvality jádra Windows, IIS, AD DS, Kerberosu a síťových funkcí.",
       "kb5005112": "Překlenovací aktualizace servisního zásobníku (Bridge SSU) pro Windows Server 2019. Povinný předpoklad umožňující čistým obrazům WS2019 instalovat moderní nejnovější kumulativní aktualizace (LCU).",
-      "kb5136490": "Kumulativní aktualizace 2026-11 pro Windows Server 2019. Aplikuje všechna kumulativní vylepšení zabezpečení a spolehlivosti jádra OS, IIS, Kerberosu a Active Directory.",
+      "kb5143582": "Kumulativní aktualizace 2026-12 pro Windows Server 2019. Aplikuje všechna kumulativní vylepšení zabezpečení a spolehlivosti jádra OS, IIS, Kerberosu a Active Directory.",
       "kb974405": "Nainstaluje Windows Identity Foundation (WIF) pro Windows 7 SP1 x64 (klientský ekvivalent serverové funkce WIF). Poskytuje ověřování na základě deklarací (Claims) vyžadované pro SharePoint 2010/2013.",
       "kb976462": "Oprava WCF Data Services pro Windows 7 SP1 x64 vyžadovaná pro SharePoint 2010. Umožňuje správnou funkci datových služeb REST/OData (ListData.svc) ve vývojových instalacích na Windows 7.",
       "kb4490628": "Překlenovací aktualizace servisního zásobníku (Bridge SSU) 2019-03 pro Windows 7 SP1 x64. Nezbytný předpoklad před instalací podpory podepisování kódu SHA-2 a novějších souhrnů.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Nainstaluje běhové prostředí Microsoft .NET Framework 4.8 offline. Poskytuje plnou podporu TLS 1.2, moderní rozhraní API pro PowerShell/SSMS/SQL Server a aktualizovaný CLR vyžadovaný SharePointem.",
       "kb3191564": "Nainstaluje Windows Management Framework 5.1 (PowerShell 5.1) na Windows Server 2012 R2 a Windows 8.1. Poskytuje moderní engine PowerShellu vyžadovaný automatizací instalátoru a skripty správy farmy.",
       "kb5031003": "Závěrečná souhrnná aktualizace zabezpečení a kvality pro .NET Framework 4.8 na Windows Server 2012 R2. Aplikuje kumulativní opravy zabezpečení a spolehlivosti pro CLR a ASP.NET.",
-      "kb5127684": "Kumulativní aktualizace 2026-10 pro .NET Framework 4.8 na Windows Server 2016. Aktualizuje běhová prostředí .NET 4.8 a ASP.NET nejnovějšími opravami zabezpečení a spolehlivosti.",
-      "kb5127685": "Kumulativní aktualizace 2026-10 pro .NET Framework 3.5 a 4.8 na Windows Server 2019. Přináší kumulativní opravy zabezpečení a kvality pro obě prostředí .NET používaná SharePointem.",
+      "kb5137295": "Kumulativní aktualizace 2026-12 pro .NET Framework 4.8 na Windows Server 2016. Aktualizuje běhová prostředí .NET 4.8 a ASP.NET nejnovějšími opravami zabezpečení a spolehlivosti.",
+      "kb5137289": "Kumulativní aktualizace 2026-12 pro .NET Framework 3.5 a 4.8 na Windows Server 2019. Přináší kumulativní opravy zabezpečení a kvality pro obě prostředí .NET používaná SharePointem.",
       "kb4532941": "Souhrnná aktualizace zabezpečení a kvality (2020-01) pro .NET Framework 4.8 na Windows 7 SP1 x64. Opravuje bezpečnostní chyby a zlepšuje stabilitu běhového prostředí .NET 4.8.",
       "kb5020878": "Souhrnná aktualizace zabezpečení a kvality (2022-12) pro .NET Framework 4.8 na Windows 8.1 x64. Aplikuje závěrečné opravy zabezpečení a kvality běhového prostředí .NET 4.8.",
-      "kb5136487": "Kumulativní aktualizace 2026-11 pro Windows Server 2022 (21H2). Instaluje kumulativní opravy zabezpečení a spolehlivosti jádra Windows, IIS, Kerberosu a Active Directory.",
-      "kb5127687": "Kumulativní aktualizace 2026-10 pro .NET Framework 3.5 a 4.8 na Windows Server 2022. Aktualizuje obě prostředí .NET aktuálními opravami zabezpečení a stability ASP.NET a CLR.",
+      "kb5143584": "Kumulativní aktualizace 2026-12 pro Windows Server 2022 (21H2). Instaluje kumulativní opravy zabezpečení a spolehlivosti jádra Windows, IIS, Kerberosu a Active Directory.",
+      "kb5137287": "Kumulativní aktualizace 2026-12 pro .NET Framework 3.5 a 4.8 na Windows Server 2022. Aktualizuje obě prostředí .NET aktuálními opravami zabezpečení a stability ASP.NET a CLR.",
       "kb5066791": "Kumulativní aktualizace 2025-10 pro Windows 10 verze 22H2 x64. Přivádí klientský OS Windows 10 na nejnovější úroveň oprav zabezpečení a spolehlivosti.",
       "kb5066135": "Kumulativní aktualizace 2025-10 pro .NET Framework 3.5 a 4.8 na Windows 10 22H2 x64. Přináší kumulativní opravy zabezpečení a kvality pro běhová prostředí .NET.",
       "kb5043080": "Kontrolní kumulativní aktualizace 2024-09 (Checkpoint CU) pro Windows 24H2 (WS2025 / Windows 11). Povinný výchozí kontrolní bod vyžadovaný před instalací následných kumulativních aktualizací 24H2.",
-      "kb5136489": "Kumulativní aktualizace 2026-11 pro Windows Server 2025 (24H2). Instaluje kumulativní opravy zabezpečení a kvality pro IIS, AD DS, síť a jádro OS.",
-      "kb5132061": "Kumulativní aktualizace 2026-11 pro Windows 11 (24H2 / 25H2) x64. Aplikuje kumulativní vylepšení zabezpečení a spolehlivosti na klientský operační systém.",
-      "kb5127690": "Kumulativní aktualizace 2026-10 pro .NET Framework 3.5 a 4.8.1 na Windows Server 2025 / Windows 11 24H2. Aktualizuje obě prostředí .NET aktuálními opravami zabezpečení a spolehlivosti.",
+      "kb5143580": "Kumulativní aktualizace 2026-12 pro Windows Server 2025 (24H2). Instaluje kumulativní opravy zabezpečení a kvality pro IIS, AD DS, síť a jádro OS.",
+      "kb5143579": "Kumulativní aktualizace 2026-12 pro Windows 11 (24H2 / 25H2) x64. Aplikuje kumulativní vylepšení zabezpečení a spolehlivosti na klientský operační systém.",
+      "kb5137282": "Kumulativní aktualizace 2026-12 pro .NET Framework 3.5 a 4.8.1 na Windows Server 2025 / Windows 11 24H2. Aktualizuje obě prostředí .NET aktuálními opravami zabezpečení a spolehlivosti.",
       "prep-7zip": "Rozbalí přenosný archivační nástroj 7-Zip (7z.exe) do složky InstallersUnpacked\\7zip. Navazující přípravné kroky jej využívají k rozbalování obrazů ISO, samorozbalovacích balíčků EXE a archivů CAB.",
       "prereq-sqlncli-2008r2": "Nainstaluje Microsoft SQL Server 2008 R2 SP3 Native Client s podporou TLS 1.2 (KB4057113). Vyžadován SharePointem 2010 pro zabezpečenou komunikaci s databázemi SQL Serveru.",
       "prereq-sqlclr-2008r2": "Nainstaluje SQL Server 2008 R2 SP3 System CLR Types (datové typy SQL geometry, geography a hierarchyid). Povinný předpoklad pro součásti sestav a BI v SharePointu 2010.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Nainstaluje Cumulative Update 7 pro AppFabric 1.1 (KB3092423). Nejnovější souhrnná aktualizace Microsoftu pro AppFabric opravující úniky paměti, zamrzání Distributed Cache a problémy spolehlivosti clusteru.",
       "prereq-appfabric-hf": "Nainstaluje opravu Garbage Collection pro AppFabric 1.1 na .NET 4.6+ (KB3199763). Zabraňuje pádům a zasekávání služby Distributed Cache při běhu na .NET Framework 4.6 nebo 4.8.",
       "prereq-vcredist2012": "Nainstaluje Microsoft Visual C++ 2012 Update 4 Redistributable (x64). Vyžadováno nativními součástmi C++ (včetně vyhledávacích a indexovacích modulů) v SharePoint Serveru 2016 a 2019.",
-      "prereq-vcredist-v14": "Nainstaluje nejnovější sjednocený balíček Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37029.0). Plně zpětně kompatibilní prostředí v14 nahrazující starší VC++ 2015/2017/2019/2022 pro SharePoint Server 2016, 2019 a SE s aktuálními opravami zabezpečení a bez konfliktů se SQL Serverem.",
+      "prereq-vcredist-v14": "Nainstaluje nejnovější sjednocený balíček Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37025.0). Plně zpětně kompatibilní prostředí v14 nahrazující starší VC++ 2015/2017/2019/2022 pro SharePoint Server 2016, 2019 a SE s aktuálními opravami zabezpečení a bez konfliktů se SQL Serverem.",
       "install-adds-environment": "Nakonfiguruje prostředí Active Directory Režimu 3: povýší tohoto hostitele na řadič domény nové doménové struktury AD DS + DNS, vytvoří kořenový klíč KDS (pro gMSA), vytvoří OU a účty služeb SharePoint/SQL a zaregistruje záznamy Kerberos SPN.",
       "prep-sql-installer": "Extrahuje stažené instalační médium nebo obraz ISO Microsoft SQL Serveru do složky InstallersUnpacked a připraví soubory pro bezobslužnou instalaci lokální instance SHAREPOINT.",
       "sql-install": "Provede bezobslužnou instalaci lokální instance Microsoft SQL Serveru (SHAREPOINT) podle vygenerovaného souboru SETUP.INI (kolace Latin1_General_CI_AS_KS_WS, povolený TCP/IP, nakonfigurované účty služeb a volitelně SQL Agent).",

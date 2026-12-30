@@ -845,48 +845,48 @@
         "Name": "Preverjanje ponovnega zagona sistema (po posodobitvi SharePoint CU {0})",
         "Phase": "Ponovni zagon sistema"
       },
-      "kb5131083": {
-        "Name": "2026-11 Servicing Stack Update — SSU for Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Servicing Stack Update — SSU for Windows Server 2016 x64 (KB5134638)",
         "Phase": "Posodobitve OS"
       },
-      "kb5131291": {
-        "Name": "2026-11 Cumulative Update for Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Cumulative Update for Windows Server 2016 x64 (KB5143581)",
         "Phase": "Posodobitve OS"
       },
-      "kb5127684": {
-        "Name": "2026-10 Cumulative Update for .NET Framework 4.8 on Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Cumulative Update for .NET Framework 4.8 on Windows Server 2016 x64 (KB5137295)",
         "Phase": "Posodobitve OS"
       },
-      "kb5136490": {
-        "Name": "2026-11 Cumulative Update for Windows Server 2019 x64 (KB5136490 — supersedes KB5131085)",
+      "kb5143582": {
+        "Name": "2026-12 Cumulative Update for Windows Server 2019 x64 (KB5143582 — supersedes KB5134640)",
         "Phase": "Posodobitve OS"
       },
-      "kb5127685": {
-        "Name": "2026-10 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "Posodobitve OS"
       },
-      "kb5136487": {
-        "Name": "2026-11 Cumulative Update for Windows Server 2022 21H2 x64 (KB5136487 — supersedes KB5131090)",
+      "kb5143584": {
+        "Name": "2026-12 Cumulative Update for Windows Server 2022 21H2 x64 (KB5143584 — supersedes KB5133464)",
         "Phase": "Posodobitve OS"
       },
-      "kb5127687": {
-        "Name": "2026-10 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2022 x64 (KB5137287)",
         "Phase": "Posodobitve OS"
       },
       "kb5043080": {
         "Name": "2024-09 Checkpoint Cumulative Update for 24H2 x64 Systems (KB5043080)",
         "Phase": "Posodobitve OS"
       },
-      "kb5136489": {
-        "Name": "2026-11 Cumulative Update for Windows Server 2025 24H2 x64 (KB5136489 — supersedes KB5131080)",
+      "kb5143580": {
+        "Name": "2026-12 Cumulative Update for Windows Server 2025 24H2 x64 (KB5143580 — supersedes KB5134635)",
         "Phase": "Posodobitve OS"
       },
-      "kb5132061": {
-        "Name": "2026-11 Cumulative Update for Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Cumulative Update for Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "Posodobitve OS"
       },
-      "kb5127690": {
-        "Name": "2026-10 Cumulative Update for .NET Framework 3.5 & 4.8.1 on 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 Cumulative Update for .NET Framework 3.5 & 4.8.1 on 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "Posodobitve OS"
       },
       "kb4490628": {
@@ -1002,6 +1002,17 @@
     "SqlDiagStep4": "4. Pripravljenost SQL",
     "SqlDiagSection1Title": "1. Parametri SQL Server (Omrežje, Različica, Predložna zbirka 'model', MAXDOP, Paralelizem, RAM)",
     "SqlDiagSection2Title": "2. Računi in dovoljenja v SQL Server (Namestitveni račun in Storitveni račun farme)",
+    "SqlDiagTabParams": "1. Parametri SQL in računi",
+    "SqlDiagTabDatabasesFmt": "2. Obstoječe zbirke podatkov in farme ({0})",
+    "SqlDiagSection3Title": "Obstoječe uporabniške zbirke na SQL Serverju (Lastnik in zaznani računi farme)",
+    "SqlDiagColDbType": "Vrsta",
+    "SqlDiagColDbName": "Zbirka podatkov",
+    "SqlDiagColDbOwner": "Lastnik (Ustvarjalec)",
+    "SqlDiagColDbAccounts": "Zaznani računi farme / DB",
+    "SqlDiagColDbCompatSize": "Združ. / Velikost",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "V tem primerku SQL Serverja ni uporabniških zbirk podatkov (čist primerek).",
+    "SqlDiagDbNotConnected": "Povežite se s SQL Serverjem za ogled obstoječih zbirk podatkov, lastnikov in računov farme.",
     "SqlDiagColCat": "Kat.",
     "SqlDiagColParam": "Parameter SQL / Omrežje",
     "SqlDiagColCurrent": "Trenutna vrednost",
@@ -1022,6 +1033,9 @@
     "SqlDiagStatusWarn": "⚠ OPOZ.",
     "SqlDiagStatusFail": "✕ NAPAKA",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (auto)",
+    "SqlDiagStatusOkOpt": "✓ OK (izb.)",
+    "SqlDiagStatusCheck": "? PREVERI",
     "SqlDiagPillMode1": "[M1: FARM] Popolna / Farma",
     "SqlDiagPillMode2": "[M2: AUTO] Samostojni",
     "SqlDiagPillMode3": "[M3: 1-SRV] Farma na enem strežniku",
@@ -1036,6 +1050,19 @@
     "SqlDiagMsgApplyingFmt": "Uveljavljanje konfiguracije v SQL Server ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] Račun '{0}' in parametri SQL (MAXDOP=1, model=120) so uspešno konfigurirani!",
     "SqlDiagMsgApplyErrPrefix": "[X] Napaka",
+    "SqlDiagTipRowHint": "ℹ Pomaknite miško na vrstico za opis, stanje pred spremembo SQL in druge vrednosti",
+    "SqlDiagTipSecAssessment": "Ocena",
+    "SqlDiagTipSecBefore": "Pred uveljavitvijo na SQL",
+    "SqlDiagTipSecCurrent": "Trenutna vrednost",
+    "SqlDiagTipSecApplyEffect": "Učinek uveljavitve na SQL",
+    "SqlDiagTipSecPossible": "Druge možne vrednosti",
+    "SqlDiagTipStateChanged": "SPREMENJENO z uveljavitvijo na SQL",
+    "SqlDiagTipStateUnchanged": "Brez spremembe (vrednost je ostala enaka)",
+    "SqlDiagTipStateNotRun": "V tej seji še ni bilo izvedeno (začetno stanje)",
+    "SqlDiagTipStateNotManaged": "Se ne spreminja z uveljavitvijo na SQL",
+    "SqlDiagMsgApplyChangedFmt": "[OK] Uveljavitev na SQL končana — spremenjeno ({0}): {1}. Pomaknite na vrstico za prej/potem.",
+    "SqlDiagMsgApplyNoChange": "[OK] Uveljavitev na SQL končana — 0 sprememb (vse izbrane nastavitve SQL so bile že nastavljene).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Končano brez sprememb motorja — spreminjanje MAXDOP, model in Cost/CLR zahteva sysadmin.",
     "SqlDiagProgressStep1": "Korak 1/4: Omrežje, naslovi IP, vrata TCP in vzdevek SQL Client...",
     "SqlDiagProgressStep2": "Korak 2/4: Različica SQL, raven združljivosti zbirke 'model' (120), MAXDOP in paralelizem...",
     "SqlDiagProgressStep3": "Korak 3/4: Preverjanje dovoljenj računov v SQL Server (dbcreator, securityadmin)...",
@@ -1322,7 +1349,7 @@
     "AccKerbColRole": "Vloga računa",
     "AccKerbColAccount": "Račun (DOMENA\\uporabnik ali gMSA$)",
     "AccKerbColDesc": "Zahtevana dovoljenja in namen",
-    "AccKerbRoleInstall": "Namestitveni račun (sp-install):",
+    "AccKerbRoleInstall": "Namestitveni račun (sp-installer):",
     "AccKerbDescInstall": "Lokalni skrbnik + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Račun farme (sp-farm):",
     "AccKerbDescFarm": "Storitveni račun za ConfigDB, Središčno skrbništvo in SPTimerV4",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Seznam komponent za prenos s posameznimi potrditvenimi polji [v].\nPreklapljajte potrditvena polja v prvem stolpcu, da ročno vključite ali preskočite posamezne datoteke. Z desnim klikom na vrstico odprete članek KB ali kopirate URL za prenos.\n\nPrimer: Ročno počistite SSMS, če na tem gostitelju ne potrebujete orodij za upravljanje SQL.",
       "ExtractShowAll": "Poleg paketov, ki še potrebujejo razširjanje, prikaže tudi pakete, ki so že razširjeni in pripravljeni.\nPrivzeto ni potrjeno, da ostane pogled osredotočen na čakajoče elemente priprave.\n\nPrimer: Potrdite za pregled ciljnih map in stanja pripravljenosti vseh razširjenih namestitvenih programov.",
       "AutoLogon": "Samodejno prijavi trenutni račun Windows po ponovnih zagonih, ki jih zahtevajo posodobitve Windows, povišanje AD DS in namestitveni program SharePoint.\nMed namestitvijo začasno nastavi Winlogon AutoAdminLogon in ga po koncu samodejno odstrani za povsem nenadzorovano izvedbo.\n\nPrimer: Omogočite v virtualnih računalnikih (Način 3 zahteva več ponovnih zagonov), zraven vnesite geslo trenutnega računa in pustite, da se namestitev izvede samodejno.",
-      "AutoLogonPassword": "Geslo trenutno prijavljenega uporabnika Windows, ki ga uporablja izključno mehanizem AutoLogon pri ponovnih zagonih med namestitvijo.\nUjemati se mora s trenutnim geslom Windows aktivnega interaktivnega uporabnika.\n\nPrimer: Geslo za sp-install ali Administrator (npr. q1! v laboratorijskem VM).",
+      "AutoLogonPassword": "Geslo trenutno prijavljenega uporabnika Windows, ki ga uporablja izključno mehanizem AutoLogon pri ponovnih zagonih med namestitvijo.\nUjemati se mora s trenutnim geslom Windows aktivnega interaktivnega uporabnika.\n\nPrimer: Geslo za sp-installer ali Administrator (npr. q1! v laboratorijskem VM).",
       "InstallStepsSelect": "Stolpec za izbor korakov namestitve [v].\nPotrdite ali počistite korake za izvedbo (zahtevane odvisnosti se označijo samodejno, že zaključeni koraki pa se preskočijo). Kliknite glavo stolpca [v] za preklop vseh korakov hkrati.\n\nPrimer: Počistite SSMS ali ULS Viewer, če na tem strežniku ne potrebujete skrbniških orodij.",
       "WizardRunLive": "V živo izvaja ukaze PSConfig in vzdrževanja neposredno na zavihku 2 tega okna s sprotnim spremljanjem napredka in samodejno analizo napak PSCDiagnostics.\nPočistite, če želite zagnati PSConfig.exe v ločenem klasičnem oknu konzole.\n\nPrimer: Potrjeno (priporočeno) za sledenje korakom 1–10 in takojšnjo diagnostiko vzroka napake.",
       "WizardOpNewFarm": "Ustvari popolnoma novo strežniško farmo SharePoint (psconfig -cmd configdb -create).\nNa ciljnem SQL Server ustvari novo konfiguracijsko zbirko podatkov (SharePoint_Config) in zbirko vsebine Središčnega skrbništva. Uporabite na prvem strežniku farme.\n\nPrimer: Začetna nastavitev nove farme v Načinu 3 (Farma na enem strežniku) ali prvega vozlišča večstrežniške farme.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Ponudnik preverjanja pristnosti Windows za Središčno skrbništvo (NTLM ali Negotiate/Kerberos).\nNTLM deluje takoj brez zapisov SPN. Negotiate (Kerberos) ponuja močnejšo varnost in delegiranje, vendar zahteva veljavne zapise HTTP SPN v Active Directory.\n\nPrimer: NTLM (najvarnejša privzeta izbira) ali Negotiate (Kerberos) v strogih okoljih s Kerberos.",
       "WizardSkipHelp": "Preskoči ukaz 'psconfig -cmd helpcollections -installall' (namestitev vgrajenih zbirk pomoči SharePoint).\nPrihrani približno 1–3 minute pri konfiguraciji farme. Priročno pri hitrih ponovnih gradnjah laboratorijev; v produkciji pustite neoznačeno.\n\nPrimer: Potrjeno za hitre testne VM; neoznačeno za popolne produkcijske uvedbe.",
       "WizardSaveJson": "Shrani parametre konfiguracije farme v ponovno uporabno datoteko z odgovori JSON (sp_farm_config.json) v imeniku stanja.\nOmogoča poznejše ponovno nalaganje popolnoma enakih imen zbirk podatkov, vrat in računov prek gumba 'Naloži JSON...'.\n\nPrimer: Potrjeno pri standardizaciji ponovljivih uvedb v okoljih dev, staging in prod.",
-      "AccInstall": "Namestitveni račun (Setup Account, npr. sp-install), ki se uporablja za zagon namestitvenega programa SharePoint, PSConfig in skrbništva PowerShell.\n\nDodatne nastavitve računa (poleg privzetega uporabnika AD):\n• AD: PasswordNeverExpires, CannotChangePassword; pri Kerberos: TrustedForDelegation + šifriranje AES128/AES256/RC4 (OU SharePoint).\n• Skupine Windows: lokalni Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: prijava Windows + vlogi dbcreator in securityadmin (v laboratoriju Načina 3 tudi sysadmin).\n• SharePoint: privzeti glavni skrbnik korenske zbirke mest (ločite od področij aplikacij IIS).\n\nPrimer: SPFARM\\sp-install (Način 3) ali CORP\\sp-install (Način 1).",
+      "AccInstall": "Namestitveni račun (Setup Account, npr. sp-installer), ki se uporablja za zagon namestitvenega programa SharePoint, PSConfig in skrbništva PowerShell.\n\nDodatne nastavitve računa (poleg privzetega uporabnika AD):\n• AD: PasswordNeverExpires, CannotChangePassword; pri Kerberos: TrustedForDelegation + šifriranje AES128/AES256/RC4 (OU SharePoint).\n• Skupine Windows: lokalni Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: prijava Windows + vlogi dbcreator in securityadmin (v laboratoriju Načina 3 tudi sysadmin).\n• SharePoint: privzeti glavni skrbnik korenske zbirke mest (ločite od področij aplikacij IIS).\n\nPrimer: SPFARM\\sp-installer (Način 3) ali CORP\\sp-installer (Način 1).",
       "AccAppPool": "Identiteta področja spletnih aplikacij IIS (npr. sp-apppool), ki izvaja delovne procese w3wp.exe za spletna mesta končnih uporabnikov SharePoint.\n\nDodatne nastavitve računa (poleg privzetega uporabnika AD):\n• AD: PasswordNeverExpires, CannotChangePassword; pri Kerberos: TrustedForDelegation, AES128/AES256/RC4 ter zapisa SPN HTTP/<host> + HTTP/<host>.<domain> (OU SharePoint).\n• Skupine Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (izrecno izključen iz skupin Administrators in WSS_ADMIN_WPG).\n• SQL Server: prijava Windows (CONNECT SQL v Načinu 1; sysadmin v laboratoriju Načina 3) + db_owner za zbirke vsebine (dodeli SharePoint).\n• SharePoint: registriran kot upravljani račun (SPManagedAccount).\n\nPrimer: SPFARM\\sp-apppool (ločuje procese spletne vsebine od skrbniških pravic farme).",
       "AccServices": "Identiteta področja storitvenih aplikacij SharePoint (npr. sp-services), ki izvaja MMS, Secure Store, BDC, App Management in User Profile Service.\n\nDodatne nastavitve računa (poleg privzetega uporabnika AD):\n• AD: PasswordNeverExpires, CannotChangePassword; pri Kerberos: TrustedForDelegation + šifriranje AES128/AES256/RC4 (OU SharePoint).\n• Skupine Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (izrecno izključen iz skupin Administrators in WSS_ADMIN_WPG).\n• SQL Server: prijava Windows (CONNECT SQL v Načinu 1; sysadmin v laboratoriju Načina 3).\n• SharePoint: registriran kot upravljani račun za področje 'SharePoint Web Services Default'.\n\nPrimer: SPFARM\\sp-services (priporočena ločitev od sp-apppool in sp-farm).",
       "AccSearch": "Namenski storitveni račun za SharePoint Search (npr. sp-search) za storitvi OSearch / Host Controller in področje aplikacij Search.\n\nDodatne nastavitve računa (poleg privzetega uporabnika AD):\n• AD: PasswordNeverExpires, CannotChangePassword; pri Kerberos: TrustedForDelegation + šifriranje AES128/AES256/RC4 (OU SharePoint).\n• Skupine Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (izrecno izključen iz skupin Administrators in WSS_ADMIN_WPG).\n• SQL Server: prijava Windows (CONNECT SQL v Načinu 1; sysadmin v laboratoriju Načina 3).\n• SharePoint: registriran kot upravljani račun, dodeljen storitvi Search Service in področju 'SharePoint Search Service Pool'.\n\nPrimer: SPFARM\\sp-search (ločuje obremenitve iskanja od drugih storitvenih aplikacij).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Način preverjanja pristnosti uporabnikov za novo spletno aplikacijo.\n• Claims NTLM — priporočen standard (deluje takoj brez SPN).\n• Claims Kerberos (Negotiate) — najvišja varnost in delegiranje, zahteva HTTP SPN.\n• Classic NTLM — podedovani način samo za SP 2010.\n\nPrimer: Claims NTLM (najpogosteje) ali Claims Kerberos v domenah, nastavljenih za Kerberos.",
       "WizardWaDb": "Ime zbirke vsebine (Content Database) v SQL Server, v kateri so shranjeni vsi dokumenti, seznami in strani te spletne aplikacije.\n\nPrimer: WSS_Content (privzeto), WSS_Content_Intranet ali SP_Content_Portal80.",
       "WizardSiteTitle": "Prikazni naslov korenske zbirke mest v glavi portala in zavihku brskalnika.\nPozneje ga lahko kadar koli spremenite v Nastavitvah mesta.\n\nPrimer: SharePoint Intranet, Poslovni portal ali Laboratorij SP2013.",
-      "WizardSiteAdmin1": "Glavni skrbnik zbirke mest (Primary Site Collection Administrator) s popolnim nadzorom nad novim korenskim mestom.\nObičajno namestitveni račun (sp-install) ali imenovani skrbnik SharePoint v obliki DOMENA\\uporabnik.\n\nPrimer: SPFARM\\sp-install ali CORP\\janez.novak.",
+      "WizardSiteAdmin1": "Glavni skrbnik zbirke mest (Primary Site Collection Administrator) s popolnim nadzorom nad novim korenskim mestom.\nObičajno namestitveni račun (sp-installer) ali imenovani skrbnik SharePoint v obliki DOMENA\\uporabnik.\n\nPrimer: SPFARM\\sp-installer ali CORP\\janez.novak.",
       "WizardSiteAdmin2": "Izbirni rezervni skrbnik zbirke mest (Secondary Site Collection Administrator).\nPriporočeno v produkciji za primer, da je glavni skrbniški račun zaklenjen ali nedosegljiv; v laboratorijih lahko ostane prazno.\n\nPrimer: Prazno v laboratorijih ali SPFARM\\Administrator / CORP\\sp-admin2 v produkciji.",
       "WizardSiteTemplate": "Začetna predloga korenske zbirke mest, ki določa njeno postavitev, knjižnice in aktivirane funkcije.\n• STS#0 — Klasično skupinsko mesto (podprto v vseh različicah SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — Sodobne predloge (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Objavljanje, Središče za dokumente, Wiki (SharePoint Server).\n\nPrimer: STS#0 - Team Site (Classic) za SP 2010–2016 ali STS#3 za SP 2019/SE.",
       "WizardSiteLang": "Jezik uporabniškega vmesnika (LCID) na novo ustvarjene korenske zbirke mest.\nOpomba: Izbrani jezik mora biti že nameščen v SharePoint (kot osnovni jezik ali jezikovni paket), sicer ustvarjanje mesta ne bo uspelo.\n\nPrimer: 1033 - English (en-US) (vedno na voljo) ali 1060 - Slovenščina (sl-SI) po namestitvi slovenskega jezikovnega paketa.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Kratko ime NetBIOS domene Active Directory (največ 15 znakov, velike črke, brez pik), uporabljeno v prijavah DOMENA\\uporabnik.\nVsaka sprememba samodejno posodobi predpono v vseh spodnjih poljih računov SharePoint in SQL (ne glede na to, v katerih ugnezdenih OU v AD se računi nahajajo).\n\nPrimer: SPFARM (za spfarm.local) ali CORP (za corp.company.local).",
       "AdPromoteDc": "Namesti Active Directory Domain Services (AD DS) + DNS in v Načinu 3 samodejno poviša ta strežnik v krmilnik domene (DC), kadar je trenutno v delovni skupini (WORKGROUP).\nPočistite samo, če nameravate strežnik najprej ročno pridružiti obstoječi zunanji domeni AD.\n\nPrimer: Potrjeno za samostojne laboratorije Načina 3 (sproži 1 samodejni ponovni zagon po povišanju DC).",
       "AdDsrmPassword": "Skrbniško geslo načina za obnovitev imeniških storitev (DSRM — Directory Services Restore Mode), zahtevano pri povišanju krmilnika domene.\nUporablja se samo ob obnovitvenem zagonu AD (ločeno od običajnih domenskih prijav). Izpolnjevati mora pravila zapletenosti Windows (8+ znakov, velike/male črke, številka, simbol).\n\nPrimer: Pa$$w0rd (v laboratorijih) ali močno obnovitveno geslo, shranjeno v trezorju.",
-      "AccountsPassword": "Začetno geslo, ki se uporabi pri ustvarjanju storitvenih računov AD (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) in posreduje konfiguraciji farme.\nV produkciji nastavite edinstvena gesla za posamezne račune ali uporabite gMSA, kjer je podprto.\n\nPrimer: q1! (privzeto laboratorijsko geslo v lokalnem AD Načina 3) ali geslo, skladno s pravilnikom podjetja.",
+      "AccountsPassword": "Začetno geslo, ki se uporabi pri ustvarjanju storitvenih računov AD (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) in posreduje konfiguraciji farme.\nV produkciji nastavite edinstvena gesla za posamezne račune ali uporabite gMSA, kjer je podprto.\n\nPrimer: q1! (privzeto laboratorijsko geslo v lokalnem AD Načina 3) ali geslo, skladno s pravilnikom podjetja.",
       "UseSqlGmsa": "Nastavi SQL Server Engine in Agent za izvajanje pod skupinsko upravljanimi storitvenimi računi (gMSA, ki se končajo z '$', npr. SPFARM\\sql-engine$) s samodejnim kroženjem gesel v AD.\nZahteva Active Directory (WS 2012+) in korenski ključ KDS. Odpravi ročno vzdrževanje gesel storitev SQL.\n\nPrimer: Omogočite v utrjenih okoljih AD za brezskrbno upravljanje gesel SQL; v preprostih laboratorijih pustite neoznačeno.",
       "SpAuthMode": "Ciljni protokol preverjanja pristnosti Windows za spletne aplikacije SharePoint in diagnostiko.\n• NTLM — najpreprostejša nastavitev, ne zahteva SPN ali delegiranja.\n• Kerberos (Negotiate) — manjša obremenitev DC in podpora dvostopenjskemu delegiranju (double-hop) v SQL/BI, zahteva HTTP SPN.\n\nPrimer: NTLM za hitro nastavitev ali Kerberos (Negotiate) pri delegiranih povezavah BI/SQL.",
       "SqlAuthMode": "Ciljni protokol preverjanja pristnosti za povezave iz SharePoint v SQL Server.\nPri nastavitvi Kerberos orodje preveri/registrira zapise SPN MSSQLSvc na računu sql-engine in v SQL sys.dm_exec_connections preveri auth_scheme = KERBEROS.\n\nPrimer: NTLM (za lokalni SQL na istem strežniku) ali Kerberos (priporočeno za oddaljene domenske strežnike SQL).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "Seznam jezikovnih paketov SharePoint s potrditvenimi polji.\nKliknite katero koli vrstico, da vklopite ali izklopite prenos tega jezikovnega paketa skupaj z njegovimi orodji Proofing Tools.\n\nPrimer: Označite Slovenščina (sl-SI) in Nemščina (de-DE), nato kliknite 'Uporabi in zapri'.",
       "ElevAdminUser": "Ime računa s pravicami lokalnega skrbnika (Administrator), ki se uporabi za dvig pravic (UAC) procesa namestitvenega programa.\nPodpira lokalno (.\\Administrator) in domensko (DOMENA\\uporabnik) obliko.\n\nPrimer: .\\Administrator (lokalni skrbnik) ali SPFARM\\Administrator (domenski skrbnik).",
       "ElevAdminPass": "Geslo za zgoraj določeni skrbniški račun Windows, uporabljeno izključno za zagon procesa s povišanimi pravicami.\n\nPrimer: Geslo lokalnega računa Administrator (npr. q1! v laboratorijskem VM).",
-      "SharePointAdOu": "Ciljna organizacijska enota (OU) v Active Directory, kjer bodo ustvarjeni NOVI storitveni računi SharePoint (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nPodpira poljubno ugnezdene poti OU (npr. OU=SharePoint,OU=ServiceAccounts) ali polne DN. Obstoječi računi se poiščejo v celotnem poddrevesu domene in se nikoli ne premaknejo iz trenutnih OU ali varnostnih skupin.\n\nPrimer: OU=SharePoint,OU=ServiceAccounts ali OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Ciljna organizacijska enota (OU) v Active Directory, kjer bodo ustvarjeni NOVI storitveni računi SharePoint (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nPodpira poljubno ugnezdene poti OU (npr. OU=SharePoint,OU=ServiceAccounts) ali polne DN. Obstoječi računi se poiščejo v celotnem poddrevesu domene in se nikoli ne premaknejo iz trenutnih OU ali varnostnih skupin.\n\nPrimer: OU=SharePoint,OU=ServiceAccounts ali OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Ločena organizacijska enota (OU) ali vsebnik v Active Directory za NOVE storitvene račune SQL Server (sql-engine / sql-agent, standardne ali gMSA) — neodvisno od računov SharePoint.\nPodpira ugnezdene OU in vgrajeni vsebnik gMSA (CN=Managed Service Accounts). Obstoječi računi SQL v kateri koli OU se samodejno zaznajo z iskanjem po celotnem poddrevesu domene.\n\nPrimer: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra ali CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Odpre namensko konfiguracijsko okno za domeno Active Directory (FQDN, NetBIOS, ločene ugnezdene OU za SharePoint in SQL), vse storitvene račune (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), gesla, šifrirni stavek farme in diagnostiko NTLM / Kerberos (SPN).\n\nPrimer: Kliknite pred namestitvijo v Načinu 1 ali Načinu 3 za prilagoditev domene AD, poti OU, imen/gesel računov, omogočenje SQL gMSA ali preklop preverjanja pristnosti na Kerberos.",
-      "AccKerbBtnVerify": "Izvede diagnostično preverjanje samo za branje (NE spreminja AD, SQL, registra ali konfiguracijskih datotek) z uporabo trenutnih vrednosti obrazca in zgoraj izpiše poročilo [PASS]/[WARN]/[FAIL].\n\nPreveri:\n• domeno AD, DNS, funkcije AD DS/DNS (Način 3) in korenski ključ KDS (gMSA),\n• obstoj, omogočeno stanje in prijavo z geslom za vseh 8 računov v AD (ter lokalnega skrbnika za sp-install in odsotnost skrbniških pravic za sp-crawl),\n• DisableLoopbackCheck, delujočo povezavo SQL in vloge SQL (dbcreator/securityadmin/sysadmin),\n• zapise SPN (MSSQLSvc/*, HTTP/*), podvojene SPN (setspn -X) in trenutno shemo SQL auth_scheme (NTLM/KERBEROS).\n\nPrimer: Kliknite po urejanju računov, gesel ali preklopu na Kerberos, da pred shranjevanjem preverite, kaj uspe in kaj manjka.",
-      "AccKerbBtnProvision": "Shrani trenutno konfiguracijo v sp_accounts_config.json, takoj nastavi Windows/AD/SQL in samodejno znova izvede celotno preverjanje (to okno ostane odprto).\n\nIzvedena dejanja:\n• Register: nastavi DisableLoopbackCheck=1 in DisableStrictNameChecking=1,\n• AD (ko je v domeni): ustvari manjkajoči korenski ključ KDS (gMSA/DC), manjkajoče OU, storitvene uporabnike ali račune SQL gMSA ter delegiranje/šifriranje Kerberos (razen sp-crawl); obstoječi računi ostanejo v svojih OU,\n• Skupine Windows: doda sp-install in sp-farm v Administrators ter ustrezne račune SP v WSS_WPG/WSS_ADMIN_WPG,\n• SPN in SQL: registrira MSSQLSvc/* in HTTP/* (Kerberos), in če je SQL dosegljiv — ustvari prijave ter dodeli vloge (dbcreator/securityadmin; v Načinu 3 tudi sysadmin).\n\nV delovni skupini (WORKGROUP) shrani samo konfiguracijo (povišanje DC in ustvarjanje potekata v 1. koraku Načina 3). Onemogočeno v Načinu 2.\n\nPrimer: Kliknite na strežniku, pridruženem domeni (Način 1 ali Način 3 po povišanju DC), da takoj ustvarite manjkajoče račune AD, SPN in prijave SQL.",
+      "BtnAccountsKerberos": "Odpre namensko konfiguracijsko okno za domeno Active Directory (FQDN, NetBIOS, ločene ugnezdene OU za SharePoint in SQL), vse storitvene račune (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), gesla, šifrirni stavek farme in diagnostiko NTLM / Kerberos (SPN).\n\nPrimer: Kliknite pred namestitvijo v Načinu 1 ali Načinu 3 za prilagoditev domene AD, poti OU, imen/gesel računov, omogočenje SQL gMSA ali preklop preverjanja pristnosti na Kerberos.",
+      "AccKerbBtnVerify": "Izvede diagnostično preverjanje samo za branje (NE spreminja AD, SQL, registra ali konfiguracijskih datotek) z uporabo trenutnih vrednosti obrazca in zgoraj izpiše poročilo [PASS]/[WARN]/[FAIL].\n\nPreveri:\n• domeno AD, DNS, funkcije AD DS/DNS (Način 3) in korenski ključ KDS (gMSA),\n• obstoj, omogočeno stanje in prijavo z geslom za vseh 8 računov v AD (ter lokalnega skrbnika za sp-installer in odsotnost skrbniških pravic za sp-crawl),\n• DisableLoopbackCheck, delujočo povezavo SQL in vloge SQL (dbcreator/securityadmin/sysadmin),\n• zapise SPN (MSSQLSvc/*, HTTP/*), podvojene SPN (setspn -X) in trenutno shemo SQL auth_scheme (NTLM/KERBEROS).\n\nPrimer: Kliknite po urejanju računov, gesel ali preklopu na Kerberos, da pred shranjevanjem preverite, kaj uspe in kaj manjka.",
+      "AccKerbBtnProvision": "Shrani trenutno konfiguracijo v sp_accounts_config.json, takoj nastavi Windows/AD/SQL in samodejno znova izvede celotno preverjanje (to okno ostane odprto).\n\nIzvedena dejanja:\n• Register: nastavi DisableLoopbackCheck=1 in DisableStrictNameChecking=1,\n• AD (ko je v domeni): ustvari manjkajoči korenski ključ KDS (gMSA/DC), manjkajoče OU, storitvene uporabnike ali račune SQL gMSA ter delegiranje/šifriranje Kerberos (razen sp-crawl); obstoječi računi ostanejo v svojih OU,\n• Skupine Windows: doda sp-installer in sp-farm v Administrators ter ustrezne račune SP v WSS_WPG/WSS_ADMIN_WPG,\n• SPN in SQL: registrira MSSQLSvc/* in HTTP/* (Kerberos), in če je SQL dosegljiv — ustvari prijave ter dodeli vloge (dbcreator/securityadmin; v Načinu 3 tudi sysadmin).\n\nV delovni skupini (WORKGROUP) shrani samo konfiguracijo (povišanje DC in ustvarjanje potekata v 1. koraku Načina 3). Onemogočeno v Načinu 2.\n\nPrimer: Kliknite na strežniku, pridruženem domeni (Način 1 ali Način 3 po povišanju DC), da takoj ustvarite manjkajoče račune AD, SPN in prijave SQL.",
       "AccKerbBtnSave": "Shrani vse nastavitve iz tega okna (domena AD, OU, vseh 8 računov, gesla, Farm Passphrase, gMSA, načina NTLM/Kerberos, primerek SQL in spletni gostitelj) v config\\state\\sp_accounts_config.json, posodobi glavno okno namestitvenega programa in zapre to pogovorno okno.\n\nZa razliko od 'Ustvari račune AD, SPN in SQL' zdaj NE uvaja sprememb v AD, SQL ali registru — shranjene vrednosti bodo samodejno uporabljene v naslednjih korakih namestitve (AD DS, SQL, PSConfig). Onemogočeno v Načinu 2 (Stand-alone).\n\nPrimer: Kliknite v Načinu 3 pred začetkom namestitve (še v WORKGROUP) ali v Načinu 1, ko računi AD/SQL že obstajajo in jih želite le shraniti za namestitveni program.",
       "AccKerbBtnCancel": "Zapre okno za konfiguracijo računov brez shranjevanja neshranjenih sprememb v poljih obrazca in brez posodabljanja polj v glavnem oknu namestitvenega programa.\n\nOpomba: Če ste prej že kliknili 'Ustvari račune AD, SPN in SQL', je bila tista konfiguracija že shranjena in spremembe, že uveljavljene v AD/SQL/registru, se ne razveljavijo.\n\nPrimer: Kliknite za izhod iz pregleda samo za branje (npr. Način 2 Stand-alone) ali za zavrženje nenamernih sprememb imen računov in gesel.",
       "AccKerbChkRelaxPwd": "Izbirna možnost izključno za izolirani laboratorij v Načinu 3 (lokalni krmilnik domene AD DS). Če je potrjeno, lahko namestitveni program sprosti privzeti domenski pravilnik za gesla na lokalnem DC, če vneseno geslo storitvenih računov ne ustreza zapletenosti AD. Zaradi varnosti je privzeto onemogočena in trajno blokirana v Načinu 1 (obstoječa produkcijska domena).\n\nPrimer: Pustite neoznačeno z močnim geslom (npr. Pa$$w0rd!2026) ali jo izrecno omogočite le na testnem VM za enkratno uporabo v Načinu 3.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Varnostna posodobitev zbirke preklicanih podpisov UEFI Secure Boot DBX za Windows Server 2012 R2. Preprečuje izvajanje znanih ranljivih zagonskih nalagalnikov ob zagonu sistema.",
       "kb5031419": "Končni mesečni varnostni in kakovostni zbirni paket za Windows Server 2012 R2. Namesti zbirne varnostne popravke in popravke zanesljivosti jedra OS, IIS, SMB, Kerberos in osnovnih storitev Windows.",
       "kb5029915": "Varnostni in kakovostni zbirni paket za .NET Framework 3.5 v Windows Server 2012 R2. Odpravlja varnostne ranljivosti in napake izvajalnega okolja .NET 3.5, ki ga uporabljajo WIF 3.5 in starejše komponente SharePoint.",
-      "kb5131083": "Posodobitev sklada za servisiranje (SSU, 2026-11) za Windows Server 2016, ki posodobi servisni mehanizem Windows (CBS). Za zanesljivo namestitev mora biti nameščena pred najnovejšo zbirno posodobitvijo.",
-      "kb5131291": "Zbirna posodobitev (2026-11) za Windows Server 2016. Namesti vse zbirne popravke varnosti in kakovosti za jedro Windows, IIS, AD DS, Kerberos in omrežje.",
+      "kb5134638": "Posodobitev sklada za servisiranje (SSU, 2026-12) za Windows Server 2016, ki posodobi servisni mehanizem Windows (CBS). Za zanesljivo namestitev mora biti nameščena pred najnovejšo zbirno posodobitvijo.",
+      "kb5143581": "Zbirna posodobitev (2026-12) za Windows Server 2016. Namesti vse zbirne popravke varnosti in kakovosti za jedro Windows, IIS, AD DS, Kerberos in omrežje.",
       "kb5005112": "Premostitvena posodobitev sklada za servisiranje (Bridge SSU) za Windows Server 2019. Obvezni predhodni korak, ki svežim slikam WS2019 omogoča namestitev sodobnih najnovejših zbirnih posodobitev (LCU).",
-      "kb5136490": "Zbirna posodobitev (2026-11) za Windows Server 2019. Uveljavi vse zbirne izboljšave varnosti in zanesljivosti za jedro OS, IIS, Kerberos in Active Directory.",
+      "kb5143582": "Zbirna posodobitev (2026-12) za Windows Server 2019. Uveljavi vse zbirne izboljšave varnosti in zanesljivosti za jedro OS, IIS, Kerberos in Active Directory.",
       "kb974405": "Namesti Windows Identity Foundation (WIF) za Windows 7 SP1 x64 (odjemalska ustreznica strežniške funkcije WIF). Zagotavlja preverjanje pristnosti na podlagi zahtevkov (Claims), ki ga zahteva SharePoint 2010/2013.",
       "kb976462": "Hitri popravek WCF Data Services za Windows 7 SP1 x64, ki ga zahteva SharePoint 2010. Omogoča pravilno delovanje podatkovnih storitev REST/OData (ListData.svc) pri razvojnih namestitvah v Windows 7.",
       "kb4490628": "Premostitvena posodobitev sklada za servisiranje (Bridge SSU, 2019-03) za Windows 7 SP1 x64. Obvezni predpogoj pred namestitvijo podpore za podpisovanje kode SHA-2 in poznejših zbirnih paketov.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Brez povezave namesti izvajalno okolje Microsoft .NET Framework 4.8. Zagotavlja popolno podporo za TLS 1.2, sodobne API-je za PowerShell/SSMS/SQL Server in posodobljeni CLR, ki ga zahteva SharePoint.",
       "kb3191564": "Namesti Windows Management Framework 5.1 (PowerShell 5.1) v Windows Server 2012 R2 in Windows 8.1. Zagotavlja sodobni mehanizem PowerShell, potreben za avtomatizacijo namestitvenega programa in skripte za upravljanje farme.",
       "kb5031003": "Končni varnostni in kakovostni zbirni paket za .NET Framework 4.8 v Windows Server 2012 R2. Uveljavi zbirne popravke varnosti in zanesljivosti CLR ter ASP.NET.",
-      "kb5127684": "Zbirna posodobitev (2026-10) za .NET Framework 4.8 v Windows Server 2016. Posodobi izvajalni okolji .NET 4.8 in ASP.NET z najnovejšimi popravki varnosti in zanesljivosti.",
-      "kb5127685": "Zbirna posodobitev (2026-10) za .NET Framework 3.5 in 4.8 v Windows Server 2019. Prinaša zbirne popravke varnosti in kakovosti za obe izvajalni okolji .NET, ki ju uporablja SharePoint.",
+      "kb5137295": "Zbirna posodobitev (2026-12) za .NET Framework 4.8 v Windows Server 2016. Posodobi izvajalni okolji .NET 4.8 in ASP.NET z najnovejšimi popravki varnosti in zanesljivosti.",
+      "kb5137289": "Zbirna posodobitev (2026-12) za .NET Framework 3.5 in 4.8 v Windows Server 2019. Prinaša zbirne popravke varnosti in kakovosti za obe izvajalni okolji .NET, ki ju uporablja SharePoint.",
       "kb4532941": "Varnostni in kakovostni zbirni paket (2020-01) za .NET Framework 4.8 v Windows 7 SP1 x64. Odpravlja varnostne težave in izboljšuje stabilnost izvajalnega okolja .NET 4.8.",
       "kb5020878": "Varnostni in kakovostni zbirni paket (2022-12) za .NET Framework 4.8 v Windows 8.1 x64. Uveljavi končne popravke varnosti in kakovosti za izvajalno okolje .NET 4.8.",
-      "kb5136487": "Zbirna posodobitev (2026-11) za Windows Server 2022 (21H2). Namesti zbirne popravke varnosti in zanesljivosti za jedro Windows, IIS, Kerberos in Active Directory.",
-      "kb5127687": "Zbirna posodobitev (2026-10) za .NET Framework 3.5 in 4.8 v Windows Server 2022. Posodobi obe izvajalni okolji .NET z aktualnimi popravki varnosti in stabilnosti ASP.NET ter CLR.",
+      "kb5143584": "Zbirna posodobitev (2026-12) za Windows Server 2022 (21H2). Namesti zbirne popravke varnosti in zanesljivosti za jedro Windows, IIS, Kerberos in Active Directory.",
+      "kb5137287": "Zbirna posodobitev (2026-12) za .NET Framework 3.5 in 4.8 v Windows Server 2022. Posodobi obe izvajalni okolji .NET z aktualnimi popravki varnosti in stabilnosti ASP.NET ter CLR.",
       "kb5066791": "Zbirna posodobitev (2025-10) za Windows 10 različice 22H2 x64. Posodobi odjemalski OS Windows 10 na najnovejšo raven varnosti in zanesljivosti.",
       "kb5066135": "Zbirna posodobitev (2025-10) za .NET Framework 3.5 in 4.8 v Windows 10 22H2 x64. Prinaša zbirne popravke varnosti in kakovosti za izvajalna okolja .NET.",
       "kb5043080": "Nadzorna zbirna posodobitev (Checkpoint Cumulative Update, 2024-09) za Windows 24H2 (WS2025 / Windows 11). Obvezna izhodiščna kontrolna točka pred namestitvijo nadaljnjih zbirnih posodobitev 24H2.",
-      "kb5136489": "Zbirna posodobitev (2026-11) za Windows Server 2025 (24H2). Namesti zbirne popravke varnosti in kakovosti za IIS, AD DS, omrežje in jedro OS.",
-      "kb5132061": "Zbirna posodobitev (2026-11) za Windows 11 (24H2 / 25H2) x64. Uveljavi zbirne izboljšave varnosti in zanesljivosti za odjemalski OS.",
-      "kb5127690": "Zbirna posodobitev (2026-10) za .NET Framework 3.5 in 4.8.1 v Windows Server 2025 / Windows 11 24H2. Posodobi obe izvajalni okolji .NET z aktualnimi popravki varnosti in zanesljivosti.",
+      "kb5143580": "Zbirna posodobitev (2026-12) za Windows Server 2025 (24H2). Namesti zbirne popravke varnosti in kakovosti za IIS, AD DS, omrežje in jedro OS.",
+      "kb5143579": "Zbirna posodobitev (2026-12) za Windows 11 (24H2 / 25H2) x64. Uveljavi zbirne izboljšave varnosti in zanesljivosti za odjemalski OS.",
+      "kb5137282": "Zbirna posodobitev (2026-12) za .NET Framework 3.5 in 4.8.1 v Windows Server 2025 / Windows 11 24H2. Posodobi obe izvajalni okolji .NET z aktualnimi popravki varnosti in zanesljivosti.",
       "prep-7zip": "Razširi prenosno orodje za arhiviranje 7-Zip (7z.exe) v mapo InstallersUnpacked\\7zip. Naslednji pripravljalni koraki ga uporabljajo za razširjanje slik ISO, samorazširjevalnih paketov EXE in arhivov CAB.",
       "prereq-sqlncli-2008r2": "Namesti Microsoft SQL Server 2008 R2 SP3 Native Client s podporo za TLS 1.2 (KB4057113). Zahteva ga SharePoint 2010 za varno komunikacijo z zbirkami podatkov SQL Server.",
       "prereq-sqlclr-2008r2": "Namesti SQL Server 2008 R2 SP3 System CLR Types (podatkovni tipi SQL geometry, geography in hierarchyid). Obvezni predpogoj za poročanje in komponente BI v SharePoint 2010.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Namesti Cumulative Update 7 za AppFabric 1.1 (KB3092423). Najnovejši Microsoftov zbirni paket za AppFabric, ki odpravlja uhajanje pomnilnika, zamrzovanje Distributed Cache in težave z zanesljivostjo gruče.",
       "prereq-appfabric-hf": "Namesti hitri popravek Garbage Collection za AppFabric 1.1 na .NET 4.6+ (KB3199763). Preprečuje zrušitve in zastoje storitve Distributed Cache pri izvajanju v .NET Framework 4.6 ali 4.8.",
       "prereq-vcredist2012": "Namesti Microsoft Visual C++ 2012 Update 4 Redistributable (x64). Zahtevajo ga izvorne komponente C++ (vključno z mehanizmi za iskanje in indeksiranje) v SharePoint Server 2016 in 2019.",
-      "prereq-vcredist-v14": "Namesti najnovejši enotni paket Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37029.0). Popolnoma povratno združljivo okolje v14, ki nadomešča starejše VC++ 2015/2017/2019/2022 za SharePoint Server 2016, 2019 in SE z aktualnimi varnostnimi popravki in brez sporov s SQL Server.",
+      "prereq-vcredist-v14": "Namesti najnovejši enotni paket Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37025.0). Popolnoma povratno združljivo okolje v14, ki nadomešča starejše VC++ 2015/2017/2019/2022 za SharePoint Server 2016, 2019 in SE z aktualnimi varnostnimi popravki in brez sporov s SQL Server.",
       "install-adds-environment": "Konfigurira okolje Active Directory za Način 3: poviša tega gostitelja v krmilnik domene novega gozda AD DS + DNS, ustvari korenski ključ KDS (za gMSA), ustvari organizacijske enote OU in storitvene račune SharePoint/SQL ter registrira zapise Kerberos SPN.",
       "prep-sql-installer": "Razširi preneseni namestitveni medij ali sliko ISO Microsoft SQL Server v mapo InstallersUnpacked in pripravi datoteke za nenadzorovano namestitev lokalnega primerka SHAREPOINT.",
       "sql-install": "Izvede nenadzorovano namestitev lokalnega primerka Microsoft SQL Server (SHAREPOINT) z uporabo ustvarjene datoteke SETUP.INI (razvrščanje Latin1_General_CI_AS_KS_WS, omogočen TCP/IP, nastavljeni storitveni računi in izbirni SQL Agent).",

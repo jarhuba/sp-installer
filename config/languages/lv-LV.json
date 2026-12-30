@@ -830,48 +830,48 @@
         "Name": "Sistēmas restartēšanas pārbaude (pēc SharePoint CU atjauninājuma {0})",
         "Phase": "Sistēmas restartēšana"
       },
-      "kb5131083": {
-        "Name": "2026-11 Apkalpošanas steka atjauninājums — SSU priekš Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Apkalpošanas steka atjauninājums — SSU priekš Windows Server 2016 x64 (KB5134638)",
         "Phase": "OS atjauninājumi"
       },
-      "kb5131291": {
-        "Name": "2026-11 Kumulatīvais atjauninājums priekš Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Kumulatīvais atjauninājums priekš Windows Server 2016 x64 (KB5143581)",
         "Phase": "OS atjauninājumi"
       },
-      "kb5127684": {
-        "Name": "2026-10 Kumulatīvais atjauninājums priekš .NET Framework 4.8 uz Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Kumulatīvais atjauninājums priekš .NET Framework 4.8 uz Windows Server 2016 x64 (KB5137295)",
         "Phase": "OS atjauninājumi"
       },
-      "kb5136490": {
-        "Name": "2026-11 Kumulatīvais atjauninājums priekš Windows Server 2019 x64 (KB5136490 — aizstāj KB5131085)",
+      "kb5143582": {
+        "Name": "2026-12 Kumulatīvais atjauninājums priekš Windows Server 2019 x64 (KB5143582 — aizstāj KB5134640)",
         "Phase": "OS atjauninājumi"
       },
-      "kb5127685": {
-        "Name": "2026-10 Kumulatīvais atjauninājums priekš .NET Framework 3.5 un 4.8 uz Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Kumulatīvais atjauninājums priekš .NET Framework 3.5 un 4.8 uz Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "OS atjauninājumi"
       },
-      "kb5136487": {
-        "Name": "2026-11 Kumulatīvais atjauninājums priekš Windows Server 2022 21H2 x64 (KB5136487 — aizstāj KB5131090)",
+      "kb5143584": {
+        "Name": "2026-12 Kumulatīvais atjauninājums priekš Windows Server 2022 21H2 x64 (KB5143584 — aizstāj KB5133464)",
         "Phase": "OS atjauninājumi"
       },
-      "kb5127687": {
-        "Name": "2026-10 Kumulatīvais atjauninājums priekš .NET Framework 3.5 un 4.8 uz Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Kumulatīvais atjauninājums priekš .NET Framework 3.5 un 4.8 uz Windows Server 2022 x64 (KB5137287)",
         "Phase": "OS atjauninājumi"
       },
       "kb5043080": {
         "Name": "2024-09 Kontrolpunkta kumulatīvais atjauninājums 24H2 x64 sistēmām (KB5043080)",
         "Phase": "OS atjauninājumi"
       },
-      "kb5136489": {
-        "Name": "2026-11 Kumulatīvais atjauninājums priekš Windows Server 2025 24H2 x64 (KB5136489 — aizstāj KB5131080)",
+      "kb5143580": {
+        "Name": "2026-12 Kumulatīvais atjauninājums priekš Windows Server 2025 24H2 x64 (KB5143580 — aizstāj KB5134635)",
         "Phase": "OS atjauninājumi"
       },
-      "kb5132061": {
-        "Name": "2026-11 Kumulatīvais atjauninājums priekš Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Kumulatīvais atjauninājums priekš Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "OS atjauninājumi"
       },
-      "kb5127690": {
-        "Name": "2026-10 Kumulatīvais atjauninājums priekš .NET Framework 3.5 un 4.8.1 uz 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 Kumulatīvais atjauninājums priekš .NET Framework 3.5 un 4.8.1 uz 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "OS atjauninājumi"
       },
       "kb4490628": {
@@ -977,6 +977,17 @@
     "SqlDiagStep4": "4. SQL gatavība",
     "SqlDiagSection1Title": "1. SQL Server parametri (Tīkls, Versija, Veidnes DB 'model', MAXDOP, Paralēlisms, RAM)",
     "SqlDiagSection2Title": "2. Konti un atļaujas SQL Server (Instalēšanas konts un Fermas pakalpojuma konts)",
+    "SqlDiagTabParams": "1. SQL parametri un konti",
+    "SqlDiagTabDatabasesFmt": "2. Esošās datubāzes un fermas ({0})",
+    "SqlDiagSection3Title": "Esošās lietotāju datubāzes SQL Server (Īpašnieks un noteiktie fermas konti)",
+    "SqlDiagColDbType": "Tips",
+    "SqlDiagColDbName": "Datubāze",
+    "SqlDiagColDbOwner": "Īpašnieks (Veidotājs)",
+    "SqlDiagColDbAccounts": "Noteiktie fermas / DB konti",
+    "SqlDiagColDbCompatSize": "Sader. / Izmērs",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "Šajā SQL Server instancē netika atrastas lietotāju datubāzes (tīra SQL instance).",
+    "SqlDiagDbNotConnected": "Izveidojiet savienojumu ar SQL Server, lai skatītu esošās datubāzes, īpašniekus un fermas kontus.",
     "SqlDiagColCat": "Kat.",
     "SqlDiagColParam": "SQL parametrs / Tīkls",
     "SqlDiagColCurrent": "Pašreizējā vērtība",
@@ -997,6 +1008,9 @@
     "SqlDiagStatusWarn": "⚠ BRĪD.",
     "SqlDiagStatusFail": "✕ KĻŪDA",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (auto)",
+    "SqlDiagStatusOkOpt": "✓ OK (izvēl.)",
+    "SqlDiagStatusCheck": "? PĀRBAUDĪT",
     "SqlDiagPillMode1": "[M1: FARM] Pilna / Ferma",
     "SqlDiagPillMode2": "[M2: AUTO] Savrups",
     "SqlDiagPillMode3": "[M3: 1-SRV] Viena servera ferma",
@@ -1011,6 +1025,19 @@
     "SqlDiagMsgApplyingFmt": "Notiek konfigurācijas piemērošana SQL Server ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] Veiksmīgi konfigurēts konts '{0}' un SQL parametri (MAXDOP=1, model=120)!",
     "SqlDiagMsgApplyErrPrefix": "[X] Kļūda",
+    "SqlDiagTipRowHint": "ℹ Novietojiet kursoru uz rindas: apraksts, stāvoklis pirms SQL maiņas un citas vērtības",
+    "SqlDiagTipSecAssessment": "Novērtējums",
+    "SqlDiagTipSecBefore": "Pirms piemērošanas SQL",
+    "SqlDiagTipSecCurrent": "Pašreizējā vērtība",
+    "SqlDiagTipSecApplyEffect": "SQL piemērošanas darbība",
+    "SqlDiagTipSecPossible": "Citas iespējamās vērtības",
+    "SqlDiagTipStateChanged": "MAINĪTS, piemērojot SQL",
+    "SqlDiagTipStateUnchanged": "Bez izmaiņām (vērtība palika nemainīga)",
+    "SqlDiagTipStateNotRun": "Šajā sesijā vēl nav izpildīts (sākotnējais stāvoklis)",
+    "SqlDiagTipStateNotManaged": "Netiek mainīts, piemērojot SQL",
+    "SqlDiagMsgApplyChangedFmt": "[OK] Piemērošana SQL pabeigta — mainīts ({0}): {1}. Novietojiet kursoru uz rindas, lai salīdzinātu.",
+    "SqlDiagMsgApplyNoChange": "[OK] Piemērošana SQL pabeigta — 0 izmaiņu (visi atlasītie SQL iestatījumi jau bija konfigurēti).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Pabeigts bez dzinēja izmaiņām — MAXDOP, model un Cost/CLR maiņai nepieciešama sysadmin loma.",
     "SqlDiagProgressStep1": "Solis 1/4: Tīkls, IP adreses, TCP ports un SQL Client aizstājvārds...",
     "SqlDiagProgressStep2": "Solis 2/4: SQL versija, 'model' DB saderības līmenis (120), MAXDOP un paralēlisms...",
     "SqlDiagProgressStep3": "Solis 3/4: Kontu atļauju pārbaude SQL Server (dbcreator, securityadmin)...",
@@ -1172,7 +1199,7 @@
     "AccKerbColRole": "Konta loma",
     "AccKerbColAccount": "Konts (DOMAIN\\lietotājs vai gMSA$)",
     "AccKerbColDesc": "Nepieciešamās atļaujas un mērķis",
-    "AccKerbRoleInstall": "Instalēšanas konts (sp-install):",
+    "AccKerbRoleInstall": "Instalēšanas konts (sp-installer):",
     "AccKerbDescInstall": "Lokālais administrators + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Fermas konts (sp-farm):",
     "AccKerbDescFarm": "ConfigDB, Centrālās administrēšanas un SPTimerV4 pakalpojuma konts",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Komponentu lejupielādes saraksts ar individuālām [v] atlases izvēles rūtiņām.\nPārslēdziet pirmās kolonnas izvēles rūtiņas, lai manuāli iekļautu vai izlaistu konkrētus failus. Noklikšķiniet ar peles labo pogu uz rindas, lai atvērtu KB rakstu vai kopētu lejupielādes URL.\n\nPiemērs: Manuāli noņemiet atzīmi no SSMS, ja šajā resursdatorā nav nepieciešami SQL pārvaldības rīki.",
       "ExtractShowAll": "Kopā ar pakotnēm, kurām vēl nepieciešama izvilkšana, parāda arī jau izpakotās un gatavās pakotnes.\nPēc noklusējuma atzīme ir noņemta, lai skats koncentrētos uz gaidošajiem sagatavošanas vienumiem.\n\nPiemērs: Atzīmējiet, lai pārbaudītu visu izpakoto instalētāju mērķa mapes un gatavības statusu.",
       "AutoLogon": "Automātiski piesakās pašreizējā Windows kontā pēc restartēšanām, ko pieprasa Windows atjauninājumi, AD DS paaugstināšana un SharePoint instalēšana.\nInstalēšanas laikā īslaicīgi iestata Winlogon AutoAdminLogon un pēc pabeigšanas automātiski notīra, nodrošinot pilnībā bezuzraudzības izpildi.\n\nPiemērs: Iespējojiet virtuālajās mašīnās (3. režīmam vajadzīgas vairākas restartēšanas), blakus ievadiet pašreizējā konta paroli un ļaujiet instalēšanai noritēt automātiski.",
-      "AutoLogonPassword": "Pašreiz pieteiktā Windows lietotāja parole, kas tiek izmantota tikai AutoLogon mehānismam instalēšanas restartēšanu laikā.\nJāsakrīt ar aktīvā interaktīvā lietotāja pašreizējo Windows paroli.\n\nPiemērs: Konta sp-install vai Administrator parole (piem., q1! laboratorijas VM).",
+      "AutoLogonPassword": "Pašreiz pieteiktā Windows lietotāja parole, kas tiek izmantota tikai AutoLogon mehānismam instalēšanas restartēšanu laikā.\nJāsakrīt ar aktīvā interaktīvā lietotāja pašreizējo Windows paroli.\n\nPiemērs: Konta sp-installer vai Administrator parole (piem., q1! laboratorijas VM).",
       "InstallStepsSelect": "Instalēšanas darbību atlases kolonna [v].\nAtzīmējiet vai noņemiet atzīmi darbībām, kuras iekļaut izpildē (nepieciešamās atkarības tiek atzīmētas automātiski, un jau pabeigtās darbības tiek izlaistas). Noklikšķiniet uz [v] kolonnas galvenes, lai uzreiz pārslēgtu visas darbības.\n\nPiemērs: Noņemiet atzīmi no SSMS vai ULS Viewer, ja šajā serverī nav vajadzīgi administrēšanas rīki.",
       "WizardRunLive": "Izpilda PSConfig un apkopes komandas tiešsaistē šī loga 2. cilnē ar reāllaika progresu un automātisku PSCDiagnostics kļūdu analīzi.\nNoņemiet atzīmi, lai palaistu PSConfig.exe atsevišķā klasiskā konsoles logā.\n\nPiemērs: Atzīmēts (ieteicams) 1.–10. darbības progresa izsekošanai un tūlītējai cēloņu diagnostikai.",
       "WizardOpNewFarm": "Izveido pilnīgi jaunu SharePoint serveru fermu (psconfig -cmd configdb -create).\nMērķa SQL Server izveido jaunu konfigurācijas datu bāzi (SharePoint_Config) un Centrālās administrēšanas satura DB. Izmantojiet pirmajā fermas serverī.\n\nPiemērs: Sākotnējā iestatīšana jaunai 3. režīma Viena servera fermai vai pirmajam vairāku serveru fermas mezglam.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Windows autentifikācijas nodrošinātājs Centrālajai administrēšanai (NTLM vai Negotiate/Kerberos).\nNTLM darbojas uzreiz bez SPN. Negotiate (Kerberos) piedāvā augstāku drošību un deleģēšanu, bet prasa derīgus HTTP SPN ierakstus Active Directory.\n\nPiemērs: NTLM (drošākais noklusējums) vai Negotiate (Kerberos) stingrās Kerberos vidēs.",
       "WizardSkipHelp": "Izlaiž “psconfig -cmd helpcollections -installall” (iebūvēto SharePoint palīdzības kolekciju instalēšanu).\nIetaupa aptuveni 1–3 minūtes fermas konfigurēšanas laikā. Ērti ātrai laboratoriju pārbūvei; produkcijā atstājiet neatzīmētu.\n\nPiemērs: Atzīmēts ātrām testa VM; noņemta atzīme pilnām produkcijas izvietošanām.",
       "WizardSaveJson": "Saglabā fermas konfigurācijas parametrus atkārtoti izmantojamā JSON atbilžu failā (sp_farm_config.json) stāvokļa direktorijā.\nĻauj vēlāk atkārtoti ielādēt tos pašus DB nosaukumus, portus un kontus, izmantojot “Ielādēt JSON...”.\n\nPiemērs: Atzīmēts, standartizējot atkārtojamas izvietošanas izstrādes, izmēģinājuma un produkcijas vidēs.",
-      "AccInstall": "Instalēšanas konts (Setup / Installer Account, piem., sp-install), ko izmanto SharePoint instalētāja, PSConfig un PowerShell administrēšanas izpildei.\n\nPapildu konta iestatījumi (papildus noklusējuma AD lietotājam):\n• AD: PasswordNeverExpires, CannotChangePassword; ar Kerberos: TrustedForDelegation + AES128/AES256/RC4 šifrēšana (SharePoint OU).\n• Windows grupas: lokālie Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows pieteikšanās + dbcreator un securityadmin lomas (3. režīma laboratorijā arī sysadmin).\n• SharePoint: noklusējuma galvenais vietņu kolekcijas administrators saknes vietnei (neizmantot IIS AppPool pūliem).\n\nPiemērs: SPFARM\\sp-install (3. režīms) vai CORP\\sp-install (1. režīms).",
+      "AccInstall": "Instalēšanas konts (Setup / Installer Account, piem., sp-installer), ko izmanto SharePoint instalētāja, PSConfig un PowerShell administrēšanas izpildei.\n\nPapildu konta iestatījumi (papildus noklusējuma AD lietotājam):\n• AD: PasswordNeverExpires, CannotChangePassword; ar Kerberos: TrustedForDelegation + AES128/AES256/RC4 šifrēšana (SharePoint OU).\n• Windows grupas: lokālie Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows pieteikšanās + dbcreator un securityadmin lomas (3. režīma laboratorijā arī sysadmin).\n• SharePoint: noklusējuma galvenais vietņu kolekcijas administrators saknes vietnei (neizmantot IIS AppPool pūliem).\n\nPiemērs: SPFARM\\sp-installer (3. režīms) vai CORP\\sp-installer (1. režīms).",
       "AccAppPool": "IIS tīmekļa lietojumprogrammu pūla (Web Application Pool) identitāte (piem., sp-apppool), kas izpilda w3wp.exe darba procesus galalietotāju SharePoint vietnēm.\n\nPapildu konta iestatījumi (papildus noklusējuma AD lietotājam):\n• AD: PasswordNeverExpires, CannotChangePassword; ar Kerberos: TrustedForDelegation, AES128/AES256/RC4 un HTTP/<host> + HTTP/<host>.<domain> SPN (SharePoint OU).\n• Windows grupas: WSS_WPG, Performance Monitor Users, Performance Log Users (tieši izslēgts no Administrators un WSS_ADMIN_WPG).\n• SQL Server: Windows pieteikšanās (CONNECT SQL 1. režīmā; sysadmin 3. režīma laboratorijā) + db_owner satura DB (piešķir SharePoint).\n• SharePoint: reģistrēts kā pārvaldītais konts (SPManagedAccount).\n\nPiemērs: SPFARM\\sp-apppool (atdala tīmekļa satura procesus no fermas administratora privilēģijām).",
       "AccServices": "SharePoint pakalpojumu lietojumprogrammu pūla (Service Applications Pool) identitāte (piem., sp-services), kas darbina MMS, Secure Store, BDC, App Management un User Profile Service.\n\nPapildu konta iestatījumi (papildus noklusējuma AD lietotājam):\n• AD: PasswordNeverExpires, CannotChangePassword; ar Kerberos: TrustedForDelegation + AES128/AES256/RC4 šifrēšana (SharePoint OU).\n• Windows grupas: WSS_WPG, Performance Monitor Users, Performance Log Users (tieši izslēgts no Administrators un WSS_ADMIN_WPG).\n• SQL Server: Windows pieteikšanās (CONNECT SQL 1. režīmā; sysadmin 3. režīma laboratorijā).\n• SharePoint: reģistrēts kā pārvaldītais konts pūlam “SharePoint Web Services Default”.\n\nPiemērs: SPFARM\\sp-services (labās prakses atdalīšana no sp-apppool un sp-farm).",
       "AccSearch": "Atvēlēts SharePoint Search pakalpojuma konts (piem., sp-search) OSearch / Host Controller pakalpojumiem un Search lietojumprogrammu pūlam.\n\nPapildu konta iestatījumi (papildus noklusējuma AD lietotājam):\n• AD: PasswordNeverExpires, CannotChangePassword; ar Kerberos: TrustedForDelegation + AES128/AES256/RC4 šifrēšana (SharePoint OU).\n• Windows grupas: WSS_WPG, Performance Monitor Users, Performance Log Users (tieši izslēgts no Administrators un WSS_ADMIN_WPG).\n• SQL Server: Windows pieteikšanās (CONNECT SQL 1. režīmā; sysadmin 3. režīma laboratorijā).\n• SharePoint: reģistrēts kā pārvaldītais konts, piešķirts Search Service un “SharePoint Search Service Pool”.\n\nPiemērs: SPFARM\\sp-search (izolē meklēšanas slodzi no citām pakalpojumu lietojumprogrammām).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Lietotāju autentifikācijas režīms jaunajai tīmekļa lietojumprogrammai.\n• Claims NTLM — ieteicamais standarts (darbojas uzreiz bez SPN).\n• Claims Kerberos (Negotiate) — spēcīgākā drošība un deleģēšana, nepieciešami HTTP SPN.\n• Classic NTLM — novecojis režīms tikai SP 2010.\n\nPiemērs: Claims NTLM (visizplatītākais) vai Claims Kerberos domēnos ar konfigurētu Kerberos.",
       "WizardWaDb": "SQL Server satura datu bāzes (Content Database) nosaukums, kurā glabājas visi šīs tīmekļa lietojumprogrammas dokumenti, saraksti un lapas.\n\nPiemērs: WSS_Content (noklusējums), WSS_Content_Intranet vai SP_Content_Portal80.",
       "WizardSiteTitle": "Saknes vietņu kolekcijas nosaukums, kas tiek rādīts portāla galvenē un pārlūkprogrammas cilnē.\nVēlāk jebkurā laikā var mainīt vietnes iestatījumos.\n\nPiemērs: SharePoint Intranet, Uzņēmuma portāls vai SP2013 Lab.",
-      "WizardSiteAdmin1": "Galvenais vietņu kolekcijas administrators (Primary Site Collection Administrator) ar pilnu kontroli pār jauno saknes vietni.\nParasti instalēšanas konts (sp-install) vai norādīts SharePoint administrators formātā DOMĒNS\\lietotājs.\n\nPiemērs: SPFARM\\sp-install vai CORP\\janis.berzins.",
+      "WizardSiteAdmin1": "Galvenais vietņu kolekcijas administrators (Primary Site Collection Administrator) ar pilnu kontroli pār jauno saknes vietni.\nParasti instalēšanas konts (sp-installer) vai norādīts SharePoint administrators formātā DOMĒNS\\lietotājs.\n\nPiemērs: SPFARM\\sp-installer vai CORP\\janis.berzins.",
       "WizardSiteAdmin2": "Neobligāts rezerves vietņu kolekcijas administrators (Secondary Site Collection Administrator).\nIeteicams produkcijā gadījumam, ja galvenā administratora konts tiek bloķēts vai nav pieejams; laboratorijās var atstāt tukšu.\n\nPiemērs: Tukšs laboratorijās vai SPFARM\\Administrator / CORP\\sp-admin2 produkcijā.",
       "WizardSiteTemplate": "Sākuma veidne saknes vietņu kolekcijai, kas nosaka tās izkārtojumu, bibliotēkas un aktivizētās funkcijas.\n• STS#0 — Klasiskā komandas vietne (atbalstīta visās SP 2010–SE versijās).\n• STS#3 / SITEPAGEPUBLISHING#0 — Modernās veidnes (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Publicēšanas, Dokumentu centra, Wiki veidnes (SharePoint Server).\n\nPiemērs: STS#0 - Team Site (Classic) SP 2010–2016 vai STS#3 SP 2019/SE.",
       "WizardSiteLang": "Jaunizveidotās saknes vietņu kolekcijas lietotāja saskarnes valoda (LCID).\nPiezīme: Atlasītajai valodai jau jābūt instalētai SharePoint (kā pamatvalodai vai valodu pakotnei), pretējā gadījumā vietnes izveide neizdosies.\n\nPiemērs: 1033 - English (en-US) (vienmēr pieejama) vai 1062 - Latviešu (lv-LV) pēc latviešu valodu pakotnes instalēšanas.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Active Directory domēna īsais NetBIOS nosaukums (maks. 15 rakstzīmes, lielie burti, bez punktiem), ko izmanto DOMĒNS\\lietotājs pieteikšanās nosaukumos.\nJebkura izmaiņa automātiski atjaunina prefiksu visos SharePoint un SQL kontu laukos zemāk (neatkarīgi no tā, kurās ligzdotajās AD OU atrodas konti).\n\nPiemērs: SPFARM (domēnam spfarm.local) vai CORP (domēnam corp.company.local).",
       "AdPromoteDc": "Instalē Active Directory Domain Services (AD DS) + DNS un 3. režīmā automātiski paaugstina šo serveri par domēna kontrolleri (DC), ja tas pašlaik ir WORKGROUP darba grupā.\nNoņemiet atzīmi tikai tad, ja plānojat vispirms manuāli pievienot serveri esošam ārējam AD domēnam.\n\nPiemērs: Atzīmēts patstāvīgām 3. režīma laboratorijām (pēc DC paaugstināšanas tiek veikta 1 automātiska restartēšana).",
       "AdDsrmPassword": "Kataloga pakalpojumu atjaunošanas režīma (DSRM) administratora parole, kas nepieciešama, paaugstinot domēna kontrolleri.\nTiek izmantota tikai AD atkopšanas sāknēšanas laikā (atsevišķa no parastās domēna pieteikšanās). Jāatbilst Windows sarežģītības noteikumiem (vismaz 8 rakstzīmes, lielie/mazie burti, cipars, simbols).\n\nPiemērs: Pa$$w0rd (laboratorijās) vai spēcīga glabātuvē saglabāta atkopšanas parole.",
-      "AccountsPassword": "Sākotnējā parole, ko izmanto AD pakalpojumu kontu izveidei (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) un nodod fermas konfigurācijai.\nProdukcijā iestatiet katram kontam unikālu paroli vai izmantojiet gMSA, kur tas tiek atbalstīts.\n\nPiemērs: q1! (noklusējuma laboratorijas parole 3. režīma lokālajā AD) vai politikai atbilstoša uzņēmuma parole.",
+      "AccountsPassword": "Sākotnējā parole, ko izmanto AD pakalpojumu kontu izveidei (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) un nodod fermas konfigurācijai.\nProdukcijā iestatiet katram kontam unikālu paroli vai izmantojiet gMSA, kur tas tiek atbalstīts.\n\nPiemērs: q1! (noklusējuma laboratorijas parole 3. režīma lokālajā AD) vai politikai atbilstoša uzņēmuma parole.",
       "UseSqlGmsa": "Konfigurē SQL Server Engine un Agent darbam ar grupas pārvaldītajiem pakalpojumu kontiem (gMSA, kas beidzas ar “$”, piem., SPFARM\\sql-engine$) ar automātisku AD paroļu rotāciju.\nNepieciešams Active Directory (WS 2012+) un KDS saknes atslēga. Novērš manuālas SQL pakalpojumu paroļu uzturēšanas nepieciešamību.\n\nPiemērs: Iespējojiet stingri aizsargātās AD vidēs bezapkalpes SQL parolēm; vienkāršās laboratorijās atstājiet neatzīmētu.",
       "SpAuthMode": "Mērķa Windows autentifikācijas protokols SharePoint tīmekļa lietojumprogrammām un diagnostikai.\n• NTLM — vienkāršākā iestatīšana, nav nepieciešami SPN vai deleģēšana.\n• Kerberos (Negotiate) — mazāka DC slodze un atbalsta dubultā lēciena (double-hop) deleģēšanu uz SQL/BI, nepieciešami HTTP SPN.\n\nPiemērs: NTLM ātrai iestatīšanai vai Kerberos (Negotiate), izmantojot deleģētus BI/SQL savienojumus.",
       "SqlAuthMode": "Mērķa autentifikācijas protokols savienojumiem no SharePoint uz SQL Server.\nIestatot uz Kerberos, rīks pārbauda/reģistrē MSSQLSvc SPN kontam sql-engine un pārbauda SQL sys.dm_exec_connections vērtību auth_scheme = KERBEROS.\n\nPiemērs: NTLM (lokālam SQL tajā pašā serverī) vai Kerberos (ieteicams attālinātiem domēna SQL serveriem).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "Atzīmējams SharePoint valodu pakotņu saraksts.\nNoklikšķiniet uz jebkuras rindas, lai pārslēgtu šīs valodu pakotnes un tās Proofing Tools lejupielādi.\n\nPiemērs: Atzīmējiet Latviešu (lv-LV) un Vācu (de-DE), pēc tam noklikšķiniet uz “Lietot un aizvērt”.",
       "ElevAdminUser": "Konta nosaukums ar lokālā administratora privilēģijām, ko izmanto instalētāja procesa tiesību paaugstināšanai (UAC).\nAtbalsta gan lokālo (.\\Administrator), gan domēna (DOMĒNS\\lietotājs) sintaksi.\n\nPiemērs: .\\Administrator (lokālais administrators) vai SPFARM\\Administrator (domēna administrators).",
       "ElevAdminPass": "Augstāk norādītā Windows administratora konta parole, ko izmanto tikai procesa palaišanai ar paaugstinātām tiesībām.\n\nPiemērs: Lokālā Administrator konta parole (piem., q1! laboratorijas VM).",
-      "SharePointAdOu": "Mērķa Active Directory organizācijas vienība (OU), kurā tiks izveidoti JAUNIE SharePoint pakalpojumu konti (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nAtbalsta patvaļīgi ligzdotus OU ceļus (piem., OU=SharePoint,OU=ServiceAccounts) vai pilnus DN. Esošie konti tiek atrasti visā domēna apakškokā un nekad netiek pārvietoti no to pašreizējām OU vai drošības grupām.\n\nPiemērs: OU=SharePoint,OU=ServiceAccounts vai OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Mērķa Active Directory organizācijas vienība (OU), kurā tiks izveidoti JAUNIE SharePoint pakalpojumu konti (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nAtbalsta patvaļīgi ligzdotus OU ceļus (piem., OU=SharePoint,OU=ServiceAccounts) vai pilnus DN. Esošie konti tiek atrasti visā domēna apakškokā un nekad netiek pārvietoti no to pašreizējām OU vai drošības grupām.\n\nPiemērs: OU=SharePoint,OU=ServiceAccounts vai OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Atsevišķa Active Directory organizācijas vienība (OU) vai konteiners JAUNAJIEM SQL Server pakalpojumu kontiem (sql-engine / sql-agent, standarta vai gMSA) — neatkarīgi no SharePoint kontiem.\nAtbalsta ligzdotas OU un iebūvēto gMSA konteineru (CN=Managed Service Accounts). Esošie SQL konti jebkurā OU tiek atrasti automātiski ar visa domēna apakškoka meklēšanu.\n\nPiemērs: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra vai CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Atver īpašu konfigurācijas logu Active Directory domēnam (FQDN, NetBIOS, atsevišķas ligzdotas OU SharePoint un SQL), visiem pakalpojumu kontiem (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), parolēm, fermas ieejas frāzei un NTLM / Kerberos (SPN) diagnostikai.\n\nPiemērs: Noklikšķiniet pirms instalēšanas 1. vai 3. režīmā, lai pielāgotu AD domēnu, OU ceļus, kontu nosaukumus/paroles, iespējotu SQL gMSA vai pārslēgtu autentifikāciju uz Kerberos.",
-      "AccKerbBtnVerify": "Izpilda tikai lasāmu diagnostikas pārbaudi (NEVEIC nekādas izmaiņas AD, SQL, reģistrā vai konfigurācijas failos), izmantojot pašreizējās formas vērtības, un augšā parāda [PASS]/[WARN]/[FAIL] pārskatu.\n\nPārbauda:\n• AD domēnu, DNS, AD DS/DNS funkcijas (3. režīms) un KDS saknes atslēgu (gMSA),\n• visu 8 kontu esamību, aktīvo stāvokli un pieteikšanos ar paroli visā AD (kā arī lokālā administratora tiesības sp-install un to neesamību sp-crawl),\n• DisableLoopbackCheck, tiešo SQL savienojumu un SQL lomas (dbcreator/securityadmin/sysadmin),\n• SPN (MSSQLSvc/*, HTTP/*), dublētos SPN (setspn -X) un reālo SQL auth_scheme (NTLM/KERBEROS).\n\nPiemērs: Noklikšķiniet pēc kontu, paroļu rediģēšanas vai pārslēgšanas uz Kerberos, lai pirms saglabāšanas pārbaudītu, kas izdodas un kas trūkst.",
-      "AccKerbBtnProvision": "Saglabā pašreizējo konfigurāciju failā sp_accounts_config.json, nekavējoties sagatavo Windows/AD/SQL un automātiski atkārtoti palaiž pilnu pārbaudi (šis logs paliek atvērts).\n\nVeiktās darbības:\n• Reģistrs: iestata DisableLoopbackCheck=1 un DisableStrictNameChecking=1,\n• AD (pievienots domēnam): izveido trūkstošo KDS saknes atslēgu (gMSA/DC), trūkstošās OU, pakalpojumu lietotājus vai SQL gMSA kontus un Kerberos deleģēšanu/šifrēšanu (izņemot sp-crawl); esošie konti paliek savās OU,\n• Windows grupas: pievieno sp-install un sp-farm grupai Administrators, bet atbilstošos SP kontus grupām WSS_WPG/WSS_ADMIN_WPG,\n• SPN un SQL: reģistrē MSSQLSvc/* un HTTP/* (Kerberos), un, ja SQL ir sasniedzams — izveido pieteikšanās kontus un piešķir lomas (dbcreator/securityadmin; 3. režīmā arī sysadmin).\n\nWORKGROUP darba grupā tikai saglabā konfigurāciju (DC paaugstināšana un sagatavošana notiek 3. režīma 1. darbībā). Atspējots 2. režīmā.\n\nPiemērs: Noklikšķiniet domēnam pievienotā serverī (1. režīmā vai 3. režīmā pēc DC paaugstināšanas), lai uzreiz izveidotu trūkstošos AD kontus, SPN un SQL pieteikšanās kontus.",
+      "BtnAccountsKerberos": "Atver īpašu konfigurācijas logu Active Directory domēnam (FQDN, NetBIOS, atsevišķas ligzdotas OU SharePoint un SQL), visiem pakalpojumu kontiem (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), parolēm, fermas ieejas frāzei un NTLM / Kerberos (SPN) diagnostikai.\n\nPiemērs: Noklikšķiniet pirms instalēšanas 1. vai 3. režīmā, lai pielāgotu AD domēnu, OU ceļus, kontu nosaukumus/paroles, iespējotu SQL gMSA vai pārslēgtu autentifikāciju uz Kerberos.",
+      "AccKerbBtnVerify": "Izpilda tikai lasāmu diagnostikas pārbaudi (NEVEIC nekādas izmaiņas AD, SQL, reģistrā vai konfigurācijas failos), izmantojot pašreizējās formas vērtības, un augšā parāda [PASS]/[WARN]/[FAIL] pārskatu.\n\nPārbauda:\n• AD domēnu, DNS, AD DS/DNS funkcijas (3. režīms) un KDS saknes atslēgu (gMSA),\n• visu 8 kontu esamību, aktīvo stāvokli un pieteikšanos ar paroli visā AD (kā arī lokālā administratora tiesības sp-installer un to neesamību sp-crawl),\n• DisableLoopbackCheck, tiešo SQL savienojumu un SQL lomas (dbcreator/securityadmin/sysadmin),\n• SPN (MSSQLSvc/*, HTTP/*), dublētos SPN (setspn -X) un reālo SQL auth_scheme (NTLM/KERBEROS).\n\nPiemērs: Noklikšķiniet pēc kontu, paroļu rediģēšanas vai pārslēgšanas uz Kerberos, lai pirms saglabāšanas pārbaudītu, kas izdodas un kas trūkst.",
+      "AccKerbBtnProvision": "Saglabā pašreizējo konfigurāciju failā sp_accounts_config.json, nekavējoties sagatavo Windows/AD/SQL un automātiski atkārtoti palaiž pilnu pārbaudi (šis logs paliek atvērts).\n\nVeiktās darbības:\n• Reģistrs: iestata DisableLoopbackCheck=1 un DisableStrictNameChecking=1,\n• AD (pievienots domēnam): izveido trūkstošo KDS saknes atslēgu (gMSA/DC), trūkstošās OU, pakalpojumu lietotājus vai SQL gMSA kontus un Kerberos deleģēšanu/šifrēšanu (izņemot sp-crawl); esošie konti paliek savās OU,\n• Windows grupas: pievieno sp-installer un sp-farm grupai Administrators, bet atbilstošos SP kontus grupām WSS_WPG/WSS_ADMIN_WPG,\n• SPN un SQL: reģistrē MSSQLSvc/* un HTTP/* (Kerberos), un, ja SQL ir sasniedzams — izveido pieteikšanās kontus un piešķir lomas (dbcreator/securityadmin; 3. režīmā arī sysadmin).\n\nWORKGROUP darba grupā tikai saglabā konfigurāciju (DC paaugstināšana un sagatavošana notiek 3. režīma 1. darbībā). Atspējots 2. režīmā.\n\nPiemērs: Noklikšķiniet domēnam pievienotā serverī (1. režīmā vai 3. režīmā pēc DC paaugstināšanas), lai uzreiz izveidotu trūkstošos AD kontus, SPN un SQL pieteikšanās kontus.",
       "AccKerbBtnSave": "Saglabā visus šī loga iestatījumus (AD domēnu, OU, visus 8 kontus, paroles, fermas ieejas frāzi, gMSA, NTLM/Kerberos režīmus, SQL instanci un tīmekļa resursdatoru) failā config\\state\\sp_accounts_config.json, atjaunina galveno instalētāja logu un aizver šo dialoglodziņu.\n\nAtšķirībā no “Izveidot AD kontus, SPN un SQL tiesības”, šobrīd NEVEIC izmaiņas AD, SQL vai reģistrā — saglabātās vērtības tiks automātiski piemērotas nākamajos instalēšanas posmos (AD DS, SQL, PSConfig). Atspējots 2. režīmā (Savrups).\n\nPiemērs: Noklikšķiniet 3. režīmā pirms instalēšanas sākšanas (vēl esot WORKGROUP) vai 1. režīmā, kad AD/SQL konti jau pastāv un vēlaties tos tikai saglabāt instalētājam.",
       "AccKerbBtnCancel": "Aizver kontu konfigurācijas logu, nesaglabājot nesaglabātos labojumus formas laukos un neatjauninot laukus galvenajā instalētāja logā.\n\nPiezīme: Ja iepriekš jau noklikšķinājāt uz “Izveidot AD kontus, SPN un SQL tiesības”, šī konfigurācija jau tika saglabāta, un AD/SQL/reģistrā jau veiktās izmaiņas netiek atsauktas.\n\nPiemērs: Noklikšķiniet, lai izietu no tikai lasāma skata (piem., 2. režīmā Savrups) vai atmestu nejaušas izmaiņas kontu nosaukumos un parolēs.",
       "AccKerbChkRelaxPwd": "Izvēles opcija stingri tikai izolētai 3. režīma laboratorijai (lokālam AD DS domēna kontrollerim). Ja atzīmēts, instalētājs var mīkstināt lokālā DC noklusējuma domēna paroļu politiku, ja ievadītā pakalpojumu konta parole neatbilst AD sarežģītībai. Drošības nolūkos pēc noklusējuma atspējots un 1. režīmā (esošā produkcijas domēnā) neatgriezeniski bloķēts.\n\nPiemērs: Atstājiet neatzīmētu ar spēcīgu paroli (piem., Pa$$w0rd!2026) vai skaidri iespējojiet tikai vienreizējā 3. režīma laboratorijas VM.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Drošības atjauninājums UEFI Secure Boot DBX atsaukumu datu bāzei operētājsistēmā Windows Server 2012 R2. Bloķē zināmu ievainojamu sāknēšanas ielādētāju izpildi sistēmas startēšanas laikā.",
       "kb5031419": "Pēdējais ikmēneša drošības un kvalitātes apkopojums (Security Monthly Quality Rollup) operētājsistēmai Windows Server 2012 R2. Instalē kumulatīvus drošības un uzticamības labojumus OS kodolam, IIS, SMB, Kerberos un pamata Windows pakalpojumiem.",
       "kb5029915": "Drošības un kvalitātes apkopojums .NET Framework 3.5 operētājsistēmā Windows Server 2012 R2. Novērš drošības ievainojamības un izpildlaika kļūdas .NET 3.5, ko izmanto WIF 3.5 un vecāki SharePoint komponenti.",
-      "kb5131083": "2026-11 apkalpošanas steka atjauninājums (SSU) operētājsistēmai Windows Server 2016, kas atjaunina Windows apkalpošanas dzinēju (CBS). Jāpiemēro pirms jaunākā kumulatīvā atjauninājuma uzticamai instalēšanai.",
-      "kb5131291": "2026-11 kumulatīvais atjauninājums operētājsistēmai Windows Server 2016. Instalē visus kumulatīvos drošības un kvalitātes labojumus Windows kodolam, IIS, AD DS, Kerberos un tīklam.",
+      "kb5134638": "2026-12 apkalpošanas steka atjauninājums (SSU) operētājsistēmai Windows Server 2016, kas atjaunina Windows apkalpošanas dzinēju (CBS). Jāpiemēro pirms jaunākā kumulatīvā atjauninājuma uzticamai instalēšanai.",
+      "kb5143581": "2026-12 kumulatīvais atjauninājums operētājsistēmai Windows Server 2016. Instalē visus kumulatīvos drošības un kvalitātes labojumus Windows kodolam, IIS, AD DS, Kerberos un tīklam.",
       "kb5005112": "Tilta apkalpošanas steka atjauninājums (Bridge SSU) operētājsistēmai Windows Server 2019. Obligāts priekšnoteikuma solis, kas ļauj jauniem WS2019 attēliem instalēt mūsdienu jaunākos kumulatīvos atjauninājumus (LCU).",
-      "kb5136490": "2026-11 kumulatīvais atjauninājums operētājsistēmai Windows Server 2019. Piemēro visus kumulatīvos drošības un uzticamības uzlabojumus OS kodolam, IIS, Kerberos un Active Directory.",
+      "kb5143582": "2026-12 kumulatīvais atjauninājums operētājsistēmai Windows Server 2019. Piemēro visus kumulatīvos drošības un uzticamības uzlabojumus OS kodolam, IIS, Kerberos un Active Directory.",
       "kb974405": "Instalē Windows Identity Foundation (WIF) operētājsistēmai Windows 7 SP1 x64 (Server WIF funkcijas klienta ekvivalents). Nodrošina SharePoint 2010/2013 nepieciešamo uz apgalvojumiem (Claims) balstīto autentifikāciju.",
       "kb976462": "SharePoint 2010 nepieciešamais WCF Data Services labojums operētājsistēmai Windows 7 SP1 x64. Nodrošina pareizu REST/OData datu pakalpojumu (ListData.svc) darbību Windows 7 izstrādes instalācijās.",
       "kb4490628": "2019-03 tilta apkalpošanas steka atjauninājums (Bridge SSU) operētājsistēmai Windows 7 SP1 x64. Obligāts priekšnoteikums pirms SHA-2 koda parakstīšanas atbalsta un vēlāku apkopojumu instalēšanas.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Bezsaistē instalē Microsoft .NET Framework 4.8 izpildlaiku. Nodrošina pilnu TLS 1.2 atbalstu, modernas API priekš PowerShell/SSMS/SQL Server un atjaunināto CLR, ko pieprasa SharePoint.",
       "kb3191564": "Instalē Windows Management Framework 5.1 (PowerShell 5.1) operētājsistēmās Windows Server 2012 R2 un Windows 8.1. Nodrošina modernu PowerShell dzinēju, kas nepieciešams instalētāja automatizācijai un fermas pārvaldības skriptiem.",
       "kb5031003": "Pēdējais drošības un kvalitātes apkopojums .NET Framework 4.8 operētājsistēmā Windows Server 2012 R2. Piemēro kumulatīvus CLR un ASP.NET drošības un uzticamības labojumus.",
-      "kb5127684": "2026-10 kumulatīvais atjauninājums .NET Framework 4.8 operētājsistēmā Windows Server 2016. Atjaunina .NET 4.8 un ASP.NET izpildlaikus ar jaunākajiem drošības un uzticamības labojumiem.",
-      "kb5127685": "2026-10 kumulatīvais atjauninājums .NET Framework 3.5 un 4.8 operētājsistēmā Windows Server 2019. Nodrošina kumulatīvus drošības un kvalitātes labojumus abiem SharePoint izmantotajiem .NET izpildlaikiem.",
+      "kb5137295": "2026-12 kumulatīvais atjauninājums .NET Framework 4.8 operētājsistēmā Windows Server 2016. Atjaunina .NET 4.8 un ASP.NET izpildlaikus ar jaunākajiem drošības un uzticamības labojumiem.",
+      "kb5137289": "2026-12 kumulatīvais atjauninājums .NET Framework 3.5 un 4.8 operētājsistēmā Windows Server 2019. Nodrošina kumulatīvus drošības un kvalitātes labojumus abiem SharePoint izmantotajiem .NET izpildlaikiem.",
       "kb4532941": "2020-01 drošības un kvalitātes apkopojums .NET Framework 4.8 operētājsistēmā Windows 7 SP1 x64. Labo drošības problēmas un uzlabo .NET 4.8 izpildlaika stabilitāti.",
       "kb5020878": "2022-12 drošības un kvalitātes apkopojums .NET Framework 4.8 operētājsistēmā Windows 8.1 x64. Piemēro pēdējos drošības un kvalitātes labojumus .NET 4.8 izpildlaikam.",
-      "kb5136487": "2026-11 kumulatīvais atjauninājums operētājsistēmai Windows Server 2022 (21H2). Instalē kumulatīvus drošības un uzticamības labojumus Windows kodolam, IIS, Kerberos un Active Directory.",
-      "kb5127687": "2026-10 kumulatīvais atjauninājums .NET Framework 3.5 un 4.8 operētājsistēmā Windows Server 2022. Atjaunina abus .NET izpildlaikus ar pašreizējiem ASP.NET un CLR drošības un stabilitātes labojumiem.",
+      "kb5143584": "2026-12 kumulatīvais atjauninājums operētājsistēmai Windows Server 2022 (21H2). Instalē kumulatīvus drošības un uzticamības labojumus Windows kodolam, IIS, Kerberos un Active Directory.",
+      "kb5137287": "2026-12 kumulatīvais atjauninājums .NET Framework 3.5 un 4.8 operētājsistēmā Windows Server 2022. Atjaunina abus .NET izpildlaikus ar pašreizējiem ASP.NET un CLR drošības un stabilitātes labojumiem.",
       "kb5066791": "2025-10 kumulatīvais atjauninājums operētājsistēmai Windows 10 versijai 22H2 x64. Paaugstina Windows 10 klienta OS līdz jaunākajam drošības un uzticamības labojumu līmenim.",
       "kb5066135": "2025-10 kumulatīvais atjauninājums .NET Framework 3.5 un 4.8 operētājsistēmā Windows 10 22H2 x64. Nodrošina kumulatīvus drošības un kvalitātes labojumus .NET izpildlaikiem.",
       "kb5043080": "2024-09 kontrolpunkta kumulatīvais atjauninājums (Checkpoint Cumulative Update) operētājsistēmai Windows 24H2 (WS2025 / Windows 11). Obligāts bāzes kontrolpunkts pirms turpmāko 24H2 kumulatīvo atjauninājumu instalēšanas.",
-      "kb5136489": "2026-11 kumulatīvais atjauninājums operētājsistēmai Windows Server 2025 (24H2). Instalē kumulatīvus drošības un kvalitātes labojumus IIS, AD DS, tīklam un OS kodolam.",
-      "kb5132061": "2026-11 kumulatīvais atjauninājums operētājsistēmai Windows 11 (24H2 / 25H2) x64. Piemēro kumulatīvus drošības un uzticamības uzlabojumus klienta OS.",
-      "kb5127690": "2026-10 kumulatīvais atjauninājums .NET Framework 3.5 un 4.8.1 operētājsistēmā Windows Server 2025 / Windows 11 24H2. Atjaunina abus .NET izpildlaikus ar aktuālajiem drošības un uzticamības labojumiem.",
+      "kb5143580": "2026-12 kumulatīvais atjauninājums operētājsistēmai Windows Server 2025 (24H2). Instalē kumulatīvus drošības un kvalitātes labojumus IIS, AD DS, tīklam un OS kodolam.",
+      "kb5143579": "2026-12 kumulatīvais atjauninājums operētājsistēmai Windows 11 (24H2 / 25H2) x64. Piemēro kumulatīvus drošības un uzticamības uzlabojumus klienta OS.",
+      "kb5137282": "2026-12 kumulatīvais atjauninājums .NET Framework 3.5 un 4.8.1 operētājsistēmā Windows Server 2025 / Windows 11 24H2. Atjaunina abus .NET izpildlaikus ar aktuālajiem drošības un uzticamības labojumiem.",
       "prep-7zip": "Izpako pārnēsājamo 7-Zip arhivēšanas utilītu (7z.exe) mapē InstallersUnpacked\\7zip. Turpmākās sagatavošanas darbības to izmanto ISO attēlu, pašizvelkošos EXE pakotņu un CAB arhīvu izvilkšanai.",
       "prereq-sqlncli-2008r2": "Instalē Microsoft SQL Server 2008 R2 SP3 Native Client ar TLS 1.2 atbalstu (KB4057113). Nepieciešams SharePoint 2010 drošai saziņai ar SQL Server datu bāzēm.",
       "prereq-sqlclr-2008r2": "Instalē SQL Server 2008 R2 SP3 System CLR Types (SQL geometry, geography un hierarchyid datu tipus). Obligāts priekšnoteikums SharePoint 2010 pārskatu un BI komponentiem.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Instalē kumulatīvo atjauninājumu 7 priekš AppFabric 1.1 (KB3092423). Jaunākais Microsoft apkopojums AppFabric, kas labo atmiņas noplūdes, Distributed Cache uzkāršanos un klastera uzticamības problēmas.",
       "prereq-appfabric-hf": "Instalē AppFabric 1.1 .NET 4.6+ atkritumu savākšanas (Garbage Collection) labojumfailu (KB3199763). Novērš Distributed Cache pakalpojuma avārijas un apstāšanos, darbojoties ar .NET Framework 4.6 vai 4.8.",
       "prereq-vcredist2012": "Instalē Microsoft Visual C++ 2012 Update 4 Redistributable (x64). Nepieciešams vietējiem C++ komponentiem (tostarp meklēšanas un indeksēšanas dzinējiem) SharePoint Server 2016 un 2019.",
-      "prereq-vcredist-v14": "Instalē jaunāko vienoto Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37029.0). Pilnībā atpakaļsaderīgs v14 izpildlaiks, kas aizstāj novecojušos VC++ 2015/2017/2019/2022 priekš SharePoint Server 2016, 2019 un SE ar aktuāliem drošības labojumiem un bez SQL Server konfliktiem.",
+      "prereq-vcredist-v14": "Instalē jaunāko vienoto Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37025.0). Pilnībā atpakaļsaderīgs v14 izpildlaiks, kas aizstāj novecojušos VC++ 2015/2017/2019/2022 priekš SharePoint Server 2016, 2019 un SE ar aktuāliem drošības labojumiem un bez SQL Server konfliktiem.",
       "install-adds-environment": "Konfigurē 3. režīma Active Directory vidi: paaugstina šo resursdatoru par jauna AD DS + DNS meža domēna kontrolleri (DC), izveido KDS saknes atslēgu (gMSA), izveido SharePoint/SQL OU un pakalpojumu kontus, kā arī reģistrē Kerberos SPN.",
       "prep-sql-installer": "Izvelk lejupielādēto Microsoft SQL Server instalācijas datu nesēju vai ISO mapē InstallersUnpacked, sagatavojot failus lokālās SHAREPOINT instances automātiskai instalēšanai.",
       "sql-install": "Izpilda lokālās Microsoft SQL Server instances (SHAREPOINT) automātisku instalēšanu, izmantojot ģenerēto SETUP.INI (Latin1_General_CI_AS_KS_WS kārtošana, iespējots TCP/IP, konfigurēti pakalpojumu konti un neobligāts SQL Agent).",

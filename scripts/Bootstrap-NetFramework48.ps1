@@ -70,6 +70,9 @@ if (Test-Path -LiteralPath $coreModuleBootstrap -ErrorAction SilentlyContinue) {
     if (Get-Command Disable-SPConsoleQuickEdit -ErrorAction SilentlyContinue) {
         Disable-SPConsoleQuickEdit
     }
+    if (Get-Command Set-SPConsoleWindowLayout -ErrorAction SilentlyContinue) {
+        Set-SPConsoleWindowLayout
+    }
 }
 
 # Ensure %TEMP% and %TMP% point to a local fixed drive (.NET 4.8 Setup.exe fails with code 5101 if %TEMP% is a UNC path)

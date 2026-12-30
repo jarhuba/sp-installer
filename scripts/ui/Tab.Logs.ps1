@@ -147,15 +147,8 @@ function Initialize-SPGuiTabLogsMethods {
             $this.RbSingleServer.Text = $t.RbSingleServer
             $this.LblSingleDesc.Text = $t.LblSingleDesc
             $this.GrpFarm.Text = $t.GrpFarm
-            $this.LblSrv.Text = $t.LblSrv
-            if ($this.BtnAccountsKerberos) {
-                $this.BtnAccountsKerberos.Text = if ($t.PSObject.Properties["BtnAccountsKerberos"] -and $t.BtnAccountsKerberos) { $t.BtnAccountsKerberos } else { "SharePoint/SQL Accounts" }
-            }
-            if ($this.BtnCliconfg) {
-                $this.BtnCliconfg.Text = if ($t.BtnCliconfg) { $t.BtnCliconfg } else { "SQL Aliases (cliconfg)..." }
-            }
-            if ($this.BtnTestSql) {
-                $this.BtnTestSql.Text = if ($t.BtnTestSql) { $t.BtnTestSql } else { "Test database communication" }
+            if ($this.PSObject.Methods["RefreshPreConfigStatusUi"]) {
+                $this.RefreshPreConfigStatusUi()
             }
             if ($this.BtnGrantLocalAdmin.Tag -eq "LogoffNow") {
                 $this.BtnGrantLocalAdmin.Text = if ($t.BtnLogoffNow) { $t.BtnLogoffNow } else { "Log out of Windows..." }
@@ -318,9 +311,17 @@ function Initialize-SPGuiTabLogsMethods {
                 Set-SPFieldToolTip -ToolTip $tt -Controls @($this.RbComplete, $this.PbMode1, $this.LblCompleteDesc)       -Key "InstallModeComplete"     -Language $lg
                 Set-SPFieldToolTip -ToolTip $tt -Controls @($this.RbStandalone, $this.PbMode2, $this.LblStandaloneDesc)   -Key "InstallModeStandalone"   -Language $lg
                 Set-SPFieldToolTip -ToolTip $tt -Controls @($this.RbSingleServer, $this.PbMode3, $this.LblSingleDesc)     -Key "InstallModeSingleServer" -Language $lg
-                Set-SPFieldToolTip -ToolTip $tt -Controls @($this.TxtSrv, $this.LblSrv)                  -Key "SqlServerAddress"        -Language $lg
-                if ($this.BtnAccountsKerberos) {
-                    Set-SPFieldToolTip -ToolTip $tt -Controls @($this.BtnAccountsKerberos)               -Key "BtnAccountsKerberos"     -Language $lg
+                if ($this.BtnPreConfigWizard) {
+                    $preTipTxt = if ($lg -like "pl*") {
+                        "Uruchamia Kreator Konfiguracji Produkt$([char]0x00F3)w w trybie wst$([char]0x0119)pnym (zapis i walidacja adresu SQL, aliasu 'sql-server', kont AD/SQL, baz danych, us$([char]0x0142)ug i witryny przed instalacj$([char]0x0105)). Wymagane w Trybie 3."
+                    } else {
+                        "Opens the SharePoint Products Configuration Wizard in pre-configuration mode (validate and save SQL address, 'sql-server' alias, AD/SQL accounts, databases, services, and site before installing). Required in Mode 3."
+                    }
+                    $tt.SetToolTip($this.BtnPreConfigWizard, $preTipTxt)
+                    if ($this.LblPreConfigStatus) { $tt.SetToolTip($this.LblPreConfigStatus, $preTipTxt) }
+                    if (Get-Command Register-SPToolTipReArm -ErrorAction SilentlyContinue) {
+                        Register-SPToolTipReArm -ToolTip $tt -Control $this.BtnPreConfigWizard
+                    }
                 }
                 Set-SPFieldToolTip -ToolTip $tt -Controls @($this.ChkUseTrialKey, $this.CmbTrialKey, $this.LblTrialKeyHint) -Key "SharePointProductKey" -Language $lg
                 Set-SPFieldToolTip -ToolTip $tt -Controls @($this.ChkUseSqlKey, $this.CmbSqlKey, $this.LblSqlKeyHint)       -Key "SqlProductKey"        -Language $lg

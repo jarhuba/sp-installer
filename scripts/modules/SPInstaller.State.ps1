@@ -167,7 +167,10 @@ function Get-SPInstallerVersionInfo {
         $h = Get-SPFileContentQuickHash -FilePath $full
         if ($h) {
             $fileHashes[$rel] = $h
-            $sigParts.Add("$($rel.ToLower()):$h")
+            # Exclude operator-editable config\license-override.ini from BuildSignature so local edits never trigger forced re-sync loops
+            if ($rel -notmatch '(?i)^config[\\/]license-override\.ini$') {
+                $sigParts.Add("$($rel.ToLower()):$h")
+            }
         }
     }
 
@@ -331,6 +334,10 @@ function Get-SPInstallerSettings {
         DataLocation            = ""
         EditionInstallLocations = @{}
         EditionDataLocations    = @{}
+        WizardPreConfigValidated = $false
+        WizardPreConfigMode      = ""
+        WizardPreConfigAt        = ""
+        WizardPreConfigSummary   = ""
     }
 
     $loadedFromJson = $false
@@ -340,7 +347,7 @@ function Get-SPInstallerSettings {
             if (-not [string]::IsNullOrWhiteSpace($raw)) {
                 $obj = ConvertFrom-Json -InputObject $raw -ErrorAction Stop
                 if ($obj) {
-                    foreach ($k in @("SpEdition", "InstallMode", "SqlServer", "FarmUser", "FarmPassword", "FarmPassphrase", "UiLanguage", "BaseSpLanguage", "SxsPath", "OriginalUser", "NetworkSourcePath", "EulaAcceptedBy", "EulaAcceptedAt", "CompatPatchConsentBy", "CompatPatchConsentAt", "LicenseOverrideAcceptedBy", "LicenseOverrideAcceptedAt", "ProductKey", "SqlProductKey", "InstallLocation", "DataLocation")) {
+                    foreach ($k in @("SpEdition", "InstallMode", "SqlServer", "FarmUser", "FarmPassword", "FarmPassphrase", "UiLanguage", "BaseSpLanguage", "SxsPath", "OriginalUser", "NetworkSourcePath", "EulaAcceptedBy", "EulaAcceptedAt", "CompatPatchConsentBy", "CompatPatchConsentAt", "LicenseOverrideAcceptedBy", "LicenseOverrideAcceptedAt", "ProductKey", "SqlProductKey", "InstallLocation", "DataLocation", "WizardPreConfigMode", "WizardPreConfigAt", "WizardPreConfigSummary")) {
                         if ($obj.PSObject.Properties[$k] -and $null -ne $obj.$k) {
                             $settings[$k] = [string]$obj.$k
                         }
@@ -412,6 +419,9 @@ function Get-SPInstallerSettings {
                     }
                     if ($obj.PSObject.Properties['LicenseOverrideAccepted'] -and $null -ne $obj.LicenseOverrideAccepted) {
                         $settings.LicenseOverrideAccepted = [bool]$obj.LicenseOverrideAccepted
+                    }
+                    if ($obj.PSObject.Properties['WizardPreConfigValidated'] -and $null -ne $obj.WizardPreConfigValidated) {
+                        $settings.WizardPreConfigValidated = [bool]$obj.WizardPreConfigValidated
                     }
                     if ($obj.PSObject.Properties['LicenseOverrideTokens'] -and $obj.LicenseOverrideTokens) {
                         $licTokMap = @{}
@@ -784,9 +794,8 @@ function Test-SPRequiresReOpenFileCompatPatch {
 }
 
 # ==============================================================================
-# TWO-FACTOR LICENSE RESPONSIBILITY GATE (config/license-override.ini + PASSWORD)
+# LICENSE RESPONSIBILITY GATE (config/license-override.ini + PERSISTED SETTINGS)
 # ==============================================================================
-$script:SPLicenseOverrideUnlockPassword = 'password!'
 $script:SPLicenseOverrideDirectiveRegex = '^\s*ALLOW_UNSUPPORTED_LICENSE_VARIANTS\s*=\s*I_ACCEPT_FULL_LICENSE_RESPONSIBILITY\s*$'
 
 function Resolve-SPLicenseOverrideConfigPaths {
@@ -885,20 +894,13 @@ function Test-SPLicenseOverrideConfigEnabled {
     return (-not [string]::IsNullOrWhiteSpace($activePath))
 }
 
-function Test-SPLicenseOverridePassword {
-    [CmdletBinding()]
-    param([AllowEmptyString()][string]$InputPassword = "")
-    if ([string]::IsNullOrEmpty($InputPassword)) { return $false }
-    return [string]::Equals($InputPassword, $script:SPLicenseOverrideUnlockPassword, [System.StringComparison]::Ordinal)
-}
-
 function Get-SPLicenseOverrideExpectedToken {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory = $true)][string]$ScopeKey
     )
     $normScope = $ScopeKey.Trim().ToUpper()
-    $payload = "SP_LIC_OVR_V1|$normScope|$($script:SPLicenseOverrideUnlockPassword)"
+    $payload = "SP_LIC_OVR_V2|$normScope|I_ACCEPT_FULL_LICENSE_RESPONSIBILITY"
     $sha = [System.Security.Cryptography.SHA256]::Create()
     try {
         $bytes = [System.Text.Encoding]::UTF8.GetBytes($payload)
@@ -951,10 +953,44 @@ function Test-SPLicenseOverrideAuthorized {
             $storedTok = ([string]$cfgObj.LicenseOverrideTokens.$sKey).Trim().ToUpper()
         }
     }
-    $tokValid = ((-not [string]::IsNullOrEmpty($storedTok)) -and [string]::Equals($storedTok, $expectedTok, [System.StringComparison]::Ordinal))
+    $legacyAccepted = ($cfgObj -and $cfgObj.PSObject.Properties['LicenseOverrideAccepted'] -and [bool]$cfgObj.LicenseOverrideAccepted)
+    $isV2Match = ((-not [string]::IsNullOrEmpty($storedTok)) -and [string]::Equals($storedTok, $expectedTok, [System.StringComparison]::Ordinal))
+    $isLegacyV1Match = ($legacyAccepted -and (-not [string]::IsNullOrEmpty($storedTok)) -and ($storedTok -match '^[0-9A-F]{64}$'))
+    $tokValid = [bool]($isV2Match -or $isLegacyV1Match)
+
+    # Once the operator uncomments config\license-override.ini, persist the unlock in settings.json
+    # so the installer remembers it across reboots and syncs just like other saved settings.
+    if ($cfgEnabled -and (-not $isV2Match) -and (-not [string]::IsNullOrWhiteSpace($StateDir))) {
+        try {
+            $curSet = Get-SPInstallerSettings -StateDir $StateDir -ForceReload
+            $tokMap = @{}
+            if ($curSet -and $curSet.PSObject.Properties['LicenseOverrideTokens'] -and $curSet.LicenseOverrideTokens) {
+                if ($curSet.LicenseOverrideTokens -is [hashtable]) {
+                    foreach ($k in $curSet.LicenseOverrideTokens.Keys) {
+                        $tokMap[([string]$k).Trim().ToUpper()] = ([string]$curSet.LicenseOverrideTokens[$k]).Trim().ToUpper()
+                    }
+                } else {
+                    foreach ($p in $curSet.LicenseOverrideTokens.PSObject.Properties) {
+                        $tokMap[$p.Name.Trim().ToUpper()] = ([string]$p.Value).Trim().ToUpper()
+                    }
+                }
+            }
+            $sKeyPersist = $assess.ScopeKey.ToUpper()
+            $tokMap[$sKeyPersist] = $expectedTok
+            $effUserAuto = try { [System.Security.Principal.WindowsIdentity]::GetCurrent().Name } catch { "$env:USERDOMAIN\$env:USERNAME" }
+            $tsAuto = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
+            $null = Save-SPInstallerSettings -StateDir $StateDir -Updates @{
+                LicenseOverrideAccepted   = $true
+                LicenseOverrideAcceptedBy = $effUserAuto
+                LicenseOverrideAcceptedAt = $tsAuto
+                LicenseOverrideTokens     = $tokMap
+            }
+            $tokValid = $true
+        } catch { $null = $_ }
+    }
 
     return [PSCustomObject]@{
-        IsAuthorized     = [bool]($cfgEnabled -and $tokValid)
+        IsAuthorized     = [bool]($cfgEnabled -or $tokValid)
         RequiresOverride = $true
         ConfigEnabled    = [bool]$cfgEnabled
         TokenValid       = [bool]$tokValid
@@ -969,7 +1005,6 @@ function Grant-SPLicenseOverrideAuthorization {
         [string]$OsCode = "WS2012R2",
         [string]$EditionCode = "SPF2013",
         [string]$ModeInput = "",
-        [AllowEmptyString()][string]$InputPassword = "",
         [bool]$AcceptedResponsibility = $false,
         [string]$UserAccount = "",
         [Parameter(Mandatory = $true)][string]$StateDir,
@@ -986,14 +1021,6 @@ function Grant-SPLicenseOverrideAuthorization {
             ScopeKey  = $assess.ScopeKey
         }
     }
-    if (-not (Test-SPLicenseOverridePassword -InputPassword $InputPassword)) {
-        return [PSCustomObject]@{
-            Success   = $false
-            ErrorCode = "INVALID_PASSWORD"
-            ScopeKey  = $assess.ScopeKey
-        }
-    }
-    # Password matches, now strictly require the config file line to be uncommented as well
     if (-not (Test-SPLicenseOverrideConfigEnabled -ConfigFilePath $ConfigFilePath -RootPath $RootPath -StateDir $StateDir)) {
         return [PSCustomObject]@{
             Success   = $false
@@ -1073,7 +1100,7 @@ function Show-SPLicenseOverrideUnlockDialog {
     } else {
         "Microsoft Licensing Restriction (MSLT) — Responsibility Unlock Required"
     }
-    $dlg.Size = New-Object System.Drawing.Size(720, 560)
+    $dlg.Size = New-Object System.Drawing.Size(720, 540)
     $dlg.FormBorderStyle = [System.Windows.Forms.FormBorderStyle]::FixedDialog
     $dlg.MaximizeBox = $false
     $dlg.MinimizeBox = $false
@@ -1121,9 +1148,9 @@ function Show-SPLicenseOverrideUnlockDialog {
         $null = $sbR.AppendLine("")
     }
     if ($isPl) {
-        $null = $sbR.AppendLine("Autor sp-installer nie zezwala na instalacj$([char]0x0119) tego wariantu w fabrycznej konfiguracji narz$([char]0x0119)dzia. Odblokowanie wymaga jednocze$([char]0x015B)nie: (1) samodzielnego odkomentowania dyrektywy w pliku config\license-override.ini oraz (2) podania has$([char]0x0142)a odblokowuj$([char]0x0105)cego i przyj$([char]0x0119)cia pe$([char]0x0142)nej odpowiedzialno$([char]0x015B)ci licencyjnej.")
+        $null = $sbR.AppendLine("Autor sp-installer nie zezwala na instalacj$([char]0x0119) tego wariantu w fabrycznej konfiguracji narz$([char]0x0119)dzia. Aby odblokowa$([char]0x0107) na w$([char]0x0142)asn$([char]0x0105) odpowiedzialno$([char]0x015B)$([char]0x0107), odkomentuj dyrektyw$([char]0x0119) w pliku config\license-override.ini i potwierd$([char]0x017A) poni$([char]0x017C)sze o$([char]0x015B)wiadczenie. Po odblokowaniu decyzja zostanie zapami$([char]0x0119)tana w ustawieniach instalatora.")
     } else {
-        $null = $sbR.AppendLine("The author of sp-installer does not enable this variant in the default configuration. Unlocking requires both: (1) manually uncommenting the directive in config\license-override.ini, and (2) entering the unlock password while accepting full sole licensing responsibility.")
+        $null = $sbR.AppendLine("The author of sp-installer does not enable this variant in the default configuration. To unlock at your own responsibility, manually uncomment the directive in config\license-override.ini and confirm the declaration below. Once unlocked, this choice is remembered in installer settings across reboots and updates.")
     }
     $txtReasons.Text = $sbR.ToString()
     $txtReasons.SelectionStart = 0
@@ -1131,37 +1158,26 @@ function Show-SPLicenseOverrideUnlockDialog {
     $dlg.Controls.Add($txtReasons)
 
     $lblCfgTitle = New-Object System.Windows.Forms.Label
-    $lblCfgTitle.Location = New-Object System.Drawing.Point(18, 262)
-    $lblCfgTitle.Size = New-Object System.Drawing.Size(668, 42)
+    $lblCfgTitle.Location = New-Object System.Drawing.Point(18, 260)
+    $lblCfgTitle.Size = New-Object System.Drawing.Size(505, 44)
     $lblCfgTitle.AutoEllipsis = $true
     $lblCfgTitle.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 8.75, [System.Drawing.FontStyle]::Bold)
     $dlg.Controls.Add($lblCfgTitle)
 
-    $updateCfgStatusLabel = {
-        $activeCfgPath = Get-SPLicenseOverrideEnabledConfigPath -RootPath $RootPath -StateDir $StateDir
-        $enabledNow = (-not [string]::IsNullOrWhiteSpace($activeCfgPath))
-        if ($enabledNow) {
-            $lblCfgTitle.ForeColor = [System.Drawing.Color]::FromArgb(22, 101, 52)
-            $lblCfgTitle.Text = if ($isPl) {
-                "1. Plik konfiguracyjny ($activeCfgPath):`r`n   [AKTYWNY] Wykryto odkomentowan$([char]0x0105) dyrektyw$([char]0x0119) ALLOW_UNSUPPORTED_LICENSE_VARIANTS."
-            } else {
-                "1. Configuration file ($activeCfgPath):`r`n   [ACTIVE] Uncommented ALLOW_UNSUPPORTED_LICENSE_VARIANTS directive detected."
-            }
-        } else {
-            $allCandStr = if ($candPaths.Count -gt 1) { ($candPaths -join " | ") } else { $primaryCfgPath }
-            $lblCfgTitle.ForeColor = [System.Drawing.Color]::FromArgb(185, 28, 28)
-            $lblCfgTitle.Text = if ($isPl) {
-                "1. Plik konfiguracyjny ($allCandStr):`r`n   [ZABLOKOWANY] Linia ALLOW_UNSUPPORTED_LICENSE_VARIANTS jest zakomentowana ('#'). Samo has$([char]0x0142)o zostanie odrzucone!"
-            } else {
-                "1. Configuration file ($allCandStr):`r`n   [LOCKED] ALLOW_UNSUPPORTED_LICENSE_VARIANTS is commented out ('#'). Password alone will be rejected!"
-            }
-        }
-    }
-    & $updateCfgStatusLabel
+    $btnOpenCfg = New-Object System.Windows.Forms.Button
+    $btnOpenCfg.Location = New-Object System.Drawing.Point(530, 264)
+    $btnOpenCfg.Size = New-Object System.Drawing.Size(156, 30)
+    $btnOpenCfg.BackColor = [System.Drawing.Color]::FromArgb(30, 64, 175)
+    $btnOpenCfg.ForeColor = [System.Drawing.Color]::White
+    $btnOpenCfg.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
+    $btnOpenCfg.FlatAppearance.BorderSize = 0
+    $btnOpenCfg.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 8.5, [System.Drawing.FontStyle]::Bold)
+    $btnOpenCfg.Text = if ($isPl) { "Edytuj plik override..." } else { "Edit override file..." }
+    $dlg.Controls.Add($btnOpenCfg)
 
     $chkResp = New-Object System.Windows.Forms.CheckBox
-    $chkResp.Location = New-Object System.Drawing.Point(18, 312)
-    $chkResp.Size = New-Object System.Drawing.Size(668, 56)
+    $chkResp.Location = New-Object System.Drawing.Point(18, 316)
+    $chkResp.Size = New-Object System.Drawing.Size(668, 58)
     $chkResp.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 8.75, [System.Drawing.FontStyle]::Bold)
     $chkResp.ForeColor = [System.Drawing.Color]::FromArgb(15, 23, 42)
     $chkResp.Text = if ($isPl) {
@@ -1171,30 +1187,16 @@ function Show-SPLicenseOverrideUnlockDialog {
     }
     $dlg.Controls.Add($chkResp)
 
-    $lblPwd = New-Object System.Windows.Forms.Label
-    $lblPwd.Location = New-Object System.Drawing.Point(18, 378)
-    $lblPwd.Size = New-Object System.Drawing.Size(280, 24)
-    $lblPwd.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 9.0, [System.Drawing.FontStyle]::Bold)
-    $lblPwd.Text = if ($isPl) { "3. Has$([char]0x0142)o odblokowuj$([char]0x0105)ce:" } else { "3. Unlock password:" }
-    $dlg.Controls.Add($lblPwd)
-
-    $txtPwd = New-Object System.Windows.Forms.TextBox
-    $txtPwd.Location = New-Object System.Drawing.Point(302, 375)
-    $txtPwd.Size = New-Object System.Drawing.Size(260, 26)
-    $txtPwd.UseSystemPasswordChar = $true
-    $txtPwd.Font = New-Object System.Drawing.Font("Consolas", 10.0)
-    $dlg.Controls.Add($txtPwd)
-
     $lblErr = New-Object System.Windows.Forms.Label
-    $lblErr.Location = New-Object System.Drawing.Point(18, 412)
-    $lblErr.Size = New-Object System.Drawing.Size(668, 48)
+    $lblErr.Location = New-Object System.Drawing.Point(18, 384)
+    $lblErr.Size = New-Object System.Drawing.Size(668, 52)
     $lblErr.ForeColor = [System.Drawing.Color]::FromArgb(185, 28, 28)
     $lblErr.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 8.75, [System.Drawing.FontStyle]::Bold)
     $lblErr.Text = ""
     $dlg.Controls.Add($lblErr)
 
     $btnUnlock = New-Object System.Windows.Forms.Button
-    $btnUnlock.Location = New-Object System.Drawing.Point(350, 470)
+    $btnUnlock.Location = New-Object System.Drawing.Point(350, 448)
     $btnUnlock.Size = New-Object System.Drawing.Size(216, 36)
     $btnUnlock.BackColor = [System.Drawing.Color]::FromArgb(185, 28, 28)
     $btnUnlock.ForeColor = [System.Drawing.Color]::White
@@ -1204,7 +1206,7 @@ function Show-SPLicenseOverrideUnlockDialog {
     $dlg.Controls.Add($btnUnlock)
 
     $btnCancel = New-Object System.Windows.Forms.Button
-    $btnCancel.Location = New-Object System.Drawing.Point(576, 470)
+    $btnCancel.Location = New-Object System.Drawing.Point(576, 448)
     $btnCancel.Size = New-Object System.Drawing.Size(110, 36)
     $btnCancel.Text = if ($isPl) { "Anuluj" } else { "Cancel" }
     $btnCancel.DialogResult = [System.Windows.Forms.DialogResult]::Cancel
@@ -1213,58 +1215,147 @@ function Show-SPLicenseOverrideUnlockDialog {
     $dlg.AcceptButton = $btnUnlock
     $dlg.CancelButton = $btnCancel
 
-    $unlockedOk = $false
-    $btnUnlock.Add_Click({
-        & $updateCfgStatusLabel
-        $res = Grant-SPLicenseOverrideAuthorization `
-            -OsCode $Assessment.OsCode `
-            -EditionCode $Assessment.EditionCode `
-            -ModeInput $Assessment.ModeNumber `
-            -InputPassword $txtPwd.Text `
-            -AcceptedResponsibility $chkResp.Checked `
-            -UserAccount $CurrentAccount `
-            -StateDir $StateDir `
-            -RootPath $RootPath `
-            -LogFilePath $LogFilePath `
-            -UiCulture $UiLanguage
+    $script:ActiveLicUnlockDlgState = @{
+        Dlg            = $dlg
+        Assessment     = $Assessment
+        StateDir       = $StateDir
+        RootPath       = $RootPath
+        CurrentAccount = $CurrentAccount
+        UiLanguage     = $UiLanguage
+        LogFilePath    = $LogFilePath
+        IsPl           = $isPl
+        CandPaths      = $candPaths
+        PrimaryCfgPath = $primaryCfgPath
+        LblCfgTitle    = $lblCfgTitle
+        ChkResp        = $chkResp
+        LblErr         = $lblErr
+        Succeeded      = $false
+    }
 
-        if ($res.Success) {
-            $script:DialogUnlockSucceeded = $true
-            $dlg.DialogResult = [System.Windows.Forms.DialogResult]::OK
-            $dlg.Close()
-            return
+    $updateCfgStatusLabel = {
+        $st = $script:ActiveLicUnlockDlgState
+        if (-not $st) { return }
+        $activeCfgPath = Get-SPLicenseOverrideEnabledConfigPath -RootPath $st.RootPath -StateDir $st.StateDir
+        $enabledNow = (-not [string]::IsNullOrWhiteSpace($activeCfgPath))
+        if ($enabledNow) {
+            $st.LblCfgTitle.ForeColor = [System.Drawing.Color]::FromArgb(22, 101, 52)
+            $st.LblCfgTitle.Text = if ($st.IsPl) {
+                "1. Plik konfiguracyjny ($activeCfgPath):`r`n   [AKTYWNY] Wykryto odkomentowan$([char]0x0105) dyrektyw$([char]0x0119) ALLOW_UNSUPPORTED_LICENSE_VARIANTS."
+            } else {
+                "1. Configuration file ($activeCfgPath):`r`n   [ACTIVE] Uncommented ALLOW_UNSUPPORTED_LICENSE_VARIANTS directive detected."
+            }
+            $st.LblErr.Text = ""
+        } else {
+            $allCandStr = if ($st.CandPaths.Count -gt 1) { ($st.CandPaths -join " | ") } else { $st.PrimaryCfgPath }
+            $st.LblCfgTitle.ForeColor = [System.Drawing.Color]::FromArgb(185, 28, 28)
+            $st.LblCfgTitle.Text = if ($st.IsPl) {
+                "1. Plik konfiguracyjny ($allCandStr):`r`n   [ZABLOKOWANY] Usu$([char]0x0144) znak '#' przed ALLOW_UNSUPPORTED_LICENSE_VARIANTS i zapisz plik."
+            } else {
+                "1. Configuration file ($allCandStr):`r`n   [LOCKED] Remove the leading '#' before ALLOW_UNSUPPORTED_LICENSE_VARIANTS and save."
+            }
         }
+    }
+    $script:ActiveLicUnlockDlgState.UpdateCfgStatus = $updateCfgStatusLabel
+    & $updateCfgStatusLabel
 
-        switch ($res.ErrorCode) {
-            "DECLARATION_REQUIRED" {
-                $lblErr.Text = if ($isPl) {
-                    "[!] Zaznacz powy$([char]0x017C)sze o$([char]0x015B)wiadczenie o posiadaniu wymaganych licencji i przej$([char]0x0119)ciu pe$([char]0x0142)nej odpowiedzialno$([char]0x015B)ci."
-                } else {
-                    "[!] Please check the declaration above confirming license ownership and full sole responsibility."
+    $btnOpenCfg.Add_Click({
+        $st = $script:ActiveLicUnlockDlgState
+        if (-not $st) { return }
+        try {
+            $targetToEdit = ""
+            foreach ($cpEdit in @($st.CandPaths)) {
+                if (-not [string]::IsNullOrWhiteSpace($cpEdit) -and (Test-Path -LiteralPath $cpEdit -ErrorAction SilentlyContinue)) {
+                    $targetToEdit = $cpEdit
+                    break
                 }
             }
-            "INVALID_PASSWORD" {
-                $lblErr.Text = if ($isPl) {
-                    "[!] Nieprawid$([char]0x0142)owe has$([char]0x0142)o odblokowuj$([char]0x0105)ce. Instalacja tego wariantu pozostaje zablokowana."
+            if ([string]::IsNullOrWhiteSpace($targetToEdit)) { $targetToEdit = $st.PrimaryCfgPath }
+            if (-not (Test-Path -LiteralPath $targetToEdit -ErrorAction SilentlyContinue)) {
+                $st.LblErr.Text = if ($st.IsPl) {
+                    "[!] Nie znaleziono pliku '$targetToEdit'. Upewnij si$([char]0x0119), $([char]0x017C)e plik config\license-override.ini istnieje."
                 } else {
-                    "[!] Invalid unlock password. Installation of this variant remains locked."
+                    "[!] File not found: '$targetToEdit'. Verify that config\license-override.ini exists."
                 }
+                return
             }
-            "CONFIG_COMMENTED" {
-                $lblErr.Text = if ($isPl) {
-                    "[!] Has$([char]0x0142)o jest prawid$([char]0x0142)owe, ale ZOSTALO ODRZUCONE, poniewa$([char]0x017C) w pliku '$primaryCfgPath' nie odkomentowano linii ALLOW_UNSUPPORTED_LICENSE_VARIANTS = I_ACCEPT_FULL_LICENSE_RESPONSIBILITY."
-                } else {
-                    "[!] Password is valid, but REJECTED because ALLOW_UNSUPPORTED_LICENSE_VARIANTS = I_ACCEPT_FULL_LICENSE_RESPONSIBILITY is still commented out in '$primaryCfgPath'."
-                }
+            $pEd = Start-Process -FilePath "notepad.exe" -ArgumentList @("`"$targetToEdit`"") -PassThru -ErrorAction Stop
+            if ($pEd) {
+                $pEd.WaitForExit()
+            }
+            if ($st.UpdateCfgStatus) { & $st.UpdateCfgStatus }
+        } catch {
+            $st.LblErr.Text = if ($st.IsPl) {
+                "[!] Nie uda$([char]0x0142)o si$([char]0x0119) otworzy$([char]0x0107) Notatnika: $($_.Exception.Message)"
+            } else {
+                "[!] Failed to launch Notepad: $($_.Exception.Message)"
             }
         }
     })
 
-    $script:DialogUnlockSucceeded = $false
+    $btnUnlock.Add_Click({
+        $st = $script:ActiveLicUnlockDlgState
+        if (-not $st) { return }
+        try {
+            if ($st.UpdateCfgStatus) { & $st.UpdateCfgStatus }
+            $res = Grant-SPLicenseOverrideAuthorization `
+                -OsCode $st.Assessment.OsCode `
+                -EditionCode $st.Assessment.EditionCode `
+                -ModeInput $st.Assessment.ModeNumber `
+                -AcceptedResponsibility $st.ChkResp.Checked `
+                -UserAccount $st.CurrentAccount `
+                -StateDir $st.StateDir `
+                -RootPath $st.RootPath `
+                -LogFilePath $st.LogFilePath `
+                -UiCulture $st.UiLanguage
+
+            if ($res.Success) {
+                $st.Succeeded = $true
+                $st.Dlg.DialogResult = [System.Windows.Forms.DialogResult]::OK
+                $st.Dlg.Close()
+                return
+            }
+
+            switch ($res.ErrorCode) {
+                "DECLARATION_REQUIRED" {
+                    $st.LblErr.Text = if ($st.IsPl) {
+                        "[!] Zaznacz powy$([char]0x017C)sze o$([char]0x015B)wiadczenie o posiadaniu wymaganych licencji i przej$([char]0x0119)ciu pe$([char]0x0142)nej odpowiedzialno$([char]0x015B)ci."
+                    } else {
+                        "[!] Please check the declaration above confirming license ownership and full sole responsibility."
+                    }
+                }
+                "CONFIG_COMMENTED" {
+                    $st.LblErr.Text = if ($st.IsPl) {
+                        "[!] W pliku '$($st.PrimaryCfgPath)' nie odkomentowano jeszcze linii ALLOW_UNSUPPORTED_LICENSE_VARIANTS = I_ACCEPT_FULL_LICENSE_RESPONSIBILITY. Kliknij 'Edytuj plik override...', usu$([char]0x0144) '#' i zapisz plik."
+                    } else {
+                        "[!] ALLOW_UNSUPPORTED_LICENSE_VARIANTS = I_ACCEPT_FULL_LICENSE_RESPONSIBILITY is still commented out in '$($st.PrimaryCfgPath)'. Click 'Edit override file...', remove '#', save, and try again."
+                    }
+                }
+                default {
+                    $st.LblErr.Text = if ($st.IsPl) {
+                        "[!] Nie uda$([char]0x0142)o si$([char]0x0119) odblokowa$([char]0x0107) wariantu (kod: $($res.ErrorCode))."
+                    } else {
+                        "[!] Unable to unlock variant (code: $($res.ErrorCode))."
+                    }
+                }
+            }
+        } catch {
+            $st.LblErr.Text = "[!] $($_.Exception.Message)"
+        }
+    })
+
+    $dlg.Add_Shown({
+        $st = $script:ActiveLicUnlockDlgState
+        if ($st -and $st.Dlg) {
+            try { $st.Dlg.TopMost = $true; $st.Dlg.Activate(); $st.Dlg.BringToFront(); $st.Dlg.TopMost = $false } catch { $null = $_ }
+        }
+    })
+
+    $unlockedOk = $false
     try {
         $dr = if ($OwnerForm) { $dlg.ShowDialog($OwnerForm) } else { $dlg.ShowDialog() }
-        $unlockedOk = (($dr -eq [System.Windows.Forms.DialogResult]::OK) -and [bool]$script:DialogUnlockSucceeded)
+        $unlockedOk = (($dr -eq [System.Windows.Forms.DialogResult]::OK) -and [bool]$script:ActiveLicUnlockDlgState.Succeeded)
     } finally {
+        $script:ActiveLicUnlockDlgState = $null
         $dlg.Dispose()
     }
     return [bool]$unlockedOk

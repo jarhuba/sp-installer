@@ -845,48 +845,48 @@
         "Name": "בדיקת הפעלה מחדש של המערכת (לאחר עדכון CU של SharePoint {0})",
         "Phase": "הפעלה מחדש של המערכת"
       },
-      "kb5131083": {
-        "Name": "2026-11 עדכון מחסנית שירות — SSU עבור Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 עדכון מחסנית שירות — SSU עבור Windows Server 2016 x64 (KB5134638)",
         "Phase": "עדכוני מערכת הפעלה"
       },
-      "kb5131291": {
-        "Name": "2026-11 עדכון מצטבר עבור Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 עדכון מצטבר עבור Windows Server 2016 x64 (KB5143581)",
         "Phase": "עדכוני מערכת הפעלה"
       },
-      "kb5127684": {
-        "Name": "2026-10 עדכון מצטבר עבור .NET Framework 4.8 ב-Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 עדכון מצטבר עבור .NET Framework 4.8 ב-Windows Server 2016 x64 (KB5137295)",
         "Phase": "עדכוני מערכת הפעלה"
       },
-      "kb5136490": {
-        "Name": "2026-11 עדכון מצטבר עבור Windows Server 2019 x64 (KB5136490 — מחליף את KB5131085)",
+      "kb5143582": {
+        "Name": "2026-12 עדכון מצטבר עבור Windows Server 2019 x64 (KB5143582 — מחליף את KB5134640)",
         "Phase": "עדכוני מערכת הפעלה"
       },
-      "kb5127685": {
-        "Name": "2026-10 עדכון מצטבר עבור .NET Framework 3.5 ו-4.8 ב-Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 עדכון מצטבר עבור .NET Framework 3.5 ו-4.8 ב-Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "עדכוני מערכת הפעלה"
       },
-      "kb5136487": {
-        "Name": "2026-11 עדכון מצטבר עבור Windows Server 2022 21H2 x64 (KB5136487 — מחליף את KB5131090)",
+      "kb5143584": {
+        "Name": "2026-12 עדכון מצטבר עבור Windows Server 2022 21H2 x64 (KB5143584 — מחליף את KB5133464)",
         "Phase": "עדכוני מערכת הפעלה"
       },
-      "kb5127687": {
-        "Name": "2026-10 עדכון מצטבר עבור .NET Framework 3.5 ו-4.8 ב-Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 עדכון מצטבר עבור .NET Framework 3.5 ו-4.8 ב-Windows Server 2022 x64 (KB5137287)",
         "Phase": "עדכוני מערכת הפעלה"
       },
       "kb5043080": {
         "Name": "2024-09 עדכון מצטבר של נקודת ביקורת עבור מערכות 24H2 x64 (KB5043080)",
         "Phase": "עדכוני מערכת הפעלה"
       },
-      "kb5136489": {
-        "Name": "2026-11 עדכון מצטבר עבור Windows Server 2025 24H2 x64 (KB5136489 — מחליף את KB5131080)",
+      "kb5143580": {
+        "Name": "2026-12 עדכון מצטבר עבור Windows Server 2025 24H2 x64 (KB5143580 — מחליף את KB5134635)",
         "Phase": "עדכוני מערכת הפעלה"
       },
-      "kb5132061": {
-        "Name": "2026-11 עדכון מצטבר עבור Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 עדכון מצטבר עבור Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "עדכוני מערכת הפעלה"
       },
-      "kb5127690": {
-        "Name": "2026-10 עדכון מצטבר עבור .NET Framework 3.5 ו-4.8.1 ב-24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 עדכון מצטבר עבור .NET Framework 3.5 ו-4.8.1 ב-24H2 / 25H2 x64 (KB5137282)",
         "Phase": "עדכוני מערכת הפעלה"
       },
       "kb4490628": {
@@ -1002,6 +1002,17 @@
     "SqlDiagStep4": "4. מוכנות SQL",
     "SqlDiagSection1Title": "1. פרמטרי SQL Server (רשת, גרסה, מסד תבנית 'model', MAXDOP, מקביליות, RAM)",
     "SqlDiagSection2Title": "2. חשבונות והרשאות ב-SQL Server (חשבון התקנה וחשבון שירות החווה)",
+    "SqlDiagTabParams": "1. פרמטרי SQL וחשבונות",
+    "SqlDiagTabDatabasesFmt": "2. מסדי נתונים וחוות קיימים ({0})",
+    "SqlDiagSection3Title": "מסדי נתוני משתמש קיימים ב-SQL Server (בעלים וחשבונות חווה שזוהו)",
+    "SqlDiagColDbType": "סוג",
+    "SqlDiagColDbName": "מסד נתונים",
+    "SqlDiagColDbOwner": "בעלים (יוצר)",
+    "SqlDiagColDbAccounts": "חשבונות חווה / מסד נתונים שזוהו",
+    "SqlDiagColDbCompatSize": "תאימות / גודל",
+    "SqlDiagPillDbsFmt": "[מסדים] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "לא נמצאו מסדי נתוני משתמש במופע SQL Server זה (מופע SQL נקי).",
+    "SqlDiagDbNotConnected": "התחבר ל-SQL Server כדי לבדוק מסדי נתונים קיימים, בעלים וחשבונות חווה.",
     "SqlDiagColCat": "קטג'",
     "SqlDiagColParam": "פרמטר SQL / רשת",
     "SqlDiagColCurrent": "ערך נוכחי",
@@ -1022,6 +1033,9 @@
     "SqlDiagStatusWarn": "⚠ אזהרה",
     "SqlDiagStatusFail": "✕ כשל",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (אוטומטי)",
+    "SqlDiagStatusOkOpt": "✓ OK (אופציונלי)",
+    "SqlDiagStatusCheck": "? לבדוק",
     "SqlDiagPillMode1": "[M1: FARM] מלאה / חווה",
     "SqlDiagPillMode2": "[M2: AUTO] עצמאי",
     "SqlDiagPillMode3": "[M3: 1-SRV] חוות שרת יחיד",
@@ -1036,6 +1050,19 @@
     "SqlDiagMsgApplyingFmt": "מחיל תצורה ב-SQL Server ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] החשבון '{0}' ופרמטרי SQL (MAXDOP=1, model=120) הוגדרו בהצלחה!",
     "SqlDiagMsgApplyErrPrefix": "[X] שגיאה",
+    "SqlDiagTipRowHint": "ℹ רחף מעל שורה לפרטים, מצב לפני החלה על SQL וערכים אפשריים",
+    "SqlDiagTipSecAssessment": "הערכה",
+    "SqlDiagTipSecBefore": "מצב לפני החלה על SQL",
+    "SqlDiagTipSecCurrent": "ערך נוכחי",
+    "SqlDiagTipSecApplyEffect": "פעולת החלה על SQL",
+    "SqlDiagTipSecPossible": "ערכים אפשריים נוספים",
+    "SqlDiagTipStateChanged": "שונה באמצעות החלה על SQL",
+    "SqlDiagTipStateUnchanged": "ללא שינוי (הערך נשאר זהה)",
+    "SqlDiagTipStateNotRun": "טרם הופעל בהפעלה זו (מצב התחלתי)",
+    "SqlDiagTipStateNotManaged": "אינו משתנה בהחלה על SQL",
+    "SqlDiagMsgApplyChangedFmt": "[OK] ההחלה על SQL הושלמה — שונו ({0}): {1}. רחף מעל שורה להשוואה לפני/אחרי.",
+    "SqlDiagMsgApplyNoChange": "[OK] ההחלה על SQL הושלמה — 0 שינויים (כל הגדרות ה-SQL שנבחרו כבר הוגדרו).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] הושלם ללא שינוי פרמטרי מנוע — שינוי MAXDOP, model ו-Cost/CLR דורש הרשאת sysadmin.",
     "SqlDiagProgressStep1": "שלב 1/4: רשת, כתובות IP, יציאת TCP וכינוי לקוח SQL...",
     "SqlDiagProgressStep2": "שלב 2/4: גרסת SQL, רמת תאימות של מסד 'model' (120), MAXDOP ומקביליות...",
     "SqlDiagProgressStep3": "שלב 3/4: מאמת הרשאות חשבון ב-SQL Server (dbcreator, securityadmin)...",
@@ -1322,7 +1349,7 @@
     "AccKerbColRole": "תפקיד חשבון",
     "AccKerbColAccount": "חשבון (DOMAIN\\user או gMSA$)",
     "AccKerbColDesc": "הרשאות נדרשות ומטרה",
-    "AccKerbRoleInstall": "חשבון התקנה (sp-install):",
+    "AccKerbRoleInstall": "חשבון התקנה (sp-installer):",
     "AccKerbDescInstall": "מנהל מקומי + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "חשבון חווה (sp-farm):",
     "AccKerbDescFarm": "חשבון שירות ConfigDB, ניהול מרכזי ו-SPTimerV4",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "רשימת הורדת רכיבים עם תיבות סימון נפרדות [v].\nהפעל או כבה תיבות סימון בעמודה הראשונה כדי לכלול או לדלג ידנית על קבצים מסוימים. לחץ לחיצה ימנית על שורה כדי לפתוח את מאמר ה-KB שלה או להעתיק את כתובת ההורדה.\n\nדוגמה: בטל סימון של SSMS ידנית אם אינך זקוק לכלי ניהול SQL במארח זה.",
       "ExtractShowAll": "מציג חבילות שכבר חולצו ומוכנות לשימוש לצד אלו שעדיין זקוקות לחילוץ.\nלא מסומן כברירת מחדל כדי לשמור את התצוגה ממוקדת בפריטי ההכנה הממתינים.\n\nדוגמה: סמן כדי לבדוק תיקיות יעד ומצב מוכנות של כל תוכניות ההתקנה שחולצו.",
       "AutoLogon": "מחבר אוטומטית את חשבון ה-Windows הנוכחי לאחר הפעלות מחדש הנדרשות על ידי Windows Updates, קידום AD DS והתקנת SharePoint.\nמגדיר זמנית את Winlogon AutoAdminLogon במהלך ההתקנה ומנקה אותו אוטומטית בסיום לטובת הרצה אוטומטית מלאה מקצה לקצה.\n\nדוגמה: הפעל במכונות וירטואליות (מצב 3 דורש מספר הפעלות מחדש), הזן את סיסמת החשבון הנוכחי לצדו ואפשר להתקנה לרוץ ללא התערבות.",
-      "AutoLogonPassword": "הסיסמה של משתמש ה-Windows המחובר כעת, המשמשת אך ורק את מנגנון ה-AutoLogon לאורך הפעלות מחדש של ההתקנה.\nחייבת להתאים לסיסמת ה-Windows הנוכחית של המשתמש האינטראקטיבי הפעיל.\n\nדוגמה: סיסמת sp-install או Administrator (למשל q1! במכונת מעבדה וירטואלית).",
+      "AutoLogonPassword": "הסיסמה של משתמש ה-Windows המחובר כעת, המשמשת אך ורק את מנגנון ה-AutoLogon לאורך הפעלות מחדש של ההתקנה.\nחייבת להתאים לסיסמת ה-Windows הנוכחית של המשתמש האינטראקטיבי הפעיל.\n\nדוגמה: סיסמת sp-installer או Administrator (למשל q1! במכונת מעבדה וירטואלית).",
       "InstallStepsSelect": "עמודת בחירת שלבי ההתקנה [v].\nסמן או בטל סימון של שלבים להכללה בהרצה (תלויות נדרשות מסומנות אוטומטית ושלבים שכבר הושלמו מדולגים). לחץ על כותרת העמודה [v] כדי להחליף את כל השלבים יחד.\n\nדוגמה: בטל סימון של SSMS או ULS Viewer אם אינך זקוק לכלי ניהול בשרת זה.",
       "WizardRunLive": "מריץ את PSConfig ופקודות תחזוקה בשידור חי בתוך לשונית 2 של חלון זה עם מעקב התקדמות בזמן אמת וניתוח שגיאות אוטומטי של PSCDiagnostics.\nבטל סימון כדי להפעיל את PSConfig.exe בחלון מסוף קלאסי נפרד.\n\nדוגמה: מסומן (מומלץ) למעקב התקדמות בשלבים 1–10 ואבחון מיידי של גורם השורש.",
       "WizardOpNewFarm": "יוצר חוות שרתי SharePoint חדשה לחלוטין (psconfig -cmd configdb -create).\nמקצה מסד נתוני תצורה חדש (SharePoint_Config) ומסד נתוני תוכן לניהול המרכזי בשרת ה-SQL Server היעד. לשימוש בשרת הראשון בחווה.\n\nדוגמה: הגדרה ראשונית של חוות שרת יחיד חדשה במצב 3 או הצומת הראשון בחווה מרובת שרתים.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "ספק אימות Windows עבור הניהול המרכזי (NTLM או Negotiate/Kerberos).\nNTLM עובד מיד ללא צורך ב-SPNs. Negotiate (Kerberos) מציע אבטחה והאצלת סמכויות חזקות יותר אך דורש רשומות HTTP SPN תקינות ב-Active Directory.\n\nדוגמה: NTLM (ברירת המחדל הבטוחה ביותר) או Negotiate (Kerberos) בסביבות Kerberos מחמירות.",
       "WizardSkipHelp": "מדלג על 'psconfig -cmd helpcollections -installall' (התקנת אוספי העזרה המובנים של SharePoint).\nחוסך כ-1–3 דקות במהלך הגדרת החווה. נוח לבנייה מהירה מחדש במעבדה; השאר לא מסומן בייצור.\n\nדוגמה: מסומן במכונות בדיקה מהירות; לא מסומן בפריסות ייצור מלאות.",
       "WizardSaveJson": "שומר את פרמטרי תצורת החווה בקובץ תשובות JSON לשימוש חוזר (sp_farm_config.json) בתיקיית המצב.\nמאפשר לטעון מחדש מאוחר יותר בדיוק את אותם שמות מסדי נתונים, יציאות וחשבונות דרך 'טען JSON...'.\n\nדוגמה: מסומן בעת יצירת תבנית אחידה לפריסות חוזרות בסביבות פיתוח, בדיקות וייצור.",
-      "AccInstall": "חשבון ההתקנה (Setup / Installer Account, למשל sp-install) המשמש להרצת תוכנית ההתקנה של SharePoint, PSConfig וניהול ב-PowerShell.\n\nהגדרות חשבון נוספות (מעבר למשתמש AD רגיל):\n• AD: PasswordNeverExpires, CannotChangePassword; עם Kerberos: TrustedForDelegation + הצפנת AES128/AES256/RC4 (יחידת OU SharePoint).\n• קבוצות Windows: Administrators מקומי, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: כניסת Windows + תפקידי dbcreator ו-securityadmin (גם sysadmin במעבדת מצב 3).\n• SharePoint: מנהל ראשי כברירת מחדל של אוסף האתרים הראשי (הפרד ממאגרי IIS AppPools).\n\nדוגמה: SPFARM\\sp-install (מצב 3) או CORP\\sp-install (מצב 1).",
+      "AccInstall": "חשבון ההתקנה (Setup / Installer Account, למשל sp-installer) המשמש להרצת תוכנית ההתקנה של SharePoint, PSConfig וניהול ב-PowerShell.\n\nהגדרות חשבון נוספות (מעבר למשתמש AD רגיל):\n• AD: PasswordNeverExpires, CannotChangePassword; עם Kerberos: TrustedForDelegation + הצפנת AES128/AES256/RC4 (יחידת OU SharePoint).\n• קבוצות Windows: Administrators מקומי, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: כניסת Windows + תפקידי dbcreator ו-securityadmin (גם sysadmin במעבדת מצב 3).\n• SharePoint: מנהל ראשי כברירת מחדל של אוסף האתרים הראשי (הפרד ממאגרי IIS AppPools).\n\nדוגמה: SPFARM\\sp-installer (מצב 3) או CORP\\sp-installer (מצב 1).",
       "AccAppPool": "זהות מאגר יישומי האינטרנט של IIS (למשל sp-apppool) המריצה תהליכי עבודה w3wp.exe המגישים אתרי SharePoint למשתמשי קצה.\n\nהגדרות חשבון נוספות (מעבר למשתמש AD רגיל):\n• AD: PasswordNeverExpires, CannotChangePassword; עם Kerberos: TrustedForDelegation, AES128/AES256/RC4 ורשומות SPN מסוג HTTP/<host> + HTTP/<host>.<domain> (יחידת OU SharePoint).\n• קבוצות Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (מוחרג במפורש מ-Administrators ומ-WSS_ADMIN_WPG).\n• SQL Server: כניסת Windows (CONNECT SQL במצב 1; sysadmin במעבדת מצב 3) + db_owner במסדי נתוני התוכן (מוענק על ידי SharePoint).\n• SharePoint: רשום כחשבון מנוהל (SPManagedAccount).\n\nדוגמה: SPFARM\\sp-apppool (מפריד תהליכי תוכן אינטרנט מהרשאות ניהול החווה).",
       "AccServices": "זהות מאגר יישומי השירות של SharePoint (למשל sp-services) המריצה את MMS, Secure Store, BDC, App Management ו-User Profile Service.\n\nהגדרות חשבון נוספות (מעבר למשתמש AD רגיל):\n• AD: PasswordNeverExpires, CannotChangePassword; עם Kerberos: TrustedForDelegation + הצפנת AES128/AES256/RC4 (יחידת OU SharePoint).\n• קבוצות Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (מוחרג במפורש מ-Administrators ומ-WSS_ADMIN_WPG).\n• SQL Server: כניסת Windows (CONNECT SQL במצב 1; sysadmin במעבדת מצב 3).\n• SharePoint: רשום כחשבון מנוהל עבור המאגר 'SharePoint Web Services Default'.\n\nדוגמה: SPFARM\\sp-services (הפרדה מומלצת מ-sp-apppool ומ-sp-farm).",
       "AccSearch": "חשבון ייעודי לשירות SharePoint Search (למשל sp-search) עבור שירותי OSearch / Host Controller ומאגר היישומים של Search.\n\nהגדרות חשבון נוספות (מעבר למשתמש AD רגיל):\n• AD: PasswordNeverExpires, CannotChangePassword; עם Kerberos: TrustedForDelegation + הצפנת AES128/AES256/RC4 (יחידת OU SharePoint).\n• קבוצות Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (מוחרג במפורש מ-Administrators ומ-WSS_ADMIN_WPG).\n• SQL Server: כניסת Windows (CONNECT SQL במצב 1; sysadmin במעבדת מצב 3).\n• SharePoint: רשום כחשבון מנוהל, משויך אל Search Service ואל המאגר 'SharePoint Search Service Pool'.\n\nדוגמה: SPFARM\\sp-search (מבודד עומסי חיפוש מיישומי שירות אחרים).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "מצב אימות משתמשים עבור יישום האינטרנט החדש.\n• Claims NTLM — התקן המומלץ (עובד מיד ללא SPNs).\n• Claims Kerberos (Negotiate) — אבטחה והאצלה חזקות ביותר, דורש רשומות HTTP SPN.\n• Classic NTLM — מצב מדור קודם עבור SP 2010 בלבד.\n\nדוגמה: Claims NTLM (הנפוץ ביותר) או Claims Kerberos בדומיינים המוגדרים עבור Kerberos.",
       "WizardWaDb": "שם מסד נתוני התוכן ב-SQL Server המאחסן את כל המסמכים, הרשימות והדפים של יישום אינטרנט זה.\n\nדוגמה: WSS_Content (ברירת מחדל), WSS_Content_Intranet או SP_Content_Portal80.",
       "WizardSiteTitle": "כותרת התצוגה של אוסף האתרים הראשי המוצגת בכותרת הפורטל ובלשונית הדפדפן.\nניתן לשנות אותה בכל עת מאוחר יותר בהגדרות האתר.\n\nדוגמה: SharePoint Intranet, פורטל ארגוני או מעבדת SP2013.",
-      "WizardSiteAdmin1": "מנהל אוסף האתרים הראשי בעל שליטה מלאה באתר הראשי החדש.\nבדרך כלל חשבון ההתקנה (sp-install) או מנהל SharePoint ייעודי בתבנית DOMAIN\\user.\n\nדוגמה: SPFARM\\sp-install או CORP\\israel.israeli.",
+      "WizardSiteAdmin1": "מנהל אוסף האתרים הראשי בעל שליטה מלאה באתר הראשי החדש.\nבדרך כלל חשבון ההתקנה (sp-installer) או מנהל SharePoint ייעודי בתבנית DOMAIN\\user.\n\nדוגמה: SPFARM\\sp-installer או CORP\\israel.israeli.",
       "WizardSiteAdmin2": "מנהל גיבוי אופציונלי לאוסף האתרים.\nמומלץ בייצור למקרה שחשבון המנהל הראשי ננעל או אינו זמין; ניתן להשאיר ריק במעבדות.\n\nדוגמה: ריק במעבדות, או SPFARM\\Administrator / CORP\\sp-admin2 בייצור.",
       "WizardSiteTemplate": "תבנית פתיחה לאוסף האתרים הראשי הקובעת את הפריסה, הספריות והתכונות המופעלות בו.\n• STS#0 — אתר צוות קלאסי (נתמך בכל הגרסאות SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — תבניות מודרניות (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — פרסום, מרכז מסמכים, ויקי (SharePoint Server).\n\nדוגמה: STS#0 - Team Site (Classic) עבור SP 2010–2016, או STS#3 עבור SP 2019/SE.",
       "WizardSiteLang": "שפת ממשק המשתמש (LCID) של אוסף האתרים הראשי החדש.\nהערה: השפה הנבחרת חייבת להיות כבר מותקנת ב-SharePoint (כשפת בסיס או כערכת שפה), אחרת יצירת האתר תיכשל.\n\nדוגמה: 1033 - English (en-US) (זמין תמיד) או 1037 - עברית (he-IL) לאחר התקנת ערכת השפה העברית.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "שם NetBIOS קצר של דומיין ה-Active Directory (עד 15 תווים, אותיות גדולות, ללא נקודות), המשמש לכניסות DOMAIN\\user.\nכל עריכה מעדכנת אוטומטית את הקידומת בכל שדות חשבונות SharePoint ו-SQL למטה (ללא קשר ליחידות OU מקוננות ב-AD שבהן החשבונות נמצאים).\n\nדוגמה: SPFARM (עבור spfarm.local) או CORP (עבור corp.company.local).",
       "AdPromoteDc": "מתקין את Active Directory Domain Services (AD DS) + DNS ומקדם שרת זה אוטומטית לבקר דומיין במצב 3 כאשר הוא נמצא כעת בקבוצת עבודה (WORKGROUP).\nבטל סימון רק אם בכוונתך לצרף קודם ידנית את השרת לדומיין AD חיצוני קיים.\n\nדוגמה: מסומן עבור מעבדות עצמאיות במצב 3 (מפעיל הפעלה מחדש אוטומטית אחת לאחר קידום ל-DC).",
       "AdDsrmPassword": "סיסמת מנהל למצב שחזור שירותי ספרייה (DSRM) הנדרשת בעת קידום לבקר דומיין.\nמשמשת רק בעת אתחול שחזור של AD (נפרדת מכניסות דומיין רגילות). חייבת לעמוד בכללי המורכבות של Windows (8+ תווים, גדולה/קטנה/ספרה/סימן).\n\nדוגמה: Pa$$w0rd (במעבדות) או סיסמת שחזור חזקה השמורה בכספת.",
-      "AccountsPassword": "סיסמה ראשונית המשמשת בעת הקצאת חשבונות השירות ב-AD (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) ומועברת לתצורת החווה.\nבייצור, הגדר סיסמאות ייחודיות לכל חשבון או השתמש ב-gMSA היכן שנתמך.\n\nדוגמה: q1! (סיסמת מעבדה כברירת מחדל ב-AD מקומי במצב 3) או סיסמה ארגונית התואמת למדיניות.",
+      "AccountsPassword": "סיסמה ראשונית המשמשת בעת הקצאת חשבונות השירות ב-AD (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) ומועברת לתצורת החווה.\nבייצור, הגדר סיסמאות ייחודיות לכל חשבון או השתמש ב-gMSA היכן שנתמך.\n\nדוגמה: q1! (סיסמת מעבדה כברירת מחדל ב-AD מקומי במצב 3) או סיסמה ארגונית התואמת למדיניות.",
       "UseSqlGmsa": "מגדיר את SQL Server Engine ואת SQL Agent לפעול תחת Group Managed Service Accounts (gMSA המסתיימים ב-'$', למשל SPFARM\\sql-engine$) עם תחלופת סיסמאות אוטומטית ב-AD.\nדורש Active Directory (WS 2012+) ומפתח שורש KDS. מבטל תחזוקה ידנית של סיסמאות שירותי SQL.\n\nדוגמה: הפעל בסביבות AD מוקשחות לניהול סיסמאות SQL ללא מגע; השאר לא מסומן במעבדות פשוטות.",
       "SpAuthMode": "פרוטוקול אימות Windows היעד עבור יישומי אינטרנט של SharePoint ואבחון.\n• NTLM — הגדרה פשוטה ביותר, אינו דורש SPNs או האצלת סמכויות.\n• Kerberos (Negotiate) — עומס נמוך יותר על ה-DC ותמיכה בהאצלת double-hop ל-SQL/BI, דורש רשומות HTTP SPN.\n\nדוגמה: NTLM להקמה מהירה, או Kerberos (Negotiate) בעת שימוש בחיבורי BI/SQL מואצלים.",
       "SqlAuthMode": "פרוטוקול האימות היעד עבור חיבורי SharePoint אל SQL Server.\nכאשר מוגדר ל-Kerberos, הכלי מאמת/רושם רשומות SPN מסוג MSSQLSvc על sql-engine ובודק ב-SQL את sys.dm_exec_connections עבור auth_scheme = KERBEROS.\n\nדוגמה: NTLM (עבור SQL מקומי באותו שרת) או Kerberos (מומלץ עבור שרתי SQL מרוחקים בדומיין).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "רשימה ניתנת לסימון של ערכות שפה של SharePoint.\nלחץ על כל שורה כדי להפעיל או לבטל את הורדת ערכת השפה הזו יחד עם כלי ההגהה שלה.\n\nדוגמה: סמן עברית (he-IL) וגרמנית (de-DE), ולאחר מכן לחץ על 'החל וסגור'.",
       "ElevAdminUser": "שם חשבון בעל הרשאות מנהל מקומי (Administrator) המשמש להעלאת הרשאות (UAC) של תהליך ההתקנה.\nתומך הן בתחביר מקומי (.\\Administrator) והן בתחביר דומיין (DOMAIN\\user).\n\nדוגמה: .\\Administrator (מנהל מקומי) או SPFARM\\Administrator (מנהל דומיין).",
       "ElevAdminPass": "הסיסמה של חשבון מנהל ה-Windows שצוין למעלה, המשמשת אך ורק להפעלת התהליך בהרשאות מוגבהות.\n\nדוגמה: סיסמת Administrator מקומי (למשל q1! במכונת מעבדה וירטואלית).",
-      "SharePointAdOu": "יחידה ארגונית (OU) ב-Active Directory שבה ייווצרו חשבונות השירות החדשים של SharePoint (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nתומכת בנתיבי OU מקוננים בכל עומק (למשל OU=SharePoint,OU=ServiceAccounts) או ב-DN מלא. חשבונות קיימים מאותרים בכל תת-עץ הדומיין ואינם מועברים לעולם מה-OU או מקבוצות האבטחה הנוכחיות שלהם.\n\nדוגמה: OU=SharePoint,OU=ServiceAccounts או OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "יחידה ארגונית (OU) ב-Active Directory שבה ייווצרו חשבונות השירות החדשים של SharePoint (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nתומכת בנתיבי OU מקוננים בכל עומק (למשל OU=SharePoint,OU=ServiceAccounts) או ב-DN מלא. חשבונות קיימים מאותרים בכל תת-עץ הדומיין ואינם מועברים לעולם מה-OU או מקבוצות האבטחה הנוכחיות שלהם.\n\nדוגמה: OU=SharePoint,OU=ServiceAccounts או OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "יחידה ארגונית (OU) או מיכל Active Directory נפרדים עבור חשבונות השירות החדשים של SQL Server (sql-engine / sql-agent, רגילים או gMSA) — באופן בלתי תלוי בחשבונות SharePoint.\nתומך ב-OUs מקוננים ובמיכל ה-gMSA המובנה (CN=Managed Service Accounts). חשבונות SQL קיימים בכל OU מאותרים אוטומטית בחיפוש על פני כל תת-עץ הדומיין.\n\nדוגמה: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra או CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "פותח את חלון התצורה הייעודי עבור דומיין Active Directory (FQDN, NetBIOS, יחידות OU מקוננות נפרדות ל-SharePoint ול-SQL), כל חשבונות השירות (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), סיסמאות, משפט סיסמה של החווה ואבחון NTLM / Kerberos (SPN).\n\nדוגמה: לחץ לפני ההתקנה במצב 1 או מצב 3 כדי להתאים אישית את דומיין ה-AD, נתיבי OU, שמות/סיסמאות חשבונות, להפעיל SQL gMSA או להעביר אימות ל-Kerberos.",
-      "AccKerbBtnVerify": "מריץ בדיקת אבחון לקריאה בלבד (אינו מבצע שום שינוי ב-AD, ב-SQL, ברישום או בקובצי התצורה) באמצעות ערכי הטופס הנוכחיים ומדפיס דוח [PASS]/[WARN]/[FAIL] למעלה.\n\nבודק:\n• דומיין AD, DNS, תכונות AD DS/DNS (מצב 3) ומפתח שורש KDS (gMSA),\n• קיום, מצב פעיל והתחברות בסיסמה של כל 8 החשבונות ב-AD (וכן Admin מקומי על sp-install ואי-היות sp-crawl מנהל),\n• DisableLoopbackCheck, קישוריות SQL חיה ותפקידי SQL (dbcreator/securityadmin/sysadmin),\n• רשומות SPN (MSSQLSvc/*, HTTP/*), רשומות SPN כפולות (setspn -X) ו-auth_scheme חי ב-SQL (NTLM/KERBEROS).\n\nדוגמה: לחץ לאחר עריכת חשבונות, סיסמאות או מעבר ל-Kerberos כדי לוודא מה עובר ומה חסר לפני השמירה.",
-      "AccKerbBtnProvision": "שומר את התצורה הנוכחית אל sp_accounts_config.json, מקצה מיד Windows/AD/SQL ומריץ אוטומטית שוב אימות מלא (משאיר חלון זה פתוח).\n\nפעולות המבוצעות:\n• רישום (Registry): מגדיר DisableLoopbackCheck=1 ו-DisableStrictNameChecking=1,\n• AD (כאשר מצורף לדומיין): יוצר מפתח שורש KDS חסר (gMSA/DC), יחידות OU חסרות, משתמשי שירות או חשבונות SQL gMSA והאצלת/הצפנת Kerberos (למעט sp-crawl); חשבונות קיימים נשארים ביחידות ה-OU שלהם,\n• קבוצות Windows: מוסיף את sp-install ו-sp-farm אל Administrators ואת חשבונות ה-SP המתאימים אל WSS_WPG/WSS_ADMIN_WPG,\n• SPNs ו-SQL: רושם MSSQLSvc/* ו-HTTP/* (Kerberos), ואם SQL זמין — יוצר כניסות ומעניק תפקידים (dbcreator/securityadmin; במצב 3 גם sysadmin).\n\nב-WORKGROUP שומר תצורה בלבד (קידום DC והקצאה רצים בשלב 1 של מצב 3). מושבת במצב 2.\n\nדוגמה: לחץ בשרת המצורף לדומיין (מצב 1, או מצב 3 לאחר קידום DC) כדי ליצור מיד חשבונות AD, רשומות SPN וכניסות SQL חסרות.",
+      "BtnAccountsKerberos": "פותח את חלון התצורה הייעודי עבור דומיין Active Directory (FQDN, NetBIOS, יחידות OU מקוננות נפרדות ל-SharePoint ול-SQL), כל חשבונות השירות (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), סיסמאות, משפט סיסמה של החווה ואבחון NTLM / Kerberos (SPN).\n\nדוגמה: לחץ לפני ההתקנה במצב 1 או מצב 3 כדי להתאים אישית את דומיין ה-AD, נתיבי OU, שמות/סיסמאות חשבונות, להפעיל SQL gMSA או להעביר אימות ל-Kerberos.",
+      "AccKerbBtnVerify": "מריץ בדיקת אבחון לקריאה בלבד (אינו מבצע שום שינוי ב-AD, ב-SQL, ברישום או בקובצי התצורה) באמצעות ערכי הטופס הנוכחיים ומדפיס דוח [PASS]/[WARN]/[FAIL] למעלה.\n\nבודק:\n• דומיין AD, DNS, תכונות AD DS/DNS (מצב 3) ומפתח שורש KDS (gMSA),\n• קיום, מצב פעיל והתחברות בסיסמה של כל 8 החשבונות ב-AD (וכן Admin מקומי על sp-installer ואי-היות sp-crawl מנהל),\n• DisableLoopbackCheck, קישוריות SQL חיה ותפקידי SQL (dbcreator/securityadmin/sysadmin),\n• רשומות SPN (MSSQLSvc/*, HTTP/*), רשומות SPN כפולות (setspn -X) ו-auth_scheme חי ב-SQL (NTLM/KERBEROS).\n\nדוגמה: לחץ לאחר עריכת חשבונות, סיסמאות או מעבר ל-Kerberos כדי לוודא מה עובר ומה חסר לפני השמירה.",
+      "AccKerbBtnProvision": "שומר את התצורה הנוכחית אל sp_accounts_config.json, מקצה מיד Windows/AD/SQL ומריץ אוטומטית שוב אימות מלא (משאיר חלון זה פתוח).\n\nפעולות המבוצעות:\n• רישום (Registry): מגדיר DisableLoopbackCheck=1 ו-DisableStrictNameChecking=1,\n• AD (כאשר מצורף לדומיין): יוצר מפתח שורש KDS חסר (gMSA/DC), יחידות OU חסרות, משתמשי שירות או חשבונות SQL gMSA והאצלת/הצפנת Kerberos (למעט sp-crawl); חשבונות קיימים נשארים ביחידות ה-OU שלהם,\n• קבוצות Windows: מוסיף את sp-installer ו-sp-farm אל Administrators ואת חשבונות ה-SP המתאימים אל WSS_WPG/WSS_ADMIN_WPG,\n• SPNs ו-SQL: רושם MSSQLSvc/* ו-HTTP/* (Kerberos), ואם SQL זמין — יוצר כניסות ומעניק תפקידים (dbcreator/securityadmin; במצב 3 גם sysadmin).\n\nב-WORKGROUP שומר תצורה בלבד (קידום DC והקצאה רצים בשלב 1 של מצב 3). מושבת במצב 2.\n\nדוגמה: לחץ בשרת המצורף לדומיין (מצב 1, או מצב 3 לאחר קידום DC) כדי ליצור מיד חשבונות AD, רשומות SPN וכניסות SQL חסרות.",
       "AccKerbBtnSave": "שומר את כל ההגדרות מחלון זה (דומיין AD, יחידות OU, כל 8 החשבונות, סיסמאות, משפט סיסמה של החווה, gMSA, מצבי NTLM/Kerberos, מופע SQL ומארח אתר) אל config\\state\\sp_accounts_config.json, מעדכן את החלון הראשי של תוכנית ההתקנה וסוגר דו-שיח זה.\n\nבניגוד אל 'הקצה חשבונות AD, SPNs ו-SQL', פעולה זו אינה מבצעת שינויים ב-AD, ב-SQL או ברישום כעת — הערכים השמורים יוחלו אוטומטית בשלבי ההתקנה הבאים (AD DS, SQL, PSConfig). מושבת במצב 2 (עצמאי).\n\nדוגמה: לחץ במצב 3 לפני תחילת ההתקנה (בזמן WORKGROUP) או במצב 1 כאשר חשבונות AD/SQL כבר קיימים וברצונך רק לשמור אותם עבור תוכנית ההתקנה.",
       "AccKerbBtnCancel": "סוגר את חלון תצורת החשבונות מבלי לשמור עריכות שלא נשמרו בשדות הטופס ומבלי לעדכן שדות בחלון הראשי של תוכנית ההתקנה.\n\nהערה: אם כבר לחצת קודם על 'הקצה חשבונות AD, SPNs ו-SQL', אותה תצורה כבר נשמרה ושינויים שכבר בוצעו ב-AD/SQL/רישום אינם מבוטלים.\n\nדוגמה: לחץ כדי לצאת מצפייה לקריאה בלבד (למשל מצב 2 עצמאי) או לבטל עריכות מקריות בשמות חשבונות וסיסמאות.",
       "AccKerbChkRelaxPwd": "אפשרות בחירה ייעודית אך ורק למעבדה מבודדת במצב 3 (בקר דומיין AD DS מקומי). כאשר מסומנת, תוכנית ההתקנה רשאית להקל את מדיניות הסיסמאות ברירת המחדל של ה-DC המקומי אם סיסמת חשבונות השירות שהוזנה אינה עומדת במורכבות AD. כבויה כברירת מחדל מטעמי אבטחה וחסומה לצמיתות במצב 1 (דומיין ייצור קיים).\n\nדוגמה: השאר לא מסומן עם סיסמה חזקה (למשל Pa$$w0rd!2026), או הפעל במפורש רק במכונת מעבדה זמנית במצב 3.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "עדכון אבטחה למסד נתוני הביטולים UEFI Secure Boot DBX ב-Windows Server 2012 R2. חוסם הרצה של מנהלי אתחול פגיעים מוכרים בעת הפעלת המערכת.",
       "kb5031419": "אוסף עדכוני האבטחה והאיכות החודשי האחרון עבור Windows Server 2012 R2. מתקין תיקוני אבטחה ואמינות מצטברים בליבת המערכת, IIS, SMB, Kerberos ושירותי הליבה של Windows.",
       "kb5029915": "אוסף אבטחה ואיכות עבור .NET Framework 3.5 ב-Windows Server 2012 R2. מתקן פגיעויות אבטחה ובאגים בזמן ריצה ב-.NET 3.5 המשמש את WIF 3.5 ורכיבי SharePoint ישנים.",
-      "kb5131083": "עדכון מחסנית שירות (SSU) 2026-11 עבור Windows Server 2016 המעדכן את מנוע התחזוקה של Windows (CBS). חובה להתקינו לפני העדכון המצטבר האחרון להתקנה אמינה.",
-      "kb5131291": "עדכון מצטבר 2026-11 עבור Windows Server 2016. מתקין את כל תיקוני האבטחה והאיכות המצטברים עבור ליבת Windows, IIS, AD DS, Kerberos ורשת.",
+      "kb5134638": "עדכון מחסנית שירות (SSU) 2026-12 עבור Windows Server 2016 המעדכן את מנוע התחזוקה של Windows (CBS). חובה להתקינו לפני העדכון המצטבר האחרון להתקנה אמינה.",
+      "kb5143581": "עדכון מצטבר 2026-12 עבור Windows Server 2016. מתקין את כל תיקוני האבטחה והאיכות המצטברים עבור ליבת Windows, IIS, AD DS, Kerberos ורשת.",
       "kb5005112": "עדכון מחסנית שירות מגשר (Bridge SSU) עבור Windows Server 2019. שלב מקדים חובה המאפשר לתמונות WS2019 טריות להתקין עדכונים מצטברים מודרניים אחרונים (LCU).",
-      "kb5136490": "עדכון מצטבר 2026-11 עבור Windows Server 2019. מחיל את כל שיפורי האבטחה והאמינות המצטברים בליבת מערכת ההפעלה, IIS, Kerberos ו-Active Directory.",
+      "kb5143582": "עדכון מצטבר 2026-12 עבור Windows Server 2019. מחיל את כל שיפורי האבטחה והאמינות המצטברים בליבת מערכת ההפעלה, IIS, Kerberos ו-Active Directory.",
       "kb974405": "מתקין את Windows Identity Foundation (WIF) עבור Windows 7 SP1 x64 (המקבילה בלקוח לתכונת WIF בשרת). מספק אימות מבוסס תביעות הנדרש על ידי SharePoint 2010/2013.",
       "kb976462": "תיקון חם של WCF Data Services עבור Windows 7 SP1 x64 הנדרש על ידי SharePoint 2010. מאפשר פעולה תקינה של שירותי נתונים REST/OData (ListData.svc) בהתקנות פיתוח על Windows 7.",
       "kb4490628": "עדכון מחסנית שירות מגשר (Bridge SSU) 2019-03 עבור Windows 7 SP1 x64. דרישה מוקדמת חובה לפני התקנת תמיכה בחתימת קוד SHA-2 ואוספים מאוחרים יותר.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "מתקין את זמן הריצה Microsoft .NET Framework 4.8 ללא חיבור אינטרנט. מספק תמיכה מלאה ב-TLS 1.2, ממשקי API מודרניים עבור PowerShell/SSMS/SQL Server ואת ה-CLR המעודכן הנדרש ל-SharePoint.",
       "kb3191564": "מתקין את Windows Management Framework 5.1 (WMF 5.1 / PowerShell 5.1) ב-Windows Server 2012 R2 וב-Windows 8.1. מספק את מנוע ה-PowerShell המודרני הנדרש לאוטומציית ההתקנה ולסקריפטי ניהול החווה.",
       "kb5031003": "אוסף האבטחה והאיכות האחרון עבור .NET Framework 4.8 ב-Windows Server 2012 R2. מחיל תיקוני אבטחה ואמינות מצטברים ל-CLR ול-ASP.NET.",
-      "kb5127684": "עדכון מצטבר 2026-10 עבור .NET Framework 4.8 ב-Windows Server 2016. מעדכן את זמני הריצה .NET 4.8 ו-ASP.NET בתיקוני האבטחה והאמינות האחרונים.",
-      "kb5127685": "עדכון מצטבר 2026-10 עבור .NET Framework 3.5 ו-4.8 ב-Windows Server 2019. מספק תיקוני אבטחה ואיכות מצטברים לשני זמני הריצה של .NET המשמשים את SharePoint.",
+      "kb5137295": "עדכון מצטבר 2026-12 עבור .NET Framework 4.8 ב-Windows Server 2016. מעדכן את זמני הריצה .NET 4.8 ו-ASP.NET בתיקוני האבטחה והאמינות האחרונים.",
+      "kb5137289": "עדכון מצטבר 2026-12 עבור .NET Framework 3.5 ו-4.8 ב-Windows Server 2019. מספק תיקוני אבטחה ואיכות מצטברים לשני זמני הריצה של .NET המשמשים את SharePoint.",
       "kb4532941": "אוסף אבטחה ואיכות 2020-01 עבור .NET Framework 4.8 ב-Windows 7 SP1 x64. מתקן בעיות אבטחה ומשפר את יציבות זמן הריצה .NET 4.8.",
       "kb5020878": "אוסף אבטחה ואיכות 2022-12 עבור .NET Framework 4.8 ב-Windows 8.1 x64. מחיל תיקוני אבטחה ואיכות אחרונים על זמן הריצה .NET 4.8.",
-      "kb5136487": "עדכון מצטבר 2026-11 עבור Windows Server 2022 (21H2). מתקין תיקוני אבטחה ואמינות מצטברים בליבת Windows, IIS, Kerberos ו-Active Directory.",
-      "kb5127687": "עדכון מצטבר 2026-10 עבור .NET Framework 3.5 ו-4.8 ב-Windows Server 2022. מעדכן את שני זמני הריצה של .NET בתיקוני אבטחה ויציבות עדכניים ל-ASP.NET ול-CLR.",
+      "kb5143584": "עדכון מצטבר 2026-12 עבור Windows Server 2022 (21H2). מתקין תיקוני אבטחה ואמינות מצטברים בליבת Windows, IIS, Kerberos ו-Active Directory.",
+      "kb5137287": "עדכון מצטבר 2026-12 עבור .NET Framework 3.5 ו-4.8 ב-Windows Server 2022. מעדכן את שני זמני הריצה של .NET בתיקוני אבטחה ויציבות עדכניים ל-ASP.NET ול-CLR.",
       "kb5066791": "עדכון מצטבר 2025-10 עבור Windows 10 גרסה 22H2 x64. מביא את מערכת הלקוח Windows 10 לרמת תיקוני האבטחה והאמינות העדכנית ביותר.",
       "kb5066135": "עדכון מצטבר 2025-10 עבור .NET Framework 3.5 ו-4.8 ב-Windows 10 22H2 x64. מספק תיקוני אבטחה ואיכות מצטברים לזמני הריצה של .NET.",
       "kb5043080": "עדכון מצטבר של נקודת ביקורת 2024-09 עבור Windows 24H2 (WS2025 / Windows 11). נקודת ביקורת בסיסית חובה לפני התקנת עדכונים מצטברים מאוחרים יותר של 24H2.",
-      "kb5136489": "עדכון מצטבר 2026-11 עבור Windows Server 2025 (24H2). מתקין תיקוני אבטחה ואיכות מצטברים ב-IIS, AD DS, רשת וליבת מערכת ההפעלה.",
-      "kb5132061": "עדכון מצטבר 2026-11 עבור Windows 11 (24H2 / 25H2) x64. מחיל שיפורי אבטחה ואמינות מצטברים על מערכת ההפעלה של הלקוח.",
-      "kb5127690": "עדכון מצטבר 2026-10 עבור .NET Framework 3.5 ו-4.8.1 ב-Windows Server 2025 / Windows 11 24H2. מעדכן את שני זמני הריצה של .NET בתיקוני אבטחה ואמינות עדכניים.",
+      "kb5143580": "עדכון מצטבר 2026-12 עבור Windows Server 2025 (24H2). מתקין תיקוני אבטחה ואיכות מצטברים ב-IIS, AD DS, רשת וליבת מערכת ההפעלה.",
+      "kb5143579": "עדכון מצטבר 2026-12 עבור Windows 11 (24H2 / 25H2) x64. מחיל שיפורי אבטחה ואמינות מצטברים על מערכת ההפעלה של הלקוח.",
+      "kb5137282": "עדכון מצטבר 2026-12 עבור .NET Framework 3.5 ו-4.8.1 ב-Windows Server 2025 / Windows 11 24H2. מעדכן את שני זמני הריצה של .NET בתיקוני אבטחה ואמינות עדכניים.",
       "prep-7zip": "מחלץ את כלי הארכיון הנייד 7-Zip (7z.exe) אל InstallersUnpacked\\7zip. שלבי ההכנה הבאים נשענים עליו לחילוץ תמונות ISO, חבילות EXE לחילוץ עצמי וארכיוני CAB.",
       "prereq-sqlncli-2008r2": "מתקין את Microsoft SQL Server 2008 R2 SP3 Native Client עם תמיכה ב-TLS 1.2 (KB4057113). נדרש על ידי SharePoint 2010 לתקשורת מאובטחת עם מסדי נתונים של SQL Server.",
       "prereq-sqlclr-2008r2": "מתקין את SQL Server 2008 R2 SP3 System CLR Types (סוגי הנתונים geometry, geography ו-hierarchyid של SQL). דרישה מוקדמת חובה לרכיבי דיווח ו-BI של SharePoint 2010.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "מתקין את עדכון מצטבר 7 עבור AppFabric 1.1 (KB3092423). אוסף העדכונים האחרון של Microsoft ל-AppFabric המתקן דליפות זיכרון, קיפאון ב-Distributed Cache ובעיות אמינות באשכול.",
       "prereq-appfabric-hf": "מתקין את התיקון החם ל-Garbage Collection של .NET 4.6+ עבור AppFabric 1.1 (KB3199763). מונע קריסות והיתקעויות בשירות Distributed Cache בעת הרצה על .NET Framework 4.6 או 4.8.",
       "prereq-vcredist2012": "מתקין את Microsoft Visual C++ 2012 Update 4 Redistributable (x64). נדרש על ידי רכיבי C++ מקוריים (כולל מנועי חיפוש ואינדוקס) ב-SharePoint Server 2016 וב-2019.",
-      "prereq-vcredist-v14": "מתקין את חבילת Microsoft Visual C++ v14 Redistributable המאוחדת העדכנית ביותר (2015–2026, x64 — 14.52.37029.0). זמן ריצה v14 בעל תאימות מלאה לאחור המחליף גרסאות VC++ 2015/2017/2019/2022 ישנות עבור SharePoint Server 2016, 2019 ו-SE עם תיקוני אבטחה עדכניים וללא התנגשויות עם SQL Server.",
+      "prereq-vcredist-v14": "מתקין את חבילת Microsoft Visual C++ v14 Redistributable המאוחדת העדכנית ביותר (2015–2026, x64 — 14.52.37025.0). זמן ריצה v14 בעל תאימות מלאה לאחור המחליף גרסאות VC++ 2015/2017/2019/2022 ישנות עבור SharePoint Server 2016, 2019 ו-SE עם תיקוני אבטחה עדכניים וללא התנגשויות עם SQL Server.",
       "install-adds-environment": "מגדיר את סביבת Active Directory במצב 3: מקדם מארח זה לבקר דומיין של יער AD DS + DNS חדש, יוצר מפתח שורש KDS (עבור gMSA), יוצר יחידות OU וחשבונות שירות של SharePoint/SQL ורושם רשומות Kerberos SPN.",
       "prep-sql-installer": "מחלץ את מדיית ההתקנה או קובץ ה-ISO של Microsoft SQL Server שהורד אל InstallersUnpacked, ומכין את הקבצים להתקנה ללא התערבות של המופע המקומי SHAREPOINT.",
       "sql-install": "מריץ התקנה ללא התערבות של המופע המקומי של Microsoft SQL Server (SHAREPOINT) באמצעות קובץ SETUP.INI שנוצר (מיון Latin1_General_CI_AS_KS_WS, TCP/IP מופעל, חשבונות שירות מוגדרים ו-SQL Agent אופציונלי).",

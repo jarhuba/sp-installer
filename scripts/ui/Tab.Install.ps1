@@ -417,6 +417,7 @@ function Initialize-SPGuiTabInstallControls {
     $btnUnlockInstallVariant.Cursor = [System.Windows.Forms.Cursors]::Hand
     $btnUnlockInstallVariant.Visible = $false
     $pnlInstallButtons.Controls.Add($btnUnlockInstallVariant)
+    $btnUnlockInstallVariant.BringToFront()
 
     $btnRetry = New-Object System.Windows.Forms.Button
     $btnRetry.Size = New-Object System.Drawing.Size(100, 30)
@@ -773,6 +774,17 @@ function Initialize-SPGuiTabInstallMethods {
             }
         }
 
+        if ($this.PSObject.Methods["IsMode3PreConfigRequiredAndMissing"] -and $this.IsMode3PreConfigRequiredAndMissing()) {
+            $preCfgMissLbl = if ($this.CurrentLanguage -like "pl*") {
+                "Wst$([char]0x0119)pna konfiguracja w kreatorze (wymagana w Trybie 3 — zak$([char]0x0142)adka 1)"
+            } else {
+                "Pre-configuration in Configuration Wizard (required in Mode 3 — Tab 1)"
+            }
+            if (-not $missingList.Contains($preCfgMissLbl)) {
+                $missingList.Insert(0, $preCfgMissLbl)
+            }
+        }
+
         if ($this.ChkAcceptEula -and -not $this.ChkAcceptEula.Checked) {
             $eulaMissLbl = if ($t -and $t.PSObject.Properties["MissingEulaAcceptance"] -and $t.MissingEulaAcceptance) {
                 $t.MissingEulaAcceptance
@@ -807,9 +819,9 @@ function Initialize-SPGuiTabInstallMethods {
             if (-not $licAuthReady.IsAuthorized) {
                 $needsLicUnlock = $true
                 $licMissLbl = if ($this.CurrentLanguage -like "pl*") {
-                    "Odblokowanie zastrze$([char]0x017C)onego wariantu licencyjnego (kliknij 'Odblokuj wariant (has$([char]0x0142)o)...')"
+                    "Odblokowanie zastrze$([char]0x017C)onego wariantu licencyjnego (kliknij 'Odblokuj wariant...')"
                 } else {
-                    "Restricted license variant unlock (click 'Unlock Variant (Password)...')"
+                    "Restricted license variant unlock (click 'Unlock Variant...')"
                 }
                 if (-not $missingList.Contains($licMissLbl)) {
                     $missingList.Insert(0, $licMissLbl)
@@ -957,8 +969,8 @@ function Initialize-SPGuiTabInstallMethods {
                         }
                         "sql-cu-update" {
                             $sqlProf = $this.GetActiveSqlTargetProfile()
-                            $sqlUpdId = if ($sqlProf -and $sqlProf.UpdateItemId) { [string]$sqlProf.UpdateItemId } else { "sql2017-cu31-gdr-kb5132746" }
-                            $sqlKbId  = if ($sqlProf -and $sqlProf.UpdateHotfixId) { [string]$sqlProf.UpdateHotfixId } else { "KB5132746" }
+                            $sqlUpdId = if ($sqlProf -and $sqlProf.UpdateItemId) { [string]$sqlProf.UpdateItemId } else { "sql2017-cu31-gdr-kb5136062" }
+                            $sqlKbId  = if ($sqlProf -and $sqlProf.UpdateHotfixId) { [string]$sqlProf.UpdateHotfixId } else { "KB5136062" }
                             $catMb = $this.GetCatalogItemInstalledMb($sqlUpdId, $sqlKbId)
                             $stepMb = if ($catMb -gt 0) { $catMb } else { 320.0 }
                             $stepSqlMb = $stepMb
@@ -1042,7 +1054,7 @@ function Initialize-SPGuiTabInstallMethods {
                                 "SPS2013" { $this.GetCatalogItemInstalledMb("sps2013-cu-april2023-kb5002381", "KB5002381") }
                                 "SPS2016" { ($this.GetCatalogItemInstalledMb("sps2016-cu-aug2026-kb5002905", "KB5002905") + $this.GetCatalogItemInstalledMb("sps2016-cu-loc-aug2026-kb5002906", "KB5002906")) }
                                 "SPS2019" { ($this.GetCatalogItemInstalledMb("sps2019-cu-aug2026-kb5002894", "KB5002894") + $this.GetCatalogItemInstalledMb("sps2019-cu-loc-aug2026-kb5002896", "KB5002896")) }
-                                "SPSSE"   { $this.GetCatalogItemInstalledMb("spsse-cu-nov2026-kb5002945", "KB5002945") }
+                                "SPSSE"   { $this.GetCatalogItemInstalledMb("spsse-cu-dec2026-kb5002953", "KB5002953") }
                                 default   { $this.GetCatalogItemInstalledMb("spf2013-cu-april2023-kb5002379", "KB5002379") }
                             }
                             $stepMb = if ($catMb -gt 0) { $catMb } else { if ($this.SpEdition -in @("SPF2010", "SPS2010")) { 350.0 } elseif ($this.SpEdition -in @("SPS2016", "SPS2019", "SPSSE")) { 1800.0 } else { 1400.0 } }
@@ -1171,8 +1183,10 @@ function Initialize-SPGuiTabInstallMethods {
         }
         if ($this.BtnUnlockInstallVariant) {
             $isPlInst = ($this.CurrentLanguage -like "pl*")
-            $this.BtnUnlockInstallVariant.Text = if ($isPlInst) { "Odblokuj wariant (has$([char]0x0142)o)..." } else { "Unlock Variant (Password)..." }
-            $this.BtnUnlockInstallVariant.Visible = ((-not $this.IsRunning) -and $needsLicUnlock)
+            $this.BtnUnlockInstallVariant.Text = if ($isPlInst) { "Odblokuj wariant..." } else { "Unlock Variant..." }
+            $showInstUnlock = ((-not $this.IsRunning) -and $needsLicUnlock)
+            $this.BtnUnlockInstallVariant.Visible = $showInstUnlock
+            if ($showInstUnlock) { $this.BtnUnlockInstallVariant.BringToFront() }
         }
     }
 
@@ -1622,14 +1636,14 @@ function Initialize-SPGuiTabInstallMethods {
         if ($this.OpenPsConfigWizardFile -and (Test-Path -LiteralPath $this.OpenPsConfigWizardFile -ErrorAction SilentlyContinue)) {
             try {
                 $rawWiz = Get-Content -LiteralPath $this.OpenPsConfigWizardFile -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
-                if ($rawWiz -and $rawWiz.Trim() -in @("0", "false", "False", "no")) {
-                    $this.OpenPsConfigWizard = $false
-                } else {
+                if ($rawWiz -and $rawWiz.Trim() -in @("1", "true", "True", "yes")) {
                     $this.OpenPsConfigWizard = $true
+                } else {
+                    $this.OpenPsConfigWizard = $false
                 }
             } catch { $null = $_ }
         } else {
-            $this.OpenPsConfigWizard = $true
+            $this.OpenPsConfigWizard = $false
         }
     }
 
@@ -1651,7 +1665,7 @@ function Initialize-SPGuiTabInstallMethods {
         }
         $this.InvalidateSelectionCache()
         $this.StopBeforeStepId = ""
-        $this.OpenPsConfigWizard = $true
+        $this.OpenPsConfigWizard = $false
         $this.SaveStepChecksState()
         if ($RefreshGrid) {
             if ($this.TabControl -and $this.TabInstall -and ($this.TabControl.SelectedTab -ne $this.TabInstall)) {
@@ -1704,7 +1718,7 @@ function Initialize-SPGuiTabInstallMethods {
                 return $true
             }
             $prepRes = switch -Wildcard ($sId) {
-                "prep-7zip"            { [bool]($this.FindExistingPath("DL\tools\7z2603-x64.exe") -or $this.FindExistingPath("DL\7z2603-x64.exe")); break }
+                "prep-7zip"            { [bool]($this.FindExistingPath("DL\tools\7z2607-x64.exe") -or $this.FindExistingPath("DL\7z2607-x64.exe")); break }
                 "prep-ulsviewer"       { [bool]($this.FindExistingPath("DL\tools\ulsviewer.zip") -or $this.FindExistingPath("DL\ulsviewer.zip")); break }
                 "prep-sqlncli"         {
                     if ($this.SpEdition -in @("SPF2010", "SPS2010")) {
@@ -1872,7 +1886,7 @@ function Initialize-SPGuiTabInstallMethods {
         }
         elseif ($sId -eq "sql-cu-update") {
             $sqlProf = $this.GetActiveSqlTargetProfile()
-            $updItemId = if ($sqlProf -and $sqlProf.UpdateItemId) { [string]$sqlProf.UpdateItemId } else { "sql2017-cu31-gdr-kb5132746" }
+            $updItemId = if ($sqlProf -and $sqlProf.UpdateItemId) { [string]$sqlProf.UpdateItemId } else { "sql2017-cu31-gdr-kb5136062" }
             if ($catIdx.ById.ContainsKey($updItemId)) {
                 $pi = $this.GetItemPreparationInfo($catIdx.ById[$updItemId])
                 if ($pi) { $directOk = [bool]($pi.Ready -or $pi.SourceExists) }
@@ -2511,19 +2525,27 @@ function Initialize-SPGuiTabInstallMethods {
             $null = $this.CtxStepRun.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator))
             $gearSym = [string][char]0x2699
             $isWizOn = [bool]$this.OpenPsConfigWizard
+            $isPlCtx = ($this.CurrentLanguage -like "pl*")
+            $modeTagCtx = if ($this.RbStandalone -and $this.RbStandalone.Checked) {
+                if ($isPlCtx) { "Autonomiczny" } else { "Stand-alone" }
+            } elseif ($this.RbSingleServer -and $this.RbSingleServer.Checked) {
+                if ($isPlCtx) { "Farma pojedynczego serwera" } else { "Single-Server Farm" }
+            } else {
+                if ($isPlCtx) { "Pe$([char]0x0142)na farma" } else { "Complete Farm" }
+            }
             $txtCfgWin = if ($isWizOn) {
                 $tDis = $this.GetStr("CtxStepDisableConfigWindow")
                 if (-not $tDis -or $tDis -eq "CtxStepDisableConfigWindow") {
-                    if ($this.CurrentLanguage -like "pl*") { "$gearSym Wy$([char]0x0142)$([char]0x0105)cz okno konfiguracji (tryb automatyczny)" } else { "$gearSym Disable configuration window (automatic mode)" }
+                    if ($isPlCtx) { "$gearSym Wy$([char]0x0142)$([char]0x0105)cz okno konfiguracji — $modeTagCtx (tryb automatyczny)" } else { "$gearSym Disable configuration window — $modeTagCtx (automatic mode)" }
                 } else {
-                    $tDis
+                    "$tDis ($modeTagCtx)"
                 }
             } else {
                 $tOpen = $this.GetStr("CtxStepOpenConfigWindow")
                 if (-not $tOpen -or $tOpen -eq "CtxStepOpenConfigWindow") {
-                    if ($this.CurrentLanguage -like "pl*") { "$gearSym Uruchom okno konfiguracji" } else { "$gearSym Open configuration window" }
+                    if ($isPlCtx) { "$gearSym Uruchom okno konfiguracji ($modeTagCtx)" } else { "$gearSym Open configuration window ($modeTagCtx)" }
                 } else {
-                    $tOpen
+                    "$tOpen ($modeTagCtx)"
                 }
             }
             $miCfgWin = New-Object System.Windows.Forms.ToolStripMenuItem($txtCfgWin)
@@ -3048,43 +3070,43 @@ function Initialize-SPGuiTabInstallMethods {
                     $c.AppendLog("  -> [OK] 7-Zip already unpacked: $existing7z", "Success")
                     return $true
                 }
-                $expected7zSha = "0859C524B8A63551848F0C246ABDDCB1D0B7B656B0FBFE879F8D85E61A9E6EDD"
-                $7zArch = $c.FindExistingPath("DL\tools\7z2603-x64.exe")
-                if (-not $7zArch) { $7zArch = $c.FindExistingPath("DL\7z2603-x64.exe") }
+                $expected7zSha = "8E060D5A418D7F546BFE731676C8ECCF7955F529F17B15A33BF4059200C37E49"
+                $7zArch = $c.FindExistingPath("DL\tools\7z2607-x64.exe")
+                if (-not $7zArch) { $7zArch = $c.FindExistingPath("DL\7z2607-x64.exe") }
                 if (-not $7zArch) {
                     try {
                         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
                         $targetDl = $c.GetWriteDlDir()
                         $toolsDlDir = Join-Path $targetDl "tools"
                         if (-not (Test-Path -LiteralPath $toolsDlDir)) { New-Item -ItemType Directory -Path $toolsDlDir -Force | Out-Null }
-                        $dl7zDest = Join-Path $toolsDlDir "7z2603-x64.exe"
+                        $dl7zDest = Join-Path $toolsDlDir "7z2607-x64.exe"
                         $dl7zPart = "$dl7zDest.part"
-                        $c.AppendLog("  -> [Prep] Downloading missing 7z2603-x64.exe to $dl7zDest...", "Info")
+                        $c.AppendLog("  -> [Prep] Downloading missing 7z2607-x64.exe to $dl7zDest...", "Info")
                         $wc7z = New-Object System.Net.WebClient
                         try {
-                            $wc7z.DownloadFile("https://github.com/ip7z/7zip/releases/download/26.03/7z2603-x64.exe", $dl7zPart)
+                            $wc7z.DownloadFile("https://github.com/ip7z/7zip/releases/download/26.07/7z2607-x64.exe", $dl7zPart)
                         } finally {
                             $wc7z.Dispose()
                         }
                         $actual7zSha = (Get-FileHash -LiteralPath $dl7zPart -Algorithm SHA256).Hash
                         if ($actual7zSha -ine $expected7zSha) {
                             Remove-Item -LiteralPath $dl7zPart -Force -ErrorAction SilentlyContinue
-                            throw "7z2603-x64.exe SHA-256 verification failed (expected $expected7zSha, got $actual7zSha)."
+                            throw "7z2607-x64.exe SHA-256 verification failed (expected $expected7zSha, got $actual7zSha)."
                         }
                         Move-Item -LiteralPath $dl7zPart -Destination $dl7zDest -Force
                         $c.InvalidateDiskCache()
                         if (Test-Path -LiteralPath $dl7zDest) { $7zArch = $dl7zDest }
                     } catch {
-                        $c.AppendLog("  -> [Prep] Failed downloading/verifying 7z2603-x64.exe: $($_.Exception.Message)", "Error")
+                        $c.AppendLog("  -> [Prep] Failed downloading/verifying 7z2607-x64.exe: $($_.Exception.Message)", "Error")
                         throw
                     }
                 }
                 if (-not $7zArch) {
-                    throw "Missing 7z2603-x64.exe in DL\tools!"
+                    throw "Missing 7z2607-x64.exe in DL\tools!"
                 }
                 $verify7zSha = (Get-FileHash -LiteralPath $7zArch -Algorithm SHA256).Hash
                 if ($verify7zSha -ine $expected7zSha) {
-                    throw "7z2603-x64.exe SHA-256 mismatch at '$7zArch' (expected $expected7zSha, got $verify7zSha). Refusing to execute."
+                    throw "7z2607-x64.exe SHA-256 mismatch at '$7zArch' (expected $expected7zSha, got $verify7zSha). Refusing to execute."
                 }
                 $7zFullDir = Join-Path $writeUnpackedDir "7zip"
                 if (-not (Test-Path -LiteralPath $7zFullDir)) { New-Item -ItemType Directory -Path $7zFullDir -Force | Out-Null }
@@ -4199,7 +4221,7 @@ function Initialize-SPGuiTabInstallEvents {
     $autoLogonDebounceTimer.Add_Tick({
         param($tmr, $e)
         $tmr.Stop()
-        $c = $script:ActiveGUIController
+        $c = Get-Variable -Name ActiveGUIController -Scope Script -ValueOnly -ErrorAction SilentlyContinue
         if ($c -and -not $c.IsUpdatingAutoLogon) {
             $c.SyncAutoLogonRegistry()
         }
@@ -4234,7 +4256,7 @@ function Initialize-SPGuiTabInstallEvents {
     $autoLogonExpiryTimer = New-Object System.Windows.Forms.Timer
     $autoLogonExpiryTimer.Interval = 30000
     $autoLogonExpiryTimer.Add_Tick({
-        $c = $script:ActiveGUIController
+        $c = Get-Variable -Name ActiveGUIController -Scope Script -ValueOnly -ErrorAction SilentlyContinue
         if ($c -and -not $c.IsUpdatingAutoLogon) {
             [void]$c.CheckAutoLogonPasswordExpiration()
         }
@@ -4245,7 +4267,7 @@ function Initialize-SPGuiTabInstallEvents {
     $langSyncTimer = New-Object System.Windows.Forms.Timer
     $langSyncTimer.Interval = 180
     $langSyncTimer.Add_Tick({
-        $c = $script:ActiveGUIController
+        $c = Get-Variable -Name ActiveGUIController -Scope Script -ValueOnly -ErrorAction SilentlyContinue
         if ($c) {
             $c.FlushPendingLanguageSync($false)
         }

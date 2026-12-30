@@ -845,48 +845,48 @@
         "Name": "Järjestelmän uudelleenkäynnistyksen tarkistus (SharePoint CU -päivityksen {0} jälkeen)",
         "Phase": "Järjestelmän uudelleenkäynnistys"
       },
-      "kb5131083": {
-        "Name": "2026-11 Huoltopinon päivitys — SSU Windows Server 2016 x64:lle (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Huoltopinon päivitys — SSU Windows Server 2016 x64:lle (KB5134638)",
         "Phase": "Käyttöjärjestelmäpäivitykset"
       },
-      "kb5131291": {
-        "Name": "2026-11 Kumulatiivinen päivitys Windows Server 2016 x64:lle (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Kumulatiivinen päivitys Windows Server 2016 x64:lle (KB5143581)",
         "Phase": "Käyttöjärjestelmäpäivitykset"
       },
-      "kb5127684": {
-        "Name": "2026-10 Kumulatiivinen päivitys .NET Framework 4.8:lle Windows Server 2016 x64:ssä (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Kumulatiivinen päivitys .NET Framework 4.8:lle Windows Server 2016 x64:ssä (KB5137295)",
         "Phase": "Käyttöjärjestelmäpäivitykset"
       },
-      "kb5136490": {
-        "Name": "2026-11 Kumulatiivinen päivitys Windows Server 2019 x64:lle (KB5136490 — korvaa KB5131085:n)",
+      "kb5143582": {
+        "Name": "2026-12 Kumulatiivinen päivitys Windows Server 2019 x64:lle (KB5143582 — korvaa KB5134640:n)",
         "Phase": "Käyttöjärjestelmäpäivitykset"
       },
-      "kb5127685": {
-        "Name": "2026-10 Kumulatiivinen päivitys .NET Framework 3.5:lle ja 4.8:lle Windows Server 2019 x64:ssä (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Kumulatiivinen päivitys .NET Framework 3.5:lle ja 4.8:lle Windows Server 2019 x64:ssä (KB5137289 / KB5139772)",
         "Phase": "Käyttöjärjestelmäpäivitykset"
       },
-      "kb5136487": {
-        "Name": "2026-11 Kumulatiivinen päivitys Windows Server 2022 21H2 x64:lle (KB5136487 — korvaa KB5131090:n)",
+      "kb5143584": {
+        "Name": "2026-12 Kumulatiivinen päivitys Windows Server 2022 21H2 x64:lle (KB5143584 — korvaa KB5133464:n)",
         "Phase": "Käyttöjärjestelmäpäivitykset"
       },
-      "kb5127687": {
-        "Name": "2026-10 Kumulatiivinen päivitys .NET Framework 3.5:lle ja 4.8:lle Windows Server 2022 x64:ssä (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Kumulatiivinen päivitys .NET Framework 3.5:lle ja 4.8:lle Windows Server 2022 x64:ssä (KB5137287)",
         "Phase": "Käyttöjärjestelmäpäivitykset"
       },
       "kb5043080": {
         "Name": "2024-09 Tarkistuspisteen kumulatiivinen päivitys 24H2 x64 -järjestelmille (KB5043080)",
         "Phase": "Käyttöjärjestelmäpäivitykset"
       },
-      "kb5136489": {
-        "Name": "2026-11 Kumulatiivinen päivitys Windows Server 2025 24H2 x64:lle (KB5136489 — korvaa KB5131080:n)",
+      "kb5143580": {
+        "Name": "2026-12 Kumulatiivinen päivitys Windows Server 2025 24H2 x64:lle (KB5143580 — korvaa KB5134635:n)",
         "Phase": "Käyttöjärjestelmäpäivitykset"
       },
-      "kb5132061": {
-        "Name": "2026-11 Kumulatiivinen päivitys Windows 11 24H2 / 25H2 x64:lle (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Kumulatiivinen päivitys Windows 11 24H2 / 25H2 x64:lle (KB5143579)",
         "Phase": "Käyttöjärjestelmäpäivitykset"
       },
-      "kb5127690": {
-        "Name": "2026-10 Kumulatiivinen päivitys .NET Framework 3.5:lle ja 4.8.1:lle 24H2 / 25H2 x64:ssä (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 Kumulatiivinen päivitys .NET Framework 3.5:lle ja 4.8.1:lle 24H2 / 25H2 x64:ssä (KB5137282)",
         "Phase": "Käyttöjärjestelmäpäivitykset"
       },
       "kb4490628": {
@@ -1002,6 +1002,17 @@
     "SqlDiagStep4": "4. SQL-valmius",
     "SqlDiagSection1Title": "1. SQL Server -parametrit (Verkko, Versio, Mallitietokanta 'model', MAXDOP, Rinnakkaisuus, RAM)",
     "SqlDiagSection2Title": "2. Tilit ja käyttöoikeudet SQL Serverissä (Asennustili ja Palvelinryhmän palvelutili)",
+    "SqlDiagTabParams": "1. SQL-parametrit ja tilit",
+    "SqlDiagTabDatabasesFmt": "2. Olemassa olevat tietokannat ja farmit ({0})",
+    "SqlDiagSection3Title": "Olemassa olevat käyttäjätietokannat SQL Serverissä (Omistaja ja havaitut farmitilit)",
+    "SqlDiagColDbType": "Tyyppi",
+    "SqlDiagColDbName": "Tietokanta",
+    "SqlDiagColDbOwner": "Omistaja (Luoja)",
+    "SqlDiagColDbAccounts": "Havaitut farmi- / tietokantatilit",
+    "SqlDiagColDbCompatSize": "Yhteens. / Koko",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "Tästä SQL Server -esiintymästä ei löytynyt käyttäjätietokantoja (puhdas esiintymä).",
+    "SqlDiagDbNotConnected": "Muodosta yhteys SQL Serveriin tarkastellaksesi olemassa olevia tietokantoja, omistajia ja farmitilejä.",
     "SqlDiagColCat": "Luokka",
     "SqlDiagColParam": "SQL-parametri / Verkko",
     "SqlDiagColCurrent": "Nykyinen arvo",
@@ -1022,6 +1033,9 @@
     "SqlDiagStatusWarn": "⚠ VAROITUS",
     "SqlDiagStatusFail": "✕ VIRHE",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (auto)",
+    "SqlDiagStatusOkOpt": "✓ OK (valinn.)",
+    "SqlDiagStatusCheck": "? TARKISTA",
     "SqlDiagPillMode1": "[M1: FARM] Täydellinen / Palvelinryhmä",
     "SqlDiagPillMode2": "[M2: AUTO] Erillinen",
     "SqlDiagPillMode3": "[M3: 1-SRV] Yhden palvelimen palvelinryhmä",
@@ -1036,6 +1050,19 @@
     "SqlDiagMsgApplyingFmt": "Otetaan määrityksiä käyttöön SQL Serverissä ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] Tili '{0}' ja SQL-parametrit (MAXDOP=1, model=120) määritettiin onnistuneesti!",
     "SqlDiagMsgApplyErrPrefix": "[X] Virhe",
+    "SqlDiagTipRowHint": "ℹ Vie osoitin rivin päälle: kuvaus, tila ennen SQL-muutosta ja muut arvot",
+    "SqlDiagTipSecAssessment": "Arvio",
+    "SqlDiagTipSecBefore": "Ennen SQL-käyttöä",
+    "SqlDiagTipSecCurrent": "Nykyinen arvo",
+    "SqlDiagTipSecApplyEffect": "SQL-toiminnon vaikutus",
+    "SqlDiagTipSecPossible": "Muut mahdolliset arvot",
+    "SqlDiagTipStateChanged": "MUUTETTU SQL-toiminnolla",
+    "SqlDiagTipStateUnchanged": "Muuttumaton (arvo oli jo sama)",
+    "SqlDiagTipStateNotRun": "Ei vielä suoritettu tässä istunnossa (alkutila)",
+    "SqlDiagTipStateNotManaged": "Ei muutu SQL-toiminnolla",
+    "SqlDiagMsgApplyChangedFmt": "[OK] SQL-toiminto valmis — muutettu ({0}): {1}. Vie osoitin riville nähdäksesi ennen/jälkeen.",
+    "SqlDiagMsgApplyNoChange": "[OK] SQL-toiminto valmis — 0 muutosta (kaikki valitut SQL-asetukset olivat jo kunnossa).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Valmis ilman moottorimuutoksia — MAXDOP-, model- ja Cost/CLR-muutokset vaativat sysadmin-roolin.",
     "SqlDiagProgressStep1": "Vaihe 1/4: Verkko, IP-osoitteet, TCP-portti ja SQL-asiakasalias...",
     "SqlDiagProgressStep2": "Vaihe 2/4: SQL-versio, 'model'-tietokannan yhteensopivuustaso (120), MAXDOP ja rinnakkaisuus...",
     "SqlDiagProgressStep3": "Vaihe 3/4: Tarkistetaan tilin käyttöoikeudet SQL Serverissä (dbcreator, securityadmin)...",
@@ -1322,7 +1349,7 @@
     "AccKerbColRole": "Tilin rooli",
     "AccKerbColAccount": "Tili (DOMAIN\\user tai gMSA$)",
     "AccKerbColDesc": "Vaaditut käyttöoikeudet ja tarkoitus",
-    "AccKerbRoleInstall": "Asennustili (sp-install):",
+    "AccKerbRoleInstall": "Asennustili (sp-installer):",
     "AccKerbDescInstall": "Paikallinen järjestelmänvalvoja + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Palvelinryhmän tili (sp-farm):",
     "AccKerbDescFarm": "ConfigDB-, Keskushallinta- ja SPTimerV4-palvelutili",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Komponenttien latausluettelo yksittäisillä [v]-valintaruuduilla.\nVaihda ensimmäisen sarakkeen valintaruutujen tilaa sisällyttääksesi tai ohittaaksesi yksittäisiä tiedostoja manuaalisesti. Napsauta riviä hiiren kakkospainikkeella avataksesi KB-artikkelin tai kopioidaksesi latausosoitteen.\n\nEsimerkki: Poista SSMS:n valinta manuaalisesti, jos et tarvitse SQL-hallintatyökaluja tällä palvelimella.",
       "ExtractShowAll": "Näyttää myös jo puretut ja valmiit paketit niiden rinnalla, jotka vaativat vielä purkamista.\nOletuksena pois päältä, jotta näkymä keskittyy odottaviin valmistelukohteisiin.\n\nEsimerkki: Valitse tarkistaaksesi kaikkien purettujen asennusohjelmien kohdekansiot ja valmiustilan.",
       "AutoLogon": "Kirjaa nykyisen Windows-tilin automaattisesti sisään Windows-päivitysten, AD DS -ylennyksen ja SharePoint-asennuksen vaatimien uudelleenkäynnistysten jälkeen.\nAsettaa Winlogon AutoAdminLogon -toiminnon tilapäisesti asennuksen ajaksi ja poistaa sen automaattisesti lopuksi valvomatonta päästä päähän -suoritusta varten.\n\nEsimerkki: Ota käyttöön virtuaalikoneissa (Tila 3 vaatii useita uudelleenkäynnistyksiä), syötä nykyisen tilin salasana viereen ja anna asennuksen edetä automaattisesti.",
-      "AutoLogonPassword": "Parhaillaan kirjautuneena olevan Windows-käyttäjän salasana, jota käytetään yksinomaan AutoLogon-mekanismissa asennuksen uudelleenkäynnistysten yli.\nSalasanan on vastattava aktiivisen interaktiivisen käyttäjän nykyistä Windows-salasanaa.\n\nEsimerkki: Tilin sp-install tai Administrator salasana (esim. q1! testivirtuaalikoneessa).",
+      "AutoLogonPassword": "Parhaillaan kirjautuneena olevan Windows-käyttäjän salasana, jota käytetään yksinomaan AutoLogon-mekanismissa asennuksen uudelleenkäynnistysten yli.\nSalasanan on vastattava aktiivisen interaktiivisen käyttäjän nykyistä Windows-salasanaa.\n\nEsimerkki: Tilin sp-installer tai Administrator salasana (esim. q1! testivirtuaalikoneessa).",
       "InstallStepsSelect": "Asennusvaiheiden valintasarake [v].\nValitse tai poista suoritukseen sisällytettävät vaiheet (vaaditut riippuvuudet valitaan automaattisesti ja jo suoritetut vaiheet ohitetaan). Napsauta [v]-sarakeotsikkoa vaihtaaksesi kaikkien vaiheiden valinnan kerralla.\n\nEsimerkki: Poista SSMS:n tai ULS Viewer -työkalun valinta, jos et tarvitse hallintatyökaluja tällä palvelimella.",
       "WizardRunLive": "Suorittaa PSConfigin ja huoltokomennot reaaliaikaisesti tämän ikkunan välilehdellä 2 edistymisen seurannan ja automaattisen PSCDiagnostics-virheanalyysin kera.\nPoista valinta käynnistääksesi PSConfig.exe-työkalun erillisessä perinteisessä konsoli-ikkunassa.\n\nEsimerkki: Valittu (suositeltu) vaiheiden 1–10 edistymisen seurantaan ja välittömään juurisyydiagnostiikkaan.",
       "WizardOpNewFarm": "Luo täysin uuden SharePoint-palvelinryhmän (psconfig -cmd configdb -create).\nLuo uuden määritystietokannan (SharePoint_Config) ja Keskushallinnan sisältötietokannan kohde-SQL Serverille. Käytä palvelinryhmän ensimmäisellä palvelimella.\n\nEsimerkki: Uuden Tilan 3 yhden palvelimen palvelinryhmän alkuasennus tai monipalvelinryhmän ensimmäinen solmu.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Keskushallinnan Windows-todennuspalvelu (NTLM tai Negotiate/Kerberos).\nNTLM toimii heti ilman SPN-tietueita. Negotiate (Kerberos) tarjoaa vahvemman suojauksen ja delegoinnin, mutta vaatii kelvolliset HTTP SPN -tietueet Active Directoryssa.\n\nEsimerkki: NTLM (varmin oletus) tai Negotiate (Kerberos) tiukoissa Kerberos-ympäristöissä.",
       "WizardSkipHelp": "Ohittaa komennon 'psconfig -cmd helpcollections -installall' (SharePointin sisäänrakennettujen ohjekokoelmien asennus).\nSäästää noin 1–3 minuuttia palvelinryhmän määrityksessä. Kätevä nopeissa testiympäristöjen uudelleenrakennuksissa; jätä valitsematta tuotannossa.\n\nEsimerkki: Valittu nopeissa testivirtuaalikoneissa; valitsematta täysissä tuotantokäyttöönotoissa.",
       "WizardSaveJson": "Tallentaa palvelinryhmän määritysparametrit uudelleenkäytettävään JSON-vastaustiedostoon (sp_farm_config.json) tilahakemistoon.\nMahdollistaa samojen tietokantanimien, porttien ja tilien lataamisen myöhemmin uudelleen valinnalla 'Lataa JSON...'.\n\nEsimerkki: Valittu, kun haluat vakioida toistettavat käyttöönotot kehitys-, testi- ja tuotantoympäristöissä.",
-      "AccInstall": "Asennustili (Setup / Installer Account, esim. sp-install), jolla suoritetaan SharePoint-asennus, PSConfig ja PowerShell-hallinta.\n\nTilin lisäasetukset (oletusarvoisen AD-käyttäjän lisäksi):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos-käytössä: TrustedForDelegation + AES128/AES256/RC4-salaus (SharePoint OU).\n• Windows-ryhmät: paikallinen Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows-kirjautuminen + dbcreator- ja securityadmin-roolit (myös sysadmin Tilan 3 testiympäristössä).\n• SharePoint: juurisivuston oletusarvoinen ensisijainen sivustokokoelman järjestelmänvalvoja (pidä erillään IIS-sovellusvarannoista).\n\nEsimerkki: SPFARM\\sp-install (Tila 3) tai CORP\\sp-install (Tila 1).",
+      "AccInstall": "Asennustili (Setup / Installer Account, esim. sp-installer), jolla suoritetaan SharePoint-asennus, PSConfig ja PowerShell-hallinta.\n\nTilin lisäasetukset (oletusarvoisen AD-käyttäjän lisäksi):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos-käytössä: TrustedForDelegation + AES128/AES256/RC4-salaus (SharePoint OU).\n• Windows-ryhmät: paikallinen Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows-kirjautuminen + dbcreator- ja securityadmin-roolit (myös sysadmin Tilan 3 testiympäristössä).\n• SharePoint: juurisivuston oletusarvoinen ensisijainen sivustokokoelman järjestelmänvalvoja (pidä erillään IIS-sovellusvarannoista).\n\nEsimerkki: SPFARM\\sp-installer (Tila 3) tai CORP\\sp-installer (Tila 1).",
       "AccAppPool": "IIS-verkkosovellusvarannon käyttäjätieto (esim. sp-apppool), joka suorittaa loppukäyttäjien SharePoint-sivustoja palvelevat w3wp.exe-työprosessit.\n\nTilin lisäasetukset (oletusarvoisen AD-käyttäjän lisäksi):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos-käytössä: TrustedForDelegation, AES128/AES256/RC4 sekä HTTP/<host>- ja HTTP/<host>.<domain>-SPN-tietueet (SharePoint OU).\n• Windows-ryhmät: WSS_WPG, Performance Monitor Users, Performance Log Users (nimenomaisesti rajattu pois Administrators- ja WSS_ADMIN_WPG-ryhmistä).\n• SQL Server: Windows-kirjautuminen (CONNECT SQL Tilassa 1; sysadmin Tilan 3 testiympäristössä) + db_owner sisältötietokannoissa (SharePointin myöntämä).\n• SharePoint: rekisteröity hallituksi tiliksi (SPManagedAccount).\n\nEsimerkki: SPFARM\\sp-apppool (erottaa verkkosisältöprosessit palvelinryhmän hallintaoikeuksista).",
       "AccServices": "SharePointin palvelusovellusvarannon käyttäjätieto (esim. sp-services), joka suorittaa palvelut MMS, Secure Store, BDC, App Management ja User Profile Service.\n\nTilin lisäasetukset (oletusarvoisen AD-käyttäjän lisäksi):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos-käytössä: TrustedForDelegation + AES128/AES256/RC4-salaus (SharePoint OU).\n• Windows-ryhmät: WSS_WPG, Performance Monitor Users, Performance Log Users (nimenomaisesti rajattu pois Administrators- ja WSS_ADMIN_WPG-ryhmistä).\n• SQL Server: Windows-kirjautuminen (CONNECT SQL Tilassa 1; sysadmin Tilan 3 testiympäristössä).\n• SharePoint: rekisteröity hallituksi tiliksi sovellusvarannolle 'SharePoint Web Services Default'.\n\nEsimerkki: SPFARM\\sp-services (parhaiden käytäntöjen mukainen erottelu tileistä sp-apppool ja sp-farm).",
       "AccSearch": "Erillinen SharePoint Search -palvelutili (esim. sp-search) OSearch- / Host Controller -palveluille ja Search-sovellusvarannolle.\n\nTilin lisäasetukset (oletusarvoisen AD-käyttäjän lisäksi):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos-käytössä: TrustedForDelegation + AES128/AES256/RC4-salaus (SharePoint OU).\n• Windows-ryhmät: WSS_WPG, Performance Monitor Users, Performance Log Users (nimenomaisesti rajattu pois Administrators- ja WSS_ADMIN_WPG-ryhmistä).\n• SQL Server: Windows-kirjautuminen (CONNECT SQL Tilassa 1; sysadmin Tilan 3 testiympäristössä).\n• SharePoint: rekisteröity hallituksi tiliksi, määritetty Search Service -palvelulle ja sovellusvarannolle 'SharePoint Search Service Pool'.\n\nEsimerkki: SPFARM\\sp-search (eristää hakukuormitukset muista palvelusovelluksista).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Uuden verkkosovelluksen käyttäjätodennustila.\n• Claims NTLM — suositeltu standardi (toimii heti ilman SPN-tietueita).\n• Claims Kerberos (Negotiate) — vahvin suojaus ja delegointi, vaatii HTTP SPN -tietueet.\n• Classic NTLM — vanha tila vain SP 2010:lle.\n\nEsimerkki: Claims NTLM (yleisin) tai Claims Kerberos Kerberos-määritetyissä toimialueissa.",
       "WizardWaDb": "SQL Serverin sisältötietokannan nimi, johon tallennetaan kaikki tämän verkkosovelluksen asiakirjat, luettelot ja sivut.\n\nEsimerkki: WSS_Content (oletus), WSS_Content_Intranet tai SP_Content_Portal80.",
       "WizardSiteTitle": "Juurisivustokokoelman otsikko, joka näkyy portaalin ylätunnisteessa ja selaimen välilehdessä.\nVoidaan vaihtaa myöhemmin milloin tahansa sivuston asetuksissa.\n\nEsimerkki: SharePoint Intranet, Yritysportaali tai SP2013 Lab.",
-      "WizardSiteAdmin1": "Ensisijainen sivustokokoelman järjestelmänvalvoja, jolla on täydet oikeudet uuteen juurisivustoon.\nYleensä asennustili (sp-install) tai nimetty SharePoint-järjestelmänvalvoja muodossa TOIMIALUE\\käyttäjä.\n\nEsimerkki: SPFARM\\sp-install tai CORP\\matti.meikalainen.",
+      "WizardSiteAdmin1": "Ensisijainen sivustokokoelman järjestelmänvalvoja, jolla on täydet oikeudet uuteen juurisivustoon.\nYleensä asennustili (sp-installer) tai nimetty SharePoint-järjestelmänvalvoja muodossa TOIMIALUE\\käyttäjä.\n\nEsimerkki: SPFARM\\sp-installer tai CORP\\matti.meikalainen.",
       "WizardSiteAdmin2": "Valinnainen varajärjestelmänvalvoja sivustokokoelmalle.\nSuositeltu tuotannossa siltä varalta, että ensisijainen tili lukitaan tai ei ole käytettävissä; voidaan jättää tyhjäksi testiympäristöissä.\n\nEsimerkki: Tyhjä testiympäristöissä tai SPFARM\\Administrator / CORP\\sp-admin2 tuotannossa.",
       "WizardSiteTemplate": "Juurisivustokokoelman aloitusmalli, joka määrittää asettelun, kirjastot ja käytössä olevat ominaisuudet.\n• STS#0 — Perinteinen ryhmäsivusto (tuettu kaikissa versioissa SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — Modernit mallit (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Julkaisu-, asiakirjakeskus- ja wikimallit (SharePoint Server).\n\nEsimerkki: STS#0 - Team Site (Classic) SP 2010–2016 -versioille tai STS#3 SP 2019/SE -versioille.",
       "WizardSiteLang": "Uuden luotavan juurisivustokokoelman käyttöliittymäkieli (LCID).\nHuomautus: Valitun kielen on oltava jo asennettuna SharePointiin (peruskielenä tai kielipakettina), muuten sivuston luonti epäonnistuu.\n\nEsimerkki: 1033 - English (en-US) (aina saatavilla) tai 1035 - Suomi (fi-FI) suomenkielisen kielipaketin asennuksen jälkeen.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Active Directory -toimialueen lyhyt NetBIOS-nimi (enintään 15 merkkiä, isot kirjaimet, ei pisteitä), jota käytetään TOIMIALUE\\käyttäjä-kirjautumisissa.\nMikä tahansa muokkaus päivittää etuliitteen automaattisesti kaikkiin alla oleviin SharePoint- ja SQL-tilikenttiin (riippumatta siitä, missä sisäkkäisissä AD-OU-yksiköissä tilit sijaitsevat).\n\nEsimerkki: SPFARM (toimialueelle spfarm.local) tai CORP (toimialueelle corp.company.local).",
       "AdPromoteDc": "Asentaa Active Directory Domain Services (AD DS) + DNS -palvelut ja ylentää tämän palvelimen automaattisesti toimialueen ohjauskoneeksi Tilassa 3, kun kone on työryhmässä (WORKGROUP).\nPoista valinta vain, jos aiot ensin liittää palvelimen manuaalisesti olemassa olevaan ulkoiseen AD-toimialueeseen.\n\nEsimerkki: Valittu itsenäisissä Tilan 3 testiympäristöissä (aiheuttaa yhden automaattisen uudelleenkäynnistyksen DC-ylennyksen jälkeen).",
       "AdDsrmPassword": "Hakemistopalvelujen palautustilan (DSRM) järjestelmänvalvojan salasana, jota vaaditaan toimialueen ohjauskoneeksi ylennettäessä.\nKäytetään vain AD:n palautuskäynnistyksessä (erillinen tavallisista toimialuekirjautumisista). Täytyy täyttää Windowsin monimutkaisuussäännöt (väh. 8 merkkiä, iso/pieni kirjain, numero, symboli).\n\nEsimerkki: Pa$$w0rd (testiympäristöissä) tai vahva holvissa säilytettävä palautussalasana.",
-      "AccountsPassword": "Alkusalasana, jota käytetään luotaessa AD-palvelutilejä (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) ja joka välitetään palvelinryhmän määritykseen.\nTuotannossa määritä yksilölliset salasanat kullekin tilille tai käytä gMSA-tilejä, kun ne ovat tuettuja.\n\nEsimerkki: q1! (oletusarvoinen testisalasana Tilan 3 paikallisessa AD:ssä) tai yrityskäytännön mukainen salasana.",
+      "AccountsPassword": "Alkusalasana, jota käytetään luotaessa AD-palvelutilejä (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) ja joka välitetään palvelinryhmän määritykseen.\nTuotannossa määritä yksilölliset salasanat kullekin tilille tai käytä gMSA-tilejä, kun ne ovat tuettuja.\n\nEsimerkki: q1! (oletusarvoinen testisalasana Tilan 3 paikallisessa AD:ssä) tai yrityskäytännön mukainen salasana.",
       "UseSqlGmsa": "Määrittää SQL Server Enginen ja Agentin toimimaan Group Managed Service Account -tileillä (gMSA, päättyy '$'-merkkiin, esim. SPFARM\\sql-engine$), joiden salasanoja AD kierrättää automaattisesti.\nVaatii Active Directoryn (WS 2012+) ja KDS-juuriavaimen. Poistaa manuaalisen SQL-palvelusalasanojen ylläpidon tarpeen.\n\nEsimerkki: Ota käyttöön kovetetuissa AD-ympäristöissä automaattisia SQL-salasanoja varten; jätä valitsematta yksinkertaisissa testiympäristöissä.",
       "SpAuthMode": "Kohde-Windows-todennusprotokolla SharePointin verkkosovelluksille ja diagnostiikalle.\n• NTLM — yksinkertaisin käyttöönotto, ei vaadi SPN-tietueita tai delegointia.\n• Kerberos (Negotiate) — pienempi DC-kuormitus ja tuki kaksoishyppydelegoinnille SQL:ään/BI:hin, vaatii HTTP SPN -tietueet.\n\nEsimerkki: NTLM nopeaan käyttöönottoon tai Kerberos (Negotiate) delegoituja BI-/SQL-yhteyksiä käytettäessä.",
       "SqlAuthMode": "Kohdetodennusprotokolla SharePointin ja SQL Serverin välisille yhteyksille.\nKun Kerberos on valittuna, työkalu tarkistaa/rekisteröi MSSQLSvc-SPN-tietueet sql-engine-tilille ja tarkistaa SQL:n sys.dm_exec_connections-näkymästä arvon auth_scheme = KERBEROS.\n\nEsimerkki: NTLM (samalla palvelimella olevalle paikalliselle SQL:lle) tai Kerberos (suositeltu toimialueen etä-SQL-palvelimille).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "Valintaruuduilla varustettu luettelo SharePoint-kielipaketeista.\nNapsauta mitä tahansa riviä valitaksesi tai poistaaksesi kyseisen kielipaketin ja sen oikolukutyökalut latauksesta.\n\nEsimerkki: Valitse Suomi (fi-FI) ja Saksa (de-DE) ja napsauta sitten 'Käytä ja sulje'.",
       "ElevAdminUser": "Paikallisen järjestelmänvalvojan oikeuksilla varustettu tili, jota käytetään asennusohjelman oikeuksien korottamiseen (UAC).\nTukee sekä paikallista (.\\Administrator) että toimialuemuotoa (TOIMIALUE\\käyttäjä).\n\nEsimerkki: .\\Administrator (paikallinen järjestelmänvalvoja) tai SPFARM\\Administrator (toimialueen järjestelmänvalvoja).",
       "ElevAdminPass": "Yllä määritetyn Windows-järjestelmänvalvojatilin salasana, jota käytetään yksinomaan korotetuilla oikeuksilla ajettavan prosessin käynnistämiseen.\n\nEsimerkki: Paikallisen Administrator-tilin salasana (esim. q1! testivirtuaalikoneessa).",
-      "SharePointAdOu": "Active Directoryn kohdeorganisaatioyksikkö (OU), johon UUDET SharePoint-palvelutilit (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) luodaan.\nTukee mielivaltaisesti sisäkkäisiä OU-polkuja (esim. OU=SharePoint,OU=ServiceAccounts) tai täysiä DN-nimiä. Olemassa olevat tilit löydetään koko toimialueen alipuusta, eikä niitä koskaan siirretä nykyisistä OU-yksiköistään tai suojausryhmistään.\n\nEsimerkki: OU=SharePoint,OU=ServiceAccounts tai OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Active Directoryn kohdeorganisaatioyksikkö (OU), johon UUDET SharePoint-palvelutilit (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) luodaan.\nTukee mielivaltaisesti sisäkkäisiä OU-polkuja (esim. OU=SharePoint,OU=ServiceAccounts) tai täysiä DN-nimiä. Olemassa olevat tilit löydetään koko toimialueen alipuusta, eikä niitä koskaan siirretä nykyisistä OU-yksiköistään tai suojausryhmistään.\n\nEsimerkki: OU=SharePoint,OU=ServiceAccounts tai OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Erillinen Active Directory -organisaatioyksikkö (OU) tai säilö UUSILLE SQL Server -palvelutileille (sql-engine / sql-agent, tavallinen tai gMSA) — riippumaton SharePoint-tileistä.\nTukee sisäkkäisiä OU-yksiköitä ja sisäänrakennettua gMSA-säilöä (CN=Managed Service Accounts). Olemassa olevat SQL-tilit missä tahansa OU:ssa löydetään automaattisesti koko toimialueen alipuuhakuna.\n\nEsimerkki: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra tai CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Avaa erillisen määritysikkunan Active Directory -toimialueelle (FQDN, NetBIOS, erilliset sisäkkäiset OU:t SharePointille ja SQL:lle), kaikille palvelutileille (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), salasanoille, palvelinryhmän tunnuslauseelle sekä NTLM / Kerberos (SPN) -diagnostiikalle.\n\nEsimerkki: Napsauta ennen asennusta Tilassa 1 tai Tilassa 3 mukauttaaksesi AD-toimialuetta, OU-polkuja, tilinimiä/salasanoja, ottaaksesi SQL gMSA:n käyttöön tai vaihtaaksesi todennuksen Kerberokseen.",
-      "AccKerbBtnVerify": "Suorittaa vain luku -muotoisen diagnostiikkatarkistuksen (EI tee muutoksia AD:hen, SQL:ään, rekisteriin tai asetustiedostoihin) nykyisillä lomakearvoilla ja tulostaa [PASS]/[WARN]/[FAIL]-raportin ylle.\n\nTarkistaa:\n• AD-toimialueen, DNS:n, AD DS/DNS-ominaisuudet (Tila 3) ja KDS-juuriavaimen (gMSA),\n• kaikkien 8 tilin olemassaolon, käytössäolotilan ja salasanakirjautumisen AD:ssä (sekä paikallisen Admin-oikeuden tilillä sp-install ja ei-admin-oikeuden tilillä sp-crawl),\n• DisableLoopbackCheck-asetuksen, reaaliaikaisen SQL-yhteyden ja SQL-roolit (dbcreator/securityadmin/sysadmin),\n• SPN-tietueet (MSSQLSvc/*, HTTP/*), kaksois-SPN:t (setspn -X) ja aktiivisen SQL auth_scheme -tilan (NTLM/KERBEROS).\n\nEsimerkki: Napsauta tilien, salasanojen tai Kerberokseen vaihtamisen jälkeen tarkistaaksesi ennen tallennusta, mikä läpäisee tarkistuksen ja mikä puuttuu.",
-      "AccKerbBtnProvision": "Tallentaa nykyiset asetukset tiedostoon sp_accounts_config.json, valmistelee heti Windowsin/AD:n/SQL:n ja suorittaa täyden tarkistuksen automaattisesti uudelleen (pitää tämän ikkunan auki).\n\nSuoritettavat toimet:\n• Rekisteri: asettaa DisableLoopbackCheck=1 ja DisableStrictNameChecking=1,\n• AD (toimialueeseen liitettynä): luo puuttuvan KDS-juuriavaimen (gMSA/DC), puuttuvat OU:t, palvelukäyttäjät tai SQL gMSA -tilit sekä Kerberos-delegoinnin/salauksen (paitsi sp-crawl); olemassa olevat tilit pysyvät omissa OU-yksiköissään,\n• Windows-ryhmät: lisää sp-install- ja sp-farm-tilit Administrators-ryhmään ja asianmukaiset SP-tilit WSS_WPG/WSS_ADMIN_WPG-ryhmiin,\n• SPN:t ja SQL: rekisteröi MSSQLSvc/*- ja HTTP/*-tietueet (Kerberos), ja jos SQL on tavoitettavissa — luo kirjautumiset ja myöntää roolit (dbcreator/securityadmin; Tilassa 3 myös sysadmin).\n\nWORKGROUP-tilassa vain tallentaa asetukset (DC-ylennys ja valmistelu suoritetaan Tilan 3 vaiheessa 1). Poissa käytöstä Tilassa 2.\n\nEsimerkki: Napsauta toimialueeseen liitetyllä palvelimella (Tila 1 tai Tila 3 DC-ylennyksen jälkeen) luodaksesi puuttuvat AD-tilit, SPN:t ja SQL-kirjautumiset heti.",
+      "BtnAccountsKerberos": "Avaa erillisen määritysikkunan Active Directory -toimialueelle (FQDN, NetBIOS, erilliset sisäkkäiset OU:t SharePointille ja SQL:lle), kaikille palvelutileille (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), salasanoille, palvelinryhmän tunnuslauseelle sekä NTLM / Kerberos (SPN) -diagnostiikalle.\n\nEsimerkki: Napsauta ennen asennusta Tilassa 1 tai Tilassa 3 mukauttaaksesi AD-toimialuetta, OU-polkuja, tilinimiä/salasanoja, ottaaksesi SQL gMSA:n käyttöön tai vaihtaaksesi todennuksen Kerberokseen.",
+      "AccKerbBtnVerify": "Suorittaa vain luku -muotoisen diagnostiikkatarkistuksen (EI tee muutoksia AD:hen, SQL:ään, rekisteriin tai asetustiedostoihin) nykyisillä lomakearvoilla ja tulostaa [PASS]/[WARN]/[FAIL]-raportin ylle.\n\nTarkistaa:\n• AD-toimialueen, DNS:n, AD DS/DNS-ominaisuudet (Tila 3) ja KDS-juuriavaimen (gMSA),\n• kaikkien 8 tilin olemassaolon, käytössäolotilan ja salasanakirjautumisen AD:ssä (sekä paikallisen Admin-oikeuden tilillä sp-installer ja ei-admin-oikeuden tilillä sp-crawl),\n• DisableLoopbackCheck-asetuksen, reaaliaikaisen SQL-yhteyden ja SQL-roolit (dbcreator/securityadmin/sysadmin),\n• SPN-tietueet (MSSQLSvc/*, HTTP/*), kaksois-SPN:t (setspn -X) ja aktiivisen SQL auth_scheme -tilan (NTLM/KERBEROS).\n\nEsimerkki: Napsauta tilien, salasanojen tai Kerberokseen vaihtamisen jälkeen tarkistaaksesi ennen tallennusta, mikä läpäisee tarkistuksen ja mikä puuttuu.",
+      "AccKerbBtnProvision": "Tallentaa nykyiset asetukset tiedostoon sp_accounts_config.json, valmistelee heti Windowsin/AD:n/SQL:n ja suorittaa täyden tarkistuksen automaattisesti uudelleen (pitää tämän ikkunan auki).\n\nSuoritettavat toimet:\n• Rekisteri: asettaa DisableLoopbackCheck=1 ja DisableStrictNameChecking=1,\n• AD (toimialueeseen liitettynä): luo puuttuvan KDS-juuriavaimen (gMSA/DC), puuttuvat OU:t, palvelukäyttäjät tai SQL gMSA -tilit sekä Kerberos-delegoinnin/salauksen (paitsi sp-crawl); olemassa olevat tilit pysyvät omissa OU-yksiköissään,\n• Windows-ryhmät: lisää sp-installer- ja sp-farm-tilit Administrators-ryhmään ja asianmukaiset SP-tilit WSS_WPG/WSS_ADMIN_WPG-ryhmiin,\n• SPN:t ja SQL: rekisteröi MSSQLSvc/*- ja HTTP/*-tietueet (Kerberos), ja jos SQL on tavoitettavissa — luo kirjautumiset ja myöntää roolit (dbcreator/securityadmin; Tilassa 3 myös sysadmin).\n\nWORKGROUP-tilassa vain tallentaa asetukset (DC-ylennys ja valmistelu suoritetaan Tilan 3 vaiheessa 1). Poissa käytöstä Tilassa 2.\n\nEsimerkki: Napsauta toimialueeseen liitetyllä palvelimella (Tila 1 tai Tila 3 DC-ylennyksen jälkeen) luodaksesi puuttuvat AD-tilit, SPN:t ja SQL-kirjautumiset heti.",
       "AccKerbBtnSave": "Tallentaa kaikki tämän ikkunan asetukset (AD-toimialue, OU:t, kaikki 8 tiliä, salasanat, palvelinryhmän tunnuslause, gMSA, NTLM/Kerberos-tilat, SQL-instanssi ja verkkoisäntä) tiedostoon config\\state\\sp_accounts_config.json, päivittää pääasennusikkunan ja sulkee tämän ikkunan.\n\nToisin kuin 'Valmistele AD-tilit, SPN:t ja SQL', tämä EI tee nyt muutoksia AD:hen, SQL:ään tai rekisteriin — tallennetut arvot otetaan käyttöön automaattisesti seuraavissa asennusvaiheissa (AD DS, SQL, PSConfig). Poissa käytöstä Tilassa 2 (Erillinen).\n\nEsimerkki: Napsauta Tilassa 3 ennen asennuksen käynnistämistä (WORKGROUP-tilassa) tai Tilassa 1, kun AD-/SQL-tilit ovat jo olemassa ja haluat vain tallentaa ne asennusohjelmalle.",
       "AccKerbBtnCancel": "Sulkee tilimääritysikkunan tallentamatta lomakekenttiin tehtyjä tallentamattomia muokkauksia ja päivittämättä pääasennusikkunan kenttiä.\n\nHuomautus: Jos napsautit aiemmin 'Valmistele AD-tilit, SPN:t ja SQL', kyseinen määritys on jo tallennettu eikä AD:hen/SQL:ään/rekisteriin jo tehtyjä muutoksia peruuteta.\n\nEsimerkki: Napsauta poistuaksesi vain luku -tarkastelusta (esim. Tila 2 Erillinen) tai hylätäksesi vahingossa tehdyt muokkaukset tilinimiin ja salasanoihin.",
       "AccKerbChkRelaxPwd": "Valinnainen asetus yksinomaan eristetylle Tilan 3 testiympäristölle (paikallinen AD DS -toimialueen ohjauskone). Kun valittuna, asennusohjelma voi lieventää paikallisen DC:n oletustoimialueen salasanakäytäntöä, jos syötetty palvelutilin salasana ei täytä AD:n monimutkaisuusvaatimuksia. Oletuksena poissa käytöstä turvallisuussyistä ja pysyvästi estetty Tilassa 1 (olemassa oleva tuotantotoimialue).\n\nEsimerkki: Jätä valitsematta vahvalla salasanalla (esim. Pa$$w0rd!2026) tai ota käyttöön tietoisesti vain kertakäyttöisellä Tilan 3 testivirtuaalikoneella.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Suojauspäivitys UEFI Secure Boot DBX -kumoamistietokannalle Windows Server 2012 R2:ssa. Estää tunnettujen haavoittuvien käynnistyslataajien suorittamisen järjestelmän käynnistyksessä.",
       "kb5031419": "Viimeinen kuukausittainen suojaus- ja laatukoonti Windows Server 2012 R2:lle. Asentaa kumulatiiviset suojaus- ja luotettavuuskorjaukset käyttöjärjestelmän ytimeen, IIS:ään, SMB:hen, Kerberokseen ja Windowsin ydinpalveluihin.",
       "kb5029915": "Suojaus- ja laatukoonti .NET Framework 3.5:lle Windows Server 2012 R2:ssa. Korjaa haavoittuvuuksia ja ajonaikaisia virheitä .NET 3.5:ssä, jota WIF 3.5 ja vanhat SharePoint-komponentit käyttävät.",
-      "kb5131083": "2026-11 huoltopinon päivitys (SSU) Windows Server 2016:lle, joka päivittää Windowsin huoltomekanismin (CBS). On asennettava ennen uusinta kumulatiivista päivitystä luotettavan asennuksen takaamiseksi.",
-      "kb5131291": "2026-11 kumulatiivinen päivitys Windows Server 2016:lle. Asentaa kaikki kumulatiiviset suojaus- ja laatukorjaukset Windows-ytimeen, IIS:ään, AD DS:ään, Kerberokseen ja verkkoon.",
+      "kb5134638": "2026-12 huoltopinon päivitys (SSU) Windows Server 2016:lle, joka päivittää Windowsin huoltomekanismin (CBS). On asennettava ennen uusinta kumulatiivista päivitystä luotettavan asennuksen takaamiseksi.",
+      "kb5143581": "2026-12 kumulatiivinen päivitys Windows Server 2016:lle. Asentaa kaikki kumulatiiviset suojaus- ja laatukorjaukset Windows-ytimeen, IIS:ään, AD DS:ään, Kerberokseen ja verkkoon.",
       "kb5005112": "Siltaava huoltopinon päivitys (Bridge SSU) Windows Server 2019:lle. Pakollinen esivaihe, jonka avulla uudet WS2019-asennukset voivat asentaa nykyaikaiset uusimmat kumulatiiviset päivitykset (LCU).",
-      "kb5136490": "2026-11 kumulatiivinen päivitys Windows Server 2019:lle. Asentaa kaikki kumulatiiviset suojaus- ja luotettavuusparannukset käyttöjärjestelmän ytimeen, IIS:ään, Kerberokseen ja Active Directoryyn.",
+      "kb5143582": "2026-12 kumulatiivinen päivitys Windows Server 2019:lle. Asentaa kaikki kumulatiiviset suojaus- ja luotettavuusparannukset käyttöjärjestelmän ytimeen, IIS:ään, Kerberokseen ja Active Directoryyn.",
       "kb974405": "Asentaa Windows Identity Foundation (WIF) -paketin Windows 7 SP1 x64:lle (Server WIF -ominaisuuden asiakasvastine). Tarjoaa SharePoint 2010/2013:n vaatiman väitepohjaisen (Claims) todennuksen.",
       "kb976462": "SharePoint 2010:n vaatima WCF Data Services -pikakorjaus Windows 7 SP1 x64:lle. Mahdollistaa REST/OData-tietopalvelujen (ListData.svc) asianmukaisen toiminnan Windows 7 -kehitysasennuksissa.",
       "kb4490628": "2019-03 siltaava huoltopinon päivitys (Bridge SSU) Windows 7 SP1 x64:lle. Pakollinen esivaatimus ennen SHA-2-koodiallekirjoitustuen ja myöhempien koontipakettien asentamista.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Asentaa Microsoft .NET Framework 4.8 -ajoympäristön offline-tilassa. Tarjoaa täyden TLS 1.2 -tuen, nykyaikaiset API:t PowerShellille/SSMS:lle/SQL Serverille sekä SharePointin vaatiman päivitetyn CLR:n.",
       "kb3191564": "Asentaa Windows Management Framework 5.1 (WMF 5.1 / PowerShell 5.1) -paketin Windows Server 2012 R2:lle ja Windows 8.1:lle. Tarjoaa nykyaikaisen PowerShell-moottorin asennusautomaatiolle ja palvelinryhmän hallintaskripteille.",
       "kb5031003": "Viimeinen suojaus- ja laatukoonti .NET Framework 4.8:lle Windows Server 2012 R2:ssa. Asentaa kumulatiiviset CLR- ja ASP.NET-suojaus- sekä luotettavuuskorjaukset.",
-      "kb5127684": "2026-10 kumulatiivinen päivitys .NET Framework 4.8:lle Windows Server 2016:ssa. Päivittää .NET 4.8- ja ASP.NET-ajoympäristöt uusimmilla suojaus- ja luotettavuuskorjauksilla.",
-      "kb5127685": "2026-10 kumulatiivinen päivitys .NET Framework 3.5:lle ja 4.8:lle Windows Server 2019:ssä. Toimittaa kumulatiiviset suojaus- ja laatukorjaukset molemmille SharePointin käyttämille .NET-ajoympäristöille.",
+      "kb5137295": "2026-12 kumulatiivinen päivitys .NET Framework 4.8:lle Windows Server 2016:ssa. Päivittää .NET 4.8- ja ASP.NET-ajoympäristöt uusimmilla suojaus- ja luotettavuuskorjauksilla.",
+      "kb5137289": "2026-12 kumulatiivinen päivitys .NET Framework 3.5:lle ja 4.8:lle Windows Server 2019:ssä. Toimittaa kumulatiiviset suojaus- ja laatukorjaukset molemmille SharePointin käyttämille .NET-ajoympäristöille.",
       "kb4532941": "2020-01 suojaus- ja laatukoonti .NET Framework 4.8:lle Windows 7 SP1 x64:ssä. Korjaa suojausongelmia ja parantaa .NET 4.8 -ajoympäristön vakautta.",
       "kb5020878": "2022-12 suojaus- ja laatukoonti .NET Framework 4.8:lle Windows 8.1 x64:ssä. Asentaa viimeiset suojaus- ja laatukorjaukset .NET 4.8 -ajoympäristöön.",
-      "kb5136487": "2026-11 kumulatiivinen päivitys Windows Server 2022:lle (21H2). Asentaa kumulatiiviset suojaus- ja luotettavuuskorjaukset Windows-ytimeen, IIS:ään, Kerberokseen ja Active Directoryyn.",
-      "kb5127687": "2026-10 kumulatiivinen päivitys .NET Framework 3.5:lle ja 4.8:lle Windows Server 2022:ssa. Päivittää molemmat .NET-ajoympäristöt ajantasaisilla ASP.NET- ja CLR-suojaus- sekä vakauskorjauksilla.",
+      "kb5143584": "2026-12 kumulatiivinen päivitys Windows Server 2022:lle (21H2). Asentaa kumulatiiviset suojaus- ja luotettavuuskorjaukset Windows-ytimeen, IIS:ään, Kerberokseen ja Active Directoryyn.",
+      "kb5137287": "2026-12 kumulatiivinen päivitys .NET Framework 3.5:lle ja 4.8:lle Windows Server 2022:ssa. Päivittää molemmat .NET-ajoympäristöt ajantasaisilla ASP.NET- ja CLR-suojaus- sekä vakauskorjauksilla.",
       "kb5066791": "2025-10 kumulatiivinen päivitys Windows 10 -versiolle 22H2 x64. Päivittää Windows 10 -asiakaskäyttöjärjestelmän uusimmalle suojaus- ja luotettavuustasolle.",
       "kb5066135": "2025-10 kumulatiivinen päivitys .NET Framework 3.5:lle ja 4.8:lle Windows 10 22H2 x64:ssä. Toimittaa kumulatiiviset suojaus- ja laatukorjaukset .NET-ajoympäristöille.",
       "kb5043080": "2024-09 tarkistuspisteen kumulatiivinen päivitys Windows 24H2:lle (WS2025 / Windows 11). Pakollinen perustason tarkistuspiste ennen myöhempien 24H2-kumulatiivisten päivitysten asentamista.",
-      "kb5136489": "2026-11 kumulatiivinen päivitys Windows Server 2025:lle (24H2). Asentaa kumulatiiviset suojaus- ja laatukorjaukset IIS:ään, AD DS:ään, verkkoon ja käyttöjärjestelmän ytimeen.",
-      "kb5132061": "2026-11 kumulatiivinen päivitys Windows 11:lle (24H2 / 25H2) x64. Asentaa kumulatiiviset suojaus- ja luotettavuusparannukset asiakaskäyttöjärjestelmään.",
-      "kb5127690": "2026-10 kumulatiivinen päivitys .NET Framework 3.5:lle ja 4.8.1:lle Windows Server 2025:ssä / Windows 11 24H2:ssa. Päivittää molemmat .NET-ajoympäristöt ajantasaisilla suojaus- ja luotettavuuskorjauksilla.",
+      "kb5143580": "2026-12 kumulatiivinen päivitys Windows Server 2025:lle (24H2). Asentaa kumulatiiviset suojaus- ja laatukorjaukset IIS:ään, AD DS:ään, verkkoon ja käyttöjärjestelmän ytimeen.",
+      "kb5143579": "2026-12 kumulatiivinen päivitys Windows 11:lle (24H2 / 25H2) x64. Asentaa kumulatiiviset suojaus- ja luotettavuusparannukset asiakaskäyttöjärjestelmään.",
+      "kb5137282": "2026-12 kumulatiivinen päivitys .NET Framework 3.5:lle ja 4.8.1:lle Windows Server 2025:ssä / Windows 11 24H2:ssa. Päivittää molemmat .NET-ajoympäristöt ajantasaisilla suojaus- ja luotettavuuskorjauksilla.",
       "prep-7zip": "Purkaa siirrettävän 7-Zip-arkistointityökalun (7z.exe) kansioon InstallersUnpacked\\7zip. Seuraavat valmisteluvaiheet käyttävät sitä ISO-levykuvien, itsepurkautuvien EXE-pakettien ja CAB-arkistojen purkamiseen.",
       "prereq-sqlncli-2008r2": "Asentaa Microsoft SQL Server 2008 R2 SP3 Native Clientin TLS 1.2 -tuella (KB4057113). SharePoint 2010 vaatii tätä turvalliseen viestintään SQL Server -tietokantojen kanssa.",
       "prereq-sqlclr-2008r2": "Asentaa SQL Server 2008 R2 SP3 System CLR Types -komponentin (SQL:n geometry-, geography- ja hierarchyid-tietotyypit). Pakollinen esivaatimus SharePoint 2010:n raportointi- ja BI-komponenteille.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Asentaa AppFabric 1.1:n kumulatiivisen päivityksen 7 (KB3092423). Uusin Microsoftin koontipaketti AppFabricille, joka korjaa muistivuotoja, Distributed Cachen jumiutumisia ja klusterin luotettavuusongelmia.",
       "prereq-appfabric-hf": "Asentaa AppFabric 1.1:n .NET 4.6+ Garbage Collection -pikakorjauksen (KB3199763). Estää Distributed Cache -palvelun kaatumiset ja jumiutumiset .NET Framework 4.6- tai 4.8-ympäristössä.",
       "prereq-vcredist2012": "Asentaa Microsoft Visual C++ 2012 Update 4 Redistributable (x64) -paketin. Natiivit C++-komponentit (mukaan lukien haku- ja indeksointimoottorit) SharePoint Server 2016:ssa ja 2019:ssä vaativat tätä.",
-      "prereq-vcredist-v14": "Asentaa uusimman yhdistetyn Microsoft Visual C++ v14 Redistributable -paketin (2015–2026, x64 — 14.52.37029.0). Täysin taaksepäin yhteensopiva v14-ajoympäristö, joka korvaa vanhat VC++ 2015/2017/2019/2022-versiot SharePoint Server 2016-, 2019- ja SE-versioissa ajantasaisilla suojauskorjauksilla ja ilman SQL Server -ristiriitoja.",
+      "prereq-vcredist-v14": "Asentaa uusimman yhdistetyn Microsoft Visual C++ v14 Redistributable -paketin (2015–2026, x64 — 14.52.37025.0). Täysin taaksepäin yhteensopiva v14-ajoympäristö, joka korvaa vanhat VC++ 2015/2017/2019/2022-versiot SharePoint Server 2016-, 2019- ja SE-versioissa ajantasaisilla suojauskorjauksilla ja ilman SQL Server -ristiriitoja.",
       "install-adds-environment": "Määrittää Tilan 3 Active Directory -ympäristön: ylentää tämän palvelimen uuden AD DS + DNS -metsän toimialueen ohjauskoneeksi, luo KDS-juuriavaimen (gMSA:lle), luo SharePoint-/SQL-OU:t ja palvelutilit sekä rekisteröi Kerberos SPN -tietueet.",
       "prep-sql-installer": "Purkaa ladatun Microsoft SQL Server -asennusmedian tai ISO-kuvan kansioon InstallersUnpacked valmistaen tiedostot paikallisen SHAREPOINT-instanssin valvomattomaan asennukseen.",
       "sql-install": "Suorittaa paikallisen Microsoft SQL Server -instanssin (SHAREPOINT) valvomattoman asennuksen luodun SETUP.INI-tiedoston avulla (Latin1_General_CI_AS_KS_WS-lajittelujärjestys, TCP/IP käytössä, määritetyt palvelutilit ja valinnainen SQL Agent).",

@@ -240,6 +240,144 @@ public static class ConsoleQuickEditHelper {
     } catch { $null = $_ }
 }
 
+function Set-SPConsoleWindowLayout {
+    [CmdletBinding()]
+    param(
+        [int]$Width = 175,
+        [int]$Height = 45,
+        [int]$BufferHeight = 3000
+    )
+    try {
+        if (-not $Host -or $Host.Name -ne 'ConsoleHost') { return }
+        if (-not $Host.UI -or -not $Host.UI.RawUI) { return }
+        if ($env:OS -ne 'Windows_NT') { return }
+        try {
+            $redirProp = [Console].GetProperty('IsOutputRedirected')
+            if ($redirProp -and [Console]::IsOutputRedirected) { return }
+        } catch { $null = $_ }
+
+        $rawUi = $Host.UI.RawUI
+        $maxSize = $null
+        try { $maxSize = $rawUi.MaxPhysicalWindowSize } catch { $null = $_ }
+        if (-not $maxSize -or $maxSize.Width -le 0 -or $maxSize.Height -le 0) {
+            try { $maxSize = $rawUi.MaxWindowSize } catch { $null = $_ }
+        }
+        if (-not $maxSize -or $maxSize.Width -le 0 -or $maxSize.Height -le 0) { return }
+
+        $curWin = $rawUi.WindowSize
+        $curBuf = $rawUi.BufferSize
+        $curPos = $rawUi.WindowPosition
+        if (-not $curWin -or -not $curBuf) { return }
+
+        $maxUsableW = if ([int]$maxSize.Width -gt 84) { [int]$maxSize.Width - 4 } else { [int]$maxSize.Width }
+        $maxUsableH = if ([int]$maxSize.Height -gt 29) { [int]$maxSize.Height - 4 } else { [int]$maxSize.Height }
+
+        $targetW = [Math]::Min($Width, $maxUsableW)
+        $targetH = [Math]::Min($Height, $maxUsableH)
+        if ($targetW -lt 80) { $targetW = [int]$curWin.Width }
+        if ($targetH -lt 25) { $targetH = [int]$curWin.Height }
+
+        $newWinW = [Math]::Max([int]$curWin.Width, $targetW)
+        $newWinH = [Math]::Max([int]$curWin.Height, $targetH)
+        $posX = if ($curPos) { [Math]::Max(0, [int]$curPos.X) } else { 0 }
+        $posY = if ($curPos) { [Math]::Max(0, [int]$curPos.Y) } else { 0 }
+        $newBufW = [Math]::Max([int]$curBuf.Width, ($posX + $newWinW))
+        $newBufH = [Math]::Max([int]$curBuf.Height, [Math]::Max($BufferHeight, ($posY + $newWinH)))
+
+        # Windows Console API requires BufferSize >= WindowPosition + WindowSize before enlarging WindowSize
+        if ($newBufW -ne [int]$curBuf.Width -or $newBufH -ne [int]$curBuf.Height) {
+            $rawUi.BufferSize = New-Object System.Management.Automation.Host.Size($newBufW, $newBufH)
+        }
+        if ($newWinW -ne [int]$curWin.Width -or $newWinH -ne [int]$curWin.Height) {
+            $rawUi.WindowSize = New-Object System.Management.Automation.Host.Size($newWinW, $newWinH)
+        }
+
+        if ([string]::IsNullOrEmpty($env:WT_SESSION)) {
+            $consolePosSource = @"
+using System;
+using System.Runtime.InteropServices;
+public static class ConsoleWindowPositionHelper {
+    private const uint MONITOR_DEFAULTTONEAREST = 2;
+    private const uint SWP_NOSIZE = 0x0001;
+    private const uint SWP_NOZORDER = 0x0004;
+    private const uint SWP_NOACTIVATE = 0x0010;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct RECT {
+        public int Left;
+        public int Top;
+        public int Right;
+        public int Bottom;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MONITORINFO {
+        public int cbSize;
+        public RECT rcMonitor;
+        public RECT rcWork;
+        public uint dwFlags;
+    }
+
+    [DllImport("kernel32.dll")]
+    private static extern IntPtr GetConsoleWindow();
+
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool GetWindowRect(IntPtr hWnd, out RECT lpRect);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr MonitorFromWindow(IntPtr hwnd, uint dwFlags);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool GetMonitorInfo(IntPtr hMonitor, ref MONITORINFO lpmi);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
+
+    public static void KeepOnScreen() {
+        try {
+            IntPtr hWnd = GetConsoleWindow();
+            if (hWnd == IntPtr.Zero) return;
+            RECT wr;
+            if (!GetWindowRect(hWnd, out wr)) return;
+            IntPtr hMon = MonitorFromWindow(hWnd, MONITOR_DEFAULTTONEAREST);
+            if (hMon == IntPtr.Zero) return;
+            MONITORINFO mi = new MONITORINFO();
+            mi.cbSize = Marshal.SizeOf(typeof(MONITORINFO));
+            if (!GetMonitorInfo(hMon, ref mi)) return;
+
+            int winW = wr.Right - wr.Left;
+            int winH = wr.Bottom - wr.Top;
+            int newX = wr.Left;
+            int newY = wr.Top;
+            if (wr.Right > mi.rcWork.Right) {
+                newX = mi.rcWork.Right - winW;
+            }
+            if (newX < mi.rcWork.Left) {
+                newX = mi.rcWork.Left;
+            }
+            if (wr.Bottom > mi.rcWork.Bottom) {
+                newY = mi.rcWork.Bottom - winH;
+            }
+            if (newY < mi.rcWork.Top) {
+                newY = mi.rcWork.Top;
+            }
+            if (newX != wr.Left || newY != wr.Top) {
+                SetWindowPos(hWnd, IntPtr.Zero, newX, newY, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+            }
+        } catch {}
+    }
+}
+"@
+            if (-not ('ConsoleWindowPositionHelper' -as [type])) {
+                Add-Type -TypeDefinition $consolePosSource -ErrorAction SilentlyContinue
+            }
+            if ('ConsoleWindowPositionHelper' -as [type]) {
+                [ConsoleWindowPositionHelper]::KeepOnScreen()
+            }
+        }
+    } catch { $null = $_ }
+}
+
 function Get-SPNativePowerShellExe {
     [CmdletBinding()]
     param()

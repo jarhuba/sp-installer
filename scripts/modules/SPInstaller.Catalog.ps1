@@ -18,6 +18,7 @@ $_spCatModDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $
 foreach ($_spSubMod in @(
     "SPInstaller.State.ps1",
     "SPInstaller.Shell.ps1",
+    "SPInstaller.Accounts.ps1",
     "SPInstaller.Drawing.ps1",
     "SPInstaller.Download.ps1"
 )) {
@@ -832,12 +833,12 @@ function Get-SPLicenseComplianceAssessment {
 
     $requiresOverride = ($isConsumer -or $outsideServerMatrix -or $usesDbWrapBypass)
     $summaryPl = if ($requiresOverride) {
-        "[ZASTRZE$([char]0x017B)ENIE LICENCYJNE — WYMAGANE ODBLOKOWANIE] Wariant $edTitle na $osTitle wykracza poza standardow$([char]0x0105) macierz Microsoft (wymaga samodzielnego odkomentowania dyrektywy w config\license-override.ini oraz podania has$([char]0x0142)a odblokowuj$([char]0x0105)cego)."
+        "[ZASTRZE$([char]0x017B)ENIE LICENCYJNE — WYMAGANE ODBLOKOWANIE] Wariant $edTitle na $osTitle wykracza poza standardow$([char]0x0105) macierz Microsoft (wymaga samodzielnego odkomentowania dyrektywy w config\license-override.ini)."
     } else {
         "Oficjalnie wspierana kombinacja Microsoft ($edTitle na $osTitle)."
     }
     $summaryEn = if ($requiresOverride) {
-        "[LICENSING RESTRICTION — UNLOCK REQUIRED] $edTitle on $osTitle falls outside Microsoft's standard support/licensing matrix (requires manually uncommenting the directive in config\license-override.ini and entering the unlock password)."
+        "[LICENSING RESTRICTION — UNLOCK REQUIRED] $edTitle on $osTitle falls outside Microsoft's standard support/licensing matrix (requires manually uncommenting the directive in config\license-override.ini)."
     } else {
         "Officially supported Microsoft combination ($edTitle on $osTitle)."
     }
@@ -891,9 +892,9 @@ function Test-SPOsEditionCompatibility {
     if ($isSupported) {
         if ($osInfo.IsConsumer -or $licAssess.OutsideOfficialServerMatrix) {
             $statusTxt = if ($isPl) {
-                "[ZASTRZE$([char]0x017B)ENIE LICENCYJNE] Wariant $edTitle na $osTitle jest domy$([char]0x015B)lnie zablokowany (poza oficjaln$([char]0x0105) macierz$([char]0x0105) Microsoft MSLT). Odblokowanie na w$([char]0x0142)asn$([char]0x0105) odpowiedzialno$([char]0x015B)$([char]0x0107) wymaga odkomentowania linii w config\license-override.ini oraz has$([char]0x0142)a."
+                "[ZASTRZE$([char]0x017B)ENIE LICENCYJNE] Wariant $edTitle na $osTitle jest domy$([char]0x015B)lnie zablokowany (poza oficjaln$([char]0x0105) macierz$([char]0x0105) Microsoft MSLT). Odblokowanie na w$([char]0x0142)asn$([char]0x0105) odpowiedzialno$([char]0x015B)$([char]0x0107) wymaga odkomentowania linii w config\license-override.ini."
             } else {
-                "[LICENSING RESTRICTION] $edTitle on $osTitle is locked by default (outside Microsoft's official MSLT matrix). Unlocking at your own responsibility requires uncommenting the directive in config\license-override.ini and entering the unlock password."
+                "[LICENSING RESTRICTION] $edTitle on $osTitle is locked by default (outside Microsoft's official MSLT matrix). Unlocking at your own responsibility requires uncommenting the directive in config\license-override.ini."
             }
             $detailTxt = $statusTxt
         } else {
@@ -1373,10 +1374,10 @@ function Get-SPPipelineExceptionMatrix {
     }
     $instancePrefix = if ($sqlEng -and $sqlEng.instancePrefix) { [string]$sqlEng.instancePrefix } else { "MSSQL$sqlMajorVersion" }
     $rtmBuild       = if ($sqlEng -and $sqlEng.rtmBuild)       { [string]$sqlEng.rtmBuild }       else { "14.0.1000.169" }
-    $cuBuild        = if ($sqlEng -and $sqlEng.cuBuild)        { [string]$sqlEng.cuBuild }        else { "14.0.3570.2" }
-    $cuKb           = if ($sqlEng -and $sqlEng.cuKb)           { [string]$sqlEng.cuKb }           else { "KB5132746" }
-    $cuCatalogId    = if ($sqlEng -and $sqlEng.cuCatalogId)    { [string]$sqlEng.cuCatalogId }    else { "sql2017-cu31-gdr-kb5132746" }
-    $cuFileName     = if ($sqlEng -and $sqlEng.cuFileName)     { [string]$sqlEng.cuFileName }     else { "SQLServer2017-KB5132746-x64.exe" }
+    $cuBuild        = if ($sqlEng -and $sqlEng.cuBuild)        { [string]$sqlEng.cuBuild }        else { "14.0.3580.5" }
+    $cuKb           = if ($sqlEng -and $sqlEng.cuKb)           { [string]$sqlEng.cuKb }           else { "KB5136062" }
+    $cuCatalogId    = if ($sqlEng -and $sqlEng.cuCatalogId)    { [string]$sqlEng.cuCatalogId }    else { "sql2017-cu31-gdr-kb5136062" }
+    $cuFileName     = if ($sqlEng -and $sqlEng.cuFileName)     { [string]$sqlEng.cuFileName }     else { "SQLServer2017-KB5136062-x64.exe" }
     $updLabelPl     = if ($sqlEng -and $sqlEng.cuLabelPl)      { [string]$sqlEng.cuLabelPl }      else { "CU31 + GDR $cuKb" }
     $updLabelEn     = if ($sqlEng -and $sqlEng.cuLabelEn)      { [string]$sqlEng.cuLabelEn }      else { $updLabelPl }
 

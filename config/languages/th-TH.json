@@ -830,48 +830,48 @@
         "Name": "การตรวจสอบการรีบูตระบบ (หลังอัปเดต SharePoint CU {0})",
         "Phase": "การรีบูตระบบ"
       },
-      "kb5131083": {
-        "Name": "2026-11 อัปเดต Servicing Stack — SSU สำหรับ Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 อัปเดต Servicing Stack — SSU สำหรับ Windows Server 2016 x64 (KB5134638)",
         "Phase": "อัปเดต OS"
       },
-      "kb5131291": {
-        "Name": "2026-11 อัปเดตสะสมสำหรับ Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 อัปเดตสะสมสำหรับ Windows Server 2016 x64 (KB5143581)",
         "Phase": "อัปเดต OS"
       },
-      "kb5127684": {
-        "Name": "2026-10 อัปเดตสะสมสำหรับ .NET Framework 4.8 บน Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 อัปเดตสะสมสำหรับ .NET Framework 4.8 บน Windows Server 2016 x64 (KB5137295)",
         "Phase": "อัปเดต OS"
       },
-      "kb5136490": {
-        "Name": "2026-11 อัปเดตสะสมสำหรับ Windows Server 2019 x64 (KB5136490 — แทนที่ KB5131085)",
+      "kb5143582": {
+        "Name": "2026-12 อัปเดตสะสมสำหรับ Windows Server 2019 x64 (KB5143582 — แทนที่ KB5134640)",
         "Phase": "อัปเดต OS"
       },
-      "kb5127685": {
-        "Name": "2026-10 อัปเดตสะสมสำหรับ .NET Framework 3.5 และ 4.8 บน Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 อัปเดตสะสมสำหรับ .NET Framework 3.5 และ 4.8 บน Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "อัปเดต OS"
       },
-      "kb5136487": {
-        "Name": "2026-11 อัปเดตสะสมสำหรับ Windows Server 2022 21H2 x64 (KB5136487 — แทนที่ KB5131090)",
+      "kb5143584": {
+        "Name": "2026-12 อัปเดตสะสมสำหรับ Windows Server 2022 21H2 x64 (KB5143584 — แทนที่ KB5133464)",
         "Phase": "อัปเดต OS"
       },
-      "kb5127687": {
-        "Name": "2026-10 อัปเดตสะสมสำหรับ .NET Framework 3.5 และ 4.8 บน Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 อัปเดตสะสมสำหรับ .NET Framework 3.5 และ 4.8 บน Windows Server 2022 x64 (KB5137287)",
         "Phase": "อัปเดต OS"
       },
       "kb5043080": {
         "Name": "2024-09 อัปเดตสะสมจุดตรวจสอบสำหรับระบบ 24H2 x64 (KB5043080)",
         "Phase": "อัปเดต OS"
       },
-      "kb5136489": {
-        "Name": "2026-11 อัปเดตสะสมสำหรับ Windows Server 2025 24H2 x64 (KB5136489 — แทนที่ KB5131080)",
+      "kb5143580": {
+        "Name": "2026-12 อัปเดตสะสมสำหรับ Windows Server 2025 24H2 x64 (KB5143580 — แทนที่ KB5134635)",
         "Phase": "อัปเดต OS"
       },
-      "kb5132061": {
-        "Name": "2026-11 อัปเดตสะสมสำหรับ Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 อัปเดตสะสมสำหรับ Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "อัปเดต OS"
       },
-      "kb5127690": {
-        "Name": "2026-10 อัปเดตสะสมสำหรับ .NET Framework 3.5 และ 4.8.1 บน 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 อัปเดตสะสมสำหรับ .NET Framework 3.5 และ 4.8.1 บน 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "อัปเดต OS"
       },
       "kb4490628": {
@@ -977,6 +977,17 @@
     "SqlDiagStep4": "4. ความพร้อมของ SQL",
     "SqlDiagSection1Title": "1. พารามิเตอร์ SQL Server (เครือข่าย, เวอร์ชัน, ฐานข้อมูลเทมเพลต 'model', MAXDOP, การทำงานขนาน, RAM)",
     "SqlDiagSection2Title": "2. บัญชีและสิทธิ์บน SQL Server (บัญชีติดตั้งและบัญชีบริการฟาร์ม)",
+    "SqlDiagTabParams": "1. พารามิเตอร์ SQL และบัญชี",
+    "SqlDiagTabDatabasesFmt": "2. ฐานข้อมูลและฟาร์มที่มีอยู่ ({0})",
+    "SqlDiagSection3Title": "ฐานข้อมูลผู้ใช้ที่มีอยู่บน SQL Server (เจ้าของและบัญชีฟาร์มที่ตรวจพบ)",
+    "SqlDiagColDbType": "ประเภท",
+    "SqlDiagColDbName": "ฐานข้อมูล",
+    "SqlDiagColDbOwner": "เจ้าของ (ผู้สร้าง)",
+    "SqlDiagColDbAccounts": "บัญชีฟาร์ม / DB ที่ตรวจพบ",
+    "SqlDiagColDbCompatSize": "ความเข้ากัน / ขนาด",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "ไม่พบฐานข้อมูลผู้ใช้บนอินสแตนซ์ SQL Server นี้ (อินสแตนซ์ใหม่สะอาด)",
+    "SqlDiagDbNotConnected": "เชื่อมต่อกับ SQL Server เพื่อตรวจสอบฐานข้อมูลผู้ใช้ เจ้าของ และบัญชีฟาร์มที่มีอยู่",
     "SqlDiagColCat": "หมวด",
     "SqlDiagColParam": "พารามิเตอร์ SQL / เครือข่าย",
     "SqlDiagColCurrent": "ค่าปัจจุบัน",
@@ -997,6 +1008,9 @@
     "SqlDiagStatusWarn": "⚠ คำเตือน",
     "SqlDiagStatusFail": "✕ ล้มเหลว",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (อัตโนมัติ)",
+    "SqlDiagStatusOkOpt": "✓ OK (ตัวเลือก)",
+    "SqlDiagStatusCheck": "? ตรวจสอบ",
     "SqlDiagPillMode1": "[M1: FARM] สมบูรณ์ / ฟาร์ม",
     "SqlDiagPillMode2": "[M2: AUTO] สแตนด์อโลน",
     "SqlDiagPillMode3": "[M3: 1-SRV] ฟาร์มเซิร์ฟเวอร์เดียว",
@@ -1011,6 +1025,19 @@
     "SqlDiagMsgApplyingFmt": "กำลังนำการกำหนดค่าไปใช้กับ SQL Server ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] กำหนดค่าบัญชี '{0}' และพารามิเตอร์ SQL (MAXDOP=1, model=120) สำเร็จแล้ว!",
     "SqlDiagMsgApplyErrPrefix": "[X] ข้อผิดพลาด",
+    "SqlDiagTipRowHint": "ℹ วางเมาส์บนแถวใดก็ได้เพื่อดูรายละเอียด สถานะก่อนปรับใช้ SQL และค่าที่เป็นไปได้อื่น",
+    "SqlDiagTipSecAssessment": "การประเมิน",
+    "SqlDiagTipSecBefore": "ก่อนปรับใช้บน SQL",
+    "SqlDiagTipSecCurrent": "ค่าปัจจุบัน",
+    "SqlDiagTipSecApplyEffect": "การทำงานเมื่อปรับใช้บน SQL",
+    "SqlDiagTipSecPossible": "ค่าที่เป็นไปได้อื่น",
+    "SqlDiagTipStateChanged": "เปลี่ยนแปลงโดยการปรับใช้บน SQL",
+    "SqlDiagTipStateUnchanged": "ไม่มีการเปลี่ยนแปลง (ค่าคงเดิม)",
+    "SqlDiagTipStateNotRun": "ยังไม่ได้รันในเซสชันนี้ (สถานะเริ่มต้น)",
+    "SqlDiagTipStateNotManaged": "ไม่ถูกแก้ไขโดยการปรับใช้บน SQL",
+    "SqlDiagMsgApplyChangedFmt": "[OK] ปรับใช้บน SQL เสร็จสิ้น — เปลี่ยนแปลง ({0}): {1} วางเมาส์บนแถวเพื่อเปรียบเทียบก่อน/หลัง",
+    "SqlDiagMsgApplyNoChange": "[OK] ปรับใช้บน SQL เสร็จสิ้น — เปลี่ยนแปลง 0 รายการ (ค่า SQL ที่เลือกถูกตั้งค่าไว้แล้ว)",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] เสร็จสิ้นโดยไม่เปลี่ยนพารามิเตอร์เครื่องมือ — การเปลี่ยน MAXDOP, model และ Cost/CLR ต้องใช้สิทธิ์ sysadmin",
     "SqlDiagProgressStep1": "ขั้นตอน 1/4: เครือข่าย, ที่อยู่ IP, พอร์ต TCP และนามแฝงไคลเอนต์ SQL...",
     "SqlDiagProgressStep2": "ขั้นตอน 2/4: เวอร์ชัน SQL, ระดับความเข้ากันได้ของฐานข้อมูล 'model' (120), MAXDOP และการทำงานขนาน...",
     "SqlDiagProgressStep3": "ขั้นตอน 3/4: กำลังตรวจสอบสิทธิ์บัญชีบน SQL Server (dbcreator, securityadmin)...",
@@ -1172,7 +1199,7 @@
     "AccKerbColRole": "บทบาทบัญชี",
     "AccKerbColAccount": "บัญชี (DOMAIN\\user หรือ gMSA$)",
     "AccKerbColDesc": "สิทธิ์ที่จำเป็นและวัตถุประสงค์",
-    "AccKerbRoleInstall": "บัญชีติดตั้ง (sp-install):",
+    "AccKerbRoleInstall": "บัญชีติดตั้ง (sp-installer):",
     "AccKerbDescInstall": "ผู้ดูแลระบบในเครื่อง + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "บัญชีฟาร์ม (sp-farm):",
     "AccKerbDescFarm": "ConfigDB, ศูนย์บริหารจัดการกลาง และบัญชีบริการ SPTimerV4",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "รายการส่วนประกอบสำหรับดาวน์โหลดพร้อมช่องทำเครื่องหมายเลือกแต่ละรายการ [v]\nสลับช่องทำเครื่องหมายในคอลัมน์แรกเพื่อเลือกหรือข้ามไฟล์เฉพาะด้วยตนเอง คลิกขวาที่แถวเพื่อเปิดบทความ KB หรือคัดลอก URL ดาวน์โหลด\n\nตัวอย่าง: ยกเลิกการเลือก SSMS ด้วยตนเองหากไม่ต้องการเครื่องมือจัดการ SQL บนโฮสต์นี้",
       "ExtractShowAll": "แสดงแพ็กเกจที่แตกไฟล์และพร้อมใช้งานแล้วควบคู่ไปกับรายการที่ยังต้องแตกไฟล์\nค่าเริ่มต้นจะไม่เลือกไว้เพื่อให้มุมมองโฟกัสเฉพาะรายการที่รอการเตรียมพร้อม\n\nตัวอย่าง: เลือกเพื่อตรวจสอบโฟลเดอร์ปลายทางและสถานะความพร้อมของตัวติดตั้งที่แตกไฟล์ทั้งหมด",
       "AutoLogon": "ลงชื่อเข้าใช้บัญชี Windows ปัจจุบันโดยอัตโนมัติหลังการรีบูตที่จำเป็นจากอัปเดต Windows, การเลื่อนระดับ AD DS และการติดตั้ง SharePoint\nตั้งค่า Winlogon AutoAdminLogon ชั่วคราวระหว่างการติดตั้งและล้างค่าออกโดยอัตโนมัติเมื่อเสร็จสิ้น เพื่อให้การทำงานดำเนินไปจนจบโดยไม่ต้องเฝ้า\n\nตัวอย่าง: เปิดใช้งานบน VM (โหมด 3 ต้องรีบูตหลายครั้ง) ป้อนรหัสผ่านบัญชีปัจจุบันในช่องถัดไป แล้วปล่อยให้ติดตั้งอัตโนมัติ",
-      "AutoLogonPassword": "รหัสผ่านของผู้ใช้ Windows ที่ลงชื่อเข้าใช้อยู่ในปัจจุบัน ใช้เฉพาะสำหรับกลไก AutoLogon ระหว่างการรีบูตเพื่อติดตั้งเท่านั้น\nต้องตรงกับรหัสผ่าน Windows ปัจจุบันของผู้ใช้แบบโต้ตอบที่กำลังใช้งานอยู่\n\nตัวอย่าง: รหัสผ่านของ sp-install หรือ Administrator (เช่น q1! บน VM แล็บ)",
+      "AutoLogonPassword": "รหัสผ่านของผู้ใช้ Windows ที่ลงชื่อเข้าใช้อยู่ในปัจจุบัน ใช้เฉพาะสำหรับกลไก AutoLogon ระหว่างการรีบูตเพื่อติดตั้งเท่านั้น\nต้องตรงกับรหัสผ่าน Windows ปัจจุบันของผู้ใช้แบบโต้ตอบที่กำลังใช้งานอยู่\n\nตัวอย่าง: รหัสผ่านของ sp-installer หรือ Administrator (เช่น q1! บน VM แล็บ)",
       "InstallStepsSelect": "คอลัมน์เลือกขั้นตอนการติดตั้ง [v]\nทำเครื่องหมายหรือยกเลิกการเลือกขั้นตอนที่ต้องการดำเนินการ (การพึ่งพาที่จำเป็นจะถูกเลือกโดยอัตโนมัติ และขั้นตอนที่เสร็จสิ้นแล้วจะถูกข้าม) คลิกที่ส่วนหัวคอลัมน์ [v] เพื่อสลับทุกขั้นตอนพร้อมกัน\n\nตัวอย่าง: ยกเลิกการเลือก SSMS หรือ ULS Viewer หากไม่ต้องการเครื่องมือผู้ดูแลระบบบนเซิร์ฟเวอร์นี้",
       "WizardRunLive": "เรียกใช้คำสั่ง PSConfig และการบำรุงรักษาแบบสดภายในแท็บ 2 ของหน้าต่างนี้ พร้อมความคืบหน้าแบบเรียลไทม์และการวิเคราะห์ข้อผิดพลาด PSCDiagnostics อัตโนมัติ\nยกเลิกการเลือกเพื่อเปิด PSConfig.exe ในหน้าต่างคอนโซลแบบดั้งเดิมแยกต่างหาก\n\nตัวอย่าง: เลือกไว้ (แนะนำ) เพื่อติดตามความคืบหน้าขั้นตอนที่ 1–10 และวิเคราะห์สาเหตุข้อผิดพลาดได้ทันที",
       "WizardOpNewFarm": "สร้างฟาร์มเซิร์ฟเวอร์ SharePoint ใหม่ทั้งหมด (psconfig -cmd configdb -create)\nสร้างฐานข้อมูลการกำหนดค่าใหม่ (SharePoint_Config) และฐานข้อมูลเนื้อหาศูนย์บริหารจัดการกลางบน SQL Server ปลายทาง ใช้บนเซิร์ฟเวอร์เครื่องแรกของฟาร์ม\n\nตัวอย่าง: การตั้งค่าเริ่มต้นของฟาร์มเซิร์ฟเวอร์เดียวในโหมด 3 หรือโหนดแรกของฟาร์มหลายเซิร์ฟเวอร์",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "ผู้ให้บริการยืนยันตัวตน Windows สำหรับศูนย์บริหารจัดการกลาง (NTLM หรือ Negotiate/Kerberos)\nNTLM ใช้งานได้ทันทีโดยไม่ต้องตั้งค่า SPN ส่วน Negotiate (Kerberos) ให้ความปลอดภัยและการมอบสิทธิ์ที่แข็งแกร่งกว่า แต่ต้องมี HTTP SPN ที่ถูกต้องใน Active Directory\n\nตัวอย่าง: NTLM (ค่าเริ่มต้นที่ปลอดภัยที่สุดในการเริ่มต้น) หรือ Negotiate (Kerberos) ในสภาพแวดล้อมที่บังคับใช้ Kerberos",
       "WizardSkipHelp": "ข้ามคำสั่ง 'psconfig -cmd helpcollections -installall' (การติดตั้งชุดวิธีใช้ในตัวของ SharePoint)\nประหยัดเวลาประมาณ 1–3 นาทีระหว่างการกำหนดค่าฟาร์ม สะดวกสำหรับการสร้างแล็บซ้ำอย่างรวดเร็ว แต่ควรปล่อยให้ไม่เลือกในระบบใช้งานจริง\n\nตัวอย่าง: เลือกไว้สำหรับ VM ทดสอบแบบรวดเร็ว และไม่เลือกสำหรับการติดตั้งใช้งานจริงเต็มรูปแบบ",
       "WizardSaveJson": "บันทึกพารามิเตอร์การกำหนดค่าฟาร์มเป็นไฟล์คำตอบ JSON ที่นำกลับมาใช้ใหม่ได้ (sp_farm_config.json) ในไดเรกทอรีสถานะ\nช่วยให้โหลดชื่อฐานข้อมูล พอร์ต และบัญชีเดิมกลับมาใช้ใหม่ในภายหลังได้ผ่านปุ่ม 'โหลด JSON...'\n\nตัวอย่าง: เลือกไว้เมื่อต้องการมาตรฐานการปรับใช้ที่ทำซ้ำได้ทั้งใน dev, staging และ prod",
-      "AccInstall": "บัญชีติดตั้ง (Setup Account เช่น sp-install) ใช้สำหรับเรียกใช้ตัวติดตั้ง SharePoint, PSConfig และการดูแลระบบด้วย PowerShell\n\nการตั้งค่าบัญชีเพิ่มเติม (นอกเหนือจากผู้ใช้ AD เริ่มต้น):\n• AD: PasswordNeverExpires, CannotChangePassword; เมื่อใช้ Kerberos: TrustedForDelegation + การเข้ารหัส AES128/AES256/RC4 (SharePoint OU)\n• กลุ่ม Windows: Local Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users\n• SQL Server: ล็อกอิน Windows + บทบาท dbcreator และ securityadmin (รวม sysadmin ในแล็บโหมด 3)\n• SharePoint: ผู้ดูแลคอลเลกชันไซต์หลักเริ่มต้นสำหรับไซต์ราก (ควรแยกออกจาก IIS AppPools)\n\nตัวอย่าง: SPFARM\\sp-install (โหมด 3) หรือ CORP\\sp-install (โหมด 1)",
+      "AccInstall": "บัญชีติดตั้ง (Setup Account เช่น sp-installer) ใช้สำหรับเรียกใช้ตัวติดตั้ง SharePoint, PSConfig และการดูแลระบบด้วย PowerShell\n\nการตั้งค่าบัญชีเพิ่มเติม (นอกเหนือจากผู้ใช้ AD เริ่มต้น):\n• AD: PasswordNeverExpires, CannotChangePassword; เมื่อใช้ Kerberos: TrustedForDelegation + การเข้ารหัส AES128/AES256/RC4 (SharePoint OU)\n• กลุ่ม Windows: Local Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users\n• SQL Server: ล็อกอิน Windows + บทบาท dbcreator และ securityadmin (รวม sysadmin ในแล็บโหมด 3)\n• SharePoint: ผู้ดูแลคอลเลกชันไซต์หลักเริ่มต้นสำหรับไซต์ราก (ควรแยกออกจาก IIS AppPools)\n\nตัวอย่าง: SPFARM\\sp-installer (โหมด 3) หรือ CORP\\sp-installer (โหมด 1)",
       "AccAppPool": "ข้อมูลประจำตัวพูลเว็บแอปพลิเคชัน IIS (เช่น sp-apppool) ที่เรียกใช้เวิร์กเกอร์โปรเซส w3wp.exe สำหรับให้บริการไซต์ SharePoint ของผู้ใช้\n\nการตั้งค่าบัญชีเพิ่มเติม (นอกเหนือจากผู้ใช้ AD เริ่มต้น):\n• AD: PasswordNeverExpires, CannotChangePassword; เมื่อใช้ Kerberos: TrustedForDelegation, AES128/AES256/RC4 และ SPN HTTP/<host> + HTTP/<host>.<domain> (SharePoint OU)\n• กลุ่ม Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (ไม่รวมอยู่ใน Administrators และ WSS_ADMIN_WPG อย่างชัดเจน)\n• SQL Server: ล็อกอิน Windows (CONNECT SQL ในโหมด 1; sysadmin ในแล็บโหมด 3) + db_owner บนฐานข้อมูลเนื้อหา (กำหนดโดย SharePoint)\n• SharePoint: ลงทะเบียนเป็นบัญชีที่มีการจัดการ (SPManagedAccount)\n\nตัวอย่าง: SPFARM\\sp-apppool (แยกโปรเซสเนื้อหาเว็บออกจากสิทธิ์ผู้ดูแลฟาร์ม)",
       "AccServices": "ข้อมูลประจำตัวพูลแอปพลิเคชันบริการ SharePoint (เช่น sp-services) ที่เรียกใช้ MMS, Secure Store, BDC, App Management และ User Profile Service\n\nการตั้งค่าบัญชีเพิ่มเติม (นอกเหนือจากผู้ใช้ AD เริ่มต้น):\n• AD: PasswordNeverExpires, CannotChangePassword; เมื่อใช้ Kerberos: TrustedForDelegation + การเข้ารหัส AES128/AES256/RC4 (SharePoint OU)\n• กลุ่ม Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (ไม่รวมอยู่ใน Administrators และ WSS_ADMIN_WPG อย่างชัดเจน)\n• SQL Server: ล็อกอิน Windows (CONNECT SQL ในโหมด 1; sysadmin ในแล็บโหมด 3)\n• SharePoint: ลงทะเบียนเป็นบัญชีที่มีการจัดการสำหรับพูล 'SharePoint Web Services Default'\n\nตัวอย่าง: SPFARM\\sp-services (แนวทางปฏิบัติที่ดีในการแยกออกจาก sp-apppool และ sp-farm)",
       "AccSearch": "บัญชีบริการเฉพาะสำหรับ SharePoint Search (เช่น sp-search) สำหรับบริการ OSearch / Host Controller และพูลแอปพลิเคชัน Search\n\nการตั้งค่าบัญชีเพิ่มเติม (นอกเหนือจากผู้ใช้ AD เริ่มต้น):\n• AD: PasswordNeverExpires, CannotChangePassword; เมื่อใช้ Kerberos: TrustedForDelegation + การเข้ารหัส AES128/AES256/RC4 (SharePoint OU)\n• กลุ่ม Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (ไม่รวมอยู่ใน Administrators และ WSS_ADMIN_WPG อย่างชัดเจน)\n• SQL Server: ล็อกอิน Windows (CONNECT SQL ในโหมด 1; sysadmin ในแล็บโหมด 3)\n• SharePoint: ลงทะเบียนเป็นบัญชีที่มีการจัดการและกำหนดให้ Search Service และ 'SharePoint Search Service Pool'\n\nตัวอย่าง: SPFARM\\sp-search (แยกภาระงานการค้นหาออกจากแอปพลิเคชันบริการอื่น)",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "โหมดการยืนยันตัวตนผู้ใช้สำหรับเว็บแอปพลิเคชันใหม่\n• Claims NTLM — มาตรฐานที่แนะนำ (ใช้งานได้ทันทีโดยไม่ต้องมี SPN)\n• Claims Kerberos (Negotiate) — ความปลอดภัยและการมอบสิทธิ์สูงสุด ต้องมี HTTP SPN\n• Classic NTLM — โหมดดั้งเดิมสำหรับ SP 2010 เท่านั้น\n\nตัวอย่าง: Claims NTLM (ใช้บ่อยที่สุด) หรือ Claims Kerberos ในโดเมนที่กำหนดค่า Kerberos แล้ว",
       "WizardWaDb": "ชื่อฐานข้อมูลเนื้อหา (Content Database) ใน SQL Server ที่จัดเก็บเอกสาร รายการ และหน้าทั้งหมดของเว็บแอปพลิเคชันนี้\n\nตัวอย่าง: WSS_Content (ค่าเริ่มต้น), WSS_Content_Intranet หรือ SP_Content_Portal80",
       "WizardSiteTitle": "ชื่อแสดงของคอลเลกชันไซต์รากที่ปรากฏบนส่วนหัวพอร์ทัลและแท็บเบราว์เซอร์\nสามารถเปลี่ยนได้ทุกเมื่อในภายหลังในการตั้งค่าไซต์\n\nตัวอย่าง: SharePoint Intranet, พอร์ทัลองค์กร หรือ SP2013 Lab",
-      "WizardSiteAdmin1": "ผู้ดูแลคอลเลกชันไซต์หลัก (Primary Site Collection Administrator) ที่มีสิทธิ์ควบคุมเต็มที่เหนือไซต์รากใหม่\nโดยทั่วไปคือบัญชีติดตั้ง (sp-install) หรือผู้ดูแลระบบ SharePoint ที่ระบุในรูปแบบ DOMAIN\\user\n\nตัวอย่าง: SPFARM\\sp-install หรือ CORP\\somchai.d",
+      "WizardSiteAdmin1": "ผู้ดูแลคอลเลกชันไซต์หลัก (Primary Site Collection Administrator) ที่มีสิทธิ์ควบคุมเต็มที่เหนือไซต์รากใหม่\nโดยทั่วไปคือบัญชีติดตั้ง (sp-installer) หรือผู้ดูแลระบบ SharePoint ที่ระบุในรูปแบบ DOMAIN\\user\n\nตัวอย่าง: SPFARM\\sp-installer หรือ CORP\\somchai.d",
       "WizardSiteAdmin2": "ผู้ดูแลคอลเลกชันไซต์สำรองแบบไม่บังคับ (Secondary Site Collection Administrator)\nแนะนำในระบบใช้งานจริงเผื่อกรณีบัญชีผู้ดูแลหลักถูกล็อกหรือไม่พร้อมใช้งาน สามารถเว้นว่างได้ในแล็บ\n\nตัวอย่าง: เว้นว่างในแล็บ หรือ SPFARM\\Administrator / CORP\\sp-admin2 ในระบบใช้งานจริง",
       "WizardSiteTemplate": "เทมเพลตเริ่มต้นสำหรับคอลเลกชันไซต์ราก ซึ่งกำหนดเค้าโครง ไลบรารี และฟีเจอร์ที่เปิดใช้งาน\n• STS#0 — ไซต์ทีมแบบคลาสสิก (รองรับทุกเวอร์ชัน SP 2010–SE)\n• STS#3 / SITEPAGEPUBLISHING#0 — เทมเพลตสมัยใหม่ (SP 2019 / SE)\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — การเผยแพร่, ศูนย์เอกสาร, วิกิ (SharePoint Server)\n\nตัวอย่าง: STS#0 - Team Site (Classic) สำหรับ SP 2010–2016 หรือ STS#3 สำหรับ SP 2019/SE",
       "WizardSiteLang": "ภาษาส่วนติดต่อผู้ใช้ (LCID) ของคอลเลกชันไซต์รากที่สร้างใหม่\nหมายเหตุ: ภาษาที่เลือกต้องติดตั้งไว้ใน SharePoint แล้ว (เป็นภาษาฐานหรือ Language Pack) มิฉะนั้นการสร้างไซต์จะล้มเหลว\n\nตัวอย่าง: 1033 - English (en-US) (มีให้ใช้เสมอ) หรือ 1054 - ไทย (th-TH) หลังติดตั้งชุดภาษาไทยแล้ว",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "ชื่อ NetBIOS แบบสั้นของโดเมน Active Directory (สูงสุด 15 อักขระ ตัวพิมพ์ใหญ่ ไม่มีจุด) ที่ใช้ในการล็อกอินแบบ DOMAIN\\user\nการแก้ไขใดๆ จะอัปเดตคำนำหน้าในช่องบัญชี SharePoint และ SQL ทั้งหมดด้านล่างโดยอัตโนมัติ (ไม่ว่าบัญชีจะอยู่ใน AD OU ย่อยใดก็ตาม)\n\nตัวอย่าง: SPFARM (สำหรับ spfarm.local) หรือ CORP (สำหรับ corp.company.local)",
       "AdPromoteDc": "ติดตั้ง Active Directory Domain Services (AD DS) + DNS และเลื่อนระดับเซิร์ฟเวอร์นี้เป็น Domain Controller (DC) โดยอัตโนมัติในโหมด 3 เมื่อเครื่องอยู่ใน WORKGROUP\nยกเลิกการเลือกเฉพาะเมื่อวางแผนจะนำเซิร์ฟเวอร์เข้าร่วมโดเมน AD ภายนอกที่มีอยู่ด้วยตนเองก่อน\n\nตัวอย่าง: เลือกไว้สำหรับแล็บโหมด 3 แบบเดี่ยว (จะรีบูตอัตโนมัติ 1 ครั้งหลังเลื่อนระดับ DC)",
       "AdDsrmPassword": "รหัสผ่านผู้ดูแลระบบสำหรับโหมดกู้คืนบริการไดเรกทอรี (DSRM — Directory Services Restore Mode) ที่จำเป็นเมื่อเลื่อนระดับเป็น Domain Controller\nใช้เฉพาะตอนบูตกู้คืน AD เท่านั้น (แยกจากล็อกอินโดเมนปกติ) ต้องตรงตามกฎความซับซ้อนของ Windows (8+ อักขระ ตัวพิมพ์ใหญ่/เล็ก ตัวเลข สัญลักษณ์)\n\nตัวอย่าง: Pa$$w0rd (ในแล็บ) หรือรหัสผ่านกู้คืนที่รัดกุมซึ่งเก็บไว้ในตู้นิรภัย",
-      "AccountsPassword": "รหัสผ่านเริ่มต้นที่ใช้เมื่อจัดเตรียมบัญชีบริการ AD (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) และส่งต่อไปยังการกำหนดค่าฟาร์ม\nในระบบใช้งานจริง ควรตั้งรหัสผ่านแยกไม่ซ้ำกันในแต่ละบัญชีหรือใช้ gMSA ในส่วนที่รองรับ\n\nตัวอย่าง: q1! (รหัสผ่านแล็บเริ่มต้นใน AD ในเครื่องของโหมด 3) หรือรหัสผ่านองค์กรที่ตรงตามนโยบาย",
+      "AccountsPassword": "รหัสผ่านเริ่มต้นที่ใช้เมื่อจัดเตรียมบัญชีบริการ AD (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) และส่งต่อไปยังการกำหนดค่าฟาร์ม\nในระบบใช้งานจริง ควรตั้งรหัสผ่านแยกไม่ซ้ำกันในแต่ละบัญชีหรือใช้ gMSA ในส่วนที่รองรับ\n\nตัวอย่าง: q1! (รหัสผ่านแล็บเริ่มต้นใน AD ในเครื่องของโหมด 3) หรือรหัสผ่านองค์กรที่ตรงตามนโยบาย",
       "UseSqlGmsa": "กำหนดค่า SQL Server Engine และ Agent ให้ทำงานภายใต้ Group Managed Service Accounts (gMSA ที่ลงท้ายด้วย '$' เช่น SPFARM\\sql-engine$) พร้อมการหมุนเวียนรหัสผ่านอัตโนมัติใน AD\nต้องใช้ Active Directory (WS 2012+) และคีย์ราก KDS ช่วยลดภาระการเปลี่ยนรหัสผ่านบริการ SQL ด้วยตนเอง\n\nตัวอย่าง: เปิดใช้งานในสภาพแวดล้อม AD ที่เน้นความปลอดภัยเพื่อจัดการรหัสผ่าน SQL อัตโนมัติ หรือเว้นว่างไว้สำหรับแล็บแบบง่าย",
       "SpAuthMode": "โปรโตคอลการยืนยันตัวตน Windows เป้าหมายสำหรับเว็บแอปพลิเคชัน SharePoint และการวินิจฉัย\n• NTLM — ตั้งค่าง่ายที่สุด ไม่ต้องใช้ SPN หรือการมอบสิทธิ์\n• Kerberos (Negotiate) — ลดภาระ DC และรองรับการมอบสิทธิ์แบบสองช่วง (double-hop) ไปยัง SQL/BI ต้องมี HTTP SPN\n\nตัวอย่าง: NTLM สำหรับการตั้งค่าแบบรวดเร็ว หรือ Kerberos (Negotiate) เมื่อใช้การเชื่อมต่อ BI/SQL แบบมอบสิทธิ์",
       "SqlAuthMode": "โปรโตคอลการยืนยันตัวตนเป้าหมายสำหรับการเชื่อมต่อจาก SharePoint ไปยัง SQL Server\nเมื่อตั้งเป็น Kerberos เครื่องมือจะตรวจสอบ/ลงทะเบียน MSSQLSvc SPN บน sql-engine และตรวจสอบ auth_scheme = KERBEROS ใน SQL sys.dm_exec_connections\n\nตัวอย่าง: NTLM (สำหรับ SQL ในเครื่องเดียวกัน) หรือ Kerberos (แนะนำสำหรับเซิร์ฟเวอร์ SQL ระยะไกลในโดเมน)",
@@ -1521,11 +1548,11 @@
       "DlLangList": "รายการชุดภาษา SharePoint แบบมีช่องทำเครื่องหมาย\nคลิกที่แถวใดก็ได้เพื่อเลือกหรือไม่เลือกดาวน์โหลดชุดภาษานั้นพร้อมกับ Proofing Tools ที่คู่กัน\n\nตัวอย่าง: เลือก ไทย (th-TH) และ เยอรมัน (de-DE) จากนั้นคลิก 'นำไปใช้และปิด'",
       "ElevAdminUser": "ชื่อบัญชีที่มีสิทธิ์ Local Administrator ใช้เพื่อยกระดับสิทธิ์ (UAC) ให้โปรเซสตัวติดตั้ง\nรองรับทั้งรูปแบบเครื่องในระบบ (.\\Administrator) และโดเมน (DOMAIN\\user)\n\nตัวอย่าง: .\\Administrator (ผู้ดูแลในเครื่อง) หรือ SPFARM\\Administrator (ผู้ดูแลโดเมน)",
       "ElevAdminPass": "รหัสผ่านสำหรับบัญชีผู้ดูแลระบบ Windows ที่ระบุด้านบน ใช้เพื่อเริ่มโปรเซสแบบยกระดับสิทธิ์เท่านั้น\n\nตัวอย่าง: รหัสผ่านบัญชี Administrator ในเครื่อง (เช่น q1! บน VM แล็บ)",
-      "SharePointAdOu": "หน่วยองค์กร (OU) เป้าหมายใน Active Directory ที่จะใช้สร้างบัญชีบริการ SharePoint ใหม่ (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl)\nรองรับเส้นทาง OU ซ้อนกันกี่ระดับก็ได้ (เช่น OU=SharePoint,OU=ServiceAccounts) หรือ DN แบบเต็ม บัญชีที่มีอยู่แล้วจะถูกค้นหาทั่วทั้งโดเมนและจะไม่ถูกย้ายออกจาก OU หรือกลุ่มความปลอดภัยเดิม\n\nตัวอย่าง: OU=SharePoint,OU=ServiceAccounts หรือ OU=SP2013,OU=Apps,OU=ServiceAccounts",
+      "SharePointAdOu": "หน่วยองค์กร (OU) เป้าหมายใน Active Directory ที่จะใช้สร้างบัญชีบริการ SharePoint ใหม่ (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl)\nรองรับเส้นทาง OU ซ้อนกันกี่ระดับก็ได้ (เช่น OU=SharePoint,OU=ServiceAccounts) หรือ DN แบบเต็ม บัญชีที่มีอยู่แล้วจะถูกค้นหาทั่วทั้งโดเมนและจะไม่ถูกย้ายออกจาก OU หรือกลุ่มความปลอดภัยเดิม\n\nตัวอย่าง: OU=SharePoint,OU=ServiceAccounts หรือ OU=SP2013,OU=Apps,OU=ServiceAccounts",
       "SqlAdOu": "หน่วยองค์กร (OU) หรือคอนเทนเนอร์แยกต่างหากใน Active Directory สำหรับบัญชีบริการ SQL Server ใหม่ (sql-engine / sql-agent ทั้งแบบมาตรฐานหรือ gMSA) — แยกอิสระจากบัญชี SharePoint\nรองรับ OU ซ้อนกันและคอนเทนเนอร์ gMSA ในตัว (CN=Managed Service Accounts) บัญชี SQL ที่มีอยู่ใน OU ใดก็ตามจะถูกตรวจพบอัตโนมัติผ่านการค้นหาทั้งโดเมน\n\nตัวอย่าง: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra หรือ CN=Managed Service Accounts",
-      "BtnAccountsKerberos": "เปิดหน้าต่างกำหนดค่าเฉพาะสำหรับโดเมน Active Directory (FQDN, NetBIOS, OU ซ้อนกันแยกสำหรับ SharePoint และ SQL), บัญชีบริการทั้งหมด (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), รหัสผ่าน, วลีรหัสผ่านของฟาร์ม และการวินิจฉัย NTLM / Kerberos (SPN)\n\nตัวอย่าง: คลิกก่อนติดตั้งในโหมด 1 หรือโหมด 3 เพื่อปรับแต่งโดเมน AD, เส้นทาง OU, ชื่อ/รหัสผ่านบัญชี, เปิดใช้ SQL gMSA หรือสลับการยืนยันตัวตนเป็น Kerberos",
-      "AccKerbBtnVerify": "เรียกใช้การตรวจสอบวินิจฉัยแบบอ่านอย่างเดียว (ไม่มีการเปลี่ยนแปลงใดๆ ต่อ AD, SQL, รีจิสทรี หรือไฟล์กำหนดค่า) โดยใช้ค่าปัจจุบันในฟอร์ม และพิมพ์รายงาน [PASS]/[WARN]/[FAIL] ด้านบน\n\nรายการตรวจสอบ:\n• โดเมน AD, DNS, ฟีเจอร์ AD DS/DNS (โหมด 3) และคีย์ราก KDS (gMSA)\n• การมีอยู่ สถานะเปิดใช้งาน และการล็อกอินด้วยรหัสผ่านของทั้ง 8 บัญชีใน AD (รวมสิทธิ์ Local Admin บน sp-install และการไม่มีสิทธิ์ Admin บน sp-crawl)\n• DisableLoopbackCheck, การเชื่อมต่อ SQL จริง และบทบาท SQL (dbcreator/securityadmin/sysadmin)\n• SPN (MSSQLSvc/*, HTTP/*), SPN ซ้ำซ้อน (setspn -X) และ SQL auth_scheme จริง (NTLM/KERBEROS)\n\nตัวอย่าง: คลิกหลังจากแก้ไขบัญชี รหัสผ่าน หรือสลับเป็น Kerberos เพื่อตรวจสอบว่าสิ่งใดผ่านและสิ่งใดยังขาดก่อนบันทึก",
-      "AccKerbBtnProvision": "บันทึกการกำหนดค่าปัจจุบันลงใน sp_accounts_config.json จัดเตรียม Windows/AD/SQL ทันที และเรียกใช้การตรวจสอบเต็มรูปแบบซ้ำโดยอัตโนมัติ (หน้าต่างนี้จะยังคงเปิดอยู่)\n\nการดำเนินการที่ทำ:\n• รีจิสทรี: ตั้งค่า DisableLoopbackCheck=1 และ DisableStrictNameChecking=1\n• AD (เมื่ออยู่ในโดเมน): สร้างคีย์ราก KDS ที่ขาด (gMSA/DC), OU ที่ขาด, ผู้ใช้บริการหรือบัญชี SQL gMSA และการมอบสิทธิ์/เข้ารหัส Kerberos (ยกเว้น sp-crawl); บัญชีที่มีอยู่แล้วจะคงอยู่ใน OU เดิม\n• กลุ่ม Windows: เพิ่ม sp-install และ sp-farm เข้า Administrators และเพิ่มบัญชี SP ที่เกี่ยวข้องเข้า WSS_WPG/WSS_ADMIN_WPG\n• SPN และ SQL: ลงทะเบียน MSSQLSvc/* และ HTTP/* (Kerberos) และหากเชื่อมต่อ SQL ได้ จะสร้างล็อกอินและมอบบทบาท (dbcreator/securityadmin; รวม sysadmin ในโหมด 3)\n\nใน WORKGROUP จะบันทึกเฉพาะไฟล์กำหนดค่า (การเลื่อนระดับ DC และการจัดเตรียมจะทำงานในโหมด 3 ขั้นตอนที่ 1) ปิดใช้งานในโหมด 2\n\nตัวอย่าง: คลิกบนเซิร์ฟเวอร์ที่เข้าร่วมโดเมนแล้ว (โหมด 1 หรือโหมด 3 หลังเลื่อนระดับ DC) เพื่อสร้างบัญชี AD, SPN และล็อกอิน SQL ที่ขาดทันที",
+      "BtnAccountsKerberos": "เปิดหน้าต่างกำหนดค่าเฉพาะสำหรับโดเมน Active Directory (FQDN, NetBIOS, OU ซ้อนกันแยกสำหรับ SharePoint และ SQL), บัญชีบริการทั้งหมด (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), รหัสผ่าน, วลีรหัสผ่านของฟาร์ม และการวินิจฉัย NTLM / Kerberos (SPN)\n\nตัวอย่าง: คลิกก่อนติดตั้งในโหมด 1 หรือโหมด 3 เพื่อปรับแต่งโดเมน AD, เส้นทาง OU, ชื่อ/รหัสผ่านบัญชี, เปิดใช้ SQL gMSA หรือสลับการยืนยันตัวตนเป็น Kerberos",
+      "AccKerbBtnVerify": "เรียกใช้การตรวจสอบวินิจฉัยแบบอ่านอย่างเดียว (ไม่มีการเปลี่ยนแปลงใดๆ ต่อ AD, SQL, รีจิสทรี หรือไฟล์กำหนดค่า) โดยใช้ค่าปัจจุบันในฟอร์ม และพิมพ์รายงาน [PASS]/[WARN]/[FAIL] ด้านบน\n\nรายการตรวจสอบ:\n• โดเมน AD, DNS, ฟีเจอร์ AD DS/DNS (โหมด 3) และคีย์ราก KDS (gMSA)\n• การมีอยู่ สถานะเปิดใช้งาน และการล็อกอินด้วยรหัสผ่านของทั้ง 8 บัญชีใน AD (รวมสิทธิ์ Local Admin บน sp-installer และการไม่มีสิทธิ์ Admin บน sp-crawl)\n• DisableLoopbackCheck, การเชื่อมต่อ SQL จริง และบทบาท SQL (dbcreator/securityadmin/sysadmin)\n• SPN (MSSQLSvc/*, HTTP/*), SPN ซ้ำซ้อน (setspn -X) และ SQL auth_scheme จริง (NTLM/KERBEROS)\n\nตัวอย่าง: คลิกหลังจากแก้ไขบัญชี รหัสผ่าน หรือสลับเป็น Kerberos เพื่อตรวจสอบว่าสิ่งใดผ่านและสิ่งใดยังขาดก่อนบันทึก",
+      "AccKerbBtnProvision": "บันทึกการกำหนดค่าปัจจุบันลงใน sp_accounts_config.json จัดเตรียม Windows/AD/SQL ทันที และเรียกใช้การตรวจสอบเต็มรูปแบบซ้ำโดยอัตโนมัติ (หน้าต่างนี้จะยังคงเปิดอยู่)\n\nการดำเนินการที่ทำ:\n• รีจิสทรี: ตั้งค่า DisableLoopbackCheck=1 และ DisableStrictNameChecking=1\n• AD (เมื่ออยู่ในโดเมน): สร้างคีย์ราก KDS ที่ขาด (gMSA/DC), OU ที่ขาด, ผู้ใช้บริการหรือบัญชี SQL gMSA และการมอบสิทธิ์/เข้ารหัส Kerberos (ยกเว้น sp-crawl); บัญชีที่มีอยู่แล้วจะคงอยู่ใน OU เดิม\n• กลุ่ม Windows: เพิ่ม sp-installer และ sp-farm เข้า Administrators และเพิ่มบัญชี SP ที่เกี่ยวข้องเข้า WSS_WPG/WSS_ADMIN_WPG\n• SPN และ SQL: ลงทะเบียน MSSQLSvc/* และ HTTP/* (Kerberos) และหากเชื่อมต่อ SQL ได้ จะสร้างล็อกอินและมอบบทบาท (dbcreator/securityadmin; รวม sysadmin ในโหมด 3)\n\nใน WORKGROUP จะบันทึกเฉพาะไฟล์กำหนดค่า (การเลื่อนระดับ DC และการจัดเตรียมจะทำงานในโหมด 3 ขั้นตอนที่ 1) ปิดใช้งานในโหมด 2\n\nตัวอย่าง: คลิกบนเซิร์ฟเวอร์ที่เข้าร่วมโดเมนแล้ว (โหมด 1 หรือโหมด 3 หลังเลื่อนระดับ DC) เพื่อสร้างบัญชี AD, SPN และล็อกอิน SQL ที่ขาดทันที",
       "AccKerbBtnSave": "บันทึกการตั้งค่าทั้งหมดจากหน้าต่างนี้ (โดเมน AD, OU, ทั้ง 8 บัญชี, รหัสผ่าน, Farm Passphrase, gMSA, โหมด NTLM/Kerberos, อินสแตนซ์ SQL และโฮสต์เว็บ) ลงใน config\\state\\sp_accounts_config.json อัปเดตหน้าต่างตัวติดตั้งหลัก และปิดกล่องโต้ตอบนี้\n\nต่างจาก 'จัดเตรียมบัญชี AD, SPN และ SQL' ตรงที่จะยังไม่เปลี่ยนแปลง AD, SQL หรือรีจิสทรีในตอนนี้ — ค่าที่บันทึกไว้จะถูกนำไปใช้อัตโนมัติในขั้นตอนการติดตั้งถัดไป (AD DS, SQL, PSConfig) ปิดใช้งานในโหมด 2 (Stand-alone)\n\nตัวอย่าง: คลิกในโหมด 3 ก่อนเริ่มการติดตั้ง (ขณะที่ยังอยู่ใน WORKGROUP) หรือในโหมด 1 เมื่อมีบัญชี AD/SQL อยู่แล้วและต้องการเพียงบันทึกไว้ให้ตัวติดตั้งใช้",
       "AccKerbBtnCancel": "ปิดหน้าต่างการกำหนดค่าบัญชีโดยไม่บันทึกการแก้ไขที่ยังไม่ได้บันทึกในช่องฟอร์ม และไม่อัปเดตช่องข้อมูลในหน้าต่างตัวติดตั้งหลัก\n\nหมายเหตุ: หากคุณคลิก 'จัดเตรียมบัญชี AD, SPN และ SQL' ไปก่อนหน้านี้ การกำหนดค่านั้นถูกบันทึกไปแล้วและการเปลี่ยนแปลงที่ได้ทำกับ AD/SQL/รีจิสทรีจะไม่ถูกย้อนกลับ\n\nตัวอย่าง: คลิกเพื่อออกจากโหมดดูอย่างเดียว (เช่น โหมด 2 Stand-alone) หรือยกเลิกการแก้ไขชื่อบัญชีและรหัสผ่านที่ไม่ได้ตั้งใจ",
       "AccKerbChkRelaxPwd": "ตัวเลือกเสริมสำหรับแล็บแบบแยกส่วนในโหมด 3 เท่านั้น (AD DS Domain Controller ในเครื่อง) เมื่อเลือกไว้ ตัวติดตั้งอาจผ่อนปรนนโยบายรหัสผ่านเริ่มต้นของโดเมนบน DC ในเครื่อง หากค่ารหัสผ่านบัญชีบริการที่ป้อนไม่ตรงตามเงื่อนไขความซับซ้อนของ AD ปิดไว้เป็นค่าเริ่มต้นเพื่อความปลอดภัยและถูกบล็อกถาวรในโหมด 1 (โดเมนใช้งานจริงที่มีอยู่)\n\nตัวอย่าง: ปล่อยให้ไม่เลือกพร้อมใช้รหัสผ่านที่รัดกุม (เช่น Pa$$w0rd!2026) หรือเปิดใช้โดยเจตนาเฉพาะบน VM แล็บชั่วคราวในโหมด 3 เท่านั้น",
@@ -1564,10 +1591,10 @@
       "kb5012170": "อัปเดตความปลอดภัยสำหรับฐานข้อมูลการเพิกถอน UEFI Secure Boot DBX บน Windows Server 2012 R2 บล็อกบูตโหลดเดอร์ที่มีช่องโหว่ซึ่งเป็นที่รู้จักไม่ให้ทำงานระหว่างเริ่มต้นระบบ",
       "kb5031419": "ชุดอัปเดตสะสมด้านความปลอดภัยและคุณภาพรายเดือนฉบับสุดท้ายสำหรับ Windows Server 2012 R2 ติดตั้งแพตช์ความปลอดภัยและความเสถียรแบบสะสมสำหรับเคอร์เนล OS, IIS, SMB, Kerberos และบริการหลักของ Windows",
       "kb5029915": "ชุดอัปเดตสะสมด้านความปลอดภัยและคุณภาพสำหรับ .NET Framework 3.5 บน Windows Server 2012 R2 แก้ไขช่องโหว่ความปลอดภัยและบั๊กรันไทม์ใน .NET 3.5 ที่ใช้โดย WIF 3.5 และส่วนประกอบรุ่นเก่าของ SharePoint",
-      "kb5131083": "การอัปเดต Servicing Stack Update (SSU, 2026-11) สำหรับ Windows Server 2016 ที่อัปเดตกลไกการบริการของ Windows (CBS) ต้องติดตั้งก่อนอัปเดตสะสมล่าสุดเพื่อให้ติดตั้งได้อย่างสมบูรณ์",
-      "kb5131291": "อัปเดตสะสม (2026-11) สำหรับ Windows Server 2016 ติดตั้งการแก้ไขด้านความปลอดภัยและคุณภาพแบบสะสมทั้งหมดสำหรับเคอร์เนล Windows, IIS, AD DS, Kerberos และเครือข่าย",
+      "kb5134638": "การอัปเดต Servicing Stack Update (SSU, 2026-12) สำหรับ Windows Server 2016 ที่อัปเดตกลไกการบริการของ Windows (CBS) ต้องติดตั้งก่อนอัปเดตสะสมล่าสุดเพื่อให้ติดตั้งได้อย่างสมบูรณ์",
+      "kb5143581": "อัปเดตสะสม (2026-12) สำหรับ Windows Server 2016 ติดตั้งการแก้ไขด้านความปลอดภัยและคุณภาพแบบสะสมทั้งหมดสำหรับเคอร์เนล Windows, IIS, AD DS, Kerberos และเครือข่าย",
       "kb5005112": "การอัปเดต Bridge Servicing Stack Update (Bridge SSU) สำหรับ Windows Server 2019 ขั้นตอนบังคับเบื้องต้นที่ช่วยให้อิมเมจ WS2019 ใหม่สามารถติดตั้งอัปเดตสะสมล่าสุด (LCU) รุ่นใหม่ได้",
-      "kb5136490": "อัปเดตสะสม (2026-11) สำหรับ Windows Server 2019 นำการปรับปรุงความปลอดภัยและความเสถียรแบบสะสมทั้งหมดมาใช้กับเคอร์เนล OS, IIS, Kerberos และ Active Directory",
+      "kb5143582": "อัปเดตสะสม (2026-12) สำหรับ Windows Server 2019 นำการปรับปรุงความปลอดภัยและความเสถียรแบบสะสมทั้งหมดมาใช้กับเคอร์เนล OS, IIS, Kerberos และ Active Directory",
       "kb974405": "ติดตั้ง Windows Identity Foundation (WIF) สำหรับ Windows 7 SP1 x64 (เทียบเท่าฟีเจอร์ WIF ของฝั่งเซิร์ฟเวอร์) ให้การยืนยันตัวตนแบบ Claims ที่จำเป็นสำหรับ SharePoint 2010/2013",
       "kb976462": "ฮอตฟิกซ์ WCF Data Services สำหรับ Windows 7 SP1 x64 ที่จำเป็นสำหรับ SharePoint 2010 ช่วยให้บริการข้อมูล REST/OData (ListData.svc) ทำงานได้อย่างถูกต้องในการติดตั้งเพื่อพัฒนาบน Windows 7",
       "kb4490628": "การอัปเดต Bridge Servicing Stack Update (Bridge SSU, 2019-03) สำหรับ Windows 7 SP1 x64 ข้อกำหนดเบื้องต้นก่อนติดตั้งการรองรับลายเซ็นโค้ด SHA-2 และชุดอัปเดตสะสมถัดไป",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "ติดตั้งรันไทม์ Microsoft .NET Framework 4.8 แบบออฟไลน์ ให้การรองรับ TLS 1.2 เต็มรูปแบบ API สมัยใหม่สำหรับ PowerShell/SSMS/SQL Server และ CLR ที่อัปเดตแล้วซึ่งจำเป็นสำหรับ SharePoint",
       "kb3191564": "ติดตั้ง Windows Management Framework 5.1 (PowerShell 5.1) บน Windows Server 2012 R2 และ Windows 8.1 ให้เอนจิน PowerShell สมัยใหม่ที่จำเป็นสำหรับระบบอัตโนมัติของตัวติดตั้งและสคริปต์จัดการฟาร์ม",
       "kb5031003": "ชุดอัปเดตสะสมด้านความปลอดภัยและคุณภาพฉบับสุดท้ายสำหรับ .NET Framework 4.8 บน Windows Server 2012 R2 นำแพตช์ความปลอดภัยและความเสถียรแบบสะสมของ CLR และ ASP.NET มาใช้",
-      "kb5127684": "อัปเดตสะสม (2026-10) สำหรับ .NET Framework 4.8 บน Windows Server 2016 อัปเดตรันไทม์ .NET 4.8 และ ASP.NET ด้วยการแก้ไขความปลอดภัยและความเสถียรล่าสุด",
-      "kb5127685": "อัปเดตสะสม (2026-10) สำหรับ .NET Framework 3.5 และ 4.8 บน Windows Server 2019 มอบการแก้ไขความปลอดภัยและคุณภาพแบบสะสมสำหรับรันไทม์ .NET ทั้งสองรุ่นที่ SharePoint ใช้",
+      "kb5137295": "อัปเดตสะสม (2026-12) สำหรับ .NET Framework 4.8 บน Windows Server 2016 อัปเดตรันไทม์ .NET 4.8 และ ASP.NET ด้วยการแก้ไขความปลอดภัยและความเสถียรล่าสุด",
+      "kb5137289": "อัปเดตสะสม (2026-12) สำหรับ .NET Framework 3.5 และ 4.8 บน Windows Server 2019 มอบการแก้ไขความปลอดภัยและคุณภาพแบบสะสมสำหรับรันไทม์ .NET ทั้งสองรุ่นที่ SharePoint ใช้",
       "kb4532941": "ชุดอัปเดตสะสมด้านความปลอดภัยและคุณภาพ (2020-01) สำหรับ .NET Framework 4.8 บน Windows 7 SP1 x64 แก้ไขปัญหาความปลอดภัยและเพิ่มความเสถียรของรันไทม์ .NET 4.8",
       "kb5020878": "ชุดอัปเดตสะสมด้านความปลอดภัยและคุณภาพ (2022-12) สำหรับ .NET Framework 4.8 บน Windows 8.1 x64 นำการแก้ไขความปลอดภัยและคุณภาพขั้นสุดท้ายมาใช้กับรันไทม์ .NET 4.8",
-      "kb5136487": "อัปเดตสะสม (2026-11) สำหรับ Windows Server 2022 (21H2) ติดตั้งแพตช์ความปลอดภัยและความเสถียรแบบสะสมสำหรับเคอร์เนล Windows, IIS, Kerberos และ Active Directory",
-      "kb5127687": "อัปเดตสะสม (2026-10) สำหรับ .NET Framework 3.5 และ 4.8 บน Windows Server 2022 อัปเดตรันไทม์ .NET ทั้งสองรุ่นด้วยแพตช์ความปลอดภัยและความเสถียรล่าสุดของ ASP.NET และ CLR",
+      "kb5143584": "อัปเดตสะสม (2026-12) สำหรับ Windows Server 2022 (21H2) ติดตั้งแพตช์ความปลอดภัยและความเสถียรแบบสะสมสำหรับเคอร์เนล Windows, IIS, Kerberos และ Active Directory",
+      "kb5137287": "อัปเดตสะสม (2026-12) สำหรับ .NET Framework 3.5 และ 4.8 บน Windows Server 2022 อัปเดตรันไทม์ .NET ทั้งสองรุ่นด้วยแพตช์ความปลอดภัยและความเสถียรล่าสุดของ ASP.NET และ CLR",
       "kb5066791": "อัปเดตสะสม (2025-10) สำหรับ Windows 10 เวอร์ชัน 22H2 x64 อัปเดตระบบปฏิบัติการไคลเอ็นต์ Windows 10 สู่ระดับแพตช์ความปลอดภัยและความเสถียรล่าสุด",
       "kb5066135": "อัปเดตสะสม (2025-10) สำหรับ .NET Framework 3.5 และ 4.8 บน Windows 10 22H2 x64 มอบการแก้ไขความปลอดภัยและคุณภาพแบบสะสมสำหรับรันไทม์ .NET",
       "kb5043080": "อัปเดตสะสมจุดตรวจสอบ (Checkpoint Cumulative Update, 2024-09) สำหรับ Windows 24H2 (WS2025 / Windows 11) จุดตรวจสอบฐานบังคับที่จำเป็นก่อนติดตั้งอัปเดตสะสม 24H2 ถัดไป",
-      "kb5136489": "อัปเดตสะสม (2026-11) สำหรับ Windows Server 2025 (24H2) ติดตั้งแพตช์ความปลอดภัยและคุณภาพแบบสะสมสำหรับ IIS, AD DS, เครือข่าย และเคอร์เนล OS",
-      "kb5132061": "อัปเดตสะสม (2026-11) สำหรับ Windows 11 (24H2 / 25H2) x64 นำการปรับปรุงความปลอดภัยและความเสถียรแบบสะสมมาใช้กับระบบปฏิบัติการไคลเอ็นต์",
-      "kb5127690": "อัปเดตสะสม (2026-10) สำหรับ .NET Framework 3.5 และ 4.8.1 บน Windows Server 2025 / Windows 11 24H2 อัปเดตรันไทม์ .NET ทั้งสองรุ่นด้วยแพตช์ความปลอดภัยและความเสถียรล่าสุด",
+      "kb5143580": "อัปเดตสะสม (2026-12) สำหรับ Windows Server 2025 (24H2) ติดตั้งแพตช์ความปลอดภัยและคุณภาพแบบสะสมสำหรับ IIS, AD DS, เครือข่าย และเคอร์เนล OS",
+      "kb5143579": "อัปเดตสะสม (2026-12) สำหรับ Windows 11 (24H2 / 25H2) x64 นำการปรับปรุงความปลอดภัยและความเสถียรแบบสะสมมาใช้กับระบบปฏิบัติการไคลเอ็นต์",
+      "kb5137282": "อัปเดตสะสม (2026-12) สำหรับ .NET Framework 3.5 และ 4.8.1 บน Windows Server 2025 / Windows 11 24H2 อัปเดตรันไทม์ .NET ทั้งสองรุ่นด้วยแพตช์ความปลอดภัยและความเสถียรล่าสุด",
       "prep-7zip": "แตกไฟล์ยูทิลิตีเก็บถาวร 7-Zip แบบพกพา (7z.exe) ลงใน InstallersUnpacked\\7zip ขั้นตอนการเตรียมพร้อมถัดไปจะใช้ยูทิลิตีนี้เพื่อแตกอิมเมจ ISO, แพ็กเกจ EXE แบบแตกไฟล์เอง และไฟล์เก็บถาวร CAB",
       "prereq-sqlncli-2008r2": "ติดตั้ง Microsoft SQL Server 2008 R2 SP3 Native Client ที่รองรับ TLS 1.2 (KB4057113) จำเป็นสำหรับ SharePoint 2010 เพื่อสื่อสารกับฐานข้อมูล SQL Server อย่างปลอดภัย",
       "prereq-sqlclr-2008r2": "ติดตั้ง SQL Server 2008 R2 SP3 System CLR Types (ชนิดข้อมูล SQL geometry, geography และ hierarchyid) ข้อกำหนดเบื้องต้นที่จำเป็นสำหรับส่วนประกอบรายงานและ BI ของ SharePoint 2010",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "ติดตั้ง Cumulative Update 7 สำหรับ AppFabric 1.1 (KB3092423) ชุดอัปเดตสะสมล่าสุดของ Microsoft สำหรับ AppFabric ที่แก้ไขหน่วยความจำรั่ว การค้างของ Distributed Cache และปัญหาความเสถียรของคลัสเตอร์",
       "prereq-appfabric-hf": "ติดตั้งฮอตฟิกซ์ Garbage Collection สำหรับ AppFabric 1.1 บน .NET 4.6+ (KB3199763) ป้องกันการล่มและการหยุดชะงักของบริการ Distributed Cache เมื่อทำงานบน .NET Framework 4.6 หรือ 4.8",
       "prereq-vcredist2012": "ติดตั้ง Microsoft Visual C++ 2012 Update 4 Redistributable (x64) จำเป็นสำหรับส่วนประกอบ C++ แบบเนทีฟ (รวมถึงเอนจินการค้นหาและการทำดัชนี) ใน SharePoint Server 2016 และ 2019",
-      "prereq-vcredist-v14": "ติดตั้ง Microsoft Visual C++ v14 Redistributable แบบรวมล่าสุด (2015–2026, x64 — 14.52.37029.0) รันไทม์ v14 ที่เข้ากันได้ย้อนหลังสมบูรณ์แทนที่ VC++ 2015/2017/2019/2022 รุ่นเก่าสำหรับ SharePoint Server 2016, 2019 และ SE พร้อมแพตช์ความปลอดภัยล่าสุดและไม่ขัดแย้งกับ SQL Server",
+      "prereq-vcredist-v14": "ติดตั้ง Microsoft Visual C++ v14 Redistributable แบบรวมล่าสุด (2015–2026, x64 — 14.52.37025.0) รันไทม์ v14 ที่เข้ากันได้ย้อนหลังสมบูรณ์แทนที่ VC++ 2015/2017/2019/2022 รุ่นเก่าสำหรับ SharePoint Server 2016, 2019 และ SE พร้อมแพตช์ความปลอดภัยล่าสุดและไม่ขัดแย้งกับ SQL Server",
       "install-adds-environment": "กำหนดค่าสภาพแวดล้อม Active Directory สำหรับโหมด 3: เลื่อนระดับโฮสต์นี้เป็น Domain Controller ของฟอเรสต์ AD DS + DNS ใหม่ สร้างคีย์ราก KDS (สำหรับ gMSA) สร้าง OU และบัญชีบริการของ SharePoint/SQL และลงทะเบียน Kerberos SPN",
       "prep-sql-installer": "แตกไฟล์สื่อการติดตั้งหรือ ISO ของ Microsoft SQL Server ที่ดาวน์โหลดไว้ลงใน InstallersUnpacked เพื่อเตรียมไฟล์สำหรับการติดตั้งอินสแตนซ์ SHAREPOINT ในเครื่องแบบอัตโนมัติ",
       "sql-install": "เรียกใช้การติดตั้งอินสแตนซ์ Microsoft SQL Server ในเครื่อง (SHAREPOINT) แบบอัตโนมัติโดยใช้ไฟล์ SETUP.INI ที่สร้างขึ้น (การเรียงลำดับ Latin1_General_CI_AS_KS_WS, เปิดใช้ TCP/IP, บัญชีบริการที่กำหนดค่าไว้ และตัวเลือก SQL Agent)",

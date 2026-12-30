@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    Tab 1 (Installation Mode, Edition, OS, Languages, Product Keys, SQL Target & Folders) controls, methods, and events.
+    Tab 1 (Installation Mode, Edition, OS, Languages, Install Location, Pre-Config Wizard & Product Keys) controls, methods, and events.
 .NOTES
     Module:   Tab.Mode.ps1 (dot-sourced inside New-SPInstallerWindow)
     Encoding: UTF-8 with BOM
@@ -109,6 +109,7 @@ function Initialize-SPGuiTabModeControls {
     $btnUnlockVariantSys.Cursor = [System.Windows.Forms.Cursors]::Hand
     $btnUnlockVariantSys.Visible = $false
     $grpSys.Controls.Add($btnUnlockVariantSys)
+    $btnUnlockVariantSys.BringToFront()
 
     $lblLangPick = New-Object System.Windows.Forms.Label
     $lblLangPick.Location = New-Object System.Drawing.Point(790, 22)
@@ -329,11 +330,11 @@ function Initialize-SPGuiTabModeControls {
     $lblSingleDesc.Size = New-Object System.Drawing.Size(1040, 18)
     $grpArch.Controls.Add($lblSingleDesc)
 
-    # 1.3 Farm & SQL Parameters Group (with SharePoint Install & Search Data Locations at top)
+    # 1.3 Farm & Installation Configuration Group (Installation Location, Pre-Config Wizard & Product Keys)
     $grpFarm = New-Object System.Windows.Forms.GroupBox
     $grpFarm.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 9, [System.Drawing.FontStyle]::Bold)
     $grpFarm.Location = New-Object System.Drawing.Point(16, 366)
-    $grpFarm.Size = New-Object System.Drawing.Size(1170, 248)
+    $grpFarm.Size = New-Object System.Drawing.Size(1170, 192)
     $grpFarm.Enabled = $true
     $tabMode.Controls.Add($grpFarm)
 
@@ -385,125 +386,43 @@ function Initialize-SPGuiTabModeControls {
     $btnResetInstallLoc.Cursor = [System.Windows.Forms.Cursors]::Hand
     $grpFarm.Controls.Add($btnResetInstallLoc)
 
-    $lblDataLoc = New-Object System.Windows.Forms.Label
-    $lblDataLoc.Text = "Search Data / Index Location:"
-    $lblDataLoc.Location = New-Object System.Drawing.Point(20, 50)
-    $lblDataLoc.Size = New-Object System.Drawing.Size(210, 20)
-    $grpFarm.Controls.Add($lblDataLoc)
-
-    $txtDataLoc = New-Object System.Windows.Forms.TextBox
-    $txtDataLoc.Font = New-Object System.Drawing.Font("Segoe UI", 9)
-    $txtDataLoc.Location = New-Object System.Drawing.Point(235, 47)
-    $txtDataLoc.Size = New-Object System.Drawing.Size(585, 23)
-    $grpFarm.Controls.Add($txtDataLoc)
-
-    $btnBrowseDataLoc = New-Object System.Windows.Forms.Button
-    $btnBrowseDataLoc.Text = "Browse..."
-    $btnBrowseDataLoc.Location = New-Object System.Drawing.Point(828, 46)
-    $btnBrowseDataLoc.Size = New-Object System.Drawing.Size(112, 25)
-    $btnBrowseDataLoc.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 8.25, [System.Drawing.FontStyle]::Bold)
-    $btnBrowseDataLoc.BackColor = [System.Drawing.Color]::White
-    $btnBrowseDataLoc.ForeColor = [System.Drawing.Color]::FromArgb(30, 41, 59)
-    $btnBrowseDataLoc.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
-    $btnBrowseDataLoc.FlatAppearance.BorderColor = [System.Drawing.Color]::FromArgb(148, 163, 184)
-    $btnBrowseDataLoc.Cursor = [System.Windows.Forms.Cursors]::Hand
-    $grpFarm.Controls.Add($btnBrowseDataLoc)
-
-    $btnOpenDataLoc = New-Object System.Windows.Forms.Button
-    $btnOpenDataLoc.Text = "Explorer"
-    $btnOpenDataLoc.Location = New-Object System.Drawing.Point(946, 46)
-    $btnOpenDataLoc.Size = New-Object System.Drawing.Size(96, 25)
-    $btnOpenDataLoc.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 8.25, [System.Drawing.FontStyle]::Bold)
-    $btnOpenDataLoc.BackColor = [System.Drawing.Color]::FromArgb(240, 249, 255)
-    $btnOpenDataLoc.ForeColor = [System.Drawing.Color]::FromArgb(3, 105, 161)
-    $btnOpenDataLoc.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
-    $btnOpenDataLoc.FlatAppearance.BorderColor = [System.Drawing.Color]::FromArgb(125, 211, 252)
-    $btnOpenDataLoc.Cursor = [System.Windows.Forms.Cursors]::Hand
-    $grpFarm.Controls.Add($btnOpenDataLoc)
-
-    $btnResetDataLoc = New-Object System.Windows.Forms.Button
-    $btnResetDataLoc.Text = "Default"
-    $btnResetDataLoc.Location = New-Object System.Drawing.Point(1048, 46)
-    $btnResetDataLoc.Size = New-Object System.Drawing.Size(104, 25)
-    $btnResetDataLoc.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 8.25, [System.Drawing.FontStyle]::Bold)
-    $btnResetDataLoc.BackColor = [System.Drawing.Color]::FromArgb(248, 250, 252)
-    $btnResetDataLoc.ForeColor = [System.Drawing.Color]::FromArgb(71, 85, 105)
-    $btnResetDataLoc.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
-    $btnResetDataLoc.FlatAppearance.BorderColor = [System.Drawing.Color]::FromArgb(203, 213, 225)
-    $btnResetDataLoc.Cursor = [System.Windows.Forms.Cursors]::Hand
-    $grpFarm.Controls.Add($btnResetDataLoc)
-
     $pnlLocationsSep = New-Object System.Windows.Forms.Panel
-    $pnlLocationsSep.Location = New-Object System.Drawing.Point(20, 76)
+    $pnlLocationsSep.Location = New-Object System.Drawing.Point(20, 48)
     $pnlLocationsSep.Size = New-Object System.Drawing.Size(1132, 1)
     $pnlLocationsSep.BackColor = [System.Drawing.Color]::FromArgb(203, 213, 225)
     $grpFarm.Controls.Add($pnlLocationsSep)
 
-    $lblSrv = New-Object System.Windows.Forms.Label
-    $lblSrv.Location = New-Object System.Drawing.Point(20, 84)
-    $lblSrv.Size = New-Object System.Drawing.Size(210, 20)
-    $grpFarm.Controls.Add($lblSrv)
+    $btnPreConfigWizard = New-Object System.Windows.Forms.Button
+    $btnPreConfigWizard.Text = "Pre-configure in Configuration Wizard now..."
+    $btnPreConfigWizard.Location = New-Object System.Drawing.Point(20, 56)
+    $btnPreConfigWizard.Size = New-Object System.Drawing.Size(348, 29)
+    $btnPreConfigWizard.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 8.75, [System.Drawing.FontStyle]::Bold)
+    $btnPreConfigWizard.BackColor = [System.Drawing.Color]::FromArgb(2, 132, 199)
+    $btnPreConfigWizard.ForeColor = [System.Drawing.Color]::White
+    $btnPreConfigWizard.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
+    $btnPreConfigWizard.FlatAppearance.BorderSize = 0
+    $btnPreConfigWizard.Cursor = [System.Windows.Forms.Cursors]::Hand
+    $grpFarm.Controls.Add($btnPreConfigWizard)
 
-    $txtSrv = New-Object System.Windows.Forms.TextBox
-    $txtSrv.Text = "localhost\SHAREPOINT"
-    $txtSrv.Location = New-Object System.Drawing.Point(235, 81)
-    $txtSrv.Size = New-Object System.Drawing.Size(320, 23)
-    $grpFarm.Controls.Add($txtSrv)
-
-    $btnAccountsKerberos = New-Object System.Windows.Forms.Button
-    $btnAccountsKerberos.Text = "SharePoint/SQL Accounts"
-    $btnAccountsKerberos.Location = New-Object System.Drawing.Point(20, 110)
-    $btnAccountsKerberos.Size = New-Object System.Drawing.Size(215, 27)
-    $btnAccountsKerberos.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 8.25, [System.Drawing.FontStyle]::Bold)
-    $btnAccountsKerberos.BackColor = [System.Drawing.Color]::FromArgb(224, 242, 254)
-    $btnAccountsKerberos.ForeColor = [System.Drawing.Color]::FromArgb(3, 105, 161)
-    $btnAccountsKerberos.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
-    $btnAccountsKerberos.FlatAppearance.BorderColor = [System.Drawing.Color]::FromArgb(56, 189, 248)
-    $btnAccountsKerberos.Cursor = [System.Windows.Forms.Cursors]::Hand
-    $grpFarm.Controls.Add($btnAccountsKerberos)
-
-    $btnCliconfg = New-Object System.Windows.Forms.Button
-    $btnCliconfg.Text = "SQL Aliases (cliconfg)..."
-    $btnCliconfg.Location = New-Object System.Drawing.Point(575, 79)
-    $btnCliconfg.Size = New-Object System.Drawing.Size(200, 27)
-    $btnCliconfg.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 8.5, [System.Drawing.FontStyle]::Bold)
-    $btnCliconfg.BackColor = [System.Drawing.Color]::White
-    $btnCliconfg.ForeColor = [System.Drawing.Color]::FromArgb(30, 41, 59)
-    $btnCliconfg.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
-    $btnCliconfg.FlatAppearance.BorderColor = [System.Drawing.Color]::FromArgb(148, 163, 184)
-    $btnCliconfg.Cursor = [System.Windows.Forms.Cursors]::Hand
-    $grpFarm.Controls.Add($btnCliconfg)
-
-    $btnTestSql = New-Object System.Windows.Forms.Button
-    $btnTestSql.Text = "Test database communication"
-    $btnTestSql.Location = New-Object System.Drawing.Point(785, 79)
-    $btnTestSql.Size = New-Object System.Drawing.Size(255, 27)
-    $btnTestSql.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 8.5, [System.Drawing.FontStyle]::Bold)
-    $btnTestSql.BackColor = [System.Drawing.Color]::FromArgb(2, 132, 199)
-    $btnTestSql.ForeColor = [System.Drawing.Color]::White
-    $btnTestSql.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
-    $btnTestSql.FlatAppearance.BorderSize = 0
-    $btnTestSql.Cursor = [System.Windows.Forms.Cursors]::Hand
-    $grpFarm.Controls.Add($btnTestSql)
-
-    $lblSqlTestStatus = New-Object System.Windows.Forms.Label
-    $lblSqlTestStatus.Location = New-Object System.Drawing.Point(245, 114)
-    $lblSqlTestStatus.Size = New-Object System.Drawing.Size(905, 24)
-    $lblSqlTestStatus.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 8.25, [System.Drawing.FontStyle]::Bold)
-    $lblSqlTestStatus.ForeColor = [System.Drawing.Color]::FromArgb(71, 85, 105)
-    $lblSqlTestStatus.Text = ""
-    $grpFarm.Controls.Add($lblSqlTestStatus)
+    $lblPreConfigStatus = New-Object System.Windows.Forms.Label
+    $lblPreConfigStatus.Location = New-Object System.Drawing.Point(378, 60)
+    $lblPreConfigStatus.Size = New-Object System.Drawing.Size(774, 24)
+    $lblPreConfigStatus.AutoEllipsis = $true
+    $lblPreConfigStatus.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 8.5, [System.Drawing.FontStyle]::Bold)
+    $lblPreConfigStatus.ForeColor = [System.Drawing.Color]::FromArgb(71, 85, 105)
+    $lblPreConfigStatus.Text = ""
+    $grpFarm.Controls.Add($lblPreConfigStatus)
 
     $lblModeNotice = New-Object System.Windows.Forms.Label
-    $lblModeNotice.Location = New-Object System.Drawing.Point(20, 143)
-    $lblModeNotice.Size = New-Object System.Drawing.Size(1132, 42)
+    $lblModeNotice.Location = New-Object System.Drawing.Point(20, 91)
+    $lblModeNotice.Size = New-Object System.Drawing.Size(1132, 36)
     $lblModeNotice.Font = New-Object System.Drawing.Font("Segoe UI", 8.5)
     $lblModeNotice.ForeColor = [System.Drawing.Color]::FromArgb(51, 65, 85)
     $grpFarm.Controls.Add($lblModeNotice)
 
     $chkUseTrialKey = New-Object System.Windows.Forms.CheckBox
     $chkUseTrialKey.Text = "Podaj oficjalny klucz Trial przy konfiguracji:"
-    $chkUseTrialKey.Location = New-Object System.Drawing.Point(20, 192)
+    $chkUseTrialKey.Location = New-Object System.Drawing.Point(20, 133)
     $chkUseTrialKey.AutoSize = $true
     $chkUseTrialKey.Checked = $true
     $chkUseTrialKey.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 8.75, [System.Drawing.FontStyle]::Bold)
@@ -513,12 +432,12 @@ function Initialize-SPGuiTabModeControls {
     $cmbTrialKey = New-Object System.Windows.Forms.ComboBox
     $cmbTrialKey.DropDownStyle = [System.Windows.Forms.ComboBoxStyle]::DropDown
     $cmbTrialKey.Font = New-Object System.Drawing.Font("Consolas", 9, [System.Drawing.FontStyle]::Bold)
-    $cmbTrialKey.Location = New-Object System.Drawing.Point(338, 189)
+    $cmbTrialKey.Location = New-Object System.Drawing.Point(338, 130)
     $cmbTrialKey.Size = New-Object System.Drawing.Size(435, 24)
     $grpFarm.Controls.Add($cmbTrialKey)
 
     $lblTrialKeyHint = New-Object System.Windows.Forms.Label
-    $lblTrialKeyHint.Location = New-Object System.Drawing.Point(782, 193)
+    $lblTrialKeyHint.Location = New-Object System.Drawing.Point(782, 134)
     $lblTrialKeyHint.AutoSize = $true
     $lblTrialKeyHint.Font = New-Object System.Drawing.Font("Segoe UI", 8.25)
     $lblTrialKeyHint.ForeColor = [System.Drawing.Color]::FromArgb(100, 116, 139)
@@ -527,7 +446,7 @@ function Initialize-SPGuiTabModeControls {
 
     $chkUseSqlKey = New-Object System.Windows.Forms.CheckBox
     $chkUseSqlKey.Text = "Podaj oficjalny klucz SQL Server (Full / Developer):"
-    $chkUseSqlKey.Location = New-Object System.Drawing.Point(20, 220)
+    $chkUseSqlKey.Location = New-Object System.Drawing.Point(20, 161)
     $chkUseSqlKey.AutoSize = $true
     $chkUseSqlKey.Checked = $true
     $chkUseSqlKey.Font = New-Object System.Drawing.Font("Segoe UI Semibold", 8.75, [System.Drawing.FontStyle]::Bold)
@@ -537,12 +456,12 @@ function Initialize-SPGuiTabModeControls {
     $cmbSqlKey = New-Object System.Windows.Forms.ComboBox
     $cmbSqlKey.DropDownStyle = [System.Windows.Forms.ComboBoxStyle]::DropDown
     $cmbSqlKey.Font = New-Object System.Drawing.Font("Consolas", 9, [System.Drawing.FontStyle]::Bold)
-    $cmbSqlKey.Location = New-Object System.Drawing.Point(338, 217)
+    $cmbSqlKey.Location = New-Object System.Drawing.Point(338, 158)
     $cmbSqlKey.Size = New-Object System.Drawing.Size(435, 24)
     $grpFarm.Controls.Add($cmbSqlKey)
 
     $lblSqlKeyHint = New-Object System.Windows.Forms.Label
-    $lblSqlKeyHint.Location = New-Object System.Drawing.Point(782, 221)
+    $lblSqlKeyHint.Location = New-Object System.Drawing.Point(782, 162)
     $lblSqlKeyHint.AutoSize = $true
     $lblSqlKeyHint.Font = New-Object System.Drawing.Font("Segoe UI", 8.25)
     $lblSqlKeyHint.ForeColor = [System.Drawing.Color]::FromArgb(100, 116, 139)
@@ -654,6 +573,7 @@ function Initialize-SPGuiTabModeControls {
     $btnUnlockVariantMode.Cursor = [System.Windows.Forms.Cursors]::Hand
     $btnUnlockVariantMode.Visible = $false
     $tabMode.Controls.Add($btnUnlockVariantMode)
+    $btnUnlockVariantMode.BringToFront()
 
     $lblTab1Warn = New-Object System.Windows.Forms.Label
     $lblTab1Warn.Location = New-Object System.Drawing.Point(795, 684)
@@ -789,28 +709,136 @@ function Initialize-SPGuiTabModeMethods {
         }
     }
 
-    $controller | Add-Member -MemberType ScriptMethod -Name "OpenAccountsKerberosDialog" -Value {
+    $controller | Add-Member -MemberType ScriptMethod -Name "IsMode3PreConfigRequiredAndMissing" -Value {
+        $isMode3 = [bool]($this.RbSingleServer -and $this.RbSingleServer.Checked)
+        if (-not $isMode3) { return $false }
+        return (-not ([bool]$this.WizardPreConfigValidated -and ([string]$this.WizardPreConfigMode -eq "3")))
+    }
+
+    $controller | Add-Member -MemberType ScriptMethod -Name "RefreshPreConfigStatusUi" -Value {
+        $isPl = ($this.CurrentLanguage -like "pl*")
         $curModeNum = if ($this.RbStandalone -and $this.RbStandalone.Checked) { "2" }
                       elseif ($this.RbSingleServer -and $this.RbSingleServer.Checked) { "3" }
                       else { "1" }
-        $accScript = Join-Path $this.ParentDir "scripts\Show-SPAccountsKerberosGUI.ps1"
-        if (-not (Get-Command Show-SPAccountsKerberosDialog -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $accScript)) {
-            try { . $accScript -ReturnResultOnly } catch { $null = $_ }
-        }
-        if (Get-Command Show-SPAccountsKerberosDialog -ErrorAction SilentlyContinue) {
-            $owner = if ($this.Form -and -not $this.Form.IsDisposed -and $this.Form.Visible) { $this.Form } else { $null }
-            $res = Show-SPAccountsKerberosDialog -InstallMode $curModeNum -ProjectRoot $this.ParentDir -UiLanguage $this.CurrentLanguage -EditionCode $this.SpEdition -OwnerForm $owner
-            if ($res) {
-                if ($res.SqlServerInstance -and $this.TxtSrv -and $this.TxtSrv.Enabled) {
-                    $this.TxtSrv.Text = [string]$res.SqlServerInstance
-                    $null = $this.SyncSqlAliasAndFormatField()
-                }
-                $this.SaveModeStateQuiet()
-                $this.RefreshModeAndBadges()
+        $isValidatedForMode = ([bool]$this.WizardPreConfigValidated -and ([string]$this.WizardPreConfigMode -eq $curModeNum))
+        if ($this.BtnPreConfigWizard) {
+            $this.BtnPreConfigWizard.Text = if ($isPl) {
+                "Uruchom wst$([char]0x0119)pnie kreatora konfiguracji teraz..."
+            } else {
+                "Pre-configure in Configuration Wizard now..."
             }
-            return $res
+            if ($isValidatedForMode) {
+                $this.BtnPreConfigWizard.BackColor = [System.Drawing.Color]::FromArgb(16, 185, 129)
+            } elseif ($curModeNum -eq "3") {
+                $this.BtnPreConfigWizard.BackColor = [System.Drawing.Color]::FromArgb(217, 119, 6)
+            } else {
+                $this.BtnPreConfigWizard.BackColor = [System.Drawing.Color]::FromArgb(2, 132, 199)
+            }
         }
-        return $null
+        if ($this.LblPreConfigStatus) {
+            if ($isValidatedForMode) {
+                $sumTxt = if (-not [string]::IsNullOrWhiteSpace($this.WizardPreConfigSummary)) { ": $($this.WizardPreConfigSummary)" } else { "" }
+                $this.LblPreConfigStatus.Text = if ($isPl) {
+                    "[OK] Konfiguracja wst$([char]0x0119)pna zatwierdzona$sumTxt"
+                } else {
+                    "[OK] Pre-configuration validated$sumTxt"
+                }
+                $this.LblPreConfigStatus.ForeColor = [System.Drawing.Color]::FromArgb(22, 101, 52)
+            } elseif ($curModeNum -eq "3") {
+                $this.LblPreConfigStatus.Text = if ($isPl) {
+                    "[WYMAGANE w Trybie 3] Skonfiguruj i zatwierd$([char]0x017A) ustawienia w kreatorze przed uruchomieniem instalacji."
+                } else {
+                    "[REQUIRED in Mode 3] Configure and validate settings in the Configuration Wizard before starting installation."
+                }
+                $this.LblPreConfigStatus.ForeColor = [System.Drawing.Color]::FromArgb(185, 28, 28)
+            } else {
+                $this.LblPreConfigStatus.Text = if ($isPl) {
+                    "Opcjonalnie: uruchom kreator wcze$([char]0x015B)niej, aby skonfigurowa$([char]0x0107) alias SQL, konta, bazy i witryn$([char]0x0119)."
+                } else {
+                    "Optional: open the wizard now to pre-configure SQL alias, accounts, databases, services, and site."
+                }
+                $this.LblPreConfigStatus.ForeColor = [System.Drawing.Color]::FromArgb(71, 85, 105)
+            }
+        }
+    }
+
+    $controller | Add-Member -MemberType ScriptMethod -Name "OpenPreConfigWizard" -Value {
+        $this.SaveModeStateQuiet()
+        $curModeNum = if ($this.RbStandalone -and $this.RbStandalone.Checked) { "2" }
+                      elseif ($this.RbSingleServer -and $this.RbSingleServer.Checked) { "3" }
+                      else { "1" }
+        $edCode = if ($this.SpEdition) { $this.SpEdition.Trim().ToUpper() } else { "SPF2013" }
+        $wizScriptPath = Join-Path $this.ParentDir "scripts\Show-SPConfigWizard.ps1"
+        if (-not (Test-Path -LiteralPath $wizScriptPath)) {
+            $this.ShowMessage("Configuration Wizard script not found: $wizScriptPath", "Error", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error) | Out-Null
+            return $false
+        }
+
+        $stNow = if (Get-Command Get-SPInstallerSettings -ErrorAction SilentlyContinue) {
+            try { Get-SPInstallerSettings -StateDir $this.StateDir -ForceReload } catch { $null }
+        } else { $null }
+        $planAd = $this.GetPlannedAdDomainInfo()
+        $defSrvPre = if ($curModeNum -eq "2") {
+            "localhost\SHAREPOINT"
+        } elseif ($stNow -and -not [string]::IsNullOrWhiteSpace([string]$stNow.SqlServer) -and ([string]$stNow.SqlServer -ne "localhost\SHAREPOINT")) {
+            ([string]$stNow.SqlServer).Trim()
+        } else {
+            "sql-server (localhost\SHAREPOINT)"
+        }
+        $defUsrPre = if ($curModeNum -eq "2") {
+            "NT AUTHORITY\NetworkService"
+        } elseif ($stNow -and -not [string]::IsNullOrWhiteSpace([string]$stNow.FarmUser) -and ([string]$stNow.FarmUser -ne "NT AUTHORITY\NetworkService")) {
+            ([string]$stNow.FarmUser).Trim()
+        } else {
+            [string]$planAd.DefaultFarmAccount
+        }
+        $defPwdPre = if ($curModeNum -eq "2") { "" }
+                     elseif ($stNow -and -not [string]::IsNullOrWhiteSpace([string]$stNow.FarmPassword)) { [string]$stNow.FarmPassword }
+                     else { [string]$planAd.DefaultPassword }
+        $defPhrPre = if ($curModeNum -eq "2") { "" }
+                     elseif ($stNow -and -not [string]::IsNullOrWhiteSpace([string]$stNow.FarmPassphrase)) { [string]$stNow.FarmPassphrase }
+                     else { [string]$planAd.DefaultPassphrase }
+        $defDataPre = if (Get-Command Resolve-SPEditionDataLocation -ErrorAction SilentlyContinue) {
+            Resolve-SPEditionDataLocation -EditionCode $edCode -StateDir $this.StateDir
+        } elseif ($stNow -and -not [string]::IsNullOrWhiteSpace([string]$stNow.DataLocation)) {
+            [string]$stNow.DataLocation
+        } else { "" }
+        $defRolePre = if ($edCode -in @("SPS2016", "SPS2019", "SPSSE")) {
+            if ($curModeNum -eq "3") { "SingleServerFarm" } else { "Application" }
+        } else { "" }
+
+        $wizParams = @{
+            InstallMode          = $curModeNum
+            DefaultServer        = $defSrvPre
+            DefaultUser          = $defUsrPre
+            DefaultPass          = $defPwdPre
+            DefaultPassphrase    = $defPhrPre
+            DefaultDataLocation  = $defDataPre
+            SaveConfigPath       = (Join-Path $this.StateDir "sp_farm_config.json")
+            UiLanguage           = $this.CurrentLanguage
+            EditionCode          = $edCode
+            DefaultServerRole    = $defRolePre
+            ExistingFarmDetected = $false
+            PreConfigMode        = $true
+        }
+        $wizRes = & $wizScriptPath @wizParams
+        if ($wizRes -and $wizRes.Action -eq "PreConfigSaved") {
+            $stFresh = if (Get-Command Get-SPInstallerSettings -ErrorAction SilentlyContinue) {
+                try { Get-SPInstallerSettings -StateDir $this.StateDir -ForceReload } catch { $null }
+            } else { $null }
+            $this.WizardPreConfigValidated = $true
+            $this.WizardPreConfigMode      = $curModeNum
+            $this.WizardPreConfigSummary   = if ($stFresh -and $stFresh.WizardPreConfigSummary) { [string]$stFresh.WizardPreConfigSummary } else { "$($wizRes.Database) | $($wizRes.User)" }
+            if ($wizRes.DataLocation) {
+                if (-not $this.EditionDataLocations) { $this.EditionDataLocations = @{} }
+                $this.EditionDataLocations[$edCode] = [string]$wizRes.DataLocation
+            }
+            $this.CachedAccountsFileTimeUtc = [datetime]::MinValue
+            $this.RefreshModeAndBadges()
+            if ($this.PSObject.Methods["RefreshInstallReadiness"]) { $this.RefreshInstallReadiness() }
+            return $true
+        }
+        return $false
     }
 
     $controller | Add-Member -MemberType ScriptMethod -Name "GetWriteDlDir" -Value {
@@ -1287,7 +1315,6 @@ function Initialize-SPGuiTabModeMethods {
     # Quietly persist Tab 1 selections and inputs without advancing tabs
     $controller | Add-Member -MemberType ScriptMethod -Name "SaveModeStateQuiet" -Value {
         try {
-            $this.SyncSqlAliasAndFormatField() | Out-Null
             if (-not (Test-Path $this.StateDir)) { New-Item -ItemType Directory -Path $this.StateDir -Force | Out-Null }
             $hasSettingsStore = [bool](Get-Command Save-SPInstallerSettings -ErrorAction SilentlyContinue)
             if (-not $hasSettingsStore) {
@@ -1301,16 +1328,26 @@ function Initialize-SPGuiTabModeMethods {
             $isSingle = ($this.RbSingleServer -and $this.RbSingleServer.Checked)
             if ($isComplete -or $isStandalone -or $isSingle) {
                 $selModeNum = if ($isComplete) { "1" } elseif ($isStandalone) { "2" } else { "3" }
-                $srvVal = if ($this.TxtSrv) { $this.TxtSrv.Text.Trim() } else { "" }
+                $curStQuiet = if (Get-Command Get-SPInstallerSettings -ErrorAction SilentlyContinue) {
+                    try { Get-SPInstallerSettings -StateDir $this.StateDir } catch { $null }
+                } else { $null }
+                $existingSrvQuiet = if ($curStQuiet -and -not [string]::IsNullOrWhiteSpace([string]$curStQuiet.SqlServer)) { ([string]$curStQuiet.SqlServer).Trim() } else { "" }
+                $srvVal = if ($isStandalone) {
+                    "localhost\SHAREPOINT"
+                } elseif ($isSingle) {
+                    if ($existingSrvQuiet -and $existingSrvQuiet -ne "localhost\SHAREPOINT") { $existingSrvQuiet } else { "sql-server (localhost\SHAREPOINT)" }
+                } else {
+                    if ($existingSrvQuiet -and $existingSrvQuiet -ne "localhost\SHAREPOINT") { $existingSrvQuiet } else { "" }
+                }
                 if ($isStandalone) {
                     $userVal   = "NT AUTHORITY\NetworkService"
                     $passVal   = ""
                     $phraseVal = ""
                 } else {
                     $planSave  = $this.GetPlannedAdDomainInfo()
-                    $userVal   = [string]$planSave.DefaultFarmAccount
-                    $passVal   = [string]$planSave.DefaultPassword
-                    $phraseVal = [string]$planSave.DefaultPassphrase
+                    $userVal   = if ($curStQuiet -and -not [string]::IsNullOrWhiteSpace([string]$curStQuiet.FarmUser) -and ([string]$curStQuiet.FarmUser -ne "NT AUTHORITY\NetworkService")) { [string]$curStQuiet.FarmUser } else { [string]$planSave.DefaultFarmAccount }
+                    $passVal   = if ($curStQuiet -and -not [string]::IsNullOrWhiteSpace([string]$curStQuiet.FarmPassword)) { [string]$curStQuiet.FarmPassword } else { [string]$planSave.DefaultPassword }
+                    $phraseVal = if ($curStQuiet -and -not [string]::IsNullOrWhiteSpace([string]$curStQuiet.FarmPassphrase)) { [string]$curStQuiet.FarmPassphrase } else { [string]$planSave.DefaultPassphrase }
                 }
                 if ($passVal -match '^[A-Za-z]:[\\/]|^\\\\[^\\]+\\[^\\]+') { $passVal = "" }
                 if ($phraseVal -match '^[A-Za-z]:[\\/]|^\\\\[^\\]+\\[^\\]+') { $phraseVal = 'Pa$$w0rd' }
@@ -1322,9 +1359,9 @@ function Initialize-SPGuiTabModeMethods {
                 if (($isComplete -or $isSingle) -and ($this.LastSavedAccountsMode -ne $selModeNum)) {
                     try {
                         $accSyncPath = Join-Path $this.StateDir "sp_accounts_config.json"
-                        $accHelperSync = Join-Path $this.ParentDir "scripts\Show-SPAccountsKerberosGUI.ps1"
+                        $accHelperSync = Join-Path $this.ParentDir "scripts\modules\SPInstaller.Accounts.ps1"
                         if (-not (Get-Command Get-SPAccountsConfiguration -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $accHelperSync)) {
-                            try { . $accHelperSync -ReturnResultOnly } catch { $null = $_ }
+                            try { . $accHelperSync } catch { $null = $_ }
                         }
                         if ((Get-Command Get-SPAccountsConfiguration -ErrorAction SilentlyContinue) -and (Get-Command Save-SPAccountsConfiguration -ErrorAction SilentlyContinue)) {
                             $accSyncObj = Get-SPAccountsConfiguration -RootPath $this.ParentDir -Mode $selModeNum
@@ -1472,29 +1509,10 @@ function Initialize-SPGuiTabModeMethods {
             }
         }
 
-        $effData = $defData
-        if ($this.TxtDataLoc) {
-            $rawData = [string]$this.TxtDataLoc.Text
-            $normData = if (Get-Command Format-SPLocalFolderPathString -ErrorAction SilentlyContinue) {
-                Format-SPLocalFolderPathString -InputPath $rawData
-            } else {
-                $rawData.Trim().Trim('"').TrimEnd('\')
-            }
-            if ([string]::IsNullOrWhiteSpace($normData)) {
-                $normData = $defData
-                if (-not $this.IsUpdatingLocations) {
-                    $this.IsUpdatingLocations = $true
-                    try { $this.TxtDataLoc.Text = $defData } finally { $this.IsUpdatingLocations = $false }
-                }
-            }
-            $effData = $normData
-            if ($effData -ieq $defData) {
-                if ($this.EditionDataLocations.ContainsKey($edUp)) {
-                    $null = $this.EditionDataLocations.Remove($edUp)
-                }
-            } else {
-                $this.EditionDataLocations[$edUp] = $effData
-            }
+        $effData = if ($this.EditionDataLocations -and $this.EditionDataLocations.ContainsKey($edUp) -and -not [string]::IsNullOrWhiteSpace([string]$this.EditionDataLocations[$edUp])) {
+            [string]$this.EditionDataLocations[$edUp]
+        } else {
+            $defData
         }
 
         return @{
@@ -1504,7 +1522,7 @@ function Initialize-SPGuiTabModeMethods {
     }
 
     $controller | Add-Member -MemberType ScriptMethod -Name "RefreshLocationControls" -Value {
-        if (-not $this.TxtInstallLoc -or -not $this.TxtDataLoc) { return }
+        if (-not $this.TxtInstallLoc) { return }
         if ($this.IsUpdatingLocations) { return }
         $this.IsUpdatingLocations = $true
         try {
@@ -1527,19 +1545,6 @@ function Initialize-SPGuiTabModeMethods {
             } else {
                 "C:\Program Files\Microsoft Office Servers"
             }
-            $defData = if (Get-Command Get-SPDefaultDataLocation -ErrorAction SilentlyContinue) {
-                Get-SPDefaultDataLocation -EditionCode $edUp
-            } elseif ($edUp -eq "SPF2010") {
-                "C:\Program Files\Windows SharePoint Services\14.0\Data"
-            } elseif ($edUp -eq "SPS2010") {
-                "C:\Program Files\Microsoft Office Servers\14.0\Data"
-            } elseif ($edUp -eq "SPF2013") {
-                "C:\Program Files\Windows SharePoint Services\15.0\Data"
-            } elseif ($edUp -eq "SPS2013") {
-                "C:\Program Files\Microsoft Office Servers\15.0\Data"
-            } else {
-                "C:\Program Files\Microsoft Office Servers\16.0\Data"
-            }
 
             if ($this.LblInstallLoc) {
                 $this.LblInstallLoc.Text = if ($t -and $t.PSObject.Properties["LblInstallLoc"] -and $t.LblInstallLoc) {
@@ -1548,15 +1553,6 @@ function Initialize-SPGuiTabModeMethods {
                     "Lokalizacja instalacji SharePoint:"
                 } else {
                     "SharePoint Installation Location:"
-                }
-            }
-            if ($this.LblDataLoc) {
-                $this.LblDataLoc.Text = if ($t -and $t.PSObject.Properties["LblDataLoc"] -and $t.LblDataLoc) {
-                    $t.LblDataLoc
-                } elseif ($isPl) {
-                    "Folder Data dla Search (indeks):"
-                } else {
-                    "Search Data / Index Location:"
                 }
             }
 
@@ -1573,9 +1569,6 @@ function Initialize-SPGuiTabModeMethods {
             if ($this.BtnBrowseInstallLoc) { $this.BtnBrowseInstallLoc.Text = $pickTxt }
             if ($this.BtnOpenInstallLoc)   { $this.BtnOpenInstallLoc.Text   = $openTxt }
             if ($this.BtnResetInstallLoc)  { $this.BtnResetInstallLoc.Text  = $defTxt }
-            if ($this.BtnBrowseDataLoc)    { $this.BtnBrowseDataLoc.Text    = $pickTxt }
-            if ($this.BtnOpenDataLoc)      { $this.BtnOpenDataLoc.Text      = $openTxt }
-            if ($this.BtnResetDataLoc)     { $this.BtnResetDataLoc.Text     = $defTxt }
 
             if (-not $canCustInst) {
                 $this.TxtInstallLoc.Text = $defInst
@@ -1613,17 +1606,6 @@ function Initialize-SPGuiTabModeMethods {
                 $this.BtnOpenInstallLoc.Enabled = $true
             }
 
-            $savedData = if ($this.EditionDataLocations -and $this.EditionDataLocations.ContainsKey($edUp) -and -not [string]::IsNullOrWhiteSpace([string]$this.EditionDataLocations[$edUp])) {
-                [string]$this.EditionDataLocations[$edUp]
-            } else {
-                $defData
-            }
-            $this.TxtDataLoc.Text = $savedData
-            $this.TxtDataLoc.Enabled = $true
-            if ($this.BtnBrowseDataLoc) { $this.BtnBrowseDataLoc.Enabled = $true }
-            if ($this.BtnOpenDataLoc)   { $this.BtnOpenDataLoc.Enabled   = $true }
-            if ($this.BtnResetDataLoc)  { $this.BtnResetDataLoc.Enabled  = $true }
-
             if ($this.LangToolTip) {
                 $tipInst = if (Get-Command Get-SPFieldTooltipText -ErrorAction SilentlyContinue) {
                     Get-SPFieldTooltipText -Key $(if (-not $canCustInst) { "InstallLocationFoundation" } else { "InstallLocationServer" }) -Language $this.CurrentLanguage
@@ -1636,11 +1618,6 @@ function Initialize-SPGuiTabModeMethods {
                     elseif ($isPl) { "Docelowy folder instalacji plik$([char]0x00F3)w binarnych SharePoint Server (INSTALLLOCATION)." }
                     else { "Target installation folder for SharePoint Server binaries (INSTALLLOCATION)." }
                 }
-                $tipData = if (Get-Command Get-SPFieldTooltipText -ErrorAction SilentlyContinue) {
-                               Get-SPFieldTooltipText -Key "DataLocation" -Language $this.CurrentLanguage
-                           } elseif ($t -and $t.PSObject.Properties["TipDataLoc"] -and $t.TipDataLoc) { $t.TipDataLoc }
-                           elseif ($isPl) { "Docelowy folder danych oraz indeksu wyszukiwania SharePoint Search (DATAPATH / DATADIR, maks. 109 znak$([char]0x00F3)w)." }
-                           else { "Target folder for SharePoint Search index and data files (DATAPATH / DATADIR, fewer than 110 characters)." }
                 $tipExp  = if ($t -and $t.PSObject.Properties["TipOpenExplorer"] -and $t.TipOpenExplorer) { $t.TipOpenExplorer }
                            elseif ($isPl) { "Otw$([char]0x00F3)rz wskazan$([char]0x0105) lokalizacj$([char]0x0119) w Eksploratorze plik$([char]0x00F3)w Windows." }
                            else { "Open this folder (or its nearest existing parent folder) in Windows File Explorer." }
@@ -1650,14 +1627,10 @@ function Initialize-SPGuiTabModeMethods {
 
                 $this.LangToolTip.SetToolTip($this.LblInstallLoc, $tipInst)
                 $this.LangToolTip.SetToolTip($this.TxtInstallLoc, $tipInst)
-                $this.LangToolTip.SetToolTip($this.LblDataLoc, $tipData)
-                $this.LangToolTip.SetToolTip($this.TxtDataLoc, $tipData)
                 if ($this.BtnOpenInstallLoc)  { $this.LangToolTip.SetToolTip($this.BtnOpenInstallLoc, $tipExp) }
-                if ($this.BtnOpenDataLoc)     { $this.LangToolTip.SetToolTip($this.BtnOpenDataLoc, $tipExp) }
                 if ($this.BtnResetInstallLoc) { $this.LangToolTip.SetToolTip($this.BtnResetInstallLoc, $tipDef) }
-                if ($this.BtnResetDataLoc)    { $this.LangToolTip.SetToolTip($this.BtnResetDataLoc, $tipDef) }
                 if (Get-Command Register-SPToolTipReArm -ErrorAction SilentlyContinue) {
-                    foreach ($locTipCtl in @($this.LblInstallLoc, $this.TxtInstallLoc, $this.LblDataLoc, $this.TxtDataLoc, $this.BtnOpenInstallLoc, $this.BtnOpenDataLoc, $this.BtnResetInstallLoc, $this.BtnResetDataLoc)) {
+                    foreach ($locTipCtl in @($this.LblInstallLoc, $this.TxtInstallLoc, $this.BtnOpenInstallLoc, $this.BtnResetInstallLoc)) {
                         if ($locTipCtl) { Register-SPToolTipReArm -ToolTip $this.LangToolTip -Control $locTipCtl }
                     }
                 }
@@ -1688,32 +1661,6 @@ function Initialize-SPGuiTabModeMethods {
                 if ($this.TxtInstallLoc) { $this.TxtInstallLoc.Focus() }
                 return $false
             }
-        }
-
-        $dataP = [string]$locVals.DataLocation
-        if ($dataP -notmatch '^[A-Za-z]:\\.+' -or $dataP -match $badCharsRegex) {
-            $ttl = if ($isPl) { "Nieprawid$([char]0x0142)owa $([char]0x015B)cie$([char]0x017C)ka folderu Data dla Search" } else { "Invalid Search Data Location" }
-            $msg = if ($isPl) {
-                "Folder Data dla Search musi wskazywa$([char]0x0107) podkatalog na lokalnym dysku twardym NTFS (np. D:\SharePoint\Data). $([char]0x015A)cie$([char]0x017C)ki sieciowe UNC oraz sam katalog g$([char]0x0142)$([char]0x00F3)wny dysku (np. C:\) s$([char]0x0105) odrzucane przez instalator SharePoint."
-            } else {
-                "The Search Data folder must be a subdirectory on a local NTFS hard disk drive (e.g., D:\SharePoint\Data). UNC network paths and bare drive roots (e.g., C:\) are rejected by SharePoint setup."
-            }
-            $this.ShowMessage($msg, $ttl, [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Warning) | Out-Null
-            if ($this.TabControl -and $this.TabMode) { $this.TabControl.SelectedTab = $this.TabMode }
-            if ($this.TxtDataLoc) { $this.TxtDataLoc.Focus() }
-            return $false
-        }
-        if ($dataP.Length -ge 110) {
-            $ttl = if ($isPl) { "$([char]0x015A)cie$([char]0x017C)ka folderu Data jest za d$([char]0x0142)uga" } else { "Search Data Path Too Long" }
-            $msg = if ($isPl) {
-                "Instalator SharePoint wymaga, aby $([char]0x015B)cie$([char]0x017C)ka folderu Data dla Search mia$([char]0x0142)a mniej ni$([char]0x017C) 110 znak$([char]0x00F3)w (obecnie: $($dataP.Length)). Wska$([char]0x017C) kr$([char]0x00F3)tsz$([char]0x0105) $([char]0x015B)cie$([char]0x017C)k$([char]0x0119)."
-            } else {
-                "SharePoint Setup requires the Search Data path to have fewer than 110 characters (current length: $($dataP.Length)). Please choose a shorter path."
-            }
-            $this.ShowMessage($msg, $ttl, [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Warning) | Out-Null
-            if ($this.TabControl -and $this.TabMode) { $this.TabControl.SelectedTab = $this.TabMode }
-            if ($this.TxtDataLoc) { $this.TxtDataLoc.Focus() }
-            return $false
         }
 
         return $true
@@ -1915,23 +1862,6 @@ public static class SPFolderPickerDialog {
         if ($this.TxtInstallLoc) {
             $this.IsUpdatingLocations = $true
             try { $this.TxtInstallLoc.Text = $defInst } finally { $this.IsUpdatingLocations = $false }
-        }
-        $this.SaveModeStateQuiet()
-    }
-
-    $controller | Add-Member -MemberType ScriptMethod -Name "RestoreDefaultDataLocation" -Value {
-        $edUp = if ($this.SpEdition) { $this.SpEdition.Trim().ToUpper() } else { "SPF2013" }
-        if ($this.EditionDataLocations -and $this.EditionDataLocations.ContainsKey($edUp)) {
-            $null = $this.EditionDataLocations.Remove($edUp)
-        }
-        $defData = if (Get-Command Get-SPDefaultDataLocation -ErrorAction SilentlyContinue) {
-            Get-SPDefaultDataLocation -EditionCode $edUp
-        } else {
-            "C:\Program Files\Windows SharePoint Services\15.0\Data"
-        }
-        if ($this.TxtDataLoc) {
-            $this.IsUpdatingLocations = $true
-            try { $this.TxtDataLoc.Text = $defData } finally { $this.IsUpdatingLocations = $false }
         }
         $this.SaveModeStateQuiet()
     }
@@ -2655,23 +2585,61 @@ public static class SPFolderPickerDialog {
             -StateDir $this.StateDir `
             -RootPath $this.ParentDir
         if ($authChk.IsAuthorized) {
+            $wasShowingUnlock = [bool](
+                ($this.BtnUnlockVariantSys -and $this.BtnUnlockVariantSys.Visible) -or
+                ($this.BtnUnlockVariantMode -and $this.BtnUnlockVariantMode.Visible) -or
+                ($this.BtnUnlockInstallVariant -and $this.BtnUnlockInstallVariant.Visible) -or
+                ($this.LblOsCompatBanner -and $this.LblOsCompatBanner.Tag -eq "UnlockRequired")
+            )
+            if ($wasShowingUnlock) {
+                $isPlAlready = ($this.CurrentLanguage -like "pl*")
+                if ($this.LblTab1Warn) {
+                    $this.LblTab1Warn.Text = if ($isPlAlready) {
+                        "[OK] Odblokowano wariant ($($this.SpEdition) na $($this.DetectedOsCode)) na w$([char]0x0142)asn$([char]0x0105) odpowiedzialno$([char]0x015B)$([char]0x0107)."
+                    } else {
+                        "[OK] Variant ($($this.SpEdition) on $($this.DetectedOsCode)) unlocked at operator's responsibility."
+                    }
+                    $this.LblTab1Warn.ForeColor = [System.Drawing.Color]::FromArgb(22, 101, 52)
+                }
+                $this.RefreshOsCompatibilityStatus()
+                $this.RelayoutSpLanguageTiles()
+                $this.RefreshInstallReadiness()
+            }
             return $true
         }
-        $unlocked = Show-SPLicenseOverrideUnlockDialog `
-            -Assessment $authChk.Assessment `
-            -StateDir $this.StateDir `
-            -RootPath $this.ParentDir `
-            -CurrentAccount $this.CurrentAccount `
-            -UiLanguage $this.CurrentLanguage `
-            -LogFilePath $this.LogFilePath `
-            -OwnerForm $this.Form
+        $unlocked = $false
+        try {
+            if (-not (Get-Command Show-SPLicenseOverrideUnlockDialog -ErrorAction SilentlyContinue)) {
+                throw "Show-SPLicenseOverrideUnlockDialog command is not loaded."
+            }
+            $unlocked = Show-SPLicenseOverrideUnlockDialog `
+                -Assessment $authChk.Assessment `
+                -StateDir $this.StateDir `
+                -RootPath $this.ParentDir `
+                -CurrentAccount $this.CurrentAccount `
+                -UiLanguage $this.CurrentLanguage `
+                -LogFilePath $this.LogFilePath `
+                -OwnerForm $this.Form
+        } catch {
+            $isPlDlgErr = ($this.CurrentLanguage -like "pl*")
+            $dlgErrTitle = if ($isPlDlgErr) { "B$([char]0x0142)$([char]0x0105)d okna odblokowania wariantu" } else { "Unlock Variant Dialog Error" }
+            $dlgErrMsg = if ($isPlDlgErr) {
+                "Nie uda$([char]0x0142)o si$([char]0x0119) otworzy$([char]0x0107) okna odblokowania wariantu:`n$($_.Exception.Message)"
+            } else {
+                "Failed to open the variant unlock dialog:`n$($_.Exception.Message)"
+            }
+            try {
+                [System.Windows.Forms.MessageBox]::Show($this.Form, $dlgErrMsg, $dlgErrTitle, [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error) | Out-Null
+            } catch { $null = $_ }
+            $unlocked = $false
+        }
         if (-not $unlocked) {
             $isPl = ($this.CurrentLanguage -like "pl*")
             if ($this.LblTab1Warn) {
                 $this.LblTab1Warn.Text = if ($isPl) {
-                    "[!] Wybrany wariant ($($this.SpEdition) na $($this.DetectedOsCode)) pozostaje zablokowany (wymagane odkomentowanie linii w config\license-override.ini oraz has$([char]0x0142)o)."
+                    "[!] Wybrany wariant ($($this.SpEdition) na $($this.DetectedOsCode)) pozostaje zablokowany (wymagane odkomentowanie linii w config\license-override.ini)."
                 } else {
-                    "[!] Selected variant ($($this.SpEdition) on $($this.DetectedOsCode)) remains locked (requires uncommenting config\license-override.ini and password)."
+                    "[!] Selected variant ($($this.SpEdition) on $($this.DetectedOsCode)) remains locked (requires uncommenting config\license-override.ini)."
                 }
                 $this.LblTab1Warn.ForeColor = [System.Drawing.Color]::FromArgb(185, 28, 28)
             }
@@ -2812,79 +2780,6 @@ public static class SPFolderPickerDialog {
 
     # Inspect an ISO/IMG file (UDF + WIM XML header) to detect OS version, Build (with SPBUILD/UBR), Language(s), and whether sources\sxs is direct or inside install.swm/install.wim
 
-    $controller | Add-Member -MemberType ScriptMethod -Name "SyncSqlAliasAndFormatField" -Value {
-        $rawSrv = if ($this.TxtSrv) { $this.TxtSrv.Text.Trim() } else { "localhost\SHAREPOINT" }
-        if ([string]::IsNullOrWhiteSpace($rawSrv)) { $rawSrv = "localhost\SHAREPOINT" }
-
-        $modeAlias = if ($this.RbComplete -and $this.RbComplete.Checked) {
-            "sql-complete"
-        } elseif ($this.RbSingleServer -and $this.RbSingleServer.Checked) {
-            "sql-single-server-farm"
-        } else {
-            ""
-        }
-
-        $aliasName = $modeAlias
-        $targetSrv = $rawSrv
-
-        if ($rawSrv -match '^(.*?)\s*\((.*?)\)$') {
-            $parsedAlias = $matches[1].Trim()
-            $targetSrv = $matches[2].Trim()
-            if (-not $aliasName) { $aliasName = $parsedAlias }
-        } else {
-            # Check if the user entered the alias name itself (e.g. "sql-complete")
-            $regVal = (Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\MSSQLServer\Client\ConnectTo" -Name $rawSrv -ErrorAction SilentlyContinue).$rawSrv
-            if (-not $regVal) {
-                $regVal = (Get-ItemProperty -Path "HKLM:\SOFTWARE\WOW6432Node\Microsoft\MSSQLServer\Client\ConnectTo" -Name $rawSrv -ErrorAction SilentlyContinue).$rawSrv
-            }
-            if ($regVal -and $regVal -match '^[^,]+,(.*)$') {
-                if (-not $aliasName) { $aliasName = $rawSrv }
-                $targetSrv = $matches[1].Trim()
-            } elseif ($rawSrv -in @("sql-complete", "sql-single-server-farm")) {
-                $targetSrv = "localhost\SHAREPOINT"
-            }
-        }
-
-        if ($aliasName -and $targetSrv) {
-            $aliasSyncKey = "$aliasName|$targetSrv"
-            if ($this.LastSyncedSqlAliasKey -ne $aliasSyncKey) {
-                $netLibPaths = @(
-                    "HKLM:\SOFTWARE\Microsoft\MSSQLServer\Client\SuperSocketNetLib",
-                    "HKLM:\SOFTWARE\WOW6432Node\Microsoft\MSSQLServer\Client\SuperSocketNetLib"
-                )
-                foreach ($np in $netLibPaths) {
-                    if (-not (Test-Path $np)) { New-Item -Path $np -Force -ErrorAction SilentlyContinue | Out-Null }
-                    $currOrder = @((Get-ItemProperty -Path $np -Name "ProtocolOrder" -ErrorAction SilentlyContinue).ProtocolOrder | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
-                    if ($currOrder.Count -eq 0 -or ($currOrder -notcontains "tcp")) {
-                        $newOrder = @($currOrder + @("tcp") | Select-Object -Unique)
-                        Set-ItemProperty -Path $np -Name "ProtocolOrder" -Value $newOrder -Type MultiString -ErrorAction SilentlyContinue
-                    }
-                }
-
-                $aliasPaths = @(
-                    "HKLM:\SOFTWARE\Microsoft\MSSQLServer\Client\ConnectTo",
-                    "HKLM:\SOFTWARE\WOW6432Node\Microsoft\MSSQLServer\Client\ConnectTo"
-                )
-                foreach ($ap in $aliasPaths) {
-                    if (-not (Test-Path $ap)) { New-Item -Path $ap -Force -ErrorAction SilentlyContinue | Out-Null }
-                    Set-ItemProperty -Path $ap -Name $aliasName -Value "DBMSSOCN,$targetSrv" -Type String -ErrorAction SilentlyContinue
-                }
-                $this.LastSyncedSqlAliasKey = $aliasSyncKey
-            }
-
-            $formatted = "$aliasName ($targetSrv)"
-            if ($this.TxtSrv -and $this.TxtSrv.Text -ne $formatted) {
-                $this.TxtSrv.Text = $formatted
-            }
-        }
-
-        return @{
-            AliasName    = $aliasName
-            TargetServer = $targetSrv
-            Display      = if ($aliasName) { "$aliasName ($targetSrv)" } else { $targetSrv }
-        }
-    }
-
     # Update header badges & mode notice based on current language and mode
     $controller | Add-Member -MemberType ScriptMethod -Name "RefreshModeAndBadges" -Value {
         $t = $this.CurrentStrings
@@ -2966,59 +2861,29 @@ public static class SPFolderPickerDialog {
         $this.GrpFarm.Enabled = ($this.RbComplete.Checked -or $this.RbStandalone.Checked -or $this.RbSingleServer.Checked)
         $isPlNotice = ($this.CurrentLanguage -like "pl*")
         if ($this.RbComplete.Checked) {
-            $this.TxtSrv.Enabled = $true
-            if ($this.TxtSrv.Text -in @("localhost\SHAREPOINT", "sql-single-server-farm (localhost\SHAREPOINT)")) {
-                $savedComp = (Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\MSSQLServer\Client\ConnectTo" -Name "sql-complete" -ErrorAction SilentlyContinue)."sql-complete"
-                $compTarget = if ($savedComp -and $savedComp -match '^[^,]+,(.*)$') { $matches[1].Trim() } else { "localhost\SHAREPOINT" }
-                $this.TxtSrv.Text = "sql-complete ($compTarget)"
-            }
-            $null = $this.SyncSqlAliasAndFormatField()
-            if ($this.BtnAccountsKerberos) {
-                $this.BtnAccountsKerberos.Enabled = $true
-                $this.BtnAccountsKerberos.BackColor = [System.Drawing.Color]::FromArgb(224, 242, 254)
-                $this.BtnAccountsKerberos.ForeColor = [System.Drawing.Color]::FromArgb(3, 105, 161)
-            }
             $this.LblModeNotice.Text = if ($isPlNotice) {
-                "Tryb 1: Pe$([char]0x0142)na farma (Complete) — domena AD: $($planAdUi.DomainFqdn) ($($planAdUi.DomainNetBios)), konto farmy: $($planAdUi.DefaultFarmAccount).`nKonfiguracj$([char]0x0119) kont us$([char]0x0142)ugowych SharePoint/SQL, hase$([char]0x0142), OU oraz uwierzytelniania NTLM / Kerberos zmienisz pod przyciskiem 'Konta SharePoint/SQL'."
+                "Tryb 1: Pe$([char]0x0142)na farma (Complete) — domena AD: $($planAdUi.DomainFqdn) ($($planAdUi.DomainNetBios)). Adres SQL, alias 'sql-server', test komunikacji, folder danych Search, konta i bazy konfigurujesz w Kreatorze Konfiguracji Produkt$([char]0x00F3)w."
             } else {
-                "Mode 1: Complete Farm — AD domain: $($planAdUi.DomainFqdn) ($($planAdUi.DomainNetBios)), farm account: $($planAdUi.DefaultFarmAccount).`nConfigure SharePoint/SQL service accounts, passwords, AD OUs, and NTLM / Kerberos via 'SharePoint/SQL Accounts'."
+                "Mode 1: Complete Farm — AD domain: $($planAdUi.DomainFqdn) ($($planAdUi.DomainNetBios)). SQL address, 'sql-server' alias, SQL test, Search data folder, accounts, and databases are configured in the Products Configuration Wizard."
             }
             $modeLabel = if ($t.ModeBadge1) { $t.ModeBadge1 } else { "[M1: FARM] Complete" }
         }
         elseif ($this.RbStandalone.Checked) {
-            $this.TxtSrv.Text = "localhost\SHAREPOINT"
-            $this.TxtSrv.Enabled = $false
-            if ($this.BtnAccountsKerberos) {
-                $this.BtnAccountsKerberos.Enabled = $true
-                $this.BtnAccountsKerberos.BackColor = [System.Drawing.Color]::FromArgb(248, 250, 252)
-                $this.BtnAccountsKerberos.ForeColor = [System.Drawing.Color]::FromArgb(71, 85, 105)
-            }
             $this.LblModeNotice.Text = $t.ModeNoticeStandalone
             $modeLabel = if ($t.ModeBadge2) { $t.ModeBadge2 } else { "[M2: AUTO] Stand-alone" }
         }
         elseif ($this.RbSingleServer.Checked) {
-            $curSrvTxt = if ($this.TxtSrv) { $this.TxtSrv.Text.Trim() } else { "" }
-            if ([string]::IsNullOrWhiteSpace($curSrvTxt) -or $curSrvTxt -ieq "localhost\SHAREPOINT" -or $curSrvTxt -like "sql-complete*") {
-                $this.TxtSrv.Text = "sql-single-server-farm (localhost\SHAREPOINT)"
-            }
-            $null = $this.SyncSqlAliasAndFormatField()
-            $this.TxtSrv.Enabled = $true
-            if ($this.BtnAccountsKerberos) {
-                $this.BtnAccountsKerberos.Enabled = $true
-                $this.BtnAccountsKerberos.BackColor = [System.Drawing.Color]::FromArgb(224, 242, 254)
-                $this.BtnAccountsKerberos.ForeColor = [System.Drawing.Color]::FromArgb(3, 105, 161)
-            }
             if (-not $this.IsDomainJoined) {
                 $this.LblModeNotice.Text = if ($isPlNotice) {
-                    "Tryb 3: Farma pojedynczego serwera (Single-Server Farm) — planowana domena AD: $($planAdUi.DomainFqdn) ($($planAdUi.DomainNetBios)), konto farmy: $($planAdUi.DefaultFarmAccount).`nNazw$([char]0x0119) domeny, OU, wszystkie konta (sp-farm, sp-search, sp-crawl, SQL), has$([char]0x0142)a i Kerberos skonfigurujesz w 'Konta SharePoint/SQL'."
+                    "Tryb 3: Farma pojedynczego serwera — planowana domena AD: $($planAdUi.DomainFqdn) ($($planAdUi.DomainNetBios)). Przed startem instalacji kliknij powy$([char]0x017C)szy przycisk i zatwierd$([char]0x017A) konfiguracj$([char]0x0119) farmy, aliasu 'sql-server', kont AD/SQL i baz."
                 } else {
-                    "Mode 3: Single-Server Farm — planned AD domain: $($planAdUi.DomainFqdn) ($($planAdUi.DomainNetBios)), farm account: $($planAdUi.DefaultFarmAccount).`nConfigure AD domain, OUs, all service accounts (sp-farm, sp-search, sp-crawl, SQL), passwords & Kerberos in 'SharePoint/SQL Accounts'."
+                    "Mode 3: Single-Server Farm — planned AD domain: $($planAdUi.DomainFqdn) ($($planAdUi.DomainNetBios)). Before starting installation, click the button above to validate farm, 'sql-server' alias, AD/SQL accounts, and DB settings."
                 }
             } else {
                 $this.LblModeNotice.Text = if ($isPlNotice) {
-                    "Tryb 3: Farma pojedynczego serwera (Single-Server Farm) — domena AD: $($planAdUi.DomainFqdn) ($($planAdUi.DomainNetBios)), konto farmy: $($planAdUi.DefaultFarmAccount).`nKonta us$([char]0x0142)ugowe SharePoint/SQL, has$([char]0x0142)a, OU oraz uwierzytelnianie NTLM / Kerberos skonfigurujesz w 'Konta SharePoint/SQL'."
+                    "Tryb 3: Farma pojedynczego serwera — domena AD: $($planAdUi.DomainFqdn) ($($planAdUi.DomainNetBios)). Przed startem instalacji kliknij powy$([char]0x017C)szy przycisk i zatwierd$([char]0x017A) konfiguracj$([char]0x0119) farmy, aliasu 'sql-server', kont AD/SQL i baz."
                 } else {
-                    "Mode 3: Single-Server Farm — AD domain: $($planAdUi.DomainFqdn) ($($planAdUi.DomainNetBios)), farm account: $($planAdUi.DefaultFarmAccount).`nConfigure SharePoint/SQL service accounts, passwords, OUs & NTLM / Kerberos in 'SharePoint/SQL Accounts'."
+                    "Mode 3: Single-Server Farm — AD domain: $($planAdUi.DomainFqdn) ($($planAdUi.DomainNetBios)). Before starting installation, click the button above to validate farm, 'sql-server' alias, AD/SQL accounts, and DB settings."
                 }
             }
             $modeLabel = if ($t.ModeBadge3) { $t.ModeBadge3 } else { "[M3: 1-SRV] Single-Server Farm" }
@@ -3044,125 +2909,11 @@ public static class SPFolderPickerDialog {
             "AD: WORKGROUP"
         }
         $this.BadgesLabel.Text = ([string]::Format($t.HeaderBadges, $this.OsCaption, $langLabel, $modeLabel)) + "   |   " + $domBadge
+        $this.RefreshLocationControls()
+        $this.RefreshPreConfigStatusUi()
         $this.RefreshSqlKeyControls()
         if ($this.GrpFarm) { $this.GrpFarm.Refresh() }
         if ($this.BadgesLabel) { $this.BadgesLabel.Refresh() }
-    }
-
-    # Ensure SQL alias is registered in 64-bit and 32-bit ConnectTo registry keys and launch cliconfg.exe
-    $controller | Add-Member -MemberType ScriptMethod -Name "OpenCliconfg" -Value {
-        $t = $this.CurrentStrings
-        $this.LastSyncedSqlAliasKey = ""
-        $syncInfo = $this.SyncSqlAliasAndFormatField()
-        $aliasName = $syncInfo.AliasName
-
-        $cliExe = Join-Path $env:windir "System32\cliconfg.exe"
-        if (-not (Test-Path $cliExe)) { $cliExe = "cliconfg.exe" }
-        try {
-            $proc = Start-Process -FilePath $cliExe -PassThru -ErrorAction Stop
-            while ($proc -and -not $proc.HasExited) {
-                $this.DoEvents()
-                Start-Sleep -Milliseconds 150
-            }
-            if ($aliasName) {
-                $updatedVal = (Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\MSSQLServer\Client\ConnectTo" -Name $aliasName -ErrorAction SilentlyContinue).$aliasName
-                if (-not $updatedVal) {
-                    $updatedVal = (Get-ItemProperty -Path "HKLM:\SOFTWARE\WOW6432Node\Microsoft\MSSQLServer\Client\ConnectTo" -Name $aliasName -ErrorAction SilentlyContinue).$aliasName
-                }
-                if ($updatedVal -and $updatedVal -match '^[^,]+,(.*)$') {
-                    $newTarget = $matches[1].Trim()
-                    $this.TxtSrv.Text = "$aliasName ($newTarget)"
-                    $this.LastSyncedSqlAliasKey = ""
-                    $null = $this.SyncSqlAliasAndFormatField()
-                    if ($this.LblSqlTestStatus) {
-                        $this.LblSqlTestStatus.ForeColor = [System.Drawing.Color]::FromArgb(30, 64, 175)
-                        $this.LblSqlTestStatus.Text = [string]::Format($t.CliconfgUpdatedAliasFmt, $aliasName, $newTarget)
-                    }
-                }
-            }
-        } catch {
-            $this.ShowMessage(
-                [string]::Format($t.CliconfgLaunchErrorFmt, $_.Exception.Message),
-                "cliconfg.exe",
-                [System.Windows.Forms.MessageBoxButtons]::OK,
-                [System.Windows.Forms.MessageBoxIcon]::Warning
-            ) | Out-Null
-        }
-    }
-
-    # Test communication & permissions with the configured SQL Server database instance (opens dedicated graphical window from scripts/Test-SPDatabaseConnection.ps1)
-    $controller | Add-Member -MemberType ScriptMethod -Name "TestDatabaseCommunication" -Value {
-        $t = $this.CurrentStrings
-        $syncInfo = $this.SyncSqlAliasAndFormatField()
-        $aliasName = $syncInfo.AliasName
-        $targetSrv = $syncInfo.TargetServer
-
-        if ($this.LblSqlTestStatus) {
-            $this.LblSqlTestStatus.ForeColor = [System.Drawing.Color]::FromArgb(30, 64, 175)
-            $this.LblSqlTestStatus.Text = [string]::Format($t.TestingDbCommFmt, $syncInfo.Display)
-        }
-        $this.DoEvents()
-
-        $modeNum = if ($this.RbComplete -and $this.RbComplete.Checked) {
-            "1"
-        } elseif ($this.RbStandalone -and $this.RbStandalone.Checked) {
-            "2"
-        } else {
-            "3"
-        }
-
-        $setupAcc = if (-not [string]::IsNullOrWhiteSpace($this.CurrentAccount)) {
-            $this.CurrentAccount
-        } else {
-            try { [Security.Principal.WindowsIdentity]::GetCurrent().Name } catch { "$env:USERDOMAIN\$env:USERNAME" }
-        }
-        $planProbe = if ($modeNum -ne "2") { $this.GetPlannedAdDomainInfo() } else { $null }
-        $farmUser = if ($planProbe) { [string]$planProbe.DefaultFarmAccount } else { "" }
-        $farmPass = if ($planProbe) { [string]$planProbe.DefaultPassword } else { "" }
-
-        $sqlTestScript = Join-Path $this.ParentDir "scripts\Test-SPDatabaseConnection.ps1"
-        if (-not (Test-Path -LiteralPath $sqlTestScript) -and $PSScriptRoot) {
-            $sqlTestScript = Join-Path (Split-Path -Parent $PSScriptRoot) "Test-SPDatabaseConnection.ps1"
-        }
-
-        if (Test-Path -LiteralPath $sqlTestScript) {
-            . $sqlTestScript
-            $probeRes = Show-SPDatabaseTestDialog `
-                -TargetServer $targetSrv `
-                -AliasName $aliasName `
-                -ModeNumber $modeNum `
-                -EditionCode $this.SpEdition `
-                -SetupAccount $setupAcc `
-                -FarmAccount $farmUser `
-                -FarmPassword $farmPass `
-                -Language $this.CurrentLanguage `
-                -OwnerForm $this.Form
-
-            if ($probeRes) {
-                if ($probeRes.PSObject.Properties['SelectedLanguage'] -and $probeRes.SelectedLanguage -and $probeRes.SelectedLanguage -ine $this.CurrentLanguage) {
-                    $this.SetLanguage($probeRes.SelectedLanguage)
-                }
-                $statusMsg = if ($probeRes.PSObject.Properties['SummaryText'] -and $probeRes.SummaryText) {
-                    $probeRes.SummaryText
-                } else {
-                    $probeRes.SummaryTextEn
-                }
-                $this.LastMessage = $statusMsg
-                if ($this.LblSqlTestStatus) {
-                    $this.LblSqlTestStatus.Text = $statusMsg
-                    if ($probeRes.OverallStatus -eq "OK") {
-                        $this.LblSqlTestStatus.ForeColor = [System.Drawing.Color]::FromArgb(22, 101, 52)
-                    } elseif ($probeRes.OverallStatus -eq "WARN_LOCAL_NOT_INSTALLED_YET") {
-                        $this.LblSqlTestStatus.ForeColor = [System.Drawing.Color]::FromArgb(30, 64, 175)
-                    } elseif ($probeRes.OverallStatus -like "WARN*") {
-                        $this.LblSqlTestStatus.ForeColor = [System.Drawing.Color]::FromArgb(194, 65, 12)
-                    } else {
-                        $this.LblSqlTestStatus.ForeColor = [System.Drawing.Color]::FromArgb(185, 28, 28)
-                    }
-                }
-            }
-            return $probeRes
-        }
     }
 
     # Refresh 7-Zip and SxS status in Tab 2
@@ -3394,14 +3145,9 @@ public static class SPFolderPickerDialog {
                 if ($this.BtnBrowseInstallLoc) { $this.BtnBrowseInstallLoc.Location = New-Object System.Drawing.Point($btnBrowseX, 18) }
                 if ($this.BtnOpenInstallLoc)   { $this.BtnOpenInstallLoc.Location   = New-Object System.Drawing.Point($btnOpenX, 18) }
                 if ($this.BtnResetInstallLoc)  { $this.BtnResetInstallLoc.Location  = New-Object System.Drawing.Point($btnResetX, 18) }
-                if ($this.TxtDataLoc)          { $this.TxtDataLoc.Width = $locTxtW }
-                if ($this.BtnBrowseDataLoc)    { $this.BtnBrowseDataLoc.Location = New-Object System.Drawing.Point($btnBrowseX, 46) }
-                if ($this.BtnOpenDataLoc)      { $this.BtnOpenDataLoc.Location   = New-Object System.Drawing.Point($btnOpenX, 46) }
-                if ($this.BtnResetDataLoc)     { $this.BtnResetDataLoc.Location  = New-Object System.Drawing.Point($btnResetX, 46) }
                 if ($this.PnlLocationsSep)     { $this.PnlLocationsSep.Width = [math]::Max(400, $grpW - 38) }
-                $rightW = [math]::Max(300, $grpW - 595)
-                if ($this.LblSqlTestStatus) {
-                    $this.LblSqlTestStatus.Width = [math]::Max(300, $grpW - 265)
+                if ($this.LblPreConfigStatus) {
+                    $this.LblPreConfigStatus.Width = [math]::Max(300, $grpW - 398)
                 }
                 if ($this.LblModeNotice) {
                     $this.LblModeNotice.Width = [math]::Max(400, $grpW - 38)
@@ -3653,18 +3399,18 @@ public static class SPFolderPickerDialog {
             $modeNotePl = if ($selModeNum -eq "2") { " [Tryb 2: Stand-alone]" } else { "" }
             $modeNoteEn = if ($selModeNum -eq "2") { " [Mode 2: Stand-alone]" } else { "" }
             $this.LblOsCompatBanner.Text = if ($isPl) {
-                "[ZASTRZE$([char]0x017B)ENIE LICENCYJNE — ZABLOKOWANE] Wariant $edDisp na $osDisp$modeNotePl wymaga odkomentowania config\license-override.ini oraz has$([char]0x0142)a. Kliknij przycisk 'Odblokuj wariant (has$([char]0x0142)o)...'."
+                "[ZASTRZE$([char]0x017B)ENIE LICENCYJNE — ZABLOKOWANE] Wariant $edDisp na $osDisp$modeNotePl wymaga odkomentowania config\license-override.ini. Kliknij przycisk 'Odblokuj wariant...'."
             } else {
-                "[LICENSING RESTRICTION — LOCKED] $edDisp on $osDisp$modeNoteEn requires uncommenting config\license-override.ini and entering the unlock password. Click 'Unlock Variant (Password)...'."
+                "[LICENSING RESTRICTION — LOCKED] $edDisp on $osDisp$modeNoteEn requires uncommenting config\license-override.ini. Click 'Unlock Variant...'."
             }
             $this.LblOsCompatBanner.ForeColor = [System.Drawing.Color]::FromArgb(185, 28, 28)
             $this.LblOsCompatBanner.Cursor = [System.Windows.Forms.Cursors]::Hand
             $this.LblOsCompatBanner.Tag = "UnlockRequired"
         } elseif ($licAuth -and $licAuth.RequiresOverride -and $licAuth.IsAuthorized) {
             $this.LblOsCompatBanner.Text = if ($isPl) {
-                "[ODBLOKOWANO NA W$([char]0x0141)ASN$([char]0x0104) ODPOWIEDZIALNO$([char]0x015A)$([char]0x0106)] Wariant $edDisp na $osDisp zosta$([char]0x0142) autoryzowany przez operatora (config\license-override.ini + has$([char]0x0142)o)."
+                "[ODBLOKOWANO NA W$([char]0x0141)ASN$([char]0x0104) ODPOWIEDZIALNO$([char]0x015A)$([char]0x0106)] Wariant $edDisp na $osDisp zosta$([char]0x0142) autoryzowany przez operatora (config\license-override.ini — zapami$([char]0x0119)tane w ustawieniach)."
             } else {
-                "[UNLOCKED AT OPERATOR'S RESPONSIBILITY] $edDisp on $osDisp is authorized for deployment (config\license-override.ini + password verified)."
+                "[UNLOCKED AT OPERATOR'S RESPONSIBILITY] $edDisp on $osDisp is authorized for deployment (config\license-override.ini — remembered in settings)."
             }
             $this.LblOsCompatBanner.ForeColor = [System.Drawing.Color]::FromArgb(21, 128, 61)
             $this.LblOsCompatBanner.Cursor = [System.Windows.Forms.Cursors]::Default
@@ -3678,18 +3424,20 @@ public static class SPFolderPickerDialog {
 
         $visChanged = $false
         if ($this.BtnUnlockVariantSys) {
-            $this.BtnUnlockVariantSys.Text = if ($isPl) { "Odblokuj wariant (has$([char]0x0142)o)..." } else { "Unlock Variant (Password)..." }
+            $this.BtnUnlockVariantSys.Text = if ($isPl) { "Odblokuj wariant..." } else { "Unlock Variant..." }
             if ($this.BtnUnlockVariantSys.Visible -ne $showUnlockButtons) {
                 $this.BtnUnlockVariantSys.Visible = $showUnlockButtons
                 $visChanged = $true
             }
+            if ($showUnlockButtons) { $this.BtnUnlockVariantSys.BringToFront() }
         }
         if ($this.BtnUnlockVariantMode) {
-            $this.BtnUnlockVariantMode.Text = if ($isPl) { "Odblokuj wariant (has$([char]0x0142)o)..." } else { "Unlock Variant (Password)..." }
+            $this.BtnUnlockVariantMode.Text = if ($isPl) { "Odblokuj wariant..." } else { "Unlock Variant..." }
             if ($this.BtnUnlockVariantMode.Visible -ne $showUnlockButtons) {
                 $this.BtnUnlockVariantMode.Visible = $showUnlockButtons
                 $visChanged = $true
             }
+            if ($showUnlockButtons) { $this.BtnUnlockVariantMode.BringToFront() }
         }
         if ($visChanged -and $this.IsInitialized -and (-not $this.IsUpdatingLanguage)) {
             $this.RelayoutSpLanguageTiles()
@@ -4033,42 +3781,14 @@ function Initialize-SPGuiTabModeEvents {
     $rbStandalone.Add_CheckedChanged($OnModeRadioChanged)
     $rbSingleServer.Add_CheckedChanged($OnModeRadioChanged)
 
-    $btnAccountsKerberos.Add_Click({
+    $btnPreConfigWizard.Add_Click({
         $c = $script:ActiveGUIController
         if ($c) {
-            $null = $c.OpenAccountsKerberosDialog()
-        }
-    })
-
-    $btnCliconfg.Add_Click({
-        $c = $script:ActiveGUIController
-        if ($c) {
-            $c.OpenCliconfg()
-        }
-    })
-
-    $btnTestSql.Add_Click({
-        $c = $script:ActiveGUIController
-        if ($c) {
-            $c.TestDatabaseCommunication()
-        }
-    })
-
-    $txtSrv.Add_Leave({
-        $c = $script:ActiveGUIController
-        if ($c -and $c.TxtSrv -and $c.TxtSrv.Enabled) {
-            $c.SyncSqlAliasAndFormatField() | Out-Null
-            $c.SaveModeStateQuiet()
+            $null = $c.OpenPreConfigWizard()
         }
     })
 
     $txtInstallLoc.Add_Leave({
-        $c = $script:ActiveGUIController
-        if (-not $c -or $c.IsUpdatingLocations) { return }
-        $c.SaveModeStateQuiet()
-    })
-
-    $txtDataLoc.Add_Leave({
         $c = $script:ActiveGUIController
         if (-not $c -or $c.IsUpdatingLocations) { return }
         $c.SaveModeStateQuiet()
@@ -4097,32 +3817,6 @@ function Initialize-SPGuiTabModeEvents {
         $c = $script:ActiveGUIController
         if ($c -and $c.BtnResetInstallLoc -and $c.BtnResetInstallLoc.Enabled) {
             $c.RestoreDefaultInstallLocation()
-        }
-    })
-
-    $btnBrowseDataLoc.Add_Click({
-        $c = $script:ActiveGUIController
-        if (-not $c -or -not $c.TxtDataLoc -or -not $c.TxtDataLoc.Enabled) { return }
-        $dlgTitle = if ($c.LblDataLoc) { $c.LblDataLoc.Text.TrimEnd(':') } else { "Search Data / Index Location" }
-        $picked = $c.SelectFolderViaExplorer($c.TxtDataLoc.Text, $dlgTitle)
-        if (-not [string]::IsNullOrWhiteSpace($picked)) {
-            $c.IsUpdatingLocations = $true
-            try { $c.TxtDataLoc.Text = $picked } finally { $c.IsUpdatingLocations = $false }
-            $c.SaveModeStateQuiet()
-        }
-    })
-
-    $btnOpenDataLoc.Add_Click({
-        $c = $script:ActiveGUIController
-        if ($c -and $c.TxtDataLoc) {
-            $c.OpenFolderInExplorer($c.TxtDataLoc.Text)
-        }
-    })
-
-    $btnResetDataLoc.Add_Click({
-        $c = $script:ActiveGUIController
-        if ($c -and $c.BtnResetDataLoc -and $c.BtnResetDataLoc.Enabled) {
-            $c.RestoreDefaultDataLocation()
         }
     })
 
@@ -4376,17 +4070,34 @@ function Initialize-SPGuiTabModeEvents {
         if (-not $c) { return }
         $null = $c.EnsureLicenseOverrideAuthorized()
     }
-    if ($btnUnlockVariantSys) {
-        $btnUnlockVariantSys.Add_Click($onUnlockVariantClick)
+    $unlockBtnSysTarget = if ($btnUnlockVariantSys) { $btnUnlockVariantSys } elseif ($controller) { $controller.BtnUnlockVariantSys } else { $null }
+    if ($unlockBtnSysTarget) {
+        $unlockBtnSysTarget.Add_Click($onUnlockVariantClick)
     }
-    if ($btnUnlockVariantMode) {
-        $btnUnlockVariantMode.Add_Click($onUnlockVariantClick)
+    $unlockBtnModeTarget = if ($btnUnlockVariantMode) { $btnUnlockVariantMode } elseif ($controller) { $controller.BtnUnlockVariantMode } else { $null }
+    if ($unlockBtnModeTarget) {
+        $unlockBtnModeTarget.Add_Click($onUnlockVariantClick)
     }
     if ($lblOsCompatBanner) {
         $lblOsCompatBanner.Add_Click({
             $c = $script:ActiveGUIController
             if ($c -and $c.LblOsCompatBanner -and $c.LblOsCompatBanner.Tag -eq "UnlockRequired") {
                 $null = $c.EnsureLicenseOverrideAuthorized()
+            }
+        })
+    }
+    if ($form) {
+        $form.Add_Activated({
+            $c = Get-Variable -Name ActiveGUIController -Scope Script -ValueOnly -ErrorAction SilentlyContinue
+            if (-not $c -or (-not $c.IsInitialized) -or $c.IsRunning) { return }
+            $showingUnlockNow = [bool](
+                ($c.BtnUnlockVariantSys -and $c.BtnUnlockVariantSys.Visible) -or
+                ($c.BtnUnlockVariantMode -and $c.BtnUnlockVariantMode.Visible) -or
+                ($c.BtnUnlockInstallVariant -and $c.BtnUnlockInstallVariant.Visible)
+            )
+            if ($showingUnlockNow) {
+                $c.RefreshOsCompatibilityStatus()
+                $c.RefreshInstallReadiness()
             }
         })
     }

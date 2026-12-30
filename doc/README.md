@@ -24,7 +24,7 @@ End-to-end, multi-edition automated deployment suite for **Microsoft SharePoint 
 > Installing `SPF2013` or `SPS2013` on Windows Build `17763+` encounters a kernel behavior change where Win32 `ReOpenFile` rejects SharePoint 2013's `SECURITY_SQOS_PRESENT` (`0x00100000`) flag with `ERROR_INVALID_PARAMETER (87)`.
 > - **No Microsoft binaries modified:** `Repair-SP2013WindowsServer2019ReOpenFileBug` deploys the open-source [`SP2013.ReOpenFileShim` (`v1.0.1.0`)](../scripts/extra/Install-SP2013ReOpenFileShim.ps1) (compiled locally from [`SP2013ReOpenFileShim.cs`](../scripts/extra/sp2013-reopenfile-shim/SP2013ReOpenFileShim.cs) into the `.NET 4.x` GAC, detecting the true OS build via `ntdll.dll!RtlGetVersion`, wired via standard `.config` `<appDomainManagerAssembly>` entries for `psconfig`, `psconfigui`, `OWSTIMER`, `STSADM`, and IIS `aspnet.config`, and loaded automatically in Stage-2, PostConfig, and SharePoint PowerShell `$PROFILE`).
 > - **100% authentic signatures preserved:** `Microsoft.SharePoint.dll` (and all other Microsoft-signed binaries/scripts) remain **100% untouched** on disk and in memory, Strong Name verification (`HKLM:\SOFTWARE\Microsoft\StrongName\Verification`) is **never disabled**, Cumulative Updates do not break the shim, and it can be removed cleanly at any time via `-Action Uninstall`.
-> - **Support & licensing guard (`config/license-override.ini`):** Out of the box, `sp-installer` **blocks** deployments outside Microsoft's official support/licensing matrix (all consumer Windows `7`–`11` OSes, newer Windows Server OSes requiring shims, and `Mode 2` `dbwrap.exe` registry bridging). Note that **SharePoint Foundation (`SPF2010` / `SPF2013`) is not freeware** — it legally requires a valid **Windows Server** license (or MSDN / Visual Studio Subscription). Unlocking restricted lab variants requires the operator to manually edit [`config/license-override.ini`](../config/license-override.ini), confirm license ownership, and enter an authorization key, assuming full sole legal responsibility.
+> - **Support & licensing guard (`config/license-override.ini`):** Out of the box, `sp-installer` **blocks** deployments outside Microsoft's official support/licensing matrix (all consumer Windows `7`–`11` OSes, newer Windows Server OSes requiring shims, and `Mode 2` `dbwrap.exe` registry bridging). Note that **SharePoint Foundation (`SPF2010` / `SPF2013`) is not freeware** — it legally requires a valid **Windows Server** license (or MSDN / Visual Studio Subscription). Unlocking restricted lab variants requires the operator to manually edit [`config/license-override.ini`](../config/license-override.ini) (uncommenting the responsibility directive), assuming full sole legal responsibility; once unlocked, the choice is remembered in installer settings across reboots and updates.
 
 ---
 
@@ -48,7 +48,7 @@ End-to-end, multi-edition automated deployment suite for **Microsoft SharePoint 
    - Validates TCP/Named Pipes reachability, live SQL Kerberos auth (`sys.dm_exec_connections`), collation (`Latin1_General_CI_AS_KS_WS`), server roles (`dbcreator`, `securityadmin`), `MAXDOP = 1`, memory caps, `model` database compatibility level (`100` / `120` / `130` / `150`), Legacy Cardinality Estimation, and SQL 2022/2025 `PARAMETER_SENSITIVE_PLAN_OPTIMIZATION = OFF` via `config/sql/opt-sharepoint-template.sql` (leaving `msdb` at native SQL compatibility).
 6. **Complete 50-Language Localization (GUI, Tooltips, Wizards & Console)**:
    - Static metadata for all 50 Microsoft SharePoint cultures (with crisp `120×80` GDI+ vector flags) loads in `< 2 ms` on startup; only the active dictionary is cached in the `AppDomain` (`< 0.5 ms` switching).
-   - Every locale dictionary (`config/languages/<culture>.json`) covers `777` UI/console keys, `33` categories, `151` step titles/phases, `121` hover tooltips (`Tooltips`), and `101` installation step descriptions (`StepDescriptions`), and `Show-SPConfigWizard.ps1` exposes all 50 Site Collection LCIDs dynamically.
+   - Every locale dictionary (`config/languages/<culture>.json`) covers `804` UI/console keys, `33` categories, `151` step titles/phases, `121` hover tooltips (`Tooltips`), and `101` installation step descriptions (`StepDescriptions`), and `Show-SPConfigWizard.ps1` exposes all 50 Site Collection LCIDs dynamically.
 
 ---
 
@@ -63,7 +63,7 @@ All major scenarios have been verified end-to-end on clean virtual machines with
 | **100% Language Pack Coverage** | All 7 editions (`SPF2010` 48, `SPS2010` 45, `SPF2013` 50, `SPS2013` 50, `SPS2016` 50, `SPS2019` 50, `SPSSE` 49 — **342 / 342 official LPs**) with live `New-SPWeb` HTTP 200 | **13 / 13 PASS** |
 | **Mode 1 Domain Matrix (5 OS)** | `WS2012R2`–`WS2025` × `SPF2013` (`pl-PL` + all 49 LPs across 5 hosts, existing AD/SQL 2025 gMSA, Kerberos, Search, Windows 11 client) | **5 / 5 PASS** |
 | **6× 2-Server WS2025 Farms (WFE + Dedicated Search)** | Side-by-side coexistence on shared AD + SQL Server 2025 gMSA: `SPF2010`, `SPF2013`, `SPS2013`, `SPS2016`, `SPS2019`, `SPSSE` (parallel install, ordered config, Kerberos, SSMS 20.2.1 + ULS Viewer, Win11 SSO + cross-server Full Crawl & Search) | **6 / 6 PASS** |
-| **Automated CI (`validate_catalogs.py` + `SPInstaller.Tests.ps1`)** | 65 JSONs, 1 006 catalog IDs, 50 locales, 41 `.ps1` AST/BOM/LF/PS 2.0/call-site audits & unit tests | **PASS (`24 / 24`)** |
+| **Automated CI (`validate_catalogs.py` + `SPInstaller.Tests.ps1`)** | 65 JSONs, 1 006 catalog IDs, 50 locales, 43 `.ps1` AST/BOM/LF/PS 2.0/call-site audits & unit tests | **PASS (`34 / 34`)** |
 
 ---
 
@@ -82,6 +82,7 @@ sp-installer/
 │   ├── CHANGELOG.md                      # Full Polish release history (Google Gemini Web -> Antigravity IDE -> Antigravity)
 │   ├── CU-CHANGELOG-*.md                 # 7 per-edition SharePoint SP / Feature Pack / CU changelogs (SPF2010 .. SPSSE)
 │   ├── KERBEROS-SPF2013-SEARCH-GUI.*.md  # Step-by-step Windows Server GUI guide for Kerberos & network on SPF2013 + Search (EN / PL)
+│   ├── SETUP-ACCOUNT-VS-NAMED-ADMIN.*.md # Why SharePoint requires a dedicated setup account (sp-install) over named admin accounts (EN / PL)
 │   ├── RETIRED-SHAREPOINT-FEATURES-AND-MEDIA.*.md # Reference of pulled Microsoft installers/CUs & retired SharePoint technologies (EN / PL)
 │   ├── UNSUPPORTED-SHAREPOINT-EDITIONS.*.md  # Full 7-edition x 9-OS compatibility matrix & technical shim analysis (EN / PL)
 │   └── STANDALONE-WS2016-VS-WS2012R2.*.md    # Step-by-step Stand-alone WS2016–2025 vs WS2012R2 manual runbook (EN / PL)
@@ -108,14 +109,15 @@ sp-installer/
 │
 ├── scripts/
 │   ├── modules/
-│   │   ├── SPInstaller.Core.ps1          # Core engine: i18n, console UI, elevation, RunOnce, Hive 14/15/16 discovery
+│   │   ├── SPInstaller.Core.ps1          # Core engine: i18n, wide console UI, elevation, RunOnce, Hive 14/15/16 discovery
 │   │   ├── SPInstaller.Catalog.ps1       # Edition, OS, and 50-language catalog metadata, edition-aware LCIDs & lazy loader
 │   │   ├── SPInstaller.State.ps1         # Unified settings, accounts config, progress state, and atomic persistence
-│   │   ├── SPInstaller.Shell.ps1         # Shortcuts, icons, SQL aliases, Win32 LogonUser, and local workspace sync
+│   │   ├── SPInstaller.Shell.ps1         # Elevated Edge CA shortcuts, SP-HTTPS-Redirect IIS site, icons, SQL aliases & Win32 LogonUser
 │   │   ├── SPInstaller.Drawing.ps1       # GDI+ vector pictograms, pill badges, and edition logo bitmaps
 │   │   ├── SPInstaller.Download.ps1      # Verified HTTPS streaming downloader, SHA-256 checks, and 7-Zip bootstrap
-│   │   ├── SPInstaller.SqlDiagnostics.ps1# Safe SQL connection builder, pre-flight checks, and privilege helpers
-│   │   ├── SPInstaller.ConfigWizard.ps1  # Farm configuration script builder (Stage-2 Services, Search, AAM) and SQL helpers
+│   │   ├── SPInstaller.SqlDiagnostics.ps1# Safe SQL connection builder, pre-flight checks, DB inventory & privilege helpers
+│   │   ├── SPInstaller.Accounts.ps1      # Active Directory (RSAT + ADSI) verification & least-privilege account helpers
+│   │   ├── SPInstaller.ConfigWizard.ps1  # Stage-2 farm script builder (Services, Search, ULS/DC/Apps/SMTP/WSP) & B2B helpers
 │   │   └── SPInstaller.Tooltips.ps1      # 50-language lazy WinForms tooltip engine with disabled-control hover support
 │   │
 │   ├── Bootstrap-NetFramework48.ps1      # Pre-GUI .NET Framework 4.8 & WMF 5.1 installer (PowerShell 2.0/4.0 compatible)
@@ -123,14 +125,15 @@ sp-installer/
 │   ├── Show-SPInstallerGUI.ps1           # Unified 4-tab WinForms GUI shell (Mode, SxS, Download, Install/Logs)
 │   ├── steps/                            # Modular deployment step handlers (Steps.OS, Steps.AD, Steps.SQL, Steps.SharePoint)
 │   ├── ui/                               # Modular WinForms UI tabs, 50 GDI+ vector flags, GDI disposer, and Runspace worker
-│   ├── Show-SPAccountsKerberosGUI.ps1    # Active Directory (RSAT + ADSI) service accounts, OU, SQL gMSA & Kerberos SPN configurator
-│   ├── Show-SPConfigWizard.ps1           # 4-tab Farm Configuration Wizard (PSConfig create/connect, MinRole, Stage-2, CU Repair)
-│   ├── Test-SPDatabaseConnection.ps1     # Interactive WPF SQL Server readiness, Kerberos & privilege diagnostic dialog
+│   ├── Show-SPConfigWizard.ps1           # 3-tab Farm Configuration Wizard (PSConfig create/connect, Stage-2 Extra Opts, CU Repair)
+│   ├── Test-SPDatabaseConnection.ps1     # Interactive WPF SQL Server readiness, DB inventory, Kerberos & privilege diagnostics
 │   ├── Set-SPSqlStandaloneRegistry.ps1   # Safe dbwrap.exe SQL registry bridge with deterministic restore
-│   ├── Invoke-SPPostConfigVerifyAndSite.ps1 # Post-PSConfig verification, IIS Kerberos/AAM, WS2025 6167 audit & Site provisioning
+│   ├── Invoke-SPPostConfigVerifyAndSite.ps1 # Post-PSConfig verification, IIS Kerberos/AAM, elevated Edge launch & Site checks
 │   ├── lab-bridge.py / lab-watch.py      # Optional KVM/QGA/Proxmox/WinRM test-lab runner and live log watcher
 │   ├── sql/                              # Reusable sqlcmd scripts (check_permissions, grant_permissions, configure_tempdb)
-│   └── extra/                            # Post-installation maintenance, AD Kerberos/gMSA scripts, ReOpenFileShim & CA GUI hub
+│   ├── solutions/                        # Self-compiling SharePoint Farm Solutions (.wsp) built via built-in csc.exe/makecab.exe
+│   │   └── SPAdminExtensions/            # 50-language Central Admin extensions: HNSC/Path Site + DB wizard, Rename Site/DB, Kerberos/SPN diagnostics & Foundation Services Ribbon
+│   └── extra/                            # Post-installation maintenance, single-file AD/Kerberos GUI+CLI, ReOpenFileShim & tools
 │       ├── sp2013-reopenfile-shim/       # C# source for zero-DLL-modification SP2013.ReOpenFileShim (v1.0.1.0)
 │       └── spf2013-ca-gui/               # Foundation Services Hub extension for SPF2013 Central Administration
 │
@@ -194,16 +197,17 @@ All SharePoint maintenance scripts in `scripts/extra/` dynamically detect the in
 
 | Script | Category | Purpose |
 |---|---|---|
-| `Initialize-SPF2013KerberosAD.ps1` | Active Directory / Kerberos | Standalone, idempotent AD provisioning script (RSAT + ADSI fallback, `-WhatIf` support): creates nested OUs, 6 SharePoint accounts (`AES128/256`), `HTTP` SPNs on `sp-apppool` (keeping CA on NTLM), optional SQL gMSA + KDS + `MSSQLSvc` SPNs, optional Constrained Delegation, and `setspn -X` duplicate check. |
+| `Initialize-SPF2013KerberosAD.ps1` | Active Directory / Kerberos | Standalone single-file GUI + CLI AD provisioning tool (RSAT + ADSI fallback, `-WhatIf`, CLI preview copy, KDS Root Key option, HNSC host parsing, password generator & live AD/SPN audit): creates nested OUs, 6 SharePoint accounts (`AES128/256`), `HTTP` SPNs on `sp-apppool`, optional SQL gMSA + `MSSQLSvc` SPNs, and `setspn -X` duplicate check. |
+| `solutions/SPAdminExtensions/Deploy-SPAdminExtensionsWsp.ps1` | Central Admin (`.wsp`) | Compiles (`csc.exe` + `makecab.exe`) and deploys 50-language `SPAdminExtensions.wsp` to Central Administration (SP2013+) and enables CA MUI: adds GUI forms for HNSC/Path Site + Content DB creation (`CreateSiteWithDb.aspx`), HNSC URL/Title/SQL Content DB rename (`RenameSiteAndDb.aspx`), Kerberos/SPN/DNS diagnostics & delegated SPN editor (`KerberosDiagnostics.aspx`), and a `New (Foundation)` Ribbon menu (`CreateFoundationServiceApp.aspx`). |
 | `Initialize-KdsRootKey.ps1` | Active Directory | Creates and verifies the AD KDS Root Key required for Group Managed Service Accounts (gMSA). |
 | `New-SqlGmsaAccount.ps1` | Active Directory / SQL | Creates AD gMSA accounts for SQL Server Engine and Agent and registers Kerberos `MSSQLSvc` SPNs. |
 | `Install-SP2013ReOpenFileShim.ps1` | Compatibility (`SP2013`) | Compiles and installs/removes the zero-DLL-modification `SP2013.ReOpenFileShim v1.0.1.0` (`AppDomainManager` + `RtlGetVersion`) for SharePoint 2013 on Windows Build `>= 17763` (`WS2019`–`WS2025`, `Win10`/`11`). |
 | `Install-SPF2013CentralAdminGui.ps1` | Central Admin (`SPF2013`) | Installs or removes the Foundation Services Hub extension page in SharePoint Foundation 2013 Central Administration. |
 | `Get-SPDatabaseStatus.ps1` | Diagnostics | Lists all SharePoint databases, schema versions, and `NeedsUpgrade` status. |
-| `Upgrade-SPDatabases.ps1` | Maintenance | Detects databases requiring schema updates and runs `Upgrade-SPContentDatabase` / `$db.Upgrade($true)` after confirmation. |
-| `Initialize-SPStateService.ps1` | Services | Provisions or repairs the **State Service** application, database, and proxy (*SharePoint Server editions*). |
+| `Upgrade-SPDatabases.ps1` | Maintenance | Detects databases requiring schema updates (`NeedsUpgrade` / `IsBackwardsCompatible=False`) and runs `Upgrade-SPContentDatabase` + `psconfig.exe -cmd upgrade -inplace b2b` safely after confirmation. |
+| `Initialize-SPStateService.ps1` | Services | Provisions or repairs the **State Service** application, database, and proxy (*SharePoint Server editions & SPF2013*). |
 | `Repair-SPServices.ps1` | Services | Validates backwards compatibility and upgrades service application proxies across the farm. |
-| `Repair-SPDistributedCache.ps1` | Services | Repairs, re-provisions, and starts the AppFabric Distributed Cache service instance (`2013`–`2019`; detects built-in cache on `SPSSE`). |
+| `Repair-SPDistributedCache.ps1` | Services | Repairs, re-provisions, and hardens AppFabric Distributed Cache (`backgroundGC`, firewall ICMP/22233–22236, `Delayed Start` + `sc.exe failure` recovery, `3000 ms` timeouts & `MaxConnectionsToServer` vCPU scaling). |
 | `Clear-SPConfigCache.ps1` | Maintenance | Stops `SPTimerV4`, clears cached XML configuration files for the active Farm GUID, resets `cache.ini`, and restarts Timer/IIS. |
 | `Run-PSConfigUpgrade.ps1` | Maintenance | Runs `PSConfig.exe` in-place `b2b` upgrade with feature, help, and application resource registration. |
 
@@ -217,7 +221,7 @@ The repository includes an automated validation suite (also executed on every pu
 # 1. Validate JSON catalogs, SHA-256 hashes, 50-locale key/LCID/placeholder parity, UTF-8/BOM encoding, doc links & CHANGELOG/version sync
 python3 -B tests/validate_catalogs.py
 
-# 2. Validate PowerShell AST across all 41 .ps1 files, PS 2.0 compatibility, duplicate functions, call sites & 23 unit/regression tests
+# 2. Validate PowerShell AST across all 43 .ps1 files, PS 2.0 compatibility, duplicate functions, call sites & 34 unit/regression tests
 pwsh -NoProfile -NonInteractive -File tests/SPInstaller.Tests.ps1
 ```
 
@@ -227,8 +231,9 @@ pwsh -NoProfile -NonInteractive -File tests/SPInstaller.Tests.ps1
 
 All documentation resides in the [`doc/`](.) directory:
 
-- **[CHANGELOG.md](CHANGELOG.md)** — Full release history in Polish (covering all three development stages from `2026-06-10` through `v3.0.8` / `2026-11-30`).
+- **[CHANGELOG.md](CHANGELOG.md)** — Full release history in Polish (covering all three development stages from `2026-06-10` through `v3.1.0` / `2026-12-30`).
 - **[KERBEROS-SPF2013-SEARCH-GUI.en.md](KERBEROS-SPF2013-SEARCH-GUI.en.md)** / **[PL](KERBEROS-SPF2013-SEARCH-GUI.pl.md)** — Complete Windows Server GUI guide for network, DNS, Firewall, AD, SQL, IIS (`useAppPoolCredentials`), Central Admin, and Windows Client Kerberos SSO for SharePoint Foundation 2013 + Dedicated Search.
+- **[SETUP-ACCOUNT-VS-NAMED-ADMIN.en.md](SETUP-ACCOUNT-VS-NAMED-ADMIN.en.md)** / **[PL](SETUP-ACCOUNT-VS-NAMED-ADMIN.pl.md)** — Why SharePoint (`2010`–`SPSSE`) requires a dedicated setup account (`sp-install`) instead of a named admin account in `SP-Admins` (SQL ownership, `Add-SPShellAdmin` group limitation, offboarding, PAM audit model, permission matrix, and migration steps).
 - **[RETIRED-SHAREPOINT-FEATURES-AND-MEDIA.en.md](RETIRED-SHAREPOINT-FEATURES-AND-MEDIA.en.md)** / **[PL](RETIRED-SHAREPOINT-FEATURES-AND-MEDIA.pl.md)** — Comprehensive catalog of pulled Microsoft Download Center media/CUs (e.g., 15 localized `SPS2013` base images including `pl-PL`, SHA-1 purge, `WebPI`) and retired SharePoint technologies (*SkyDrive Pro / `groove.exe`*, *SharePoint Store / Add-ins*, *Access Services*, *InfoPath*, *Silverlight BI*, *FIM*, etc.).
 - **[UNSUPPORTED-SHAREPOINT-EDITIONS.en.md](UNSUPPORTED-SHAREPOINT-EDITIONS.en.md)** / **[PL](UNSUPPORTED-SHAREPOINT-EDITIONS.pl.md)** — Full 7-edition × 9-OS compatibility matrix, client OS provisions, Hive 16 / WS2025 notes, and technical root-cause analyses.
 - **[STANDALONE-WS2016-VS-WS2012R2.en.md](STANDALONE-WS2016-VS-WS2012R2.en.md)** / **[PL](STANDALONE-WS2016-VS-WS2012R2.pl.md)** — Step-by-step manual runbook for SharePoint 2013 Stand-alone on Windows Server 2016–2025 vs Windows Server 2012 R2.
@@ -245,7 +250,7 @@ Dedicated per-edition historical changelogs reconstructing Service Packs, Featur
 | SharePoint Server 2013 | **[CU-CHANGELOG-SPS2013.md](CU-CHANGELOG-SPS2013.md)** | `15.0.5545.1000` (`KB5002381`, Apr 2023) | EOL `2023-04-11` |
 | SharePoint Server 2016 | **[CU-CHANGELOG-SPS2016.md](CU-CHANGELOG-SPS2016.md)** | `16.0.5565.1001` (`KB5002905` + `KB5002906`, Aug 2026) | EOL `2026-07-14` |
 | SharePoint Server 2019 | **[CU-CHANGELOG-SPS2019.md](CU-CHANGELOG-SPS2019.md)** | `16.0.10417.20198` (`KB5002894` + `KB5002896`, Aug 2026) | EOL `2026-07-14` |
-| SharePoint Server Subscription Edition | **[CU-CHANGELOG-SPSSE.md](CU-CHANGELOG-SPSSE.md)** | `16.0.20326.20278` (`KB5002945`, Nov 2026 / `26H2`) | Active (*Modern Lifecycle*) |
+| SharePoint Server Subscription Edition | **[CU-CHANGELOG-SPSSE.md](CU-CHANGELOG-SPSSE.md)** | `16.0.20326.20440` (`KB5002953`, Dec 2026 / `26H2`) | Active (*Modern Lifecycle*) |
 
 ---
 

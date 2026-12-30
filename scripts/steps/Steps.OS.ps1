@@ -42,7 +42,7 @@ function Stop-SPCbsFodReservicingBeforeReboot {
     param(
         [switch]$DrainTrustedInstaller
     )
-    # On Windows Server 2022/2025, LCUs (e.g. KB5136487/KB5136489) trigger background CBS FOD Reservicing
+    # On Windows Server 2022/2025, LCUs (e.g. KB5143584/KB5143580) trigger background CBS FOD Reservicing
     # (FCAcquirerWUClient -> wuauserv) right after FinalCommitPackagesState (wusa exit 3010).
     # Because wuauserv is Manual (Trigger-Start), TiWorker can restart wuauserv during the reboot countdown
     # and hang in WULib DownloadProgress, trapping TrustedInstaller in StopPending during OS shutdown for 15+ min.
@@ -770,7 +770,7 @@ function Install-SingleMsu {
             try {
                 New-Item -ItemType Directory -Path $tmpCabDir -Force -ErrorAction SilentlyContinue | Out-Null
                 # Classic CAB-wrapped .msu packages (magic 'MSCF', including WS2022/WS2025 .NET Framework MSUs
-                # such as KB5127687/KB5127690) fail with Exit code 50 (0x80070032 ERROR_NOT_SUPPORTED) when passed
+                # such as KB5137287/KB5137282) fail with Exit code 50 (0x80070032 ERROR_NOT_SUPPORTED) when passed
                 # directly to `dism /Online /Add-Package`. Only WIM-based UUP .msu packages (magic 'MSWIM' on
                 # Win11/WS2025 24H2+) support direct online .msu servicing; CAB MSUs must be expanded to .cab first.
                 $isWimMsu = $false
@@ -1545,7 +1545,7 @@ function Expand-Archive7z {
     $actual7z = $7zCandidates | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
 
     if (-not $actual7z) {
-        $7zInst = Get-DlFile "7z2603-x64.exe"
+        $7zInst = Get-DlFile "7z2607-x64.exe"
         if ($7zInst -and (Test-Path $7zInst)) {
             $isRoNet = $script:IsNetworkSource -and (-not (Test-SPDirectoryWritable -DirectoryPath $ScriptDir))
             $target7zDir = Join-Path ($(if ($isRoNet) { $script:LocalUnpackedDir } else { $UnpackedDir })) "7zip"
@@ -1560,7 +1560,7 @@ function Expand-Archive7z {
         }
     }
 
-    if (-not $actual7z) { throw "7-Zip engine not found in InstallersUnpacked\7zip and 7z2603-x64.exe not found in DL!" }
+    if (-not $actual7z) { throw "7-Zip engine not found in InstallersUnpacked\7zip and 7z2607-x64.exe not found in DL!" }
 
     if ($script:GUIController -and $script:GUIController.PSObject.Methods['Run7zWithProgress']) {
         $exitCode7z = $script:GUIController.Run7zWithProgress($actual7z, $ExtractMode, $Archive, $DestDir, $extra7zArgs.Trim(), "Extracting $ArchiveName", 0.0, 99.0)
@@ -2484,7 +2484,7 @@ function Invoke-DownloadPrerequisites {
     $doneMarker = Join-Path $StateDir "download_prerequisites.done"
     $hasSp = Test-Path (Get-DlFile "sharepoint.exe")
     $hasNet48 = Test-Path (Get-DlFile "NDP48-x86-x64-AllOS-ENU.exe")
-    $has7z = Test-Path (Get-DlFile "7z2603-x64.exe")
+    $has7z = Test-Path (Get-DlFile "7z2607-x64.exe")
 
     # If prerequisites were already downloaded, skip re-running
     if ((Test-Path $doneMarker) -and $hasSp -and $hasNet48 -and $has7z) {
@@ -2508,7 +2508,7 @@ function Invoke-DownloadPrerequisites {
         # Verify state after download window closes
         $hasSpAfter = Test-Path (Get-DlFile "sharepoint.exe")
         $hasNet48After = Test-Path (Get-DlFile "NDP48-x86-x64-AllOS-ENU.exe")
-        $has7zAfter = Test-Path (Get-DlFile "7z2603-x64.exe")
+        $has7zAfter = Test-Path (Get-DlFile "7z2607-x64.exe")
         $doneAfter = Test-Path $doneMarker
 
         if ($doneAfter -or ($hasSpAfter -and $hasNet48After -and $has7zAfter)) {
@@ -2743,28 +2743,18 @@ function Invoke-ExtractPrerequisites {
         Write-InstallLog "SharePoint ($cultDirName) and InstallersUnpacked installation files are already extracted." "Success"
         $accCfgFileEarly = Join-Path $StateDir "sp_accounts_config.json"
         if (($script:CurrentSelectedMode -eq "single-server-farm" -or $script:CurrentSelectedModeNumber -eq "3") -and (-not (Test-Path -LiteralPath $accCfgFileEarly))) {
-            if ((Test-Path -LiteralPath (Join-Path $StateDir "adds_environment.done")) -or ($script:GUIController -and $script:GUIController.IsRunning)) {
-                try {
-                    $accScriptAuto = Join-Path $ScriptDir "scripts\Show-SPAccountsKerberosGUI.ps1"
-                    if (Test-Path -LiteralPath $accScriptAuto) {
-                        . $accScriptAuto
-                        $autoAccCfg = Get-SPAccountsConfiguration -RootPath $ScriptDir -Mode "3"
-                        if ($autoAccCfg) {
-                            [System.IO.File]::WriteAllText($accCfgFileEarly, ($autoAccCfg | ConvertTo-Json -Depth 5), [System.Text.Encoding]::UTF8)
-                        }
-                    }
-                } catch { $null = $_ }
-            } elseif ($script:GUIController -and ($script:GUIController.PSObject.Methods['OpenAccountsKerberosDialog'])) {
-                $script:GUIController.OpenAccountsKerberosDialog()
-            } else {
-                $accScriptEarly = Join-Path $ScriptDir "scripts\Show-SPAccountsKerberosGUI.ps1"
-                if (Test-Path -LiteralPath $accScriptEarly) {
-                    . $accScriptEarly
-                    if (Get-Command Show-SPAccountsKerberosDialog -ErrorAction SilentlyContinue) {
-                        $null = Show-SPAccountsKerberosDialog -InstallMode "3" -UiLanguage $script:CurrentSelectedLanguage
+            try {
+                $accModAuto = Join-Path $ScriptDir "scripts\modules\SPInstaller.Accounts.ps1"
+                if (-not (Get-Command Get-SPAccountsConfiguration -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $accModAuto)) {
+                    . $accModAuto
+                }
+                if (Get-Command Get-SPAccountsConfiguration -ErrorAction SilentlyContinue) {
+                    $autoAccCfg = Get-SPAccountsConfiguration -RootPath $ScriptDir -Mode "3"
+                    if ($autoAccCfg) {
+                        [System.IO.File]::WriteAllText($accCfgFileEarly, ($autoAccCfg | ConvertTo-Json -Depth 5), [System.Text.Encoding]::UTF8)
                     }
                 }
-            }
+            } catch { $null = $_ }
         }
         return $true
     }
@@ -2774,14 +2764,14 @@ function Invoke-ExtractPrerequisites {
     $targetSpDir = Join-Path $targetSpRootDir $cultDirName
     $targetUnpackedDir = if ($isReadOnlyNet) { $script:LocalUnpackedDir } else { $UnpackedDir }
 
-    # Bootstrap 7-Zip into InstallersUnpacked\7zip directly via PowerShell from 7z2603-x64.exe
-    $SevenZipInstaller = Get-DlFile "7z2603-x64.exe"
+    # Bootstrap 7-Zip into InstallersUnpacked\7zip directly via PowerShell from 7z2607-x64.exe
+    $SevenZipInstaller = Get-DlFile "7z2607-x64.exe"
     $SevenZipFullDir = Join-Path $targetUnpackedDir "7zip"
     $SevenZipExe = Resolve-InstallPath "InstallersUnpacked\7zip\7z.exe"
 
     if (-not (Test-Path $SevenZipExe)) {
         Write-InstallLog "Extracting full 7-Zip version to InstallersUnpacked\7zip..." "Info"
-        if (-not $SevenZipInstaller -or -not (Test-Path $SevenZipInstaller)) { throw "Missing 7-Zip installer (7z2603-x64.exe) in $DlDir!" }
+        if (-not $SevenZipInstaller -or -not (Test-Path $SevenZipInstaller)) { throw "Missing 7-Zip installer (7z2607-x64.exe) in $DlDir!" }
         if (-not (Test-Path $SevenZipFullDir)) { New-Item -ItemType Directory -Path $SevenZipFullDir -Force | Out-Null }
         $run7zInst = if (Test-IsNetworkPath $SevenZipInstaller) { Copy-NetworkFileToLocalInstallDir -SourcePath $SevenZipInstaller } else { $SevenZipInstaller }
         $proc7z = Start-Process -FilePath $run7zInst -ArgumentList "/S /D=`"$SevenZipFullDir`"" -WindowStyle Hidden -PassThru
@@ -3026,28 +3016,18 @@ function Invoke-ExtractPrerequisites {
     Write-InstallLog "Extraction completed successfully." "Success"
     $accCfgFileEnd = Join-Path $StateDir "sp_accounts_config.json"
     if (($script:CurrentSelectedMode -eq "single-server-farm" -or $script:CurrentSelectedModeNumber -eq "3") -and (-not (Test-Path -LiteralPath $accCfgFileEnd))) {
-        if ((Test-Path -LiteralPath (Join-Path $StateDir "adds_environment.done")) -or ($script:GUIController -and $script:GUIController.IsRunning)) {
-            try {
-                $accScriptAutoEnd = Join-Path $ScriptDir "scripts\Show-SPAccountsKerberosGUI.ps1"
-                if (Test-Path -LiteralPath $accScriptAutoEnd) {
-                    . $accScriptAutoEnd
-                    $autoAccCfgEnd = Get-SPAccountsConfiguration -RootPath $ScriptDir -Mode "3"
-                    if ($autoAccCfgEnd) {
-                        [System.IO.File]::WriteAllText($accCfgFileEnd, ($autoAccCfgEnd | ConvertTo-Json -Depth 5), [System.Text.Encoding]::UTF8)
-                    }
-                }
-            } catch { $null = $_ }
-        } elseif ($script:GUIController -and ($script:GUIController.PSObject.Methods['OpenAccountsKerberosDialog'])) {
-            $script:GUIController.OpenAccountsKerberosDialog()
-        } else {
-            $accScriptEnd = Join-Path $ScriptDir "scripts\Show-SPAccountsKerberosGUI.ps1"
-            if (Test-Path -LiteralPath $accScriptEnd) {
-                . $accScriptEnd
-                if (Get-Command Show-SPAccountsKerberosDialog -ErrorAction SilentlyContinue) {
-                    $null = Show-SPAccountsKerberosDialog -InstallMode "3" -UiLanguage $script:CurrentSelectedLanguage
+        try {
+            $accModAutoEnd = Join-Path $ScriptDir "scripts\modules\SPInstaller.Accounts.ps1"
+            if (-not (Get-Command Get-SPAccountsConfiguration -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $accModAutoEnd)) {
+                . $accModAutoEnd
+            }
+            if (Get-Command Get-SPAccountsConfiguration -ErrorAction SilentlyContinue) {
+                $autoAccCfgEnd = Get-SPAccountsConfiguration -RootPath $ScriptDir -Mode "3"
+                if ($autoAccCfgEnd) {
+                    [System.IO.File]::WriteAllText($accCfgFileEnd, ($autoAccCfgEnd | ConvertTo-Json -Depth 5), [System.Text.Encoding]::UTF8)
                 }
             }
-        }
+        } catch { $null = $_ }
     }
     return $true
 }
@@ -4026,7 +4006,7 @@ function Invoke-SinglePrerequisite {
                 $vc14 = Resolve-InstallPath "DL\prerequisities-2019\vc_redist.v14.x64.exe" "DL\prerequisities-2016\vc_redist.v14.x64.exe"
             }
             $vcStepNum = if ($activeEd -eq "SPSSE") { "1" } else { "12" }
-            Invoke-Installer $vc14 "/install /passive /norestart" $vcStepNum "Visual C++ v14 Redistributable (2015-2026, x64 - 14.52.37029)"
+            Invoke-Installer $vc14 "/install /passive /norestart" $vcStepNum "Visual C++ v14 Redistributable (2015-2026, x64 - 14.52.37025)"
             Set-Content -Path (Join-Path $StateDir "prerequisites.done") -Value (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') -Force -Encoding UTF8
         }
     }

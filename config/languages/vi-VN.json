@@ -830,48 +830,48 @@
         "Name": "Kiểm tra khởi động lại hệ thống (sau Cập nhật SharePoint CU {0})",
         "Phase": "Khởi động lại hệ thống"
       },
-      "kb5131083": {
-        "Name": "2026-11 Cập nhật Servicing Stack — SSU cho Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Cập nhật Servicing Stack — SSU cho Windows Server 2016 x64 (KB5134638)",
         "Phase": "Cập nhật HĐH"
       },
-      "kb5131291": {
-        "Name": "2026-11 Bản cập nhật tích lũy cho Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Bản cập nhật tích lũy cho Windows Server 2016 x64 (KB5143581)",
         "Phase": "Cập nhật HĐH"
       },
-      "kb5127684": {
-        "Name": "2026-10 Bản cập nhật tích lũy cho .NET Framework 4.8 trên Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Bản cập nhật tích lũy cho .NET Framework 4.8 trên Windows Server 2016 x64 (KB5137295)",
         "Phase": "Cập nhật HĐH"
       },
-      "kb5136490": {
-        "Name": "2026-11 Bản cập nhật tích lũy cho Windows Server 2019 x64 (KB5136490 — thay thế KB5131085)",
+      "kb5143582": {
+        "Name": "2026-12 Bản cập nhật tích lũy cho Windows Server 2019 x64 (KB5143582 — thay thế KB5134640)",
         "Phase": "Cập nhật HĐH"
       },
-      "kb5127685": {
-        "Name": "2026-10 Bản cập nhật tích lũy cho .NET Framework 3.5 & 4.8 trên Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Bản cập nhật tích lũy cho .NET Framework 3.5 & 4.8 trên Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "Cập nhật HĐH"
       },
-      "kb5136487": {
-        "Name": "2026-11 Bản cập nhật tích lũy cho Windows Server 2022 21H2 x64 (KB5136487 — thay thế KB5131090)",
+      "kb5143584": {
+        "Name": "2026-12 Bản cập nhật tích lũy cho Windows Server 2022 21H2 x64 (KB5143584 — thay thế KB5133464)",
         "Phase": "Cập nhật HĐH"
       },
-      "kb5127687": {
-        "Name": "2026-10 Bản cập nhật tích lũy cho .NET Framework 3.5 & 4.8 trên Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Bản cập nhật tích lũy cho .NET Framework 3.5 & 4.8 trên Windows Server 2022 x64 (KB5137287)",
         "Phase": "Cập nhật HĐH"
       },
       "kb5043080": {
         "Name": "2024-09 Bản cập nhật tích lũy điểm kiểm tra cho hệ thống 24H2 x64 (KB5043080)",
         "Phase": "Cập nhật HĐH"
       },
-      "kb5136489": {
-        "Name": "2026-11 Bản cập nhật tích lũy cho Windows Server 2025 24H2 x64 (KB5136489 — thay thế KB5131080)",
+      "kb5143580": {
+        "Name": "2026-12 Bản cập nhật tích lũy cho Windows Server 2025 24H2 x64 (KB5143580 — thay thế KB5134635)",
         "Phase": "Cập nhật HĐH"
       },
-      "kb5132061": {
-        "Name": "2026-11 Bản cập nhật tích lũy cho Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Bản cập nhật tích lũy cho Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "Cập nhật HĐH"
       },
-      "kb5127690": {
-        "Name": "2026-10 Bản cập nhật tích lũy cho .NET Framework 3.5 & 4.8.1 trên 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 Bản cập nhật tích lũy cho .NET Framework 3.5 & 4.8.1 trên 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "Cập nhật HĐH"
       },
       "kb4490628": {
@@ -977,6 +977,17 @@
     "SqlDiagStep4": "4. Mức độ sẵn sàng SQL",
     "SqlDiagSection1Title": "1. Tham số SQL Server (Mạng, Phiên bản, CSDL mẫu 'model', MAXDOP, Song song, RAM)",
     "SqlDiagSection2Title": "2. Tài khoản & Quyền trên SQL Server (Tài khoản cài đặt và Tài khoản dịch vụ Farm)",
+    "SqlDiagTabParams": "1. Tham số SQL & Tài khoản",
+    "SqlDiagTabDatabasesFmt": "2. Cơ sở dữ liệu & Farm hiện có ({0})",
+    "SqlDiagSection3Title": "Cơ sở dữ liệu người dùng hiện có trên SQL Server (Chủ sở hữu & Tài khoản Farm phát hiện được)",
+    "SqlDiagColDbType": "Loại",
+    "SqlDiagColDbName": "Cơ sở dữ liệu",
+    "SqlDiagColDbOwner": "Chủ sở hữu (Người tạo)",
+    "SqlDiagColDbAccounts": "Tài khoản Farm / DB phát hiện được",
+    "SqlDiagColDbCompatSize": "Tương thích / Dung lượng",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "Không tìm thấy cơ sở dữ liệu người dùng nào trên SQL Server này (instance sạch).",
+    "SqlDiagDbNotConnected": "Kết nối SQL Server để kiểm tra các cơ sở dữ liệu hiện có, chủ sở hữu và tài khoản farm.",
     "SqlDiagColCat": "Loại",
     "SqlDiagColParam": "Tham số SQL / Mạng",
     "SqlDiagColCurrent": "Giá trị hiện tại",
@@ -997,6 +1008,9 @@
     "SqlDiagStatusWarn": "⚠ CẢNH BÁO",
     "SqlDiagStatusFail": "✕ LỖI",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (tự động)",
+    "SqlDiagStatusOkOpt": "✓ OK (tùy chọn)",
+    "SqlDiagStatusCheck": "? KIỂM TRA",
     "SqlDiagPillMode1": "[M1: FARM] Đầy đủ / Farm",
     "SqlDiagPillMode2": "[M2: AUTO] Độc lập",
     "SqlDiagPillMode3": "[M3: 1-SRV] Farm máy chủ đơn",
@@ -1011,6 +1025,19 @@
     "SqlDiagMsgApplyingFmt": "Đang áp dụng cấu hình trên SQL Server ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] Đã cấu hình thành công tài khoản '{0}' và tham số SQL (MAXDOP=1, model=120)!",
     "SqlDiagMsgApplyErrPrefix": "[X] Lỗi",
+    "SqlDiagTipRowHint": "ℹ Di chuột vào bất kỳ dòng nào để xem mô tả, trạng thái trước khi áp dụng SQL & các giá trị khác",
+    "SqlDiagTipSecAssessment": "Đánh giá",
+    "SqlDiagTipSecBefore": "Trước khi áp dụng trên SQL",
+    "SqlDiagTipSecCurrent": "Giá trị hiện tại",
+    "SqlDiagTipSecApplyEffect": "Tác động khi áp dụng trên SQL",
+    "SqlDiagTipSecPossible": "Các giá trị có thể khác",
+    "SqlDiagTipStateChanged": "ĐÃ THAY ĐỔI khi áp dụng trên SQL",
+    "SqlDiagTipStateUnchanged": "Không đổi (giá trị giữ nguyên)",
+    "SqlDiagTipStateNotRun": "Chưa chạy trong phiên này (trạng thái ban đầu)",
+    "SqlDiagTipStateNotManaged": "Không bị thay đổi bởi áp dụng trên SQL",
+    "SqlDiagMsgApplyChangedFmt": "[OK] Áp dụng trên SQL hoàn tất — đã đổi ({0}): {1}. Di chuột lên dòng để so sánh trước/sau.",
+    "SqlDiagMsgApplyNoChange": "[OK] Áp dụng trên SQL hoàn tất — 0 thay đổi (mọi thiết lập SQL đã chọn đều đã được cấu hình).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Hoàn tất nhưng không đổi tham số máy chủ — đổi MAXDOP, model và Cost/CLR cần quyền sysadmin.",
     "SqlDiagProgressStep1": "Bước 1/4: Mạng, địa chỉ IP, cổng TCP và bí danh SQL Client...",
     "SqlDiagProgressStep2": "Bước 2/4: Phiên bản SQL, mức tương thích CSDL 'model' (120), MAXDOP và Song song...",
     "SqlDiagProgressStep3": "Bước 3/4: Đang xác minh quyền tài khoản trên SQL Server (dbcreator, securityadmin)...",
@@ -1172,7 +1199,7 @@
     "AccKerbColRole": "Vai trò tài khoản",
     "AccKerbColAccount": "Tài khoản (MIỀN\\người_dùng hoặc gMSA$)",
     "AccKerbColDesc": "Quyền bắt buộc & Mục đích",
-    "AccKerbRoleInstall": "Tài khoản cài đặt (sp-install):",
+    "AccKerbRoleInstall": "Tài khoản cài đặt (sp-installer):",
     "AccKerbDescInstall": "Quản trị viên cục bộ + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Tài khoản Farm (sp-farm):",
     "AccKerbDescFarm": "Tài khoản dịch vụ ConfigDB, Quản trị trung tâm & SPTimerV4",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Danh sách tải xuống thành phần kèm hộp kiểm chọn riêng lẻ [v].\nBật/tắt các hộp kiểm ở cột đầu tiên để chọn hoặc bỏ qua thủ công từng tệp cụ thể. Nhấp chuột phải vào một dòng để mở bài viết KB hoặc sao chép URL tải xuống.\n\nVí dụ: Bỏ chọn thủ công SSMS nếu không cần công cụ quản lý SQL trên máy chủ này.",
       "ExtractShowAll": "Hiển thị cả những gói đã được giải nén sẵn sàng cùng với các gói vẫn cần giải nén.\nMặc định không chọn để giữ giao diện tập trung vào các mục đang chờ chuẩn bị.\n\nVí dụ: Tích chọn để kiểm tra thư mục đích và trạng thái sẵn sàng của mọi trình cài đặt đã giải nén.",
       "AutoLogon": "Tự động đăng nhập tài khoản Windows hiện tại sau các lần khởi động lại theo yêu cầu của Windows Updates, nâng cấp AD DS và trình cài đặt SharePoint.\nTạm thời thiết lập Winlogon AutoAdminLogon trong lúc cài đặt và tự động dọn sạch khi hoàn tất để chạy xuyên suốt không cần tương tác.\n\nVí dụ: Bật trên máy ảo (Chế độ 3 cần nhiều lần khởi động lại), nhập mật khẩu tài khoản hiện tại ở ô bên cạnh và để quá trình cài đặt tự chạy đến khi xong.",
-      "AutoLogonPassword": "Mật khẩu của người dùng Windows đang đăng nhập, chỉ dùng riêng cho cơ chế AutoLogon qua các lần khởi động lại khi cài đặt.\nPhải khớp với mật khẩu Windows hiện tại của người dùng tương tác đang hoạt động.\n\nVí dụ: Mật khẩu của sp-install hoặc Administrator (ví dụ: q1! trong máy ảo lab).",
+      "AutoLogonPassword": "Mật khẩu của người dùng Windows đang đăng nhập, chỉ dùng riêng cho cơ chế AutoLogon qua các lần khởi động lại khi cài đặt.\nPhải khớp với mật khẩu Windows hiện tại của người dùng tương tác đang hoạt động.\n\nVí dụ: Mật khẩu của sp-installer hoặc Administrator (ví dụ: q1! trong máy ảo lab).",
       "InstallStepsSelect": "Cột chọn bước cài đặt [v].\nTích chọn hoặc bỏ chọn các bước đưa vào lần chạy (các phần phụ thuộc bắt buộc được tự động chọn và các bước đã hoàn tất sẽ bị bỏ qua). Nhấp tiêu đề cột [v] để bật/tắt tất cả các bước cùng lúc.\n\nVí dụ: Bỏ chọn SSMS hoặc ULS Viewer nếu không cần công cụ quản trị trên máy chủ này.",
       "WizardRunLive": "Chạy trực tiếp PSConfig và các lệnh bảo trì ngay trong Thẻ 2 của cửa sổ này với tiến độ theo thời gian thực và tự động phân tích lỗi PSCDiagnostics.\nBỏ chọn để khởi chạy PSConfig.exe trong cửa sổ dòng lệnh cổ điển riêng biệt.\n\nVí dụ: Đã chọn (khuyến nghị) để theo dõi tiến độ bước 1–10 và chẩn đoán nguyên nhân gốc ngay lập tức.",
       "WizardOpNewFarm": "Tạo một farm máy chủ SharePoint hoàn toàn mới (psconfig -cmd configdb -create).\nTạo mới cơ sở dữ liệu cấu hình (SharePoint_Config) và CSDL nội dung Central Administration trên SQL Server đích. Dùng trên máy chủ đầu tiên của farm.\n\nVí dụ: Thiết lập ban đầu cho Farm máy chủ đơn Chế độ 3 mới hoặc nút đầu tiên của farm nhiều máy chủ.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Nhà cung cấp xác thực Windows cho Central Administration (NTLM hoặc Negotiate/Kerberos).\nNTLM hoạt động ngay mà không cần SPN. Negotiate (Kerberos) cung cấp bảo mật và ủy quyền mạnh hơn nhưng yêu cầu HTTP SPN hợp lệ trong Active Directory.\n\nVí dụ: NTLM (mặc định an toàn nhất) hoặc Negotiate (Kerberos) trong môi trường bắt buộc Kerberos.",
       "WizardSkipHelp": "Bỏ qua lệnh 'psconfig -cmd helpcollections -installall' (cài đặt bộ sưu tập trợ giúp tích hợp của SharePoint).\nTiết kiệm khoảng 1–3 phút khi cấu hình farm. Tiện lợi cho việc dựng lại lab nhanh; hãy bỏ chọn trong môi trường sản xuất.\n\nVí dụ: Chọn cho máy ảo kiểm thử nhanh; bỏ chọn cho triển khai sản xuất đầy đủ.",
       "WizardSaveJson": "Lưu các tham số cấu hình farm vào tệp trả lời JSON có thể tái sử dụng (sp_farm_config.json) trong thư mục trạng thái.\nCho phép tải lại chính xác cùng tên CSDL, cổng và tài khoản về sau qua nút 'Tải JSON...'.\n\nVí dụ: Chọn khi chuẩn hóa quy trình triển khai lặp lại giữa môi trường dev, staging và prod.",
-      "AccInstall": "Tài khoản cài đặt (Setup / Installer Account, ví dụ: sp-install) dùng để chạy SharePoint Setup, PSConfig và quản trị PowerShell.\n\nCài đặt tài khoản bổ sung (ngoài người dùng AD mặc định):\n• AD: PasswordNeverExpires, CannotChangePassword; với Kerberos: TrustedForDelegation + mã hóa AES128/AES256/RC4 (OU SharePoint).\n• Nhóm Windows: Administrators cục bộ, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: đăng nhập Windows + vai trò dbcreator & securityadmin (thêm sysadmin trong lab Chế độ 3).\n• SharePoint: Quản trị viên Tập hợp trang web chính mặc định cho trang gốc (tách biệt với các IIS AppPool).\n\nVí dụ: SPFARM\\sp-install (Chế độ 3) hoặc CORP\\sp-install (Chế độ 1).",
+      "AccInstall": "Tài khoản cài đặt (Setup / Installer Account, ví dụ: sp-installer) dùng để chạy SharePoint Setup, PSConfig và quản trị PowerShell.\n\nCài đặt tài khoản bổ sung (ngoài người dùng AD mặc định):\n• AD: PasswordNeverExpires, CannotChangePassword; với Kerberos: TrustedForDelegation + mã hóa AES128/AES256/RC4 (OU SharePoint).\n• Nhóm Windows: Administrators cục bộ, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: đăng nhập Windows + vai trò dbcreator & securityadmin (thêm sysadmin trong lab Chế độ 3).\n• SharePoint: Quản trị viên Tập hợp trang web chính mặc định cho trang gốc (tách biệt với các IIS AppPool).\n\nVí dụ: SPFARM\\sp-installer (Chế độ 3) hoặc CORP\\sp-installer (Chế độ 1).",
       "AccAppPool": "Danh tính Nhóm ứng dụng Web IIS (ví dụ: sp-apppool) chạy các tiến trình w3wp.exe phục vụ trang SharePoint cho người dùng cuối.\n\nCài đặt tài khoản bổ sung (ngoài người dùng AD mặc định):\n• AD: PasswordNeverExpires, CannotChangePassword; với Kerberos: TrustedForDelegation, AES128/AES256/RC4 và các SPN HTTP/<host> + HTTP/<host>.<domain> (OU SharePoint).\n• Nhóm Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (cố tình loại trừ khỏi Administrators và WSS_ADMIN_WPG).\n• SQL Server: đăng nhập Windows (CONNECT SQL ở Chế độ 1; sysadmin trong lab Chế độ 3) + db_owner trên CSDL nội dung (do SharePoint cấp).\n• SharePoint: đăng ký làm Tài khoản được quản lý (SPManagedAccount).\n\nVí dụ: SPFARM\\sp-apppool (tách biệt tiến trình nội dung web khỏi quyền quản trị farm).",
       "AccServices": "Danh tính Nhóm ứng dụng dịch vụ SharePoint (ví dụ: sp-services) chạy MMS, Secure Store, BDC, App Management và User Profile Service.\n\nCài đặt tài khoản bổ sung (ngoài người dùng AD mặc định):\n• AD: PasswordNeverExpires, CannotChangePassword; với Kerberos: TrustedForDelegation + mã hóa AES128/AES256/RC4 (OU SharePoint).\n• Nhóm Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (cố tình loại trừ khỏi Administrators và WSS_ADMIN_WPG).\n• SQL Server: đăng nhập Windows (CONNECT SQL ở Chế độ 1; sysadmin trong lab Chế độ 3).\n• SharePoint: đăng ký làm Tài khoản được quản lý cho nhóm 'SharePoint Web Services Default'.\n\nVí dụ: SPFARM\\sp-services (tách biệt theo thực hành tốt nhất khỏi sp-apppool và sp-farm).",
       "AccSearch": "Tài khoản Dịch vụ Tìm kiếm SharePoint chuyên dụng (ví dụ: sp-search) cho dịch vụ OSearch / Host Controller và nhóm ứng dụng Search.\n\nCài đặt tài khoản bổ sung (ngoài người dùng AD mặc định):\n• AD: PasswordNeverExpires, CannotChangePassword; với Kerberos: TrustedForDelegation + mã hóa AES128/AES256/RC4 (OU SharePoint).\n• Nhóm Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (cố tình loại trừ khỏi Administrators và WSS_ADMIN_WPG).\n• SQL Server: đăng nhập Windows (CONNECT SQL ở Chế độ 1; sysadmin trong lab Chế độ 3).\n• SharePoint: đăng ký làm Tài khoản được quản lý, gán cho Search Service và 'SharePoint Search Service Pool'.\n\nVí dụ: SPFARM\\sp-search (cô lập khối lượng công việc tìm kiếm khỏi các ứng dụng dịch vụ khác).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Chế độ xác thực người dùng cho Ứng dụng Web mới.\n• Claims NTLM — tiêu chuẩn khuyến nghị (hoạt động ngay mà không cần SPN).\n• Claims Kerberos (Negotiate) — bảo mật và ủy quyền mạnh nhất, yêu cầu HTTP SPN.\n• Classic NTLM — chế độ cũ chỉ dành cho SP 2010.\n\nVí dụ: Claims NTLM (phổ biến nhất) hoặc Claims Kerberos trong các miền đã cấu hình Kerberos.",
       "WizardWaDb": "Tên Cơ sở dữ liệu nội dung (Content Database) trên SQL Server lưu trữ toàn bộ tài liệu, danh sách và trang của Ứng dụng Web này.\n\nVí dụ: WSS_Content (mặc định), WSS_Content_Intranet hoặc SP_Content_Portal80.",
       "WizardSiteTitle": "Tiêu đề hiển thị của Tập hợp trang web gốc trên tiêu đề cổng thông tin và thẻ trình duyệt.\nCó thể đổi lại bất kỳ lúc nào trong Cài đặt trang web (Site Settings).\n\nVí dụ: SharePoint Intranet, Cổng thông tin doanh nghiệp hoặc Phòng lab SP2013.",
-      "WizardSiteAdmin1": "Quản trị viên Tập hợp trang web chính có toàn quyền kiểm soát đối với trang gốc mới.\nThường là tài khoản cài đặt (sp-install) hoặc quản trị viên SharePoint được chỉ định theo định dạng MIỀN\\người_dùng.\n\nVí dụ: SPFARM\\sp-install hoặc CORP\\john.doe.",
+      "WizardSiteAdmin1": "Quản trị viên Tập hợp trang web chính có toàn quyền kiểm soát đối với trang gốc mới.\nThường là tài khoản cài đặt (sp-installer) hoặc quản trị viên SharePoint được chỉ định theo định dạng MIỀN\\người_dùng.\n\nVí dụ: SPFARM\\sp-installer hoặc CORP\\john.doe.",
       "WizardSiteAdmin2": "Quản trị viên Tập hợp trang web dự phòng tùy chọn.\nKhuyến nghị trong môi trường sản xuất phòng trường hợp tài khoản quản trị chính bị khóa hoặc không khả dụng; có thể để trống trong phòng lab.\n\nVí dụ: Để trống trong lab, hoặc SPFARM\\Administrator / CORP\\sp-admin2 trong sản xuất.",
       "WizardSiteTemplate": "Mẫu khởi đầu cho Tập hợp trang web gốc, xác định bố cục, thư viện và các tính năng được kích hoạt.\n• STS#0 — Trang nhóm cổ điển (hỗ trợ mọi phiên bản SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — Mẫu hiện đại (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Xuất bản, Trung tâm tài liệu, Wiki (SharePoint Server).\n\nVí dụ: STS#0 - Team Site (Classic) cho SP 2010–2016, hoặc STS#3 cho SP 2019/SE.",
       "WizardSiteLang": "Ngôn ngữ giao diện (LCID) của Tập hợp trang web gốc mới tạo.\nLưu ý: Ngôn ngữ được chọn phải đã được cài đặt sẵn trong SharePoint (dưới dạng ngôn ngữ gốc hoặc Gói ngôn ngữ), nếu không việc tạo trang sẽ thất bại.\n\nVí dụ: 1033 - English (en-US) (luôn có sẵn) hoặc 1066 - Tiếng Việt (vi-VN) sau khi cài Gói ngôn ngữ tiếng Việt.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Tên NetBIOS ngắn của miền Active Directory (tối đa 15 ký tự, chữ in hoa, không dấu chấm), dùng trong đăng nhập MIỀN\\người_dùng.\nMọi chỉnh sửa sẽ tự động cập nhật tiền tố trong tất cả các trường tài khoản SharePoint và SQL bên dưới (bất kể tài khoản nằm trong các OU AD lồng nhau nào).\n\nVí dụ: SPFARM (cho spfarm.local) hoặc CORP (cho corp.company.local).",
       "AdPromoteDc": "Cài đặt Active Directory Domain Services (AD DS) + DNS và tự động nâng cấp máy chủ này thành Bộ điều khiển miền (DC) ở Chế độ 3 khi máy hiện đang nằm trong WORKGROUP.\nChỉ bỏ chọn nếu bạn dự định tự gia nhập một miền AD bên ngoài trước đó.\n\nVí dụ: Chọn cho các phòng lab Chế độ 3 độc lập (kích hoạt 1 lần khởi động lại tự động sau khi nâng cấp DC).",
       "AdDsrmPassword": "Mật khẩu quản trị viên Chế độ khôi phục dịch vụ thư mục (DSRM) bắt buộc khi nâng cấp thành Bộ điều khiển miền.\nChỉ sử dụng khi khởi động khôi phục AD (tách biệt với đăng nhập miền thông thường). Phải đáp ứng quy tắc độ phức tạp của Windows (8+ ký tự, chữ hoa/thường/chữ số/ký tự đặc biệt).\n\nVí dụ: Pa$$w0rd (trong lab) hoặc mật khẩu khôi phục mạnh lưu trong kho bảo mật.",
-      "AccountsPassword": "Mật khẩu ban đầu dùng khi cấp phát các tài khoản dịch vụ AD (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) và truyền vào cấu hình farm.\nTrong sản xuất, hãy đặt mật khẩu riêng cho từng tài khoản hoặc dùng gMSA ở nơi được hỗ trợ.\n\nVí dụ: q1! (mật khẩu lab mặc định trong AD cục bộ Chế độ 3) hoặc mật khẩu doanh nghiệp tuân thủ chính sách.",
+      "AccountsPassword": "Mật khẩu ban đầu dùng khi cấp phát các tài khoản dịch vụ AD (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) và truyền vào cấu hình farm.\nTrong sản xuất, hãy đặt mật khẩu riêng cho từng tài khoản hoặc dùng gMSA ở nơi được hỗ trợ.\n\nVí dụ: q1! (mật khẩu lab mặc định trong AD cục bộ Chế độ 3) hoặc mật khẩu doanh nghiệp tuân thủ chính sách.",
       "UseSqlGmsa": "Cấu hình SQL Server Engine và Agent chạy dưới Tài khoản dịch vụ được quản lý theo nhóm (gMSA kết thúc bằng '$', ví dụ: SPFARM\\sql-engine$) với tính năng tự động xoay vòng mật khẩu AD.\nYêu cầu Active Directory (WS 2012+) và Khóa gốc KDS. Loại bỏ việc bảo trì mật khẩu dịch vụ SQL thủ công.\n\nVí dụ: Bật trong môi trường AD tăng cường bảo mật để không phải tự quản lý mật khẩu SQL; bỏ chọn cho lab đơn giản.",
       "SpAuthMode": "Giao thức xác thực Windows đích cho các ứng dụng web SharePoint và chẩn đoán.\n• NTLM — thiết lập đơn giản nhất, không cần SPN hoặc ủy quyền.\n• Kerberos (Negotiate) — giảm tải cho DC và hỗ trợ ủy quyền hai bước (double-hop) tới SQL/BI, yêu cầu HTTP SPN.\n\nVí dụ: NTLM để cài đặt nhanh, hoặc Kerberos (Negotiate) khi sử dụng kết nối BI/SQL có ủy quyền.",
       "SqlAuthMode": "Giao thức xác thực đích cho kết nối từ SharePoint đến SQL Server.\nKhi đặt thành Kerberos, công cụ sẽ xác minh/đăng ký các SPN MSSQLSvc trên sql-engine và kiểm tra bảng sys.dm_exec_connections của SQL với auth_scheme = KERBEROS.\n\nVí dụ: NTLM (cho SQL cục bộ trên cùng máy chủ) hoặc Kerberos (khuyến nghị cho máy chủ SQL miền từ xa).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "Danh sách Gói ngôn ngữ SharePoint có hộp kiểm.\nNhấp vào bất kỳ dòng nào để bật hoặc tắt tải xuống Gói ngôn ngữ đó cùng với Công cụ kiểm lỗi (Proofing Tools) tương ứng.\n\nVí dụ: Chọn Tiếng Việt (vi-VN) và Tiếng Đức (de-DE), sau đó nhấp 'Áp dụng & Đóng'.",
       "ElevAdminUser": "Tên tài khoản có quyền quản trị viên cục bộ (Administrator) dùng để nâng quyền (UAC) tiến trình trình cài đặt.\nHỗ trợ cả cú pháp cục bộ (.\\Administrator) và miền (MIỀN\\người_dùng).\n\nVí dụ: .\\Administrator (quản trị cục bộ) hoặc SPFARM\\Administrator (quản trị miền).",
       "ElevAdminPass": "Mật khẩu của tài khoản Windows Administrator nêu trên, chỉ dùng duy nhất để khởi chạy tiến trình ở quyền nâng cao.\n\nVí dụ: Mật khẩu Administrator cục bộ (ví dụ: q1! trên máy ảo lab).",
-      "SharePointAdOu": "Đơn vị tổ chức Active Directory (OU) đích nơi các tài khoản dịch vụ SharePoint MỚI (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) sẽ được tạo.\nHỗ trợ đường dẫn OU lồng nhau tùy ý (ví dụ: OU=SharePoint,OU=ServiceAccounts) hoặc DN đầy đủ. Các tài khoản hiện có được tự động tìm thấy trên toàn cây miền và không bao giờ bị di chuyển khỏi OU hay nhóm bảo mật hiện tại.\n\nVí dụ: OU=SharePoint,OU=ServiceAccounts hoặc OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Đơn vị tổ chức Active Directory (OU) đích nơi các tài khoản dịch vụ SharePoint MỚI (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) sẽ được tạo.\nHỗ trợ đường dẫn OU lồng nhau tùy ý (ví dụ: OU=SharePoint,OU=ServiceAccounts) hoặc DN đầy đủ. Các tài khoản hiện có được tự động tìm thấy trên toàn cây miền và không bao giờ bị di chuyển khỏi OU hay nhóm bảo mật hiện tại.\n\nVí dụ: OU=SharePoint,OU=ServiceAccounts hoặc OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Đơn vị tổ chức Active Directory (OU) hoặc vùng chứa riêng biệt cho các tài khoản dịch vụ SQL Server MỚI (sql-engine / sql-agent, loại chuẩn hoặc gMSA) — độc lập với tài khoản SharePoint.\nHỗ trợ các OU lồng nhau và vùng chứa gMSA tích hợp (CN=Managed Service Accounts). Các tài khoản SQL hiện có ở bất kỳ OU nào đều được phát hiện tự động qua tìm kiếm toàn cây miền.\n\nVí dụ: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra hoặc CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Mở cửa sổ cấu hình chuyên dụng cho miền Active Directory (FQDN, NetBIOS, các OU lồng nhau riêng cho SharePoint và SQL), toàn bộ tài khoản dịch vụ (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), mật khẩu, cụm mật khẩu farm và chẩn đoán NTLM / Kerberos (SPN).\n\nVí dụ: Nhấp trước khi cài đặt ở Chế độ 1 hoặc Chế độ 3 để tùy chỉnh miền AD, đường dẫn OU, tên/mật khẩu tài khoản, bật SQL gMSA hoặc chuyển xác thực sang Kerberos.",
-      "AccKerbBtnVerify": "Chạy kiểm tra chẩn đoán chỉ đọc (KHÔNG thực hiện thay đổi nào trên AD, SQL, registry hay tệp cấu hình) dựa trên giá trị hiện tại của biểu mẫu và in báo cáo [PASS]/[WARN]/[FAIL] ở trên.\n\nKiểm tra:\n• miền AD, DNS, tính năng AD DS/DNS (Chế độ 3) và Khóa gốc KDS (gMSA),\n• sự tồn tại, trạng thái bật và đăng nhập bằng mật khẩu của cả 8 tài khoản trong AD (kèm quyền Admin cục bộ cho sp-install và không phải admin cho sp-crawl),\n• DisableLoopbackCheck, kết nối SQL trực tiếp và các vai trò SQL (dbcreator/securityadmin/sysadmin),\n• các SPN (MSSQLSvc/*, HTTP/*), SPN trùng lặp (setspn -X) và auth_scheme SQL trực tiếp (NTLM/KERBEROS).\n\nVí dụ: Nhấp sau khi sửa tài khoản, mật khẩu hoặc chuyển sang Kerberos để xác minh mục nào đạt và mục nào còn thiếu trước khi lưu.",
-      "AccKerbBtnProvision": "Lưu cấu hình hiện tại vào sp_accounts_config.json, lập tức cấp phát Windows/AD/SQL và tự động chạy lại bước xác minh đầy đủ (vẫn giữ mở cửa sổ này).\n\nCác hành động thực hiện:\n• Registry: thiết lập DisableLoopbackCheck=1 và DisableStrictNameChecking=1,\n• AD (khi đã gia nhập miền): tạo Khóa gốc KDS còn thiếu (gMSA/DC), các OU còn thiếu, người dùng dịch vụ hoặc tài khoản SQL gMSA và cấu hình ủy quyền/mã hóa Kerberos (ngoại trừ sp-crawl); tài khoản hiện có vẫn giữ nguyên OU,\n• Nhóm Windows: thêm sp-install & sp-farm vào Administrators và các tài khoản SP phù hợp vào WSS_WPG/WSS_ADMIN_WPG,\n• SPN & SQL: đăng ký MSSQLSvc/* và HTTP/* (Kerberos), và nếu kết nối được SQL — tạo đăng nhập và cấp vai trò (dbcreator/securityadmin; thêm sysadmin ở Chế độ 3).\n\nTrong WORKGROUP chỉ lưu cấu hình (nâng cấp DC và cấp phát chạy ở Chế độ 3 Bước 1). Bị vô hiệu hóa ở Chế độ 2.\n\nVí dụ: Nhấp trên máy chủ đã gia nhập miền (Chế độ 1, hoặc Chế độ 3 sau khi nâng cấp DC) để tạo ngay các tài khoản AD, SPN và đăng nhập SQL còn thiếu.",
+      "BtnAccountsKerberos": "Mở cửa sổ cấu hình chuyên dụng cho miền Active Directory (FQDN, NetBIOS, các OU lồng nhau riêng cho SharePoint và SQL), toàn bộ tài khoản dịch vụ (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), mật khẩu, cụm mật khẩu farm và chẩn đoán NTLM / Kerberos (SPN).\n\nVí dụ: Nhấp trước khi cài đặt ở Chế độ 1 hoặc Chế độ 3 để tùy chỉnh miền AD, đường dẫn OU, tên/mật khẩu tài khoản, bật SQL gMSA hoặc chuyển xác thực sang Kerberos.",
+      "AccKerbBtnVerify": "Chạy kiểm tra chẩn đoán chỉ đọc (KHÔNG thực hiện thay đổi nào trên AD, SQL, registry hay tệp cấu hình) dựa trên giá trị hiện tại của biểu mẫu và in báo cáo [PASS]/[WARN]/[FAIL] ở trên.\n\nKiểm tra:\n• miền AD, DNS, tính năng AD DS/DNS (Chế độ 3) và Khóa gốc KDS (gMSA),\n• sự tồn tại, trạng thái bật và đăng nhập bằng mật khẩu của cả 8 tài khoản trong AD (kèm quyền Admin cục bộ cho sp-installer và không phải admin cho sp-crawl),\n• DisableLoopbackCheck, kết nối SQL trực tiếp và các vai trò SQL (dbcreator/securityadmin/sysadmin),\n• các SPN (MSSQLSvc/*, HTTP/*), SPN trùng lặp (setspn -X) và auth_scheme SQL trực tiếp (NTLM/KERBEROS).\n\nVí dụ: Nhấp sau khi sửa tài khoản, mật khẩu hoặc chuyển sang Kerberos để xác minh mục nào đạt và mục nào còn thiếu trước khi lưu.",
+      "AccKerbBtnProvision": "Lưu cấu hình hiện tại vào sp_accounts_config.json, lập tức cấp phát Windows/AD/SQL và tự động chạy lại bước xác minh đầy đủ (vẫn giữ mở cửa sổ này).\n\nCác hành động thực hiện:\n• Registry: thiết lập DisableLoopbackCheck=1 và DisableStrictNameChecking=1,\n• AD (khi đã gia nhập miền): tạo Khóa gốc KDS còn thiếu (gMSA/DC), các OU còn thiếu, người dùng dịch vụ hoặc tài khoản SQL gMSA và cấu hình ủy quyền/mã hóa Kerberos (ngoại trừ sp-crawl); tài khoản hiện có vẫn giữ nguyên OU,\n• Nhóm Windows: thêm sp-installer & sp-farm vào Administrators và các tài khoản SP phù hợp vào WSS_WPG/WSS_ADMIN_WPG,\n• SPN & SQL: đăng ký MSSQLSvc/* và HTTP/* (Kerberos), và nếu kết nối được SQL — tạo đăng nhập và cấp vai trò (dbcreator/securityadmin; thêm sysadmin ở Chế độ 3).\n\nTrong WORKGROUP chỉ lưu cấu hình (nâng cấp DC và cấp phát chạy ở Chế độ 3 Bước 1). Bị vô hiệu hóa ở Chế độ 2.\n\nVí dụ: Nhấp trên máy chủ đã gia nhập miền (Chế độ 1, hoặc Chế độ 3 sau khi nâng cấp DC) để tạo ngay các tài khoản AD, SPN và đăng nhập SQL còn thiếu.",
       "AccKerbBtnSave": "Lưu toàn bộ thiết lập trong cửa sổ này (miền AD, các OU, cả 8 tài khoản, mật khẩu, Cụm mật khẩu Farm, gMSA, chế độ NTLM/Kerberos, phiên bản SQL và máy chủ web) vào config\\state\\sp_accounts_config.json, cập nhật cửa sổ trình cài đặt chính và đóng hộp thoại này.\n\nKhác với 'Cấp phát tài khoản AD, SPN & SQL', nút này KHÔNG thay đổi AD, SQL hay registry ngay lúc này — các giá trị đã lưu sẽ tự động được áp dụng bởi các bước cài đặt tiếp theo (AD DS, SQL, PSConfig). Bị vô hiệu hóa ở Chế độ 2 (Độc lập).\n\nVí dụ: Nhấp ở Chế độ 3 trước khi bắt đầu cài đặt (khi còn ở WORKGROUP) hoặc ở Chế độ 1 khi tài khoản AD/SQL đã tồn tại và bạn chỉ muốn lưu thông tin cho trình cài đặt.",
       "AccKerbBtnCancel": "Đóng cửa sổ cấu hình tài khoản mà không lưu các chỉnh sửa chưa lưu trong biểu mẫu và không cập nhật các trường trong cửa sổ trình cài đặt chính.\n\nLưu ý: Nếu trước đó bạn đã nhấp 'Cấp phát tài khoản AD, SPN & SQL', cấu hình đó đã được lưu và các thay đổi đã áp dụng cho AD/SQL/registry sẽ không bị hoàn tác.\n\nVí dụ: Nhấp để thoát chế độ xem chỉ đọc (ví dụ Chế độ 2 Độc lập) hoặc hủy bỏ các chỉnh sửa nhầm đối với tên tài khoản và mật khẩu.",
       "AccKerbChkRelaxPwd": "Tùy chọn bật thủ công chỉ dành riêng cho phòng lab Chế độ 3 biệt lập (Bộ điều khiển miền AD DS cục bộ). Khi được chọn, trình cài đặt có thể nới lỏng Chính sách mật khẩu miền mặc định trên DC cục bộ nếu mật khẩu tài khoản dịch vụ nhập vào không đạt độ phức tạp của AD. Mặc định tắt để bảo mật và bị chặn vĩnh viễn ở Chế độ 1 (miền sản xuất hiện có).\n\nVí dụ: Giữ nguyên không chọn kèm mật khẩu mạnh (ví dụ: Pa$$w0rd!2026), hoặc chỉ bật có chủ đích trên máy ảo lab Chế độ 3 dùng tạm.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Bản cập nhật bảo mật cho cơ sở dữ liệu thu hồi UEFI Secure Boot DBX trên Windows Server 2012 R2. Ngăn chặn các trình nạp khởi động có lỗ hổng đã biết thực thi khi khởi động hệ thống.",
       "kb5031419": "Bản tổng hợp chất lượng và bảo mật hàng tháng cuối cùng cho Windows Server 2012 R2. Cài đặt các bản vá bảo mật và độ tin cậy tích lũy cho nhân hệ điều hành, IIS, SMB, Kerberos và các dịch vụ Windows cốt lõi.",
       "kb5029915": "Bản tổng hợp bảo mật và chất lượng cho .NET Framework 3.5 trên Windows Server 2012 R2. Vá các lỗ hổng bảo mật và lỗi thời gian chạy trong .NET 3.5 dùng bởi WIF 3.5 và thành phần SharePoint cũ.",
-      "kb5131083": "Bản cập nhật ngăn xếp dịch vụ (SSU) 2026-11 cho Windows Server 2016 giúp cập nhật công cụ dịch vụ Windows (CBS). Phải được cài trước Bản cập nhật tích lũy mới nhất để đảm bảo cài đặt ổn định.",
-      "kb5131291": "Bản cập nhật tích lũy 2026-11 cho Windows Server 2016. Cài đặt toàn bộ bản sửa lỗi bảo mật và chất lượng tích lũy cho nhân Windows, IIS, AD DS, Kerberos và mạng.",
+      "kb5134638": "Bản cập nhật ngăn xếp dịch vụ (SSU) 2026-12 cho Windows Server 2016 giúp cập nhật công cụ dịch vụ Windows (CBS). Phải được cài trước Bản cập nhật tích lũy mới nhất để đảm bảo cài đặt ổn định.",
+      "kb5143581": "Bản cập nhật tích lũy 2026-12 cho Windows Server 2016. Cài đặt toàn bộ bản sửa lỗi bảo mật và chất lượng tích lũy cho nhân Windows, IIS, AD DS, Kerberos và mạng.",
       "kb5005112": "Bản cập nhật ngăn xếp dịch vụ cầu nối (Bridge SSU) cho Windows Server 2019. Bước tiên quyết bắt buộc cho phép ảnh cài đặt WS2019 mới cài được các Bản cập nhật tích lũy mới nhất (LCU).",
-      "kb5136490": "Bản cập nhật tích lũy 2026-11 cho Windows Server 2019. Áp dụng mọi cải tiến bảo mật và độ tin cậy tích lũy trên nhân hệ điều hành, IIS, Kerberos và Active Directory.",
+      "kb5143582": "Bản cập nhật tích lũy 2026-12 cho Windows Server 2019. Áp dụng mọi cải tiến bảo mật và độ tin cậy tích lũy trên nhân hệ điều hành, IIS, Kerberos và Active Directory.",
       "kb974405": "Cài đặt Windows Identity Foundation (WIF) cho Windows 7 SP1 x64 (bản máy khách tương đương tính năng Server WIF). Cung cấp xác thực dựa trên Claims theo yêu cầu của SharePoint 2010/2013.",
       "kb976462": "Bản sửa lỗi nóng WCF Data Services cho Windows 7 SP1 x64 theo yêu cầu của SharePoint 2010. Giúp dịch vụ dữ liệu REST/OData (ListData.svc) hoạt động đúng trên cài đặt phát triển Windows 7.",
       "kb4490628": "Bản cập nhật ngăn xếp dịch vụ cầu nối (Bridge SSU) 2019-03 cho Windows 7 SP1 x64. Điều kiện tiên quyết bắt buộc trước khi cài hỗ trợ ký mã SHA-2 và các bản tổng hợp về sau.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Cài đặt ngoại tuyến môi trường thời gian chạy Microsoft .NET Framework 4.8. Cung cấp hỗ trợ TLS 1.2 đầy đủ, các API hiện đại cho PowerShell/SSMS/SQL Server và CLR mới theo yêu cầu của SharePoint.",
       "kb3191564": "Cài đặt Windows Management Framework 5.1 (PowerShell 5.1) trên Windows Server 2012 R2 và Windows 8.1. Cung cấp công cụ PowerShell hiện đại cho tự động hóa trình cài đặt và các tập lệnh quản trị farm.",
       "kb5031003": "Bản tổng hợp bảo mật và chất lượng cuối cùng cho .NET Framework 4.8 trên Windows Server 2012 R2. Áp dụng các bản vá bảo mật và độ tin cậy tích lũy cho CLR và ASP.NET.",
-      "kb5127684": "Bản cập nhật tích lũy 2026-10 cho .NET Framework 4.8 trên Windows Server 2016. Cập nhật thời gian chạy .NET 4.8 và ASP.NET với các bản sửa lỗi bảo mật và độ tin cậy mới nhất.",
-      "kb5127685": "Bản cập nhật tích lũy 2026-10 cho .NET Framework 3.5 & 4.8 trên Windows Server 2019. Cung cấp các bản sửa lỗi bảo mật và chất lượng tích lũy cho cả hai môi trường .NET mà SharePoint sử dụng.",
+      "kb5137295": "Bản cập nhật tích lũy 2026-12 cho .NET Framework 4.8 trên Windows Server 2016. Cập nhật thời gian chạy .NET 4.8 và ASP.NET với các bản sửa lỗi bảo mật và độ tin cậy mới nhất.",
+      "kb5137289": "Bản cập nhật tích lũy 2026-12 cho .NET Framework 3.5 & 4.8 trên Windows Server 2019. Cung cấp các bản sửa lỗi bảo mật và chất lượng tích lũy cho cả hai môi trường .NET mà SharePoint sử dụng.",
       "kb4532941": "Bản tổng hợp bảo mật và chất lượng 2020-01 cho .NET Framework 4.8 trên Windows 7 SP1 x64. Vá các vấn đề bảo mật và cải thiện độ ổn định của thời gian chạy .NET 4.8.",
       "kb5020878": "Bản tổng hợp bảo mật và chất lượng 2022-12 cho .NET Framework 4.8 trên Windows 8.1 x64. Áp dụng các bản sửa lỗi bảo mật và chất lượng cuối cùng cho thời gian chạy .NET 4.8.",
-      "kb5136487": "Bản cập nhật tích lũy 2026-11 cho Windows Server 2022 (21H2). Cài đặt các bản vá bảo mật và độ tin cậy tích lũy cho nhân Windows, IIS, Kerberos và Active Directory.",
-      "kb5127687": "Bản cập nhật tích lũy 2026-10 cho .NET Framework 3.5 & 4.8 trên Windows Server 2022. Cập nhật cả hai môi trường .NET với các bản vá bảo mật và ổn định ASP.NET và CLR hiện hành.",
+      "kb5143584": "Bản cập nhật tích lũy 2026-12 cho Windows Server 2022 (21H2). Cài đặt các bản vá bảo mật và độ tin cậy tích lũy cho nhân Windows, IIS, Kerberos và Active Directory.",
+      "kb5137287": "Bản cập nhật tích lũy 2026-12 cho .NET Framework 3.5 & 4.8 trên Windows Server 2022. Cập nhật cả hai môi trường .NET với các bản vá bảo mật và ổn định ASP.NET và CLR hiện hành.",
       "kb5066791": "Bản cập nhật tích lũy 2025-10 cho Windows 10 phiên bản 22H2 x64. Đưa hệ điều hành máy khách Windows 10 lên mức vá bảo mật và độ tin cậy mới nhất.",
       "kb5066135": "Bản cập nhật tích lũy 2025-10 cho .NET Framework 3.5 & 4.8 trên Windows 10 22H2 x64. Cung cấp các bản sửa lỗi bảo mật và chất lượng tích lũy cho các môi trường thời gian chạy .NET.",
       "kb5043080": "Bản cập nhật tích lũy điểm kiểm tra 2024-09 (Checkpoint) cho Windows 24H2 (WS2025 / Windows 11). Điểm kiểm tra nền tảng bắt buộc trước khi cài các bản cập nhật tích lũy 24H2 tiếp theo.",
-      "kb5136489": "Bản cập nhật tích lũy 2026-11 cho Windows Server 2025 (24H2). Cài đặt các bản vá bảo mật và chất lượng tích lũy cho IIS, AD DS, mạng và nhân hệ điều hành.",
-      "kb5132061": "Bản cập nhật tích lũy 2026-11 cho Windows 11 (24H2 / 25H2) x64. Áp dụng các cải tiến bảo mật và độ tin cậy tích lũy cho hệ điều hành máy khách.",
-      "kb5127690": "Bản cập nhật tích lũy 2026-10 cho .NET Framework 3.5 & 4.8.1 trên Windows Server 2025 / Windows 11 24H2. Cập nhật cả hai môi trường .NET với các bản vá bảo mật và độ tin cậy hiện hành.",
+      "kb5143580": "Bản cập nhật tích lũy 2026-12 cho Windows Server 2025 (24H2). Cài đặt các bản vá bảo mật và chất lượng tích lũy cho IIS, AD DS, mạng và nhân hệ điều hành.",
+      "kb5143579": "Bản cập nhật tích lũy 2026-12 cho Windows 11 (24H2 / 25H2) x64. Áp dụng các cải tiến bảo mật và độ tin cậy tích lũy cho hệ điều hành máy khách.",
+      "kb5137282": "Bản cập nhật tích lũy 2026-12 cho .NET Framework 3.5 & 4.8.1 trên Windows Server 2025 / Windows 11 24H2. Cập nhật cả hai môi trường .NET với các bản vá bảo mật và độ tin cậy hiện hành.",
       "prep-7zip": "Giải nén tiện ích lưu trữ 7-Zip di động (7z.exe) vào InstallersUnpacked\\7zip. Các bước chuẩn bị tiếp theo dựa vào công cụ này để giải nén ảnh ISO, gói EXE tự giải nén và tệp lưu trữ CAB.",
       "prereq-sqlncli-2008r2": "Cài đặt Microsoft SQL Server 2008 R2 SP3 Native Client có hỗ trợ TLS 1.2 (KB4057113). Bắt buộc để SharePoint 2010 giao tiếp bảo mật với cơ sở dữ liệu SQL Server.",
       "prereq-sqlclr-2008r2": "Cài đặt SQL Server 2008 R2 SP3 System CLR Types (kiểu dữ liệu SQL geometry, geography và hierarchyid). Điều kiện tiên quyết bắt buộc cho các thành phần báo cáo và BI của SharePoint 2010.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Cài đặt Bản cập nhật tích lũy 7 cho AppFabric 1.1 (KB3092423). Bản tổng hợp mới nhất của Microsoft cho AppFabric khắc phục rò rỉ bộ nhớ, treo Distributed Cache và sự cố độ tin cậy cụm.",
       "prereq-appfabric-hf": "Cài đặt bản sửa lỗi nóng thu gom rác (Garbage Collection) AppFabric 1.1 cho .NET 4.6+ (KB3199763). Ngăn chặn sự cố sập và đứng dịch vụ Distributed Cache khi chạy trên .NET Framework 4.6 hoặc 4.8.",
       "prereq-vcredist2012": "Cài đặt Microsoft Visual C++ 2012 Update 4 Redistributable (x64). Bắt buộc cho các thành phần C++ gốc (gồm công cụ tìm kiếm và lập chỉ mục) trong SharePoint Server 2016 và 2019.",
-      "prereq-vcredist-v14": "Cài đặt gói hợp nhất mới nhất Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37029.0). Môi trường chạy v14 tương thích ngược hoàn toàn thay thế các bản VC++ 2015/2017/2019/2022 cũ cho SharePoint Server 2016, 2019 và SE với bản vá bảo mật hiện hành và không xung đột SQL Server.",
+      "prereq-vcredist-v14": "Cài đặt gói hợp nhất mới nhất Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37025.0). Môi trường chạy v14 tương thích ngược hoàn toàn thay thế các bản VC++ 2015/2017/2019/2022 cũ cho SharePoint Server 2016, 2019 và SE với bản vá bảo mật hiện hành và không xung đột SQL Server.",
       "install-adds-environment": "Cấu hình môi trường Active Directory Chế độ 3: nâng cấp máy chủ này thành Bộ điều khiển miền cho rừng AD DS + DNS mới, tạo khóa gốc KDS (cho gMSA), tạo các OU và tài khoản dịch vụ SharePoint/SQL, đồng thời đăng ký Kerberos SPN.",
       "prep-sql-installer": "Giải nén bộ cài hoặc ảnh ISO Microsoft SQL Server đã tải về vào InstallersUnpacked, chuẩn bị tệp cho quá trình cài đặt tự động phiên bản SHAREPOINT cục bộ.",
       "sql-install": "Chạy cài đặt tự động phiên bản Microsoft SQL Server cục bộ (SHAREPOINT) theo tệp SETUP.INI đã tạo (đối chiếu Latin1_General_CI_AS_KS_WS, bật TCP/IP, tài khoản dịch vụ đã cấu hình và tùy chọn SQL Agent).",

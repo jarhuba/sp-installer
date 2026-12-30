@@ -845,48 +845,48 @@
         "Name": "Controle op opnieuw opstarten van systeem (na SharePoint CU-update {0})",
         "Phase": "Systeem opnieuw opstarten"
       },
-      "kb5131083": {
-        "Name": "2026-11 Servicing Stack Update — SSU voor Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Servicing Stack Update — SSU voor Windows Server 2016 x64 (KB5134638)",
         "Phase": "Besturingssysteemupdates"
       },
-      "kb5131291": {
-        "Name": "2026-11 Cumulatieve update voor Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Cumulatieve update voor Windows Server 2016 x64 (KB5143581)",
         "Phase": "Besturingssysteemupdates"
       },
-      "kb5127684": {
-        "Name": "2026-10 Cumulatieve update voor .NET Framework 4.8 op Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Cumulatieve update voor .NET Framework 4.8 op Windows Server 2016 x64 (KB5137295)",
         "Phase": "Besturingssysteemupdates"
       },
-      "kb5136490": {
-        "Name": "2026-11 Cumulatieve update voor Windows Server 2019 x64 (KB5136490 — vervangt KB5131085)",
+      "kb5143582": {
+        "Name": "2026-12 Cumulatieve update voor Windows Server 2019 x64 (KB5143582 — vervangt KB5134640)",
         "Phase": "Besturingssysteemupdates"
       },
-      "kb5127685": {
-        "Name": "2026-10 Cumulatieve update voor .NET Framework 3.5 en 4.8 op Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Cumulatieve update voor .NET Framework 3.5 en 4.8 op Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "Besturingssysteemupdates"
       },
-      "kb5136487": {
-        "Name": "2026-11 Cumulatieve update voor Windows Server 2022 21H2 x64 (KB5136487 — vervangt KB5131090)",
+      "kb5143584": {
+        "Name": "2026-12 Cumulatieve update voor Windows Server 2022 21H2 x64 (KB5143584 — vervangt KB5133464)",
         "Phase": "Besturingssysteemupdates"
       },
-      "kb5127687": {
-        "Name": "2026-10 Cumulatieve update voor .NET Framework 3.5 en 4.8 op Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Cumulatieve update voor .NET Framework 3.5 en 4.8 op Windows Server 2022 x64 (KB5137287)",
         "Phase": "Besturingssysteemupdates"
       },
       "kb5043080": {
         "Name": "2024-09 Cumulatieve controlepuntupdate voor 24H2 x64-systemen (KB5043080)",
         "Phase": "Besturingssysteemupdates"
       },
-      "kb5136489": {
-        "Name": "2026-11 Cumulatieve update voor Windows Server 2025 24H2 x64 (KB5136489 — vervangt KB5131080)",
+      "kb5143580": {
+        "Name": "2026-12 Cumulatieve update voor Windows Server 2025 24H2 x64 (KB5143580 — vervangt KB5134635)",
         "Phase": "Besturingssysteemupdates"
       },
-      "kb5132061": {
-        "Name": "2026-11 Cumulatieve update voor Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Cumulatieve update voor Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "Besturingssysteemupdates"
       },
-      "kb5127690": {
-        "Name": "2026-10 Cumulatieve update voor .NET Framework 3.5 en 4.8.1 op 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 Cumulatieve update voor .NET Framework 3.5 en 4.8.1 op 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "Besturingssysteemupdates"
       },
       "kb4490628": {
@@ -1002,6 +1002,17 @@
     "SqlDiagStep4": "4. SQL-gereedheid",
     "SqlDiagSection1Title": "1. SQL Server-parameters (Netwerk, Versie, Sjabloondatabase 'model', MAXDOP, Parallellisme, RAM)",
     "SqlDiagSection2Title": "2. Accounts en machtigingen op SQL Server (Installatieaccount en Farmserviceaccount)",
+    "SqlDiagTabParams": "1. SQL-parameters & accounts",
+    "SqlDiagTabDatabasesFmt": "2. Bestaande databases & farms ({0})",
+    "SqlDiagSection3Title": "Bestaande gebruikersdatabases op SQL Server (Eigenaar & gedetecteerde farm-accounts)",
+    "SqlDiagColDbType": "Type",
+    "SqlDiagColDbName": "Database",
+    "SqlDiagColDbOwner": "Eigenaar (Maker)",
+    "SqlDiagColDbAccounts": "Gedetecteerde farm- / DB-accounts",
+    "SqlDiagColDbCompatSize": "Compat. / Grootte",
+    "SqlDiagPillDbsFmt": "[DBs] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "Geen gebruikersdatabases gevonden op dit SQL Server-exemplaar (schoon SQL-exemplaar).",
+    "SqlDiagDbNotConnected": "Maak verbinding met SQL Server om bestaande databases, eigenaren en farm-accounts te bekijken.",
     "SqlDiagColCat": "Cat.",
     "SqlDiagColParam": "SQL-parameter / Netwerk",
     "SqlDiagColCurrent": "Huidige waarde",
@@ -1022,6 +1033,9 @@
     "SqlDiagStatusWarn": "⚠ WAARSCH.",
     "SqlDiagStatusFail": "✕ FOUT",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (auto)",
+    "SqlDiagStatusOkOpt": "✓ OK (opt.)",
+    "SqlDiagStatusCheck": "? CONTROLE",
     "SqlDiagPillMode1": "[M1: FARM] Volledig / Farm",
     "SqlDiagPillMode2": "[M2: AUTO] Zelfstandig",
     "SqlDiagPillMode3": "[M3: 1-SRV] Farm met één server",
@@ -1036,6 +1050,19 @@
     "SqlDiagMsgApplyingFmt": "Configuratie toepassen op SQL Server ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] Account '{0}' en SQL-parameters (MAXDOP=1, model=120) zijn geconfigureerd!",
     "SqlDiagMsgApplyErrPrefix": "[X] Fout",
+    "SqlDiagTipRowHint": "ℹ Beweeg over een rij voor details, status vóór toepassen op SQL en mogelijke waarden",
+    "SqlDiagTipSecAssessment": "Beoordeling",
+    "SqlDiagTipSecBefore": "Vóór toepassen op SQL",
+    "SqlDiagTipSecCurrent": "Huidige waarde",
+    "SqlDiagTipSecApplyEffect": "Actie bij toepassen op SQL",
+    "SqlDiagTipSecPossible": "Andere mogelijke waarden",
+    "SqlDiagTipStateChanged": "GEWIJZIGD bij toepassen op SQL",
+    "SqlDiagTipStateUnchanged": "Ongewijzigd (waarde bleef gelijk)",
+    "SqlDiagTipStateNotRun": "Nog niet uitgevoerd in deze sessie (beginstatus)",
+    "SqlDiagTipStateNotManaged": "Niet gewijzigd bij toepassen op SQL",
+    "SqlDiagMsgApplyChangedFmt": "[OK] Toepassen op SQL voltooid — gewijzigd ({0}): {1}. Beweeg over een rij om voor/na te vergelijken.",
+    "SqlDiagMsgApplyNoChange": "[OK] Toepassen op SQL voltooid — 0 wijzigingen (alle geselecteerde SQL-instellingen waren al geconfigureerd).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Toepassen op SQL voltooid zonder engine-wijzigingen — voor MAXDOP, model en Cost/CLR is sysadmin vereist.",
     "SqlDiagProgressStep1": "Stap 1/4: Netwerk, IP-adressen, TCP-poort en SQL-clientalias...",
     "SqlDiagProgressStep2": "Stap 2/4: SQL-versie, compatibiliteitsniveau van database 'model' (120), MAXDOP en parallellisme...",
     "SqlDiagProgressStep3": "Stap 3/4: Accountmachtigingen op SQL Server controleren (dbcreator, securityadmin)...",
@@ -1322,7 +1349,7 @@
     "AccKerbColRole": "Accountrol",
     "AccKerbColAccount": "Account (DOMAIN\\user of gMSA$)",
     "AccKerbColDesc": "Vereiste machtigingen en doel",
-    "AccKerbRoleInstall": "Installatieaccount (sp-install):",
+    "AccKerbRoleInstall": "Installatieaccount (sp-installer):",
     "AccKerbDescInstall": "Lokale administrator + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Farmaccount (sp-farm):",
     "AccKerbDescFarm": "Serviceaccount voor ConfigDB, Centraal beheer en SPTimerV4",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Downloadlijst van onderdelen met afzonderlijke [v]-selectievakjes.\nSchakel selectievakjes in de eerste kolom in of uit om specifieke bestanden handmatig op te nemen of over te slaan. Klik met de rechtermuisknop op een rij om het KB-artikel te openen of de download-URL te kopiëren.\n\nVoorbeeld: Vink SSMS handmatig uit als u op deze host geen SQL-beheerhulpprogramma's nodig hebt.",
       "ExtractShowAll": "Toont pakketten die al uitgepakt en gereed zijn naast de pakketten die nog moeten worden uitgepakt.\nStandaard uitgevinkt om de weergave gericht te houden op openstaande voorbereidingsitems.\n\nVoorbeeld: Vink aan om doelmappen en de gereedheidsstatus van alle uitgepakte installatieprogramma's te controleren.",
       "AutoLogon": "Meldt het huidige Windows-account automatisch opnieuw aan na herstarts die vereist zijn door Windows Updates, AD DS-promotie en SharePoint Setup.\nStelt tijdens de installatie tijdelijk Winlogon AutoAdminLogon in en ruimt dit na afloop automatisch op voor volledig onbeheerde runs.\n\nVoorbeeld: Schakel in op VM's (Modus 3 vereist meerdere herstarts), voer ernaast het wachtwoord van het huidige account in en laat de setup zelfstandig draaien.",
-      "AutoLogonPassword": "Wachtwoord van de momenteel aangemelde Windows-gebruiker, uitsluitend gebruikt door het AutoLogon-mechanisme tijdens herstarts van de installatie.\nMoet overeenkomen met het huidige Windows-wachtwoord van de actieve interactieve gebruiker.\n\nVoorbeeld: Wachtwoord voor sp-install of Administrator (bijv. q1! in een lab-VM).",
+      "AutoLogonPassword": "Wachtwoord van de momenteel aangemelde Windows-gebruiker, uitsluitend gebruikt door het AutoLogon-mechanisme tijdens herstarts van de installatie.\nMoet overeenkomen met het huidige Windows-wachtwoord van de actieve interactieve gebruiker.\n\nVoorbeeld: Wachtwoord voor sp-installer of Administrator (bijv. q1! in een lab-VM).",
       "InstallStepsSelect": "Selectiekolom voor installatiestappen [v].\nVink stappen aan of uit om ze op te nemen in de uitvoering (vereiste afhankelijkheden worden automatisch aangevinkt en reeds voltooide stappen worden overgeslagen). Klik op de kolomkop [v] om alle stappen tegelijk in of uit te schakelen.\n\nVoorbeeld: Vink SSMS of ULS Viewer uit als u op deze server geen beheerhulpprogramma's nodig hebt.",
       "WizardRunLive": "Voert PSConfig en onderhoudsopdrachten live uit op tabblad 2 van dit venster met realtime voortgang en automatische PSCDiagnostics-foutanalyse.\nSchakel uit om PSConfig.exe in een afzonderlijk klassiek consolevenster te starten.\n\nVoorbeeld: Aangevinkt (aanbevolen) voor voortgangsbewaking van stap 1–10 en directe oorzaakanalyse.",
       "WizardOpNewFarm": "Maakt een volledig nieuwe SharePoint-serverfarm aan (psconfig -cmd configdb -create).\nRicht een nieuwe configuratiedatabase (SharePoint_Config) en inhoudsdatabase voor Centraal beheer in op de doel-SQL Server. Gebruik dit op de eerste server van een farm.\n\nVoorbeeld: Eerste configuratie van een nieuwe Modus 3 Farm met één server of het eerste knooppunt van een farm met meerdere servers.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Windows-verificatieprovider voor Centraal beheer (NTLM of Negotiate/Kerberos).\nNTLM werkt direct zonder SPN's. Negotiate (Kerberos) biedt sterkere beveiliging en delegatie, maar vereist geldige HTTP-SPN's in Active Directory.\n\nVoorbeeld: NTLM (veiligste standaard) of Negotiate (Kerberos) in strikte Kerberos-omgevingen.",
       "WizardSkipHelp": "Slaat 'psconfig -cmd helpcollections -installall' over (het installeren van de ingebouwde SharePoint-helpverzamelingen).\nBespaart ongeveer 1–3 minuten tijdens de farmconfiguratie. Handig voor snelle heropbouw van labs; laat dit in productie uitgevinkt.\n\nVoorbeeld: Aangevinkt voor snelle test-VM's; uitgevinkt voor volledige productie-implementaties.",
       "WizardSaveJson": "Slaat de farmconfiguratieparameters op in een herbruikbaar JSON-antwoordbestand (sp_farm_config.json) in de statusmap.\nMaakt het mogelijk later exact dezelfde databasenamen, poorten en accounts opnieuw te laden via 'JSON laden...'.\n\nVoorbeeld: Aangevinkt bij het standaardiseren van herhaalbare implementaties in dev, staging en productie.",
-      "AccInstall": "Setup-/installatieaccount (bijv. sp-install) voor het uitvoeren van SharePoint Setup, PSConfig en PowerShell-beheer.\n\nAanvullende accountinstellingen (bovenop de standaard AD-gebruiker):\n• AD: PasswordNeverExpires, CannotChangePassword; bij Kerberos: TrustedForDelegation + AES128/AES256/RC4-versleuteling (SharePoint-OU).\n• Windows-groepen: lokale Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows-aanmelding + rollen dbcreator en securityadmin (ook sysadmin in Modus 3-lab).\n• SharePoint: standaard primaire beheerder van de hoofdsiteverzameling (houd gescheiden van IIS AppPools).\n\nVoorbeeld: SPFARM\\sp-install (Modus 3) of CORP\\sp-install (Modus 1).",
+      "AccInstall": "Setup-/installatieaccount (bijv. sp-installer) voor het uitvoeren van SharePoint Setup, PSConfig en PowerShell-beheer.\n\nAanvullende accountinstellingen (bovenop de standaard AD-gebruiker):\n• AD: PasswordNeverExpires, CannotChangePassword; bij Kerberos: TrustedForDelegation + AES128/AES256/RC4-versleuteling (SharePoint-OU).\n• Windows-groepen: lokale Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows-aanmelding + rollen dbcreator en securityadmin (ook sysadmin in Modus 3-lab).\n• SharePoint: standaard primaire beheerder van de hoofdsiteverzameling (houd gescheiden van IIS AppPools).\n\nVoorbeeld: SPFARM\\sp-installer (Modus 3) of CORP\\sp-installer (Modus 1).",
       "AccAppPool": "Identiteit voor de IIS-webtoepassingsgroep (bijv. sp-apppool) die w3wp.exe-werkprocessen uitvoert voor SharePoint-sites van eindgebruikers.\n\nAanvullende accountinstellingen (bovenop de standaard AD-gebruiker):\n• AD: PasswordNeverExpires, CannotChangePassword; bij Kerberos: TrustedForDelegation, AES128/AES256/RC4 en SPN's HTTP/<host> + HTTP/<host>.<domain> (SharePoint-OU).\n• Windows-groepen: WSS_WPG, Performance Monitor Users, Performance Log Users (expliciet uitgesloten van Administrators en WSS_ADMIN_WPG).\n• SQL Server: Windows-aanmelding (CONNECT SQL in Modus 1; sysadmin in Modus 3-lab) + db_owner op inhoudsdatabases (toegekend door SharePoint).\n• SharePoint: geregistreerd als beheerd account (SPManagedAccount).\n\nVoorbeeld: SPFARM\\sp-apppool (scheidt webcontentprocessen van farmbeheerdersrechten).",
       "AccServices": "Identiteit voor de groep van SharePoint-servicetoepassingen (bijv. sp-services) voor MMS, Secure Store, BDC, App Management en User Profile Service.\n\nAanvullende accountinstellingen (bovenop de standaard AD-gebruiker):\n• AD: PasswordNeverExpires, CannotChangePassword; bij Kerberos: TrustedForDelegation + AES128/AES256/RC4-versleuteling (SharePoint-OU).\n• Windows-groepen: WSS_WPG, Performance Monitor Users, Performance Log Users (expliciet uitgesloten van Administrators en WSS_ADMIN_WPG).\n• SQL Server: Windows-aanmelding (CONNECT SQL in Modus 1; sysadmin in Modus 3-lab).\n• SharePoint: geregistreerd als beheerd account voor de groep 'SharePoint Web Services Default'.\n\nVoorbeeld: SPFARM\\sp-services (aanbevolen scheiding van sp-apppool en sp-farm).",
       "AccSearch": "Speciaal SharePoint Search-serviceaccount (bijv. sp-search) voor OSearch- / Host Controller-services en de toepassingsgroep van Search.\n\nAanvullende accountinstellingen (bovenop de standaard AD-gebruiker):\n• AD: PasswordNeverExpires, CannotChangePassword; bij Kerberos: TrustedForDelegation + AES128/AES256/RC4-versleuteling (SharePoint-OU).\n• Windows-groepen: WSS_WPG, Performance Monitor Users, Performance Log Users (expliciet uitgesloten van Administrators en WSS_ADMIN_WPG).\n• SQL Server: Windows-aanmelding (CONNECT SQL in Modus 1; sysadmin in Modus 3-lab).\n• SharePoint: geregistreerd als beheerd account, toegewezen aan de Search Service en 'SharePoint Search Service Pool'.\n\nVoorbeeld: SPFARM\\sp-search (isoleert zoekworkloads van andere servicetoepassingen).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Gebruikersverificatiemodus voor de nieuwe webtoepassing.\n• Claims NTLM — aanbevolen standaard (werkt direct zonder SPN's).\n• Claims Kerberos (Negotiate) — sterkste beveiliging en delegatie, vereist HTTP-SPN's.\n• Classic NTLM — verouderde modus uitsluitend voor SP 2010.\n\nVoorbeeld: Claims NTLM (meest gebruikt) of Claims Kerberos in domeinen met geconfigureerde Kerberos.",
       "WizardWaDb": "Naam van de SQL Server-inhoudsdatabase waarin alle documenten, lijsten en pagina's voor deze webtoepassing worden opgeslagen.\n\nVoorbeeld: WSS_Content (standaard), WSS_Content_Intranet of SP_Content_Portal80.",
       "WizardSiteTitle": "Weergavetitel van de hoofdsiteverzameling in de portaalkoptekst en het browsertabblad.\nKan later altijd worden gewijzigd via Site-instellingen.\n\nVoorbeeld: SharePoint Intranet, Bedrijfsportaal of SP2013 Lab.",
-      "WizardSiteAdmin1": "Primaire beheerder van de siteverzameling met volledig beheer over de nieuwe hoofdsite.\nMeestal het setupaccount (sp-install) of een aangewezen SharePoint-beheerder in de notatie DOMAIN\\user.\n\nVoorbeeld: SPFARM\\sp-install of CORP\\john.doe.",
+      "WizardSiteAdmin1": "Primaire beheerder van de siteverzameling met volledig beheer over de nieuwe hoofdsite.\nMeestal het setupaccount (sp-installer) of een aangewezen SharePoint-beheerder in de notatie DOMAIN\\user.\n\nVoorbeeld: SPFARM\\sp-installer of CORP\\john.doe.",
       "WizardSiteAdmin2": "Optionele reservebeheerder van de siteverzameling.\nAanbevolen in productie voor het geval het primaire beheerdersaccount vergrendeld of niet beschikbaar is; kan in labs leeg blijven.\n\nVoorbeeld: Leeg in labs, of SPFARM\\Administrator / CORP\\sp-admin2 in productie.",
       "WizardSiteTemplate": "Startsjabloon voor de hoofdsiteverzameling dat de indeling, bibliotheken en geactiveerde functies bepaalt.\n• STS#0 — Klassieke teamsite (ondersteund in alle versies SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — Moderne sjablonen (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Publicatie, Documentcentrum, Wiki (SharePoint Server).\n\nVoorbeeld: STS#0 - Team Site (Classic) voor SP 2010–2016, of STS#3 voor SP 2019/SE.",
       "WizardSiteLang": "Gebruikersinterfacetaal (LCID) van de nieuw gemaakte hoofdsiteverzameling.\nOpmerking: de geselecteerde taal moet al in SharePoint zijn geïnstalleerd (als basistaal of taalpakket), anders mislukt het aanmaken van de site.\n\nVoorbeeld: 1033 - English (en-US) (altijd beschikbaar) of 1043 - Nederlands (nl-NL) na installatie van het Nederlandse taalpakket.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Korte NetBIOS-naam van het Active Directory-domein (max. 15 tekens, hoofdletters, zonder punten), gebruikt bij aanmeldingen in de vorm DOMAIN\\user.\nElke wijziging werkt automatisch het voorvoegsel bij in alle onderstaande SharePoint- en SQL-accountvelden (ongeacht in welke geneste AD-OU's de accounts zich bevinden).\n\nVoorbeeld: SPFARM (voor spfarm.local) of CORP (voor corp.company.local).",
       "AdPromoteDc": "Installeert Active Directory Domain Services (AD DS) + DNS en promoveert deze server automatisch tot domeincontroller in Modus 3 wanneer de server momenteel in een WORKGROUP staat.\nVink alleen uit als u de server eerst handmatig wilt toevoegen aan een bestaand extern AD-domein.\n\nVoorbeeld: Aangevinkt voor zelfstandige Modus 3-labs (start 1 automatische herstart na DC-promotie).",
       "AdDsrmPassword": "Beheerderswachtwoord voor Directory Services Restore Mode (DSRM), vereist bij het promoveren van een domeincontroller.\nWordt alleen gebruikt tijdens het opstarten voor AD-herstel (los van normale domeinaanmeldingen). Moet voldoen aan de Windows-complexiteitsregels (8+ tekens, hoofdletters/kleine letters/cijfer/symbool).\n\nVoorbeeld: Pa$$w0rd (in labs) of een sterk, in een kluis opgeslagen herstelwachtwoord.",
-      "AccountsPassword": "Initieel wachtwoord dat wordt gebruikt bij het inrichten van AD-serviceaccounts (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) en doorgegeven aan de farmconfiguratie.\nStel in productie unieke wachtwoorden per account in of gebruik gMSA waar ondersteund.\n\nVoorbeeld: q1! (standaard labwachtwoord in lokaal AD van Modus 3) of een bedrijfswachtwoord dat aan het beleid voldoet.",
+      "AccountsPassword": "Initieel wachtwoord dat wordt gebruikt bij het inrichten van AD-serviceaccounts (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) en doorgegeven aan de farmconfiguratie.\nStel in productie unieke wachtwoorden per account in of gebruik gMSA waar ondersteund.\n\nVoorbeeld: q1! (standaard labwachtwoord in lokaal AD van Modus 3) of een bedrijfswachtwoord dat aan het beleid voldoet.",
       "UseSqlGmsa": "Configureert SQL Server Engine en Agent om te draaien onder Group Managed Service Accounts (gMSA eindigend op '$', bijv. SPFARM\\sql-engine$) met automatische AD-wachtwoordrotatie.\nVereist Active Directory (WS 2012+) en een KDS-hoofdsleutel (KDS Root Key). Maakt handmatig onderhoud van SQL-servicewachtwoorden overbodig.\n\nVoorbeeld: Schakel in binnen beveiligde AD-omgevingen voor onderhoudsvrije SQL-wachtwoorden; laat uitgevinkt voor eenvoudige labs.",
       "SpAuthMode": "Doelprotocol voor Windows-verificatie voor SharePoint-webtoepassingen en diagnostiek.\n• NTLM — eenvoudigste configuratie, vereist geen SPN's of delegatie.\n• Kerberos (Negotiate) — lagere DC-belasting en ondersteunt double-hop-delegatie naar SQL/BI, vereist HTTP-SPN's.\n\nVoorbeeld: NTLM voor snelle configuratie, of Kerberos (Negotiate) bij gebruik van gedelegeerde BI-/SQL-verbindingen.",
       "SqlAuthMode": "Doelverificatieprotocol voor verbindingen van SharePoint naar SQL Server.\nBij Kerberos verifieert/registreert het hulpprogramma MSSQLSvc-SPN's op sql-engine en controleert SQL sys.dm_exec_connections op auth_scheme = KERBEROS.\n\nVoorbeeld: NTLM (voor lokale SQL op dezelfde server) of Kerberos (aanbevolen voor externe SQL-servers in het domein).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "Aanvinkbare lijst met SharePoint-taalpakketten.\nKlik op een willekeurige rij om het downloaden van dat taalpakket samen met de bijbehorende Proofing Tools in of uit te schakelen.\n\nVoorbeeld: Vink Pools (pl-PL) en Duits (de-DE) aan en klik vervolgens op 'Toepassen & sluiten'.",
       "ElevAdminUser": "Accountnaam met lokale beheerdersrechten die wordt gebruikt om het installatieproces met verhoogde rechten (UAC) uit te voeren.\nOndersteunt zowel lokale (.\\Administrator) als domeinsyntaxis (DOMAIN\\user).\n\nVoorbeeld: .\\Administrator (lokale beheerder) of SPFARM\\Administrator (domeinbeheerder).",
       "ElevAdminPass": "Wachtwoord voor het hierboven opgegeven Windows-beheerdersaccount, uitsluitend gebruikt om het proces met verhoogde rechten te starten.\n\nVoorbeeld: Wachtwoord van het lokale Administrator-account (bijv. q1! op een lab-VM).",
-      "SharePointAdOu": "Doelorganisatie-eenheid (OU) in Active Directory waarin NIEUWE SharePoint-serviceaccounts (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) worden aangemaakt.\nOndersteunt willekeurig diep geneste OU-paden (bijv. OU=SharePoint,OU=ServiceAccounts) of volledige DN's. Bestaande accounts worden in de gehele domeinstructuur gevonden en nooit verplaatst uit hun huidige OU's of beveiligingsgroepen.\n\nVoorbeeld: OU=SharePoint,OU=ServiceAccounts of OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Doelorganisatie-eenheid (OU) in Active Directory waarin NIEUWE SharePoint-serviceaccounts (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) worden aangemaakt.\nOndersteunt willekeurig diep geneste OU-paden (bijv. OU=SharePoint,OU=ServiceAccounts) of volledige DN's. Bestaande accounts worden in de gehele domeinstructuur gevonden en nooit verplaatst uit hun huidige OU's of beveiligingsgroepen.\n\nVoorbeeld: OU=SharePoint,OU=ServiceAccounts of OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Afzonderlijke organisatie-eenheid (OU) of container in Active Directory voor NIEUWE SQL Server-serviceaccounts (sql-engine / sql-agent, standaard of gMSA) — los van SharePoint-accounts.\nOndersteunt geneste OU's en de ingebouwde gMSA-container (CN=Managed Service Accounts). Bestaande SQL-accounts in een willekeurige OU worden automatisch gevonden via een zoekopdracht in de gehele domeinstructuur.\n\nVoorbeeld: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra of CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Opent het speciale configuratievenster voor het Active Directory-domein (FQDN, NetBIOS, afzonderlijke geneste OU's voor SharePoint en SQL), alle serviceaccounts (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), wachtwoorden, wachtwoordzin van de farm en NTLM- / Kerberos-diagnostiek (SPN).\n\nVoorbeeld: Klik vóór installatie in Modus 1 of Modus 3 om het AD-domein, OU-paden en accountnamen/-wachtwoorden aan te passen, SQL gMSA in te schakelen of verificatie over te schakelen naar Kerberos.",
-      "AccKerbBtnVerify": "Voert een alleen-lezen diagnostische controle uit (brengt GEEN wijzigingen aan in AD, SQL, register of configuratiebestanden) met de huidige formulierwaarden en toont hierboven een [PASS]/[WARN]/[FAIL]-rapport.\n\nControleert:\n• AD-domein, DNS, AD DS-/DNS-functies (Modus 3) en KDS Root Key (gMSA),\n• bestaan, ingeschakelde status en wachtwoordaanmelding voor alle 8 accounts in AD (plus lokale Admin voor sp-install en geen admin voor sp-crawl),\n• DisableLoopbackCheck, live SQL-connectiviteit en SQL-rollen (dbcreator/securityadmin/sysadmin),\n• SPN's (MSSQLSvc/*, HTTP/*), dubbele SPN's (setspn -X) en live SQL auth_scheme (NTLM/KERBEROS).\n\nVoorbeeld: Klik na het bewerken van accounts, wachtwoorden of het overschakelen naar Kerberos om vóór het opslaan te controleren wat slaagt en wat ontbreekt.",
-      "AccKerbBtnProvision": "Slaat de huidige configuratie op in sp_accounts_config.json, richt Windows/AD/SQL direct in en voert automatisch opnieuw een volledige verificatie uit (dit venster blijft geopend).\n\nUitgevoerde acties:\n• Register: stelt DisableLoopbackCheck=1 en DisableStrictNameChecking=1 in,\n• AD (indien domeinlid): maakt een ontbrekende KDS Root Key (gMSA/DC), ontbrekende OU's, servicegebruikers of SQL gMSA-accounts en Kerberos-delegatie/-versleuteling aan (uitgezonderd sp-crawl); bestaande accounts blijven in hun OU's,\n• Windows-groepen: voegt sp-install en sp-farm toe aan Administrators en in aanmerking komende SP-accounts aan WSS_WPG/WSS_ADMIN_WPG,\n• SPN's & SQL: registreert MSSQLSvc/* en HTTP/* (Kerberos), en als SQL bereikbaar is — maakt aanmeldingen aan en kent rollen toe (dbcreator/securityadmin; in Modus 3 ook sysadmin).\n\nIn WORKGROUP wordt alleen de configuratie opgeslagen (DC-promotie en inrichting worden uitgevoerd in Modus 3 Stap 1). Uitgeschakeld in Modus 2.\n\nVoorbeeld: Klik op een server die lid is van een domein (Modus 1, of Modus 3 na DC-promotie) om ontbrekende AD-accounts, SPN's en SQL-aanmeldingen direct aan te maken.",
+      "BtnAccountsKerberos": "Opent het speciale configuratievenster voor het Active Directory-domein (FQDN, NetBIOS, afzonderlijke geneste OU's voor SharePoint en SQL), alle serviceaccounts (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), wachtwoorden, wachtwoordzin van de farm en NTLM- / Kerberos-diagnostiek (SPN).\n\nVoorbeeld: Klik vóór installatie in Modus 1 of Modus 3 om het AD-domein, OU-paden en accountnamen/-wachtwoorden aan te passen, SQL gMSA in te schakelen of verificatie over te schakelen naar Kerberos.",
+      "AccKerbBtnVerify": "Voert een alleen-lezen diagnostische controle uit (brengt GEEN wijzigingen aan in AD, SQL, register of configuratiebestanden) met de huidige formulierwaarden en toont hierboven een [PASS]/[WARN]/[FAIL]-rapport.\n\nControleert:\n• AD-domein, DNS, AD DS-/DNS-functies (Modus 3) en KDS Root Key (gMSA),\n• bestaan, ingeschakelde status en wachtwoordaanmelding voor alle 8 accounts in AD (plus lokale Admin voor sp-installer en geen admin voor sp-crawl),\n• DisableLoopbackCheck, live SQL-connectiviteit en SQL-rollen (dbcreator/securityadmin/sysadmin),\n• SPN's (MSSQLSvc/*, HTTP/*), dubbele SPN's (setspn -X) en live SQL auth_scheme (NTLM/KERBEROS).\n\nVoorbeeld: Klik na het bewerken van accounts, wachtwoorden of het overschakelen naar Kerberos om vóór het opslaan te controleren wat slaagt en wat ontbreekt.",
+      "AccKerbBtnProvision": "Slaat de huidige configuratie op in sp_accounts_config.json, richt Windows/AD/SQL direct in en voert automatisch opnieuw een volledige verificatie uit (dit venster blijft geopend).\n\nUitgevoerde acties:\n• Register: stelt DisableLoopbackCheck=1 en DisableStrictNameChecking=1 in,\n• AD (indien domeinlid): maakt een ontbrekende KDS Root Key (gMSA/DC), ontbrekende OU's, servicegebruikers of SQL gMSA-accounts en Kerberos-delegatie/-versleuteling aan (uitgezonderd sp-crawl); bestaande accounts blijven in hun OU's,\n• Windows-groepen: voegt sp-installer en sp-farm toe aan Administrators en in aanmerking komende SP-accounts aan WSS_WPG/WSS_ADMIN_WPG,\n• SPN's & SQL: registreert MSSQLSvc/* en HTTP/* (Kerberos), en als SQL bereikbaar is — maakt aanmeldingen aan en kent rollen toe (dbcreator/securityadmin; in Modus 3 ook sysadmin).\n\nIn WORKGROUP wordt alleen de configuratie opgeslagen (DC-promotie en inrichting worden uitgevoerd in Modus 3 Stap 1). Uitgeschakeld in Modus 2.\n\nVoorbeeld: Klik op een server die lid is van een domein (Modus 1, of Modus 3 na DC-promotie) om ontbrekende AD-accounts, SPN's en SQL-aanmeldingen direct aan te maken.",
       "AccKerbBtnSave": "Slaat alle instellingen uit dit venster (AD-domein, OU's, alle 8 accounts, wachtwoorden, wachtwoordzin van de farm, gMSA, NTLM-/Kerberos-modi, SQL-instantie en webhost) op in config\\state\\sp_accounts_config.json, werkt het hoofdvenster van het installatieprogramma bij en sluit dit dialoogvenster.\n\nIn tegenstelling tot 'AD-accounts, SPN's en SQL inrichten' worden er nu GEEN wijzigingen aangebracht in AD, SQL of het register — de opgeslagen waarden worden automatisch toegepast door de volgende installatiestappen (AD DS, SQL, PSConfig). Uitgeschakeld in Modus 2 (Stand-alone).\n\nVoorbeeld: Klik in Modus 3 vóór het starten van de setup (terwijl de server in WORKGROUP staat) of in Modus 1 wanneer AD-/SQL-accounts al bestaan en u ze alleen voor het installatieprogramma wilt opslaan.",
       "AccKerbBtnCancel": "Sluit het venster voor accountconfiguratie zonder niet-opgeslagen wijzigingen in de formuliervelden op te slaan en zonder velden in het hoofdvenster van het installatieprogramma bij te werken.\n\nOpmerking: als u eerder al op 'AD-accounts, SPN's en SQL inrichten' hebt geklikt, is die configuratie al opgeslagen en worden reeds toegepaste wijzigingen in AD/SQL/register niet teruggedraaid.\n\nVoorbeeld: Klik om een alleen-lezen inspectie af te sluiten (bijv. Modus 2 Stand-alone) of om per ongeluk aangebrachte wijzigingen in accountnamen en wachtwoorden te annuleren.",
       "AccKerbChkRelaxPwd": "Opt-in-optie uitsluitend voor een geïsoleerd Modus 3-lab (lokale AD DS-domeincontroller). Indien aangevinkt mag het installatieprogramma het standaard domeinwachtwoordbeleid op de lokale DC versoepelen als het ingevoerde wachtwoord voor serviceaccounts niet voldoet aan de AD-complexiteitseisen. Om veiligheidsredenen standaard uitgeschakeld en permanent geblokkeerd in Modus 1 (bestaand productiedomein).\n\nVoorbeeld: Laat uitgevinkt bij een sterk wachtwoord (bijv. Pa$$w0rd!2026), of schakel alleen expliciet in op een wegwerp-lab-VM in Modus 3.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Beveiligingsupdate voor de intrekkingsdatabase van UEFI Secure Boot DBX op Windows Server 2012 R2. Blokkeert het uitvoeren van bekende kwetsbare bootloaders tijdens het opstarten van het systeem.",
       "kb5031419": "Laatste maandelijkse beveiligings- en kwaliteitsrollup (Security Monthly Quality Rollup) voor Windows Server 2012 R2. Installeert cumulatieve beveiligings- en betrouwbaarheidspatches voor de OS-kernel, IIS, SMB, Kerberos en Windows-kernservices.",
       "kb5029915": "Beveiligings- en kwaliteitsrollup voor .NET Framework 3.5 op Windows Server 2012 R2. Verhelpt beveiligingslekken en runtimefouten in .NET 3.5 dat wordt gebruikt door WIF 3.5 en oudere SharePoint-onderdelen.",
-      "kb5131083": "Servicing Stack Update (SSU) van 2026-11 voor Windows Server 2016 die de Windows-onderhoudsengine (CBS) bijwerkt. Moet vóór de nieuwste cumulatieve update worden toegepast voor een betrouwbare installatie.",
-      "kb5131291": "Cumulatieve update van 2026-11 voor Windows Server 2016. Installeert alle cumulatieve beveiligings- en kwaliteitsfixes voor de Windows-kernel, IIS, AD DS, Kerberos en netwerken.",
+      "kb5134638": "Servicing Stack Update (SSU) van 2026-12 voor Windows Server 2016 die de Windows-onderhoudsengine (CBS) bijwerkt. Moet vóór de nieuwste cumulatieve update worden toegepast voor een betrouwbare installatie.",
+      "kb5143581": "Cumulatieve update van 2026-12 voor Windows Server 2016. Installeert alle cumulatieve beveiligings- en kwaliteitsfixes voor de Windows-kernel, IIS, AD DS, Kerberos en netwerken.",
       "kb5005112": "Overbruggende Servicing Stack Update (Bridge SSU) voor Windows Server 2019. Verplichte voorbereidende stap waarmee nieuwe WS2019-images moderne cumulatieve updates (LCU) kunnen installeren.",
-      "kb5136490": "Cumulatieve update van 2026-11 voor Windows Server 2019. Past alle cumulatieve beveiligings- en betrouwbaarheidsverbeteringen toe voor de OS-kernel, IIS, Kerberos en Active Directory.",
+      "kb5143582": "Cumulatieve update van 2026-12 voor Windows Server 2019. Past alle cumulatieve beveiligings- en betrouwbaarheidsverbeteringen toe voor de OS-kernel, IIS, Kerberos en Active Directory.",
       "kb974405": "Installeert Windows Identity Foundation (WIF) voor Windows 7 SP1 x64 (het clientequivalent van de Server WIF-functie). Biedt op claims gebaseerde verificatie die vereist is voor SharePoint 2010/2013.",
       "kb976462": "Hotfix voor WCF Data Services voor Windows 7 SP1 x64, vereist door SharePoint 2010. Zorgt voor juiste werking van REST-/OData-gegevensservices (ListData.svc) op ontwikkelinstallaties met Windows 7.",
       "kb4490628": "Overbruggende Servicing Stack Update (Bridge SSU) van 2019-03 voor Windows 7 SP1 x64. Vereiste voorwaarde voordat ondersteuning voor SHA-2-codeondertekening en latere rollups worden geïnstalleerd.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Installeert de Microsoft .NET Framework 4.8-runtime offline. Biedt volledige ondersteuning voor TLS 1.2, moderne API's voor PowerShell/SSMS/SQL Server en de bijgewerkte CLR die SharePoint vereist.",
       "kb3191564": "Installeert Windows Management Framework 5.1 (PowerShell 5.1) op Windows Server 2012 R2 en Windows 8.1. Biedt de moderne PowerShell-engine die vereist is voor installatieautomatisering en farmbeheerscripts.",
       "kb5031003": "Laatste beveiligings- en kwaliteitsrollup voor .NET Framework 4.8 op Windows Server 2012 R2. Past cumulatieve beveiligings- en betrouwbaarheidspatches voor CLR en ASP.NET toe.",
-      "kb5127684": "Cumulatieve update van 2026-10 voor .NET Framework 4.8 op Windows Server 2016. Werkt de .NET 4.8- en ASP.NET-runtimes bij met de nieuwste beveiligings- en betrouwbaarheidsfixes.",
-      "kb5127685": "Cumulatieve update van 2026-10 voor .NET Framework 3.5 en 4.8 op Windows Server 2019. Levert cumulatieve beveiligings- en kwaliteitsfixes voor beide .NET-runtimes die door SharePoint worden gebruikt.",
+      "kb5137295": "Cumulatieve update van 2026-12 voor .NET Framework 4.8 op Windows Server 2016. Werkt de .NET 4.8- en ASP.NET-runtimes bij met de nieuwste beveiligings- en betrouwbaarheidsfixes.",
+      "kb5137289": "Cumulatieve update van 2026-12 voor .NET Framework 3.5 en 4.8 op Windows Server 2019. Levert cumulatieve beveiligings- en kwaliteitsfixes voor beide .NET-runtimes die door SharePoint worden gebruikt.",
       "kb4532941": "Beveiligings- en kwaliteitsrollup van 2020-01 voor .NET Framework 4.8 op Windows 7 SP1 x64. Verhelpt beveiligingsproblemen en verbetert de stabiliteit van de .NET 4.8-runtime.",
       "kb5020878": "Beveiligings- en kwaliteitsrollup van 2022-12 voor .NET Framework 4.8 op Windows 8.1 x64. Past de laatste beveiligings- en kwaliteitsfixes toe op de .NET 4.8-runtime.",
-      "kb5136487": "Cumulatieve update van 2026-11 voor Windows Server 2022 (21H2). Installeert cumulatieve beveiligings- en betrouwbaarheidspatches voor de Windows-kernel, IIS, Kerberos en Active Directory.",
-      "kb5127687": "Cumulatieve update van 2026-10 voor .NET Framework 3.5 en 4.8 op Windows Server 2022. Werkt beide .NET-runtimes bij met actuele beveiligings- en stabiliteitspatches voor ASP.NET en CLR.",
+      "kb5143584": "Cumulatieve update van 2026-12 voor Windows Server 2022 (21H2). Installeert cumulatieve beveiligings- en betrouwbaarheidspatches voor de Windows-kernel, IIS, Kerberos en Active Directory.",
+      "kb5137287": "Cumulatieve update van 2026-12 voor .NET Framework 3.5 en 4.8 op Windows Server 2022. Werkt beide .NET-runtimes bij met actuele beveiligings- en stabiliteitspatches voor ASP.NET en CLR.",
       "kb5066791": "Cumulatieve update van 2025-10 voor Windows 10 versie 22H2 x64. Brengt het Windows 10-clientbesturingssysteem op het nieuwste beveiligings- en betrouwbaarheidspatchniveau.",
       "kb5066135": "Cumulatieve update van 2025-10 voor .NET Framework 3.5 en 4.8 op Windows 10 22H2 x64. Levert cumulatieve beveiligings- en kwaliteitsfixes voor de .NET-runtimes.",
       "kb5043080": "Checkpoint Cumulative Update van 2024-09 voor Windows 24H2 (WS2025 / Windows 11). Verplicht basiscontrolepunt dat vereist is voordat latere cumulatieve updates voor 24H2 worden geïnstalleerd.",
-      "kb5136489": "Cumulatieve update van 2026-11 voor Windows Server 2025 (24H2). Installeert cumulatieve beveiligings- en kwaliteitspatches voor IIS, AD DS, netwerken en de OS-kernel.",
-      "kb5132061": "Cumulatieve update van 2026-11 voor Windows 11 (24H2 / 25H2) x64. Past cumulatieve beveiligings- en betrouwbaarheidsverbeteringen toe op het clientbesturingssysteem.",
-      "kb5127690": "Cumulatieve update van 2026-10 voor .NET Framework 3.5 en 4.8.1 op Windows Server 2025 / Windows 11 24H2. Werkt beide .NET-runtimes bij met actuele beveiligings- en betrouwbaarheidspatches.",
+      "kb5143580": "Cumulatieve update van 2026-12 voor Windows Server 2025 (24H2). Installeert cumulatieve beveiligings- en kwaliteitspatches voor IIS, AD DS, netwerken en de OS-kernel.",
+      "kb5143579": "Cumulatieve update van 2026-12 voor Windows 11 (24H2 / 25H2) x64. Past cumulatieve beveiligings- en betrouwbaarheidsverbeteringen toe op het clientbesturingssysteem.",
+      "kb5137282": "Cumulatieve update van 2026-12 voor .NET Framework 3.5 en 4.8.1 op Windows Server 2025 / Windows 11 24H2. Werkt beide .NET-runtimes bij met actuele beveiligings- en betrouwbaarheidspatches.",
       "prep-7zip": "Pakt het draagbare 7-Zip-archiveringshulpprogramma (7z.exe) uit naar InstallersUnpacked\\7zip. Volgende voorbereidingsstappen gebruiken dit om ISO-images, zelfuitpakkende EXE-pakketten en CAB-archieven uit te pakken.",
       "prereq-sqlncli-2008r2": "Installeert Microsoft SQL Server 2008 R2 SP3 Native Client met ondersteuning voor TLS 1.2 (KB4057113). Vereist door SharePoint 2010 om veilig met SQL Server-databases te communiceren.",
       "prereq-sqlclr-2008r2": "Installeert SQL Server 2008 R2 SP3 System CLR Types (SQL-gegevenstypen geometry, geography en hierarchyid). Vereist onderdeel voor rapportage- en BI-componenten van SharePoint 2010.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Installeert Cumulative Update 7 voor AppFabric 1.1 (KB3092423). Nieuwste Microsoft-rollup voor AppFabric die geheugenlekken, vastlopers van Distributed Cache en problemen met clusterbetrouwbaarheid verhelpt.",
       "prereq-appfabric-hf": "Installeert de AppFabric 1.1-hotfix voor Garbage Collection onder .NET 4.6+ (KB3199763). Voorkomt crashes en vastlopers in de Distributed Cache-service bij uitvoering op .NET Framework 4.6 of 4.8.",
       "prereq-vcredist2012": "Installeert Microsoft Visual C++ 2012 Update 4 Redistributable (x64). Vereist door native C++-onderdelen (waaronder zoek- en indexeringsengines) in SharePoint Server 2016 en 2019.",
-      "prereq-vcredist-v14": "Installeert de nieuwste geünificeerde Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37029.0). Volledig achterwaarts compatibele v14-runtime die oudere VC++ 2015/2017/2019/2022 vervangt voor SharePoint Server 2016, 2019 en SE met actuele beveiligingsfixes en zonder conflicten met SQL Server.",
+      "prereq-vcredist-v14": "Installeert de nieuwste geünificeerde Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37025.0). Volledig achterwaarts compatibele v14-runtime die oudere VC++ 2015/2017/2019/2022 vervangt voor SharePoint Server 2016, 2019 en SE met actuele beveiligingsfixes en zonder conflicten met SQL Server.",
       "install-adds-environment": "Configureert de Active Directory-omgeving voor Modus 3: promoveert deze host tot domeincontroller voor een nieuw AD DS + DNS-forest, maakt de KDS-hoofdsleutel (voor gMSA) aan, maakt SharePoint-/SQL-OU's en serviceaccounts aan en registreert Kerberos-SPN's.",
       "prep-sql-installer": "Pakt de gedownloade installatiemedia of ISO van Microsoft SQL Server uit naar InstallersUnpacked om de bestanden voor te bereiden op onbeheerde installatie van de lokale instantie SHAREPOINT.",
       "sql-install": "Voert een onbeheerde installatie uit van de lokale Microsoft SQL Server-instantie (SHAREPOINT) met het gegenereerde bestand SETUP.INI (sortering Latin1_General_CI_AS_KS_WS, TCP/IP ingeschakeld, geconfigureerde serviceaccounts en optioneel SQL Agent).",

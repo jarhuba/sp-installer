@@ -44,8 +44,8 @@ Kluczowe warunki licencyjne (Microsoft Software License Terms / Product Terms):
     nowsze wersje Windows Server poza oficjalna macierza danej edycji oraz obejscia
     ograniczen technicznych instalatora / dbwrap.exe). Odblokowanie takich wariantow
     wymaga swiadomej, samodzielnej modyfikacji pliku config\license-override.ini
-    przez uzytkownika, potwierdzenia posiadania wymaganych licencji oraz podania
-    hasla autoryzujacego — na wylaczna odpowiedzialnosc osoby modyfikujacej.
+    przez uzytkownika oraz potwierdzenia posiadania wymaganych licencji — na
+    wylaczna odpowiedzialnosc osoby modyfikujacej.
   * Wersje SharePoint Server (2010 / 2013 / 2016 / 2019 / SE) wymagaja waznej
     licencji serwerowej oraz odpowiednich licencji dostepowych (CAL - Standard
     lub Enterprise) dla uzytkownikow lub urzadzen, z wyjatkiem okresu testowego.

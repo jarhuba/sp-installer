@@ -55,6 +55,9 @@ foreach ($_uiPartName in @("UI.Controls.ps1", "Tab.Mode.ps1", "Tab.Download.ps1"
 if (Get-Command Disable-SPConsoleQuickEdit -ErrorAction SilentlyContinue) {
     Disable-SPConsoleQuickEdit
 }
+if (Get-Command Set-SPConsoleWindowLayout -ErrorAction SilentlyContinue) {
+    Set-SPConsoleWindowLayout
+}
 
 try {
     if (-not ([System.Management.Automation.PSTypeName]'SPPowerStateHelper').Type) {
@@ -561,9 +564,9 @@ function New-SPInstallerWindow {
     }
 
     # Detect Active Directory Domain Membership & Domain Name dynamically (no hardcoded domain)
-    $accKerberosScript = Join-Path $PSScriptRoot "Show-SPAccountsKerberosGUI.ps1"
-    if (-not (Get-Command Get-SPDomainDetectionInfo -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $accKerberosScript)) {
-        try { . $accKerberosScript -ReturnResultOnly } catch { $null = $_ }
+    $accModPath = Join-Path $PSScriptRoot "modules\SPInstaller.Accounts.ps1"
+    if (-not (Get-Command Get-SPDomainDetectionInfo -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $accModPath)) {
+        try { . $accModPath } catch { $null = $_ }
     }
     $isDomainJoined = $false
     $isDomainController = $false
@@ -967,21 +970,15 @@ function New-SPInstallerWindow {
         BtnBrowseInstallLoc = $btnBrowseInstallLoc
         BtnOpenInstallLoc   = $btnOpenInstallLoc
         BtnResetInstallLoc  = $btnResetInstallLoc
-        LblDataLoc          = $lblDataLoc
-        TxtDataLoc          = $txtDataLoc
-        BtnBrowseDataLoc    = $btnBrowseDataLoc
-        BtnOpenDataLoc      = $btnOpenDataLoc
-        BtnResetDataLoc     = $btnResetDataLoc
         PnlLocationsSep     = $pnlLocationsSep
         EditionInstallLocations = @{}
         EditionDataLocations    = @{}
         IsUpdatingLocations     = $false
-        LblSrv              = $lblSrv
-        TxtSrv              = $txtSrv
-        BtnAccountsKerberos = $btnAccountsKerberos
-        BtnCliconfg         = $btnCliconfg
-        BtnTestSql          = $btnTestSql
-        LblSqlTestStatus    = $lblSqlTestStatus
+        BtnPreConfigWizard       = $btnPreConfigWizard
+        LblPreConfigStatus       = $lblPreConfigStatus
+        WizardPreConfigValidated = $false
+        WizardPreConfigMode      = ""
+        WizardPreConfigSummary   = ""
         LblModeNotice       = $lblModeNotice
         ChkUseTrialKey      = $chkUseTrialKey
         CmbTrialKey         = $cmbTrialKey
@@ -1154,7 +1151,7 @@ function New-SPInstallerWindow {
         CtxStepRun          = $ctxStepRun
         ForceRunStepId      = ""
         StopBeforeStepId    = ""
-        OpenPsConfigWizard  = $true
+        OpenPsConfigWizard  = $false
         ActiveStepKey       = ""
         CurrentSubProgressPct = 0.0
         IsInitialized       = $false
@@ -1173,7 +1170,6 @@ function New-SPInstallerWindow {
         IsUpdatingFilters   = $false
         IsUpdatingStepChecks= $false
         IsUpdatingAutoLogon = $false
-        LastSyncedSqlAliasKey = ""
         LastSavedAccountsMode = ""
         CachedAccountsFileTimeUtc = [datetime]::MinValue
         CachedAccountsFileObj = $null
@@ -1238,9 +1234,6 @@ function New-SPInstallerWindow {
             $savedCfg = [System.IO.File]::ReadAllLines($modeStateFile, [System.Text.Encoding]::UTF8)
             if ($savedCfg.Count -gt 0 -and -not $InitialMode) {
                 $InitialMode = $savedCfg[0].Trim()
-            }
-            if ($savedCfg.Count -gt 1 -and -not [string]::IsNullOrWhiteSpace($savedCfg[1])) {
-                $txtSrv.Text = $savedCfg[1].Trim()
             }
         } catch { $null = $_ }
     }
@@ -1370,6 +1363,15 @@ function New-SPInstallerWindow {
                             }
                         }
                     }
+                }
+                if ($initSettings.PSObject.Properties["WizardPreConfigValidated"] -and $null -ne $initSettings.WizardPreConfigValidated) {
+                    $controller.WizardPreConfigValidated = [bool]$initSettings.WizardPreConfigValidated
+                }
+                if ($initSettings.PSObject.Properties["WizardPreConfigMode"] -and $null -ne $initSettings.WizardPreConfigMode) {
+                    $controller.WizardPreConfigMode = ([string]$initSettings.WizardPreConfigMode).Trim()
+                }
+                if ($initSettings.PSObject.Properties["WizardPreConfigSummary"] -and $null -ne $initSettings.WizardPreConfigSummary) {
+                    $controller.WizardPreConfigSummary = ([string]$initSettings.WizardPreConfigSummary).Trim()
                 }
             }
         } catch { $null = $_ }

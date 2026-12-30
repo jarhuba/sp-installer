@@ -357,13 +357,13 @@ function Optimize-SqlServer {
     & $registerSqlRole $curAccount "SetupAdmin"
     if ($curModeOpt -eq "2") {
         & $registerSqlRole $netSvcAccount "SetupAdmin"
-    } else {
-        & $registerSqlRole $netSvcAccount "ConnectOnly"
     }
     if ($detectedUser) {
         & $registerSqlRole $detectedUser "SetupAdmin"
     }
 
+    # Microsoft least privilege: grant local SetupAdmin only to the Setup/Install account;
+    # SharePoint itself automatically creates SQL logins & DB roles for Farm, AppPool, Services & Search when provisioned.
     $accCfgPathSql = Join-Path $StateDir "sp_accounts_config.json"
     if ($curModeOpt -ne "2" -and (Test-Path -LiteralPath $accCfgPathSql)) {
         try {
@@ -371,14 +371,6 @@ function Optimize-SqlServer {
             if ($accObjSql.PSObject.Properties["InstallAccount"]) {
                 $instRole = if ($curModeOpt -eq "3") { "SetupAdmin" } else { "FarmRoles" }
                 & $registerSqlRole ([string]$accObjSql.InstallAccount) $instRole
-            }
-            if ($accObjSql.PSObject.Properties["FarmAccount"]) {
-                & $registerSqlRole ([string]$accObjSql.FarmAccount) "FarmRoles"
-            }
-            foreach ($propName in @("AppPoolAccount", "ServicesAccount", "SearchAccount", "SvcAccount")) {
-                if ($accObjSql.PSObject.Properties[$propName]) {
-                    & $registerSqlRole ([string]$accObjSql.$propName) "ConnectOnly"
-                }
             }
         } catch { $null = $_ }
     }
@@ -930,8 +922,8 @@ function Invoke-SqlStep {
             }
         }
         "sql-cu-update" {
-            $updFileName = if ($sqlProf -and $sqlProf.UpdateFileName) { $sqlProf.UpdateFileName } else { "SQLServer2017-KB5132746-x64.exe" }
-            $updStepName = if ($sqlProf -and $sqlProf.UpdateStepNameEn) { $sqlProf.UpdateStepNameEn } else { "Hotfix KB5132746 (SQL 2017 CU31 GDR)" }
+            $updFileName = if ($sqlProf -and $sqlProf.UpdateFileName) { $sqlProf.UpdateFileName } else { "SQLServer2017-KB5136062-x64.exe" }
+            $updStepName = if ($sqlProf -and $sqlProf.UpdateStepNameEn) { $sqlProf.UpdateStepNameEn } else { "Hotfix KB5136062 (SQL 2017 CU31 GDR)" }
             $SqlPatch = Resolve-InstallPath "DL\sql\updates\$updFileName" "DL\sql\$updFileName"
             if ((Test-Path -LiteralPath $SqlPatch) -and (Get-Command Assert-SPPackageIntegrityBeforeUse -ErrorAction SilentlyContinue)) {
                 $null = Assert-SPPackageIntegrityBeforeUse -FilePath $SqlPatch -ConfigDir (Join-Path $ScriptDir "config") -RequireMicrosoftSignature -DisplayName $updStepName
@@ -1028,17 +1020,30 @@ function Invoke-ConfigureSqlAlias {
     } else { "NONE" }
 
     if ($currentInstallMode -in @("1", "3")) {
-        $AliasName = if ($currentInstallMode -eq "1") { "sql-complete" } else { "sql-single-server-farm" }
+        $AliasName = "sql-server"
+        $knownAliases = @("sql-server", "sql-complete", "sql-single-server-farm")
         $cleanedFarmName = if ($currentFarmName -match '^(.*?)\s*\((.*?)\)$') { $matches[2].Trim() } else { $currentFarmName }
         $AliasTarget = if ($currentInstallMode -eq "1") {
-            if (-not [string]::IsNullOrWhiteSpace($cleanedFarmName) -and $cleanedFarmName -notin @("sql-complete", "sql-single-server-farm")) {
+            if (-not [string]::IsNullOrWhiteSpace($cleanedFarmName) -and ($cleanedFarmName -ine "NONE") -and ($cleanedFarmName -notin $knownAliases)) {
                 $cleanedFarmName
             } else {
-                $existing = Get-SqlAliasRegistry -AliasName "sql-complete"
-                if ($existing -and $existing -notin @("sql-complete", "sql-single-server-farm")) { $existing } else { "localhost\SHAREPOINT" }
+                $foundReg = ""
+                foreach ($anCand in $knownAliases) {
+                    $rvCand = Get-SqlAliasRegistry -AliasName $anCand
+                    if (-not [string]::IsNullOrWhiteSpace($rvCand) -and ($rvCand -notin $knownAliases)) {
+                        $foundReg = $rvCand
+                        break
+                    }
+                }
+                if ($foundReg) { $foundReg } else { "" }
             }
         } else {
             "localhost\SHAREPOINT"
+        }
+
+        if ($currentInstallMode -eq "1" -and [string]::IsNullOrWhiteSpace($AliasTarget)) {
+            Write-InstallLog "Mode 1 (Complete): remote SQL Server target has not been pre-configured yet. Configure the 'sql-server' alias and test SQL communication inside the SharePoint Configuration Wizard." "Info"
+            return $true
         }
 
         Write-InstallLog "Creating SQL alias: '$AliasName' -> '$AliasTarget' (TCP/IP DBMSSOCN)..." "Info"

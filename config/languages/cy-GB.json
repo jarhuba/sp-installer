@@ -830,48 +830,48 @@
         "Name": "Gwiriad Ailgychwyn System (ar ôl Diweddariad SharePoint CU {0})",
         "Phase": "Ailgychwyn System"
       },
-      "kb5131083": {
-        "Name": "2026-11 Diweddariad Stac Gwasanaethu — SSU ar gyfer Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Diweddariad Stac Gwasanaethu — SSU ar gyfer Windows Server 2016 x64 (KB5134638)",
         "Phase": "Diweddariadau OS"
       },
-      "kb5131291": {
-        "Name": "2026-11 Diweddariad Cronnol ar gyfer Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Diweddariad Cronnol ar gyfer Windows Server 2016 x64 (KB5143581)",
         "Phase": "Diweddariadau OS"
       },
-      "kb5127684": {
-        "Name": "2026-10 Diweddariad Cronnol ar gyfer .NET Framework 4.8 ar Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Diweddariad Cronnol ar gyfer .NET Framework 4.8 ar Windows Server 2016 x64 (KB5137295)",
         "Phase": "Diweddariadau OS"
       },
-      "kb5136490": {
-        "Name": "2026-11 Diweddariad Cronnol ar gyfer Windows Server 2019 x64 (KB5136490 — yn disodli KB5131085)",
+      "kb5143582": {
+        "Name": "2026-12 Diweddariad Cronnol ar gyfer Windows Server 2019 x64 (KB5143582 — yn disodli KB5134640)",
         "Phase": "Diweddariadau OS"
       },
-      "kb5127685": {
-        "Name": "2026-10 Diweddariad Cronnol ar gyfer .NET Framework 3.5 a 4.8 ar Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Diweddariad Cronnol ar gyfer .NET Framework 3.5 a 4.8 ar Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "Diweddariadau OS"
       },
-      "kb5136487": {
-        "Name": "2026-11 Diweddariad Cronnol ar gyfer Windows Server 2022 21H2 x64 (KB5136487 — yn disodli KB5131090)",
+      "kb5143584": {
+        "Name": "2026-12 Diweddariad Cronnol ar gyfer Windows Server 2022 21H2 x64 (KB5143584 — yn disodli KB5133464)",
         "Phase": "Diweddariadau OS"
       },
-      "kb5127687": {
-        "Name": "2026-10 Diweddariad Cronnol ar gyfer .NET Framework 3.5 a 4.8 ar Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Diweddariad Cronnol ar gyfer .NET Framework 3.5 a 4.8 ar Windows Server 2022 x64 (KB5137287)",
         "Phase": "Diweddariadau OS"
       },
       "kb5043080": {
         "Name": "2024-09 Diweddariad Cronnol Pwynt Gwirio ar gyfer Systemau 24H2 x64 (KB5043080)",
         "Phase": "Diweddariadau OS"
       },
-      "kb5136489": {
-        "Name": "2026-11 Diweddariad Cronnol ar gyfer Windows Server 2025 24H2 x64 (KB5136489 — yn disodli KB5131080)",
+      "kb5143580": {
+        "Name": "2026-12 Diweddariad Cronnol ar gyfer Windows Server 2025 24H2 x64 (KB5143580 — yn disodli KB5134635)",
         "Phase": "Diweddariadau OS"
       },
-      "kb5132061": {
-        "Name": "2026-11 Diweddariad Cronnol ar gyfer Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Diweddariad Cronnol ar gyfer Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "Diweddariadau OS"
       },
-      "kb5127690": {
-        "Name": "2026-10 Diweddariad Cronnol ar gyfer .NET Framework 3.5 a 4.8.1 ar 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 Diweddariad Cronnol ar gyfer .NET Framework 3.5 a 4.8.1 ar 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "Diweddariadau OS"
       },
       "kb4490628": {
@@ -977,6 +977,17 @@
     "SqlDiagStep4": "4. Parodrwydd SQL",
     "SqlDiagSection1Title": "1. Paramedrau SQL Server (Rhwydwaith, Fersiwn, Cronfa Ddata Templed 'model', MAXDOP, Paralleliaeth, RAM)",
     "SqlDiagSection2Title": "2. Cyfrifon a Chaniatadau ar SQL Server (Cyfrif Gosod a Chyfrif Gwasanaeth y Fferm)",
+    "SqlDiagTabParams": "1. Paramedrau SQL a Chyfrifon",
+    "SqlDiagTabDatabasesFmt": "2. Cronfeydd Data a Ffermydd Presennol ({0})",
+    "SqlDiagSection3Title": "Cronfeydd Data Defnyddwyr Presennol ar SQL Server (Perchennog a Chyfrifon Fferm a Ganfuwyd)",
+    "SqlDiagColDbType": "Math",
+    "SqlDiagColDbName": "Cronfa Ddata",
+    "SqlDiagColDbOwner": "Perchennog (Creawdwr)",
+    "SqlDiagColDbAccounts": "Cyfrifon Fferm / DB a Ganfuwyd",
+    "SqlDiagColDbCompatSize": "Cydn. / Maint",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "Ni chanfuwyd unrhyw gronfeydd data defnyddwyr ar yr enghraifft SQL Server hon.",
+    "SqlDiagDbNotConnected": "Cysylltwch â SQL Server i archwilio cronfeydd data presennol, perchnogion a chyfrifon fferm.",
     "SqlDiagColCat": "Cat.",
     "SqlDiagColParam": "Paramedr SQL / Rhwydwaith",
     "SqlDiagColCurrent": "Gwerth Presennol",
@@ -997,6 +1008,9 @@
     "SqlDiagStatusWarn": "⚠ RHYBUDD",
     "SqlDiagStatusFail": "✕ METHIANT",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (awto)",
+    "SqlDiagStatusOkOpt": "✓ OK (dew.)",
+    "SqlDiagStatusCheck": "? GWIRIO",
     "SqlDiagPillMode1": "[M1: FARM] Cyflawn / Fferm",
     "SqlDiagPillMode2": "[M2: AUTO] Annibynnol",
     "SqlDiagPillMode3": "[M3: 1-SRV] Fferm Gweinydd Sengl",
@@ -1011,6 +1025,19 @@
     "SqlDiagMsgApplyingFmt": "Yn gweithredu'r ffurfweddiad ar SQL Server ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] Ffurfweddwyd cyfrif '{0}' a pharamedrau SQL yn llwyddiannus (MAXDOP=1, model=120)!",
     "SqlDiagMsgApplyErrPrefix": "[X] Gwall",
+    "SqlDiagTipRowHint": "ℹ Hofran dros res am fanylion, cyflwr cyn gweithredu ar SQL a gwerthoedd posibl eraill",
+    "SqlDiagTipSecAssessment": "Asesiad",
+    "SqlDiagTipSecBefore": "Cyn gweithredu ar SQL",
+    "SqlDiagTipSecCurrent": "Gwerth cyfredol",
+    "SqlDiagTipSecApplyEffect": "Gweithred ar SQL",
+    "SqlDiagTipSecPossible": "Gwerthoedd posibl eraill",
+    "SqlDiagTipStateChanged": "NEWIDIWYD gan weithred SQL",
+    "SqlDiagTipStateUnchanged": "Heb newid (roedd y gwerth eisoes yr un fath)",
+    "SqlDiagTipStateNotRun": "Heb ei redeg eto yn y sesiwn hon (cyflwr cychwynnol)",
+    "SqlDiagTipStateNotManaged": "Heb ei addasu gan weithred SQL",
+    "SqlDiagMsgApplyChangedFmt": "[OK] Gweithred SQL wedi'i chwblhau — newidiwyd ({0}): {1}. Hofran dros resi i gymharu cyn/ar ôl.",
+    "SqlDiagMsgApplyNoChange": "[OK] Gweithred SQL wedi'i chwblhau — 0 newid (roedd pob gosodiad SQL dethol eisoes wedi'i ffurfweddu).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Cwblhawyd heb newidiadau injan — mae newid MAXDOP, model a Cost/CLR angen sysadmin.",
     "SqlDiagProgressStep1": "Cam 1/4: Rhwydwaith, cyfeiriadau IP, porth TCP ac enw arall Cleient SQL...",
     "SqlDiagProgressStep2": "Cam 2/4: Fersiwn SQL, lefel cydnawsedd cronfa ddata 'model' (120), MAXDOP a Pharalleliaeth...",
     "SqlDiagProgressStep3": "Cam 3/4: Yn dilysu caniatadau'r cyfrif ar SQL Server (dbcreator, securityadmin)...",
@@ -1172,7 +1199,7 @@
     "AccKerbColRole": "Rôl y Cyfrif",
     "AccKerbColAccount": "Cyfrif (PARTH\\defnyddiwr neu gMSA$)",
     "AccKerbColDesc": "Caniatadau Gofynnol a Phwrpas",
-    "AccKerbRoleInstall": "Cyfrif Gosod (sp-install):",
+    "AccKerbRoleInstall": "Cyfrif Gosod (sp-installer):",
     "AccKerbDescInstall": "Gweinyddwr Lleol + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Cyfrif y Fferm (sp-farm):",
     "AccKerbDescFarm": "Cyfrif gwasanaeth ConfigDB, Gweinyddiaeth Ganolog a SPTimerV4",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Rhestr lawrlwytho cydrannau gyda blychau ticio unigol [v].\nTogl y blychau ticio yn y golofn gyntaf i gynnwys neu hepgor ffeiliau penodol â llaw. De-gliciwch ar res i agor ei herthygl KB neu gopïo'r URL lawrlwytho.\n\nEnghraifft: Dad-diciwch SSMS â llaw os nad oes angen offer rheoli SQL ar y gwesteiwr hwn.",
       "ExtractShowAll": "Yn dangos pecynnau sydd eisoes wedi'u dadbacio ac yn barod ochr yn ochr â'r rhai sy'n dal i fod angen eu hechdynnu.\nHeb ei dicio yn ddiofyn i gadw'r golwg yn canolbwyntio ar eitemau paratoi sy'n aros.\n\nEnghraifft: Ticiwch i archwilio ffolderi targed a statws parodrwydd yr holl osodwyr wedi'u dadbacio.",
       "AutoLogon": "Yn mewngofnodi'n awtomatig i'r cyfrif Windows cyfredol ar ôl ailgychwyniadau sy'n ofynnol gan Windows Updates, dyrchafiad AD DS a SharePoint Setup.\nYn gosod Winlogon AutoAdminLogon dros dro yn ystod y gosodiad ac yn ei glirio'n awtomatig ar y diwedd ar gyfer rhediadau awtomatig di-oruchwyliaeth.\n\nEnghraifft: Galluogwch ar beiriannau rhithwir (mae Modd 3 angen sawl ailgychwyn), rhowch gyfrinair y cyfrif cyfredol wrth ei ymyl, a gadewch i'r gosodiad redeg ar ei ben ei hun.",
-      "AutoLogonPassword": "Cyfrinair y defnyddiwr Windows sydd wedi mewngofnodi ar hyn o bryd, a ddefnyddir yn unig gan y mecanwaith AutoLogon ar draws ailgychwyniadau gosod.\nRhaid iddo gyfateb â chyfrinair Windows cyfredol y defnyddiwr rhyngweithiol gweithredol.\n\nEnghraifft: Cyfrinair sp-install neu Administrator (e.e. q1! mewn VM labordy).",
+      "AutoLogonPassword": "Cyfrinair y defnyddiwr Windows sydd wedi mewngofnodi ar hyn o bryd, a ddefnyddir yn unig gan y mecanwaith AutoLogon ar draws ailgychwyniadau gosod.\nRhaid iddo gyfateb â chyfrinair Windows cyfredol y defnyddiwr rhyngweithiol gweithredol.\n\nEnghraifft: Cyfrinair sp-installer neu Administrator (e.e. q1! mewn VM labordy).",
       "InstallStepsSelect": "Colofn dewis camau gosod [v].\nTiciwch neu dad-diciwch gamau i'w cynnwys yn y rhediad (ticiir dibyniaethau gofynnol yn awtomatig ac hepgorir camau sydd eisoes wedi'u cwblhau). Cliciwch bennawd y golofn [v] i doglo pob cam ar unwaith.\n\nEnghraifft: Dad-diciwch SSMS neu ULS Viewer os nad oes angen offer gweinyddu ar y gweinydd hwn.",
       "WizardRunLive": "Yn rhedeg PSConfig a gorchmynion cynnal a chadw yn fyw y tu mewn i Dab 2 y ffenestr hon gyda chynnydd amser real a dadansoddiad gwallau PSCDiagnostics awtomatig.\nDad-diciwch i lansio PSConfig.exe mewn ffenestr consol glasurol ar wahân.\n\nEnghraifft: Wedi'i dicio (argymhellir) ar gyfer olrhain cynnydd camau 1–10 a diagnosteg achos gwraidd ar unwaith.",
       "WizardOpNewFarm": "Yn creu fferm weinyddion SharePoint newydd sbon (psconfig -cmd configdb -create).\nYn darparu cronfa ddata ffurfweddiad newydd (SharePoint_Config) a chronfa ddata cynnwys Gweinyddiaeth Ganolog ar y SQL Server targed. Defnyddiwch ar weinydd cyntaf fferm.\n\nEnghraifft: Gosodiad cychwynnol Fferm Gweinydd Sengl newydd Modd 3 neu nod cyntaf fferm aml-weinydd.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Darparwr dilysu Windows ar gyfer Gweinyddiaeth Ganolog (NTLM neu Negotiate/Kerberos).\nMae NTLM yn gweithio ar unwaith heb SPNs. Mae Negotiate (Kerberos) yn cynnig diogelwch a dirprwyo cryfach ond mae angen SPNs HTTP dilys yn Active Directory.\n\nEnghraifft: NTLM (diofyn mwyaf diogel) neu Negotiate (Kerberos) mewn amgylcheddau Kerberos caeth.",
       "WizardSkipHelp": "Yn hepgor 'psconfig -cmd helpcollections -installall' (gosod casgliadau cymorth mewnosodedig SharePoint).\nYn arbed tua 1–3 munud yn ystod ffurfweddu'r fferm. Cyfleus ar gyfer ailadeiladu labordai'n gyflym; gadewch heb ei dicio mewn cynhyrchu.\n\nEnghraifft: Wedi'i dicio ar gyfer VMs profi cyflym; heb ei dicio ar gyfer gosodiadau cynhyrchu llawn.",
       "WizardSaveJson": "Yn cadw paramedrau ffurfweddu'r fferm i ffeil ateb JSON ailddefnyddiadwy (sp_farm_config.json) yn y cyfeiriadur statws.\nYn galluogi ail-lwytho'r union yr un enwau cronfeydd data, pyrth a chyfrifon yn ddiweddarach drwy 'Llwytho JSON...'.\n\nEnghraifft: Wedi'i dicio wrth safoni gosodiadau ailadroddadwy ar draws datblygu, llwyfannu a chynhyrchu.",
-      "AccInstall": "Cyfrif Gosod / Gosodwr (e.e. sp-install) a ddefnyddir i redeg SharePoint Setup, PSConfig a gweinyddu PowerShell.\n\nGosodiadau cyfrif ychwanegol (y tu hwnt i ddefnyddiwr AD diofyn):\n• AD: PasswordNeverExpires, CannotChangePassword; gyda Kerberos: TrustedForDelegation + amgryptio AES128/AES256/RC4 (SharePoint OU).\n• Grwpiau Windows: Administrators lleol, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: mewngofnodi Windows + rolau dbcreator a securityadmin (hefyd sysadmin yn labordy Modd 3).\n• SharePoint: Prif Weinyddwr Casgliad Gwefannau diofyn ar gyfer y wefan wreiddyn (cadwch ar wahân i IIS AppPools).\n\nEnghraifft: SPFARM\\sp-install (Modd 3) neu CORP\\sp-install (Modd 1).",
+      "AccInstall": "Cyfrif Gosod / Gosodwr (e.e. sp-installer) a ddefnyddir i redeg SharePoint Setup, PSConfig a gweinyddu PowerShell.\n\nGosodiadau cyfrif ychwanegol (y tu hwnt i ddefnyddiwr AD diofyn):\n• AD: PasswordNeverExpires, CannotChangePassword; gyda Kerberos: TrustedForDelegation + amgryptio AES128/AES256/RC4 (SharePoint OU).\n• Grwpiau Windows: Administrators lleol, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: mewngofnodi Windows + rolau dbcreator a securityadmin (hefyd sysadmin yn labordy Modd 3).\n• SharePoint: Prif Weinyddwr Casgliad Gwefannau diofyn ar gyfer y wefan wreiddyn (cadwch ar wahân i IIS AppPools).\n\nEnghraifft: SPFARM\\sp-installer (Modd 3) neu CORP\\sp-installer (Modd 1).",
       "AccAppPool": "Hunaniaeth Cronfa Rhaglenni Gwe IIS (e.e. sp-apppool) sy'n rhedeg prosesau gweithio w3wp.exe yn gwasanaethu gwefannau SharePoint defnyddwyr terfynol.\n\nGosodiadau cyfrif ychwanegol (y tu hwnt i ddefnyddiwr AD diofyn):\n• AD: PasswordNeverExpires, CannotChangePassword; gyda Kerberos: TrustedForDelegation, AES128/AES256/RC4 a SPNs HTTP/<host> + HTTP/<host>.<domain> (SharePoint OU).\n• Grwpiau Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (wedi'i eithrio'n benodol o Administrators a WSS_ADMIN_WPG).\n• SQL Server: mewngofnodi Windows (CONNECT SQL ym Modd 1; sysadmin yn labordy Modd 3) + db_owner ar gronfeydd data cynnwys (a roddir gan SharePoint).\n• SharePoint: wedi'i gofrestru fel Cyfrif a Reolir (SPManagedAccount).\n\nEnghraifft: SPFARM\\sp-apppool (yn gwahanu prosesau cynnwys gwe oddi wrth freintiau gweinyddwr y fferm).",
       "AccServices": "Hunaniaeth Cronfa Rhaglenni Gwasanaeth SharePoint (e.e. sp-services) sy'n rhedeg MMS, Secure Store, BDC, App Management a User Profile Service.\n\nGosodiadau cyfrif ychwanegol (y tu hwnt i ddefnyddiwr AD diofyn):\n• AD: PasswordNeverExpires, CannotChangePassword; gyda Kerberos: TrustedForDelegation + amgryptio AES128/AES256/RC4 (SharePoint OU).\n• Grwpiau Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (wedi'i eithrio'n benodol o Administrators a WSS_ADMIN_WPG).\n• SQL Server: mewngofnodi Windows (CONNECT SQL ym Modd 1; sysadmin yn labordy Modd 3).\n• SharePoint: wedi'i gofrestru fel Cyfrif a Reolir ar gyfer y gronfa 'SharePoint Web Services Default'.\n\nEnghraifft: SPFARM\\sp-services (arfer gorau o wahanu oddi wrth sp-apppool a sp-farm).",
       "AccSearch": "Cyfrif pwrpasol Gwasanaeth Chwilio SharePoint (e.e. sp-search) ar gyfer gwasanaethau OSearch / Host Controller a chronfa rhaglenni Search.\n\nGosodiadau cyfrif ychwanegol (y tu hwnt i ddefnyddiwr AD diofyn):\n• AD: PasswordNeverExpires, CannotChangePassword; gyda Kerberos: TrustedForDelegation + amgryptio AES128/AES256/RC4 (SharePoint OU).\n• Grwpiau Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (wedi'i eithrio'n benodol o Administrators a WSS_ADMIN_WPG).\n• SQL Server: mewngofnodi Windows (CONNECT SQL ym Modd 1; sysadmin yn labordy Modd 3).\n• SharePoint: wedi'i gofrestru fel Cyfrif a Reolir, wedi'i neilltuo i Search Service a 'SharePoint Search Service Pool'.\n\nEnghraifft: SPFARM\\sp-search (yn ynysu llwythi gwaith chwilio oddi wrth raglenni gwasanaeth eraill).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Modd dilysu defnyddwyr ar gyfer y Rhaglen Gwe newydd.\n• Claims NTLM — safon a argymhellir (yn gweithio ar unwaith heb SPNs).\n• Claims Kerberos (Negotiate) — diogelwch a dirprwyo cryfaf, yn gofyn am SPNs HTTP.\n• Classic NTLM — modd etifeddol ar gyfer SP 2010 yn unig.\n\nEnghraifft: Claims NTLM (mwyaf cyffredin) neu Claims Kerberos mewn parthau wedi'u ffurfweddu ar gyfer Kerberos.",
       "WizardWaDb": "Enw Cronfa Ddata Cynnwys (Content Database) yn SQL Server sy'n storio holl ddogfennau, rhestri a thudalennau'r Rhaglen Gwe hon.\n\nEnghraifft: WSS_Content (diofyn), WSS_Content_Intranet neu SP_Content_Portal80.",
       "WizardSiteTitle": "Teitl arddangos y Casgliad Gwefannau gwreiddyn a ddangosir ym mhennawd y porth a thab y porwr.\nGellir ei newid unrhyw bryd yn ddiweddarach yng Ngosodiadau'r Wefan.\n\nEnghraifft: SharePoint Intranet, Corporate Portal neu SP2013 Lab.",
-      "WizardSiteAdmin1": "Prif Weinyddwr Casgliad Gwefannau (Primary Site Collection Administrator) gyda rheolaeth lawn dros y wefan wreiddyn newydd.\nFel arfer y cyfrif gosod (sp-install) neu weinyddwr SharePoint wedi'i enwi yn y fformat DOMAIN\\user.\n\nEnghraifft: SPFARM\\sp-install neu CORP\\john.doe.",
+      "WizardSiteAdmin1": "Prif Weinyddwr Casgliad Gwefannau (Primary Site Collection Administrator) gyda rheolaeth lawn dros y wefan wreiddyn newydd.\nFel arfer y cyfrif gosod (sp-installer) neu weinyddwr SharePoint wedi'i enwi yn y fformat DOMAIN\\user.\n\nEnghraifft: SPFARM\\sp-installer neu CORP\\john.doe.",
       "WizardSiteAdmin2": "Gweinyddwr Casgliad Gwefannau wrth gefn dewisol.\nArgymhellir mewn cynhyrchu rhag ofn bod y prif gyfrif gweinyddwr wedi'i gloi neu ddim ar gael; gellir ei adael yn wag mewn labordai.\n\nEnghraifft: Gwag mewn labordai, neu SPFARM\\Administrator / CORP\\sp-admin2 mewn cynhyrchu.",
       "WizardSiteTemplate": "Templed cychwynnol ar gyfer y Casgliad Gwefannau gwreiddyn sy'n diffinio ei gynllun, llyfrgelloedd a nodweddion gweithredol.\n• STS#0 — Gwefan Tîm Glasurol (cefnogir ar draws pob fersiwn SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — Templedi modern (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Cyhoeddi, Canolfan Ddogfennau, Wici (SharePoint Server).\n\nEnghraifft: STS#0 - Team Site (Classic) ar gyfer SP 2010–2016, neu STS#3 ar gyfer SP 2019/SE.",
       "WizardSiteLang": "Iaith rhyngwyneb (LCID) y Casgliad Gwefannau gwreiddyn newydd ei greu.\nNodyn: Rhaid bod yr iaith a ddewiswyd eisoes wedi'i gosod yn SharePoint (fel yr iaith sylfaenol neu Becyn Iaith), neu bydd creu'r wefan yn methu.\n\nEnghraifft: 1033 - English (en-US) (ar gael bob amser) neu 1106 - Cymraeg (cy-GB) ar ôl gosod y Pecyn Iaith Cymraeg.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Enw NetBIOS byr parth Active Directory (uchafswm 15 nod, priflythrennau, dim dotiau), a ddefnyddir mewn mewngofnodion DOMAIN\\user.\nMae unrhyw olygiad yn diweddaru'r rhagddodiad yn awtomatig ar draws pob maes cyfrif SharePoint a SQL isod (waeth ym mha AD OUs nythog y mae'r cyfrifon yn byw).\n\nEnghraifft: SPFARM (ar gyfer spfarm.local) neu CORP (ar gyfer corp.company.local).",
       "AdPromoteDc": "Yn gosod Active Directory Domain Services (AD DS) + DNS ac yn dyrchafu'r gweinydd hwn yn awtomatig i Reolydd Parth (DC) ym Modd 3 pan fydd mewn WORKGROUP ar hyn o bryd.\nDad-diciwch dim ond os ydych yn bwriadu ymuno â pharth AD allanol presennol â llaw yn gyntaf.\n\nEnghraifft: Wedi'i dicio ar gyfer labordai annibynnol Modd 3 (yn sbarduno 1 ailgychwyn awtomatig ar ôl dyrchafiad DC).",
       "AdDsrmPassword": "Cyfrinair gweinyddwr Directory Services Restore Mode (DSRM) sy'n ofynnol wrth ddyrchafu Rheolydd Parth (DC).\nDefnyddir dim ond yn ystod cychwyn adfer AD (ar wahân i fewngofnodion parth arferol). Rhaid iddo fodloni rheolau cymhlethdod Windows (8+ nod, prif/bach/digid/symbol).\n\nEnghraifft: Pa$$w0rd (mewn labordai) neu gyfrinair adfer cryf wedi'i gadw'n ddiogel.",
-      "AccountsPassword": "Cyfrinair cychwynnol a ddefnyddir wrth ddarparu cyfrifon gwasanaeth AD (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) ac a drosglwyddir i ffurfweddiad y fferm.\nMewn cynhyrchu, gosodwch gyfrineiriau unigryw i bob cyfrif neu defnyddiwch gMSA lle bo hynny'n bosibl.\n\nEnghraifft: q1! (cyfrinair labordy diofyn yn AD lleol Modd 3) neu gyfrinair corfforaethol sy'n cydymffurfio â pholisi.",
+      "AccountsPassword": "Cyfrinair cychwynnol a ddefnyddir wrth ddarparu cyfrifon gwasanaeth AD (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) ac a drosglwyddir i ffurfweddiad y fferm.\nMewn cynhyrchu, gosodwch gyfrineiriau unigryw i bob cyfrif neu defnyddiwch gMSA lle bo hynny'n bosibl.\n\nEnghraifft: q1! (cyfrinair labordy diofyn yn AD lleol Modd 3) neu gyfrinair corfforaethol sy'n cydymffurfio â pholisi.",
       "UseSqlGmsa": "Yn ffurfweddu Peiriant ac Asiant SQL Server i redeg o dan Gyfrifon Gwasanaeth a Reolir gan Grŵp (gMSA sy'n gorffen gyda '$', e.e. SPFARM\\sql-engine$) gyda chylchdroi cyfrinair AD awtomatig.\nYn gofyn am Active Directory (WS 2012+) a KDS Root Key. Yn dileu cynnal a chadw cyfrineiriau gwasanaeth SQL â llaw.\n\nEnghraifft: Galluogwch mewn amgylcheddau AD caled ar gyfer cyfrineiriau SQL di-law; gadewch heb ei dicio ar gyfer labordai syml.",
       "SpAuthMode": "Protocol dilysu Windows targed ar gyfer rhaglenni gwe SharePoint a diagnosteg.\n• NTLM — gosodiad symlaf, dim angen SPNs na dirprwyo.\n• Kerberos (Negotiate) — llwyth is ar DC ac yn cefnogi dirprwyo dwbl (double-hop) i SQL/BI, yn gofyn am SPNs HTTP.\n\nEnghraifft: NTLM ar gyfer gosodiad cyflym, neu Kerberos (Negotiate) wrth ddefnyddio cysylltiadau BI/SQL dirprwyedig.",
       "SqlAuthMode": "Protocol dilysu targed ar gyfer cysylltiadau SharePoint i SQL Server.\nPan gaiff ei osod i Kerberos, mae'r teclyn yn gwirio/cofrestru SPNs MSSQLSvc ar sql-engine ac yn gwirio SQL sys.dm_exec_connections am auth_scheme = KERBEROS.\n\nEnghraifft: NTLM (ar gyfer SQL lleol ar yr un gweinydd) neu Kerberos (argymhellir ar gyfer gweinyddion SQL parth pell).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "Rhestr ticiadwy o Becynnau Iaith SharePoint.\nCliciwch unrhyw res i doglo lawrlwytho'r Language Pack hwnnw ynghyd â'i Proofing Tools.\n\nEnghraifft: Ticiwch Cymraeg (cy-GB) ac Almaeneg (de-DE), yna cliciwch 'Gweithredu a Chau'.",
       "ElevAdminUser": "Enw cyfrif gyda breintiau Gweinyddwr lleol (Administrator) a ddefnyddir i ddyrchafu (UAC) proses y gosodwr.\nYn cefnogi cystrawen leol (.\\Administrator) a pharth (DOMAIN\\user).\n\nEnghraifft: .\\Administrator (gweinyddwr lleol) neu SPFARM\\Administrator (gweinyddwr parth).",
       "ElevAdminPass": "Cyfrinair ar gyfer y cyfrif Windows Administrator a nodwyd uchod, a ddefnyddir yn unig i lansio'r broses ddyrchafedig.\n\nEnghraifft: Cyfrinair yr Administrator lleol (e.e. q1! ar VM labordy).",
-      "SharePointAdOu": "Uned Sefydliadol Active Directory targed (OU) lle bydd cyfrifon gwasanaeth NEWYDD SharePoint (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) yn cael eu creu.\nYn cefnogi llwybrau OU nythog ar unrhyw ddyfnder (e.e. OU=SharePoint,OU=ServiceAccounts) neu DNs llawn. Canfyddir cyfrifon presennol ar draws is-goeden gyfan y parth ac ni chânt byth eu symud allan o'u OUs na'u grwpiau diogelwch cyfredol.\n\nEnghraifft: OU=SharePoint,OU=ServiceAccounts neu OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Uned Sefydliadol Active Directory targed (OU) lle bydd cyfrifon gwasanaeth NEWYDD SharePoint (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) yn cael eu creu.\nYn cefnogi llwybrau OU nythog ar unrhyw ddyfnder (e.e. OU=SharePoint,OU=ServiceAccounts) neu DNs llawn. Canfyddir cyfrifon presennol ar draws is-goeden gyfan y parth ac ni chânt byth eu symud allan o'u OUs na'u grwpiau diogelwch cyfredol.\n\nEnghraifft: OU=SharePoint,OU=ServiceAccounts neu OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Uned Sefydliadol (OU) neu gynhwysydd Active Directory ar wahân ar gyfer cyfrifon gwasanaeth NEWYDD SQL Server (sql-engine / sql-agent, safonol neu gMSA) — yn annibynnol ar gyfrifon SharePoint.\nYn cefnogi OUs nythog a'r cynhwysydd gMSA mewnosodedig (CN=Managed Service Accounts). Canfyddir cyfrifon SQL presennol mewn unrhyw OU yn awtomatig drwy chwilio is-goeden gyfan y parth.\n\nEnghraifft: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra neu CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Yn agor y ffenestr ffurfweddu bwrpasol ar gyfer parth Active Directory (FQDN, NetBIOS, OUs nythog ar wahân ar gyfer SharePoint a SQL), holl gyfrifon gwasanaeth (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), cyfrineiriau, cyfrinymadrodd y fferm a diagnosteg NTLM / Kerberos (SPN).\n\nEnghraifft: Cliciwch cyn gosod ym Modd 1 neu Modd 3 i addasu parth AD, llwybrau OU, enwau/cyfrineiriau cyfrifon, galluogi SQL gMSA neu newid dilysu i Kerberos.",
-      "AccKerbBtnVerify": "Yn rhedeg gwiriad diagnostig darllen yn unig (NID YW'N gwneud unrhyw newidiadau i AD, SQL, y gofrestrfa na ffeiliau ffurfweddiad) gan ddefnyddio gwerthoedd cyfredol y ffurflen ac yn argraffu adroddiad [PASS]/[WARN]/[FAIL] uchod.\n\nYn gwirio:\n• parth AD, DNS, nodweddion AD DS/DNS (Modd 3) a KDS Root Key (gMSA),\n• bodolaeth, statws galluogedig a mewngofnodi cyfrinair ar gyfer pob un o'r 8 cyfrif ar draws AD (ynghyd â Gweinyddwr lleol ar sp-install a dim gweinyddwr ar sp-crawl),\n• DisableLoopbackCheck, cysylltedd SQL byw a rolau SQL (dbcreator/securityadmin/sysadmin),\n• SPNs (MSSQLSvc/*, HTTP/*), SPNs dyblyg (setspn -X) a SQL auth_scheme byw (NTLM/KERBEROS).\n\nEnghraifft: Cliciwch ar ôl golygu cyfrifon, cyfrineiriau neu newid i Kerberos i wirio beth sy'n pasio a beth sydd ar goll cyn cadw.",
-      "AccKerbBtnProvision": "Yn cadw'r ffurfweddiad cyfredol i sp_accounts_config.json, yn darparu Windows/AD/SQL ar unwaith ac yn ail-redeg gwiriad llawn yn awtomatig (yn cadw'r ffenestr hon ar agor).\n\nCamau a gyflawnir:\n• Cofrestrfa: yn gosod DisableLoopbackCheck=1 a DisableStrictNameChecking=1,\n• AD (pan wedi ymuno â pharth): yn creu KDS Root Key coll (gMSA/DC), OUs coll, defnyddwyr gwasanaeth neu gyfrifon SQL gMSA, a dirprwyo/amgryptio Kerberos (ac eithrio sp-crawl); mae cyfrifon presennol yn aros yn eu OUs,\n• Grwpiau Windows: yn ychwanegu sp-install a sp-farm at Administrators a chyfrifon SP cymwys at WSS_WPG/WSS_ADMIN_WPG,\n• SPNs a SQL: yn cofrestru MSSQLSvc/* a HTTP/* (Kerberos), ac os gellir cyrraedd SQL — yn creu mewngofnodion ac yn rhoi rolau (dbcreator/securityadmin; hefyd sysadmin ym Modd 3).\n\nMewn WORKGROUP, dim ond cadw'r ffurfweddiad y mae'n ei wneud (mae dyrchafiad DC a darparu'n rhedeg ym Modd 3 Cam 1). Analluogedig ym Modd 2.\n\nEnghraifft: Cliciwch ar weinydd sy'n rhan o barth (Modd 1, neu Modd 3 ar ôl dyrchafiad DC) i greu cyfrifon AD, SPNs a mewngofnodion SQL coll ar unwaith.",
+      "BtnAccountsKerberos": "Yn agor y ffenestr ffurfweddu bwrpasol ar gyfer parth Active Directory (FQDN, NetBIOS, OUs nythog ar wahân ar gyfer SharePoint a SQL), holl gyfrifon gwasanaeth (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), cyfrineiriau, cyfrinymadrodd y fferm a diagnosteg NTLM / Kerberos (SPN).\n\nEnghraifft: Cliciwch cyn gosod ym Modd 1 neu Modd 3 i addasu parth AD, llwybrau OU, enwau/cyfrineiriau cyfrifon, galluogi SQL gMSA neu newid dilysu i Kerberos.",
+      "AccKerbBtnVerify": "Yn rhedeg gwiriad diagnostig darllen yn unig (NID YW'N gwneud unrhyw newidiadau i AD, SQL, y gofrestrfa na ffeiliau ffurfweddiad) gan ddefnyddio gwerthoedd cyfredol y ffurflen ac yn argraffu adroddiad [PASS]/[WARN]/[FAIL] uchod.\n\nYn gwirio:\n• parth AD, DNS, nodweddion AD DS/DNS (Modd 3) a KDS Root Key (gMSA),\n• bodolaeth, statws galluogedig a mewngofnodi cyfrinair ar gyfer pob un o'r 8 cyfrif ar draws AD (ynghyd â Gweinyddwr lleol ar sp-installer a dim gweinyddwr ar sp-crawl),\n• DisableLoopbackCheck, cysylltedd SQL byw a rolau SQL (dbcreator/securityadmin/sysadmin),\n• SPNs (MSSQLSvc/*, HTTP/*), SPNs dyblyg (setspn -X) a SQL auth_scheme byw (NTLM/KERBEROS).\n\nEnghraifft: Cliciwch ar ôl golygu cyfrifon, cyfrineiriau neu newid i Kerberos i wirio beth sy'n pasio a beth sydd ar goll cyn cadw.",
+      "AccKerbBtnProvision": "Yn cadw'r ffurfweddiad cyfredol i sp_accounts_config.json, yn darparu Windows/AD/SQL ar unwaith ac yn ail-redeg gwiriad llawn yn awtomatig (yn cadw'r ffenestr hon ar agor).\n\nCamau a gyflawnir:\n• Cofrestrfa: yn gosod DisableLoopbackCheck=1 a DisableStrictNameChecking=1,\n• AD (pan wedi ymuno â pharth): yn creu KDS Root Key coll (gMSA/DC), OUs coll, defnyddwyr gwasanaeth neu gyfrifon SQL gMSA, a dirprwyo/amgryptio Kerberos (ac eithrio sp-crawl); mae cyfrifon presennol yn aros yn eu OUs,\n• Grwpiau Windows: yn ychwanegu sp-installer a sp-farm at Administrators a chyfrifon SP cymwys at WSS_WPG/WSS_ADMIN_WPG,\n• SPNs a SQL: yn cofrestru MSSQLSvc/* a HTTP/* (Kerberos), ac os gellir cyrraedd SQL — yn creu mewngofnodion ac yn rhoi rolau (dbcreator/securityadmin; hefyd sysadmin ym Modd 3).\n\nMewn WORKGROUP, dim ond cadw'r ffurfweddiad y mae'n ei wneud (mae dyrchafiad DC a darparu'n rhedeg ym Modd 3 Cam 1). Analluogedig ym Modd 2.\n\nEnghraifft: Cliciwch ar weinydd sy'n rhan o barth (Modd 1, neu Modd 3 ar ôl dyrchafiad DC) i greu cyfrifon AD, SPNs a mewngofnodion SQL coll ar unwaith.",
       "AccKerbBtnSave": "Yn cadw holl osodiadau'r ffenestr hon (parth AD, OUs, pob un o'r 8 cyfrif, cyfrineiriau, Cyfrinymadrodd y Fferm, gMSA, moddau NTLM/Kerberos, enghraifft SQL a gwesteiwr gwe) i config\\state\\sp_accounts_config.json, yn diweddaru prif ffenestr y gosodwr ac yn cau'r ymgom hon.\n\nYn wahanol i 'Darparu Cyfrifon AD, SPNs a SQL', NID YW'N gwneud unrhyw newidiadau i AD, SQL na'r gofrestrfa ar hyn o bryd — bydd gwerthoedd a gadwyd yn cael eu cymhwyso'n awtomatig gan gamau gosod dilynol (AD DS, SQL, PSConfig). Analluogedig ym Modd 2 (Annibynnol).\n\nEnghraifft: Cliciwch ym Modd 3 cyn dechrau gosod (tra mewn WORKGROUP) neu ym Modd 1 pan fo cyfrifon AD/SQL eisoes yn bodoli ac rydych dim ond am eu cadw ar gyfer y gosodwr.",
       "AccKerbBtnCancel": "Yn cau'r ffenestr ffurfweddu cyfrifon heb gadw golygiadau heb eu cadw a wnaed ym meysydd y ffurflen a heb ddiweddaru meysydd ym mhrif ffenestr y gosodwr.\n\nNodyn: Os clicioch ar 'Darparu Cyfrifon AD, SPNs a SQL' yn gynharach, cafodd y ffurfweddiad hwnnw ei gadw eisoes ac ni chaiff newidiadau a gymhwyswyd eisoes i AD/SQL/cofrestrfa eu dadwneud.\n\nEnghraifft: Cliciwch i adael archwiliad darllen yn unig (e.e. Modd 2 Annibynnol) neu daflu golygiadau damweiniol i enwau cyfrifon a chyfrineiriau.",
       "AccKerbChkRelaxPwd": "Opsiwn dewisol yn llym ar gyfer labordy ynysig Modd 3 (Rheolydd Parth AD DS lleol). Pan gaiff ei dicio, gall y gosodwr lacio Default Domain Password Policy y DC lleol os nad yw'r cyfrinair cyfrif gwasanaeth a roddwyd yn bodloni cymhlethdod AD. Wedi'i analluogi yn ddiofyn er diogelwch ac wedi'i flocio'n barhaol ym Modd 1 (parth cynhyrchu presennol).\n\nEnghraifft: Gadewch heb ei dicio gyda chyfrinair cryf (e.e. Pa$$w0rd!2026), neu galluogwch yn benodol ar VM labordy tafladwy Modd 3 yn unig.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Diweddariad diogelwch ar gyfer cronfa ddata dirymu UEFI Secure Boot DBX ar Windows Server 2012 R2. Yn atal llwythwyr cychwyn agored i niwed hysbys rhag rhedeg wrth gychwyn y system.",
       "kb5031419": "Pecyn Ansawdd Diogelwch Misol Terfynol ar gyfer Windows Server 2012 R2. Yn gosod clytiau diogelwch a dibynadwyedd cronnus ar draws cnewyllyn yr OS, IIS, SMB, Kerberos a gwasanaethau craidd Windows.",
       "kb5029915": "Pecyn Diogelwch ac Ansawdd ar gyfer .NET Framework 3.5 ar Windows Server 2012 R2. Yn clytio gwendidau diogelwch a gwallau amser rhedeg yn .NET 3.5 a ddefnyddir gan WIF 3.5 a chydrannau etifeddol SharePoint.",
-      "kb5131083": "Diweddariad Pentwr Gwasanaethu (SSU) 2026-11 ar gyfer Windows Server 2016 sy'n diweddaru peiriant gwasanaethu Windows (CBS). Rhaid ei osod cyn y Diweddariad Cronnus diweddaraf er mwyn gosod yn ddibynadwy.",
-      "kb5131291": "Diweddariad Cronnus 2026-11 ar gyfer Windows Server 2016. Yn gosod holl atgyweiriadau diogelwch ac ansawdd cronnus cnewyllyn Windows, IIS, AD DS, Kerberos a rhwydweithio.",
+      "kb5134638": "Diweddariad Pentwr Gwasanaethu (SSU) 2026-12 ar gyfer Windows Server 2016 sy'n diweddaru peiriant gwasanaethu Windows (CBS). Rhaid ei osod cyn y Diweddariad Cronnus diweddaraf er mwyn gosod yn ddibynadwy.",
+      "kb5143581": "Diweddariad Cronnus 2026-12 ar gyfer Windows Server 2016. Yn gosod holl atgyweiriadau diogelwch ac ansawdd cronnus cnewyllyn Windows, IIS, AD DS, Kerberos a rhwydweithio.",
       "kb5005112": "Diweddariad Pentwr Gwasanaethu Pont (Bridge SSU) ar gyfer Windows Server 2019. Cam rhagofynnol gorfodol sy'n caniatáu i ddelweddau WS2019 ffres osod Diweddariadau Cronnus Diweddaraf modern (LCU).",
-      "kb5136490": "Diweddariad Cronnus 2026-11 ar gyfer Windows Server 2019. Yn cymhwyso holl welliannau diogelwch a dibynadwyedd cronnus ar draws cnewyllyn yr OS, IIS, Kerberos ac Active Directory.",
+      "kb5143582": "Diweddariad Cronnus 2026-12 ar gyfer Windows Server 2019. Yn cymhwyso holl welliannau diogelwch a dibynadwyedd cronnus ar draws cnewyllyn yr OS, IIS, Kerberos ac Active Directory.",
       "kb974405": "Yn gosod Windows Identity Foundation (WIF) ar gyfer Windows 7 SP1 x64 (cyfatebol cleient i nodwedd WIF y gweinydd). Yn darparu dilysu ar sail Hawliadau (Claims) sy'n ofynnol gan SharePoint 2010/2013.",
       "kb976462": "Atgyweiriad brys WCF Data Services ar gyfer Windows 7 SP1 x64 sy'n ofynnol gan SharePoint 2010. Yn galluogi gweithrediad priodol gwasanaethau data REST/OData (ListData.svc) ar osodiadau datblygu Windows 7.",
       "kb4490628": "Diweddariad Pentwr Gwasanaethu Pont (Bridge SSU) 2019-03 ar gyfer Windows 7 SP1 x64. Rhagofyniad angenrheidiol cyn gosod cefnogaeth llofnodi cod SHA-2 a phecynnau diweddarach.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Yn gosod amser rhedeg Microsoft .NET Framework 4.8 all-lein. Yn darparu cefnogaeth TLS 1.2 llawn, APIs modern ar gyfer PowerShell/SSMS/SQL Server a'r CLR wedi'i ddiweddaru sy'n ofynnol gan SharePoint.",
       "kb3191564": "Yn gosod Windows Management Framework 5.1 (PowerShell 5.1) ar Windows Server 2012 R2 a Windows 8.1. Yn darparu'r peiriant PowerShell modern sy'n ofynnol gan awtomeiddio'r gosodwr a sgriptiau rheoli'r fferm.",
       "kb5031003": "Pecyn Diogelwch ac Ansawdd Terfynol ar gyfer .NET Framework 4.8 ar Windows Server 2012 R2. Yn cymhwyso clytiau diogelwch a dibynadwyedd cronnus ar gyfer CLR ac ASP.NET.",
-      "kb5127684": "Diweddariad Cronnus 2026-10 ar gyfer .NET Framework 4.8 ar Windows Server 2016. Yn diweddaru amseroedd rhedeg .NET 4.8 ac ASP.NET gyda'r atgyweiriadau diogelwch a dibynadwyedd diweddaraf.",
-      "kb5127685": "Diweddariad Cronnus 2026-10 ar gyfer .NET Framework 3.5 a 4.8 ar Windows Server 2019. Yn darparu atgyweiriadau diogelwch ac ansawdd cronnus ar gyfer y ddau amser rhedeg .NET a ddefnyddir gan SharePoint.",
+      "kb5137295": "Diweddariad Cronnus 2026-12 ar gyfer .NET Framework 4.8 ar Windows Server 2016. Yn diweddaru amseroedd rhedeg .NET 4.8 ac ASP.NET gyda'r atgyweiriadau diogelwch a dibynadwyedd diweddaraf.",
+      "kb5137289": "Diweddariad Cronnus 2026-12 ar gyfer .NET Framework 3.5 a 4.8 ar Windows Server 2019. Yn darparu atgyweiriadau diogelwch ac ansawdd cronnus ar gyfer y ddau amser rhedeg .NET a ddefnyddir gan SharePoint.",
       "kb4532941": "Pecyn Diogelwch ac Ansawdd (2020-01) ar gyfer .NET Framework 4.8 ar Windows 7 SP1 x64. Yn clytio materion diogelwch ac yn gwella sefydlogrwydd amser rhedeg .NET 4.8.",
       "kb5020878": "Pecyn Diogelwch ac Ansawdd (2022-12) ar gyfer .NET Framework 4.8 ar Windows 8.1 x64. Yn cymhwyso atgyweiriadau diogelwch ac ansawdd terfynol i amser rhedeg .NET 4.8.",
-      "kb5136487": "Diweddariad Cronnus 2026-11 ar gyfer Windows Server 2022 (21H2). Yn gosod clytiau diogelwch a dibynadwyedd cronnus ar draws cnewyllyn Windows, IIS, Kerberos ac Active Directory.",
-      "kb5127687": "Diweddariad Cronnus 2026-10 ar gyfer .NET Framework 3.5 a 4.8 ar Windows Server 2022. Yn diweddaru'r ddau amser rhedeg .NET gyda chlytiau diogelwch a sefydlogrwydd cyfredol ASP.NET a CLR.",
+      "kb5143584": "Diweddariad Cronnus 2026-12 ar gyfer Windows Server 2022 (21H2). Yn gosod clytiau diogelwch a dibynadwyedd cronnus ar draws cnewyllyn Windows, IIS, Kerberos ac Active Directory.",
+      "kb5137287": "Diweddariad Cronnus 2026-12 ar gyfer .NET Framework 3.5 a 4.8 ar Windows Server 2022. Yn diweddaru'r ddau amser rhedeg .NET gyda chlytiau diogelwch a sefydlogrwydd cyfredol ASP.NET a CLR.",
       "kb5066791": "Diweddariad Cronnus 2025-10 ar gyfer Windows 10 Fersiwn 22H2 x64. Yn dod â system weithredu cleient Windows 10 i'w lefel clytiau diogelwch a dibynadwyedd diweddaraf.",
       "kb5066135": "Diweddariad Cronnus 2025-10 ar gyfer .NET Framework 3.5 a 4.8 ar Windows 10 22H2 x64. Yn darparu atgyweiriadau diogelwch ac ansawdd cronnus ar gyfer amseroedd rhedeg .NET.",
       "kb5043080": "Diweddariad Cronnus Pwynt Gwirio (Checkpoint CU) 2024-09 ar gyfer Windows 24H2 (WS2025 / Windows 11). Pwynt gwirio sylfaenol gorfodol cyn gosod diweddariadau cronnus 24H2 dilynol.",
-      "kb5136489": "Diweddariad Cronnus 2026-11 ar gyfer Windows Server 2025 (24H2). Yn gosod clytiau diogelwch ac ansawdd cronnus ar draws IIS, AD DS, rhwydweithio a chnewyllyn yr OS.",
-      "kb5132061": "Diweddariad Cronnus 2026-11 ar gyfer Windows 11 (24H2 / 25H2) x64. Yn cymhwyso gwelliannau diogelwch a dibynadwyedd cronnus i'r system weithredu cleient.",
-      "kb5127690": "Diweddariad Cronnus 2026-10 ar gyfer .NET Framework 3.5 a 4.8.1 ar Windows Server 2025 / Windows 11 24H2. Yn diweddaru'r ddau amser rhedeg .NET gyda chlytiau diogelwch a dibynadwyedd cyfredol.",
+      "kb5143580": "Diweddariad Cronnus 2026-12 ar gyfer Windows Server 2025 (24H2). Yn gosod clytiau diogelwch ac ansawdd cronnus ar draws IIS, AD DS, rhwydweithio a chnewyllyn yr OS.",
+      "kb5143579": "Diweddariad Cronnus 2026-12 ar gyfer Windows 11 (24H2 / 25H2) x64. Yn cymhwyso gwelliannau diogelwch a dibynadwyedd cronnus i'r system weithredu cleient.",
+      "kb5137282": "Diweddariad Cronnus 2026-12 ar gyfer .NET Framework 3.5 a 4.8.1 ar Windows Server 2025 / Windows 11 24H2. Yn diweddaru'r ddau amser rhedeg .NET gyda chlytiau diogelwch a dibynadwyedd cyfredol.",
       "prep-7zip": "Yn dadbacio'r cyfleustod archif cludadwy 7-Zip (7z.exe) i mewn i InstallersUnpacked\\7zip. Mae camau paratoi dilynol yn dibynnu arno i echdynnu delweddau ISO, pecynnau EXE hunan-echdynnu ac archifau CAB.",
       "prereq-sqlncli-2008r2": "Yn gosod Microsoft SQL Server 2008 R2 SP3 Native Client gyda chefnogaeth TLS 1.2 (KB4057113). Gofynnol gan SharePoint 2010 i gyfathrebu'n ddiogel â chronfeydd data SQL Server.",
       "prereq-sqlclr-2008r2": "Yn gosod SQL Server 2008 R2 SP3 System CLR Types (mathau data SQL geometry, geography a hierarchyid). Rhagofyniad gorfodol ar gyfer cydrannau adrodd a BI SharePoint 2010.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Yn gosod Cumulative Update 7 ar gyfer AppFabric 1.1 (KB3092423). Pecyn cronnus diweddaraf Microsoft ar gyfer AppFabric sy'n trwsio gollyngiadau cof, rhewi Distributed Cache a phroblemau dibynadwyedd clwstwr.",
       "prereq-appfabric-hf": "Yn gosod atgyweiriad brys Garbage Collection AppFabric 1.1 ar .NET 4.6+ (KB3199763). Yn atal chwaliadau ac arafiadau yn y gwasanaeth Distributed Cache wrth redeg ar .NET Framework 4.6 neu 4.8.",
       "prereq-vcredist2012": "Yn gosod Microsoft Visual C++ 2012 Update 4 Redistributable (x64). Gofynnol gan gydrannau C++ brodorol (gan gynnwys peiriannau chwilio a mynegeio) yn SharePoint Server 2016 a 2019.",
-      "prereq-vcredist-v14": "Yn gosod y pecyn unedig diweddaraf Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37029.0). Amser rhedeg v14 cwbl gydnaws yn ôl sy'n disodli hen VC++ 2015/2017/2019/2022 ar gyfer SharePoint Server 2016, 2019 ac SE gyda chlytiau diogelwch cyfredol a dim gwrthdaro â SQL Server.",
+      "prereq-vcredist-v14": "Yn gosod y pecyn unedig diweddaraf Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37025.0). Amser rhedeg v14 cwbl gydnaws yn ôl sy'n disodli hen VC++ 2015/2017/2019/2022 ar gyfer SharePoint Server 2016, 2019 ac SE gyda chlytiau diogelwch cyfredol a dim gwrthdaro â SQL Server.",
       "install-adds-environment": "Yn ffurfweddu amgylchedd Active Directory Modd 3: yn dyrchafu'r gwesteiwr hwn i Reolydd Parth coedwig AD DS + DNS newydd, yn creu allwedd wreiddyn KDS (ar gyfer gMSA), yn creu OUs a chyfrifon gwasanaeth SharePoint/SQL, ac yn cofrestru SPNs Kerberos.",
       "prep-sql-installer": "Yn echdynnu cyfryngau gosod Microsoft SQL Server wedi'u lawrlwytho neu ISO i mewn i InstallersUnpacked, gan baratoi'r ffeiliau ar gyfer gosod enghraifft leol SHAREPOINT heb oruchwyliaeth.",
       "sql-install": "Yn rhedeg gosodiad di-oruchwyliaeth o enghraifft leol Microsoft SQL Server (SHAREPOINT) gan ddefnyddio'r SETUP.INI a gynhyrchwyd (trefniant Latin1_General_CI_AS_KS_WS, TCP/IP wedi'i alluogi, cyfrifon gwasanaeth wedi'u ffurfweddu, a SQL Agent dewisol).",

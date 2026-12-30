@@ -845,48 +845,48 @@
         "Name": "Süsteemi taaskäivitamise kontroll (pärast SharePoint CU värskendust {0})",
         "Phase": "Süsteemi taaskäivitamine"
       },
-      "kb5131083": {
-        "Name": "2026-11 Hoolduspinu värskendus — SSU Windows Server 2016 x64 jaoks (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Hoolduspinu värskendus — SSU Windows Server 2016 x64 jaoks (KB5134638)",
         "Phase": "OS-i värskendused"
       },
-      "kb5131291": {
-        "Name": "2026-11 Koondvärskendus Windows Server 2016 x64 jaoks (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Koondvärskendus Windows Server 2016 x64 jaoks (KB5143581)",
         "Phase": "OS-i värskendused"
       },
-      "kb5127684": {
-        "Name": "2026-10 Koondvärskendus .NET Framework 4.8 jaoks süsteemis Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Koondvärskendus .NET Framework 4.8 jaoks süsteemis Windows Server 2016 x64 (KB5137295)",
         "Phase": "OS-i värskendused"
       },
-      "kb5136490": {
-        "Name": "2026-11 Koondvärskendus Windows Server 2019 x64 jaoks (KB5136490 — asendab KB5131085)",
+      "kb5143582": {
+        "Name": "2026-12 Koondvärskendus Windows Server 2019 x64 jaoks (KB5143582 — asendab KB5134640)",
         "Phase": "OS-i värskendused"
       },
-      "kb5127685": {
-        "Name": "2026-10 Koondvärskendus .NET Framework 3.5 ja 4.8 jaoks süsteemis Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Koondvärskendus .NET Framework 3.5 ja 4.8 jaoks süsteemis Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "OS-i värskendused"
       },
-      "kb5136487": {
-        "Name": "2026-11 Koondvärskendus Windows Server 2022 21H2 x64 jaoks (KB5136487 — asendab KB5131090)",
+      "kb5143584": {
+        "Name": "2026-12 Koondvärskendus Windows Server 2022 21H2 x64 jaoks (KB5143584 — asendab KB5133464)",
         "Phase": "OS-i värskendused"
       },
-      "kb5127687": {
-        "Name": "2026-10 Koondvärskendus .NET Framework 3.5 ja 4.8 jaoks süsteemis Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Koondvärskendus .NET Framework 3.5 ja 4.8 jaoks süsteemis Windows Server 2022 x64 (KB5137287)",
         "Phase": "OS-i värskendused"
       },
       "kb5043080": {
         "Name": "2024-09 Kontrollpunkti koondvärskendus 24H2 x64 süsteemidele (KB5043080)",
         "Phase": "OS-i värskendused"
       },
-      "kb5136489": {
-        "Name": "2026-11 Koondvärskendus Windows Server 2025 24H2 x64 jaoks (KB5136489 — asendab KB5131080)",
+      "kb5143580": {
+        "Name": "2026-12 Koondvärskendus Windows Server 2025 24H2 x64 jaoks (KB5143580 — asendab KB5134635)",
         "Phase": "OS-i värskendused"
       },
-      "kb5132061": {
-        "Name": "2026-11 Koondvärskendus Windows 11 24H2 / 25H2 x64 jaoks (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Koondvärskendus Windows 11 24H2 / 25H2 x64 jaoks (KB5143579)",
         "Phase": "OS-i värskendused"
       },
-      "kb5127690": {
-        "Name": "2026-10 Koondvärskendus .NET Framework 3.5 ja 4.8.1 jaoks süsteemis 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 Koondvärskendus .NET Framework 3.5 ja 4.8.1 jaoks süsteemis 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "OS-i värskendused"
       },
       "kb4490628": {
@@ -1002,6 +1002,17 @@
     "SqlDiagStep4": "4. SQL-i valmisolek",
     "SqlDiagSection1Title": "1. SQL Serveri parameetrid (Võrk, Versioon, Malli-DB 'model', MAXDOP, Paralleelsus, RAM)",
     "SqlDiagSection2Title": "2. Kontod ja õigused SQL Serveris (Installikonto ja farmi teenusekonto)",
+    "SqlDiagTabParams": "1. SQL-i parameetrid ja kontod",
+    "SqlDiagTabDatabasesFmt": "2. Olemasolevad andmebaasid ja farmid ({0})",
+    "SqlDiagSection3Title": "Olemasolevad kasutajaandmebaasid SQL Serveris (Omanik ja tuvastatud farmikontod)",
+    "SqlDiagColDbType": "Tüüp",
+    "SqlDiagColDbName": "Andmebaas",
+    "SqlDiagColDbOwner": "Omanik (Looja)",
+    "SqlDiagColDbAccounts": "Tuvastatud farmi / DB kontod",
+    "SqlDiagColDbCompatSize": "Ühilduv. / Maht",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "Selles SQL Serveri eksemplaris ei leitud kasutajaandmebaase (puhas SQL eksemplar).",
+    "SqlDiagDbNotConnected": "Ühenduge SQL Serveriga, et vaadata olemasolevaid andmebaase, omanikke ja farmikontosid.",
     "SqlDiagColCat": "Kat.",
     "SqlDiagColParam": "SQL-i parameeter / Võrk",
     "SqlDiagColCurrent": "Praegune väärtus",
@@ -1022,6 +1033,9 @@
     "SqlDiagStatusWarn": "⚠ HOIATUS",
     "SqlDiagStatusFail": "✕ VIGA",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (auto)",
+    "SqlDiagStatusOkOpt": "✓ OK (valik.)",
+    "SqlDiagStatusCheck": "? KONTROLLI",
     "SqlDiagPillMode1": "[M1: FARM] Täielik / Farm",
     "SqlDiagPillMode2": "[M2: AUTO] Eraldiseisev",
     "SqlDiagPillMode3": "[M3: 1-SRV] Ühe serveri farm",
@@ -1036,6 +1050,19 @@
     "SqlDiagMsgApplyingFmt": "Seadistuse rakendamine SQL Serveris ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] Konto '{0}' ja SQL-i parameetrid (MAXDOP=1, model=120) on edukalt seadistatud!",
     "SqlDiagMsgApplyErrPrefix": "[X] Viga",
+    "SqlDiagTipRowHint": "ℹ Liigu hiirega reale: selgitus, olek enne SQL-i rakendamist ja muud võimalikud väärtused",
+    "SqlDiagTipSecAssessment": "Hinnang",
+    "SqlDiagTipSecBefore": "Enne SQL-ile rakendamist",
+    "SqlDiagTipSecCurrent": "Praegune väärtus",
+    "SqlDiagTipSecApplyEffect": "SQL-ile rakendamise mõju",
+    "SqlDiagTipSecPossible": "Muud võimalikud väärtused",
+    "SqlDiagTipStateChanged": "MUUDETUD SQL-ile rakendamisega",
+    "SqlDiagTipStateUnchanged": "Muutmata (väärtus jäi samaks)",
+    "SqlDiagTipStateNotRun": "Selles seansis veel käivitamata (algolek)",
+    "SqlDiagTipStateNotManaged": "Ei muudeta SQL-ile rakendamisega",
+    "SqlDiagMsgApplyChangedFmt": "[OK] SQL-ile rakendamine valmis — muudetud ({0}): {1}. Liigu reale enne/pärast võrdluseks.",
+    "SqlDiagMsgApplyNoChange": "[OK] SQL-ile rakendamine valmis — 0 muudatust (kõik valitud SQL-i sätted olid juba seadistatud).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Valmis ilma mootori muudatusteta — MAXDOP, model ja Cost/CLR muutmine nõuab sysadmin rolli.",
     "SqlDiagProgressStep1": "Samm 1/4: Võrk, IP-aadressid, TCP-port ja SQL-i kliendi alias...",
     "SqlDiagProgressStep2": "Samm 2/4: SQL-i versioon, 'model' DB ühilduvustase (120), MAXDOP ja paralleelsus...",
     "SqlDiagProgressStep3": "Samm 3/4: Konto õiguste kontrollimine SQL Serveris (dbcreator, securityadmin)...",
@@ -1322,7 +1349,7 @@
     "AccKerbColRole": "Konto roll",
     "AccKerbColAccount": "Konto (DOMEEN\\kasutaja või gMSA$)",
     "AccKerbColDesc": "Nõutavad õigused ja otstarve",
-    "AccKerbRoleInstall": "Installikonto (sp-install):",
+    "AccKerbRoleInstall": "Installikonto (sp-installer):",
     "AccKerbDescInstall": "Kohalik administraator + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Farmi konto (sp-farm):",
     "AccKerbDescFarm": "ConfigDB, keskhalduse ja SPTimerV4 teenusekonto",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Komponentide allalaadimisloend üksikute [v]-valikuruutudega.\nLülita esimeses veerus märkeruute sisse või välja, et kindlaid faile käsitsi kaasata või vahele jätta. Paremklõps real avab selle KB-artikli või kopeerib allalaadimis-URL-i.\n\nNäide: Tühjenda SSMS-i valik käsitsi, kui sa ei vaja selles masinas SQL-i haldustööriistu.",
       "ExtractShowAll": "Kuvab paketid, mis on juba lahti pakitud ja valmis, kõrvuti nendega, mis vajavad veel lahtipakkimist.\nVaikimisi märkimata, et hoida vaade keskendunud ootel ettevalmistusüksustele.\n\nNäide: Märgi, et kontrollida kõigi lahtipakitud installiprogrammide sihtkaustu ja valmisoleku olekut.",
       "AutoLogon": "Logib praeguse Windowsi konto automaatselt sisse pärast Windowsi värskenduste, AD DS-i ülendamise ja SharePoint Setupi nõutud taaskäivitusi.\nSeab installimise ajaks ajutiselt Winlogon AutoAdminLogon-i ja eemaldab selle lõpetamisel automaatselt täielikult järelevalveta tööks.\n\nNäide: Lülita virtuaalmasinates sisse (Režiim 3 vajab mitut taaskäivitust), sisesta kõrvale praeguse konto parool ja lase installil iseseisvalt kulgeda.",
-      "AutoLogonPassword": "Hetkel sisselogitud Windowsi kasutaja parool, mida kasutab üksnes AutoLogon-mehhanism installimise taaskäivituste vahel.\nPeab vastama aktiivse interaktiivse kasutaja praegusele Windowsi paroolile.\n\nNäide: Konto sp-install või Administrator parool (nt q1! labori VM-is).",
+      "AutoLogonPassword": "Hetkel sisselogitud Windowsi kasutaja parool, mida kasutab üksnes AutoLogon-mehhanism installimise taaskäivituste vahel.\nPeab vastama aktiivse interaktiivse kasutaja praegusele Windowsi paroolile.\n\nNäide: Konto sp-installer või Administrator parool (nt q1! labori VM-is).",
       "InstallStepsSelect": "Installisammude valikuveerg [v].\nMärgi või tühjenda sammud, mida käivitamisse kaasata (vajalikud sõltuvused märgitakse automaatselt ja juba läbitud sammud jäetakse vahele). Klõpsa veerupäisel [v], et lülitada korraga kõiki samme.\n\nNäide: Tühjenda SSMS või ULS Viewer, kui sa ei vaja selles serveris haldustööriistu.",
       "WizardRunLive": "Käivitab PSConfigi ja hoolduskäsud reaalajas selle akna vahekaardil 2 koos reaalajas edenemise ja automaatse PSCDiagnostics veaanalüüsiga.\nTühjenda valik, et käivitada PSConfig.exe eraldi klassikalises konsooliaknas.\n\nNäide: Märgitud (soovitatav) sammude 1–10 edenemise jälgimiseks ja koheseks juurpõhjuse diagnostikaks.",
       "WizardOpNewFarm": "Loob täiesti uue SharePointi serverifarmi (psconfig -cmd configdb -create).\nLoob siht-SQL Serverisse uue konfiguratsiooniandmebaasi (SharePoint_Config) ja Keskhalduse sisuandmebaasi. Kasuta seda farmi esimeses serveris.\n\nNäide: Uue Režiimi 3 ühe serveri farmi esmane seadistamine või mitme serveriga farmi esimene sõlm.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Windowsi autentimispakkuja Keskhalduse jaoks (NTLM või Negotiate/Kerberos).\nNTLM töötab kohe ilma SPN-ideta. Negotiate (Kerberos) pakub tugevamat turvalisust ja delegeerimist, kuid nõuab kehtivaid HTTP SPN-e Active Directorys.\n\nNäide: NTLM (kõige kindlam vaikevalik) või Negotiate (Kerberos) rangelt Kerberosega keskkondades.",
       "WizardSkipHelp": "Jätab vahele käsu 'psconfig -cmd helpcollections -installall' (SharePointi sisseehitatud abikogumite installimine).\nSäästab farmi seadistamisel umbes 1–3 minutit. Mugav kiiretel laboritaastamistel; tootmises jäta märkimata.\n\nNäide: Märgitud kiirete test-VM-ide puhul; märkimata täielikes tootmisjuurutustes.",
       "WizardSaveJson": "Salvestab farmi seadistusparameetrid korduvkasutatavasse JSON-vastusefaili (sp_farm_config.json) olekukataloogis.\nVõimaldab hiljem samad andmebaasinimed, pordid ja kontod uuesti laadida nupuga 'Laadi JSON...'.\n\nNäide: Märgitud korduvate juurutuste ühtlustamiseks arendus-, eeltootmis- ja tootmiskeskkonnas.",
-      "AccInstall": "Installikonto (Setup Account, nt sp-install), mida kasutatakse SharePoint Setupi, PSConfigi ja PowerShelli halduse käivitamiseks.\n\nTäiendavad kontoseaded (lisaks tavalisele AD kasutajale):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberose korral: TrustedForDelegation + AES128/AES256/RC4 krüptimine (SharePoint OU).\n• Windowsi grupid: kohalikud Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windowsi sisselogimine + rollid dbcreator ja securityadmin (Režiimi 3 laboris ka sysadmin).\n• SharePoint: juursaidi vaikimisi peamine saidikogumi administraator (hoia IIS AppPoolidest eraldi).\n\nNäide: SPFARM\\sp-install (Režiim 3) või CORP\\sp-install (Režiim 1).",
+      "AccInstall": "Installikonto (Setup Account, nt sp-installer), mida kasutatakse SharePoint Setupi, PSConfigi ja PowerShelli halduse käivitamiseks.\n\nTäiendavad kontoseaded (lisaks tavalisele AD kasutajale):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberose korral: TrustedForDelegation + AES128/AES256/RC4 krüptimine (SharePoint OU).\n• Windowsi grupid: kohalikud Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windowsi sisselogimine + rollid dbcreator ja securityadmin (Režiimi 3 laboris ka sysadmin).\n• SharePoint: juursaidi vaikimisi peamine saidikogumi administraator (hoia IIS AppPoolidest eraldi).\n\nNäide: SPFARM\\sp-installer (Režiim 3) või CORP\\sp-installer (Režiim 1).",
       "AccAppPool": "IIS-i veebirakenduste kogumi identiteet (nt sp-apppool), mis käitab w3wp.exe tööprotsesse lõppkasutajate SharePointi saitide teenindamiseks.\n\nTäiendavad kontoseaded (lisaks tavalisele AD kasutajale):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberose korral: TrustedForDelegation, AES128/AES256/RC4 ning HTTP/<host> + HTTP/<host>.<domain> SPN-id (SharePoint OU).\n• Windowsi grupid: WSS_WPG, Performance Monitor Users, Performance Log Users (selgesõnaliselt välistatud gruppidest Administrators ja WSS_ADMIN_WPG).\n• SQL Server: Windowsi sisselogimine (CONNECT SQL Režiimis 1; sysadmin Režiimi 3 laboris) + db_owner sisuandmebaasidel (annab SharePoint).\n• SharePoint: registreeritud hallatava kontona (SPManagedAccount).\n\nNäide: SPFARM\\sp-apppool (eraldab veebisisu protsessid farmi administraatori õigustest).",
       "AccServices": "SharePointi teenuserakenduste kogumi identiteet (nt sp-services), mis käitab teenuseid MMS, Secure Store, BDC, App Management ja User Profile Service.\n\nTäiendavad kontoseaded (lisaks tavalisele AD kasutajale):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberose korral: TrustedForDelegation + AES128/AES256/RC4 krüptimine (SharePoint OU).\n• Windowsi grupid: WSS_WPG, Performance Monitor Users, Performance Log Users (selgesõnaliselt välistatud gruppidest Administrators ja WSS_ADMIN_WPG).\n• SQL Server: Windowsi sisselogimine (CONNECT SQL Režiimis 1; sysadmin Režiimi 3 laboris).\n• SharePoint: registreeritud hallatava kontona kogumile 'SharePoint Web Services Default'.\n\nNäide: SPFARM\\sp-services (parima praktika kohane eraldamine kontodest sp-apppool ja sp-farm).",
       "AccSearch": "Eraldi SharePoint Search Service'i konto (nt sp-search) teenustele OSearch / Host Controller ja Searchi rakenduste kogumile.\n\nTäiendavad kontoseaded (lisaks tavalisele AD kasutajale):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberose korral: TrustedForDelegation + AES128/AES256/RC4 krüptimine (SharePoint OU).\n• Windowsi grupid: WSS_WPG, Performance Monitor Users, Performance Log Users (selgesõnaliselt välistatud gruppidest Administrators ja WSS_ADMIN_WPG).\n• SQL Server: Windowsi sisselogimine (CONNECT SQL Režiimis 1; sysadmin Režiimi 3 laboris).\n• SharePoint: registreeritud hallatava kontona, määratud Search Service'ile ja kogumile 'SharePoint Search Service Pool'.\n\nNäide: SPFARM\\sp-search (isoleerib otsingukoormuse teistest teenuserakendustest).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Kasutajate autentimisrežiim uue veebirakenduse jaoks.\n• Claims NTLM — soovitatav standard (töötab kohe ilma SPN-ideta).\n• Claims Kerberos (Negotiate) — tugevaim turvalisus ja delegeerimine, nõuab HTTP SPN-e.\n• Classic NTLM — pärandrežiim ainult SP 2010 jaoks.\n\nNäide: Claims NTLM (kõige tavalisem) või Claims Kerberos Kerberosega seadistatud domeenides.",
       "WizardWaDb": "SQL Serveri sisuandmebaasi nimi, kuhu salvestatakse kõik selle veebirakenduse dokumendid, loendid ja lehed.\n\nNäide: WSS_Content (vaikimisi), WSS_Content_Intranet või SP_Content_Portal80.",
       "WizardSiteTitle": "Juursaidikogumi kuvapealkiri, mida näidatakse portaali päises ja brauseri vahekaardil.\nSaab hiljem igal ajal muuta saidi sätetes.\n\nNäide: SharePoint Intranet, Ettevõtte portaal või SP2013 Lab.",
-      "WizardSiteAdmin1": "Juursaidikogumi peamine administraator, kellel on uue juursaidi üle täielik kontroll.\nTavaliselt installikonto (sp-install) või nimetatud SharePointi administraator vormingus DOMEEN\\kasutaja.\n\nNäide: SPFARM\\sp-install või CORP\\john.doe.",
+      "WizardSiteAdmin1": "Juursaidikogumi peamine administraator, kellel on uue juursaidi üle täielik kontroll.\nTavaliselt installikonto (sp-installer) või nimetatud SharePointi administraator vormingus DOMEEN\\kasutaja.\n\nNäide: SPFARM\\sp-installer või CORP\\john.doe.",
       "WizardSiteAdmin2": "Valikuline varuadministraator saidikogumile.\nSoovitatav tootmises juhuks, kui peamine administraatorikonto lukustub või pole kättesaadav; laborites võib tühjaks jätta.\n\nNäide: Laborites tühi või tootmises SPFARM\\Administrator / CORP\\sp-admin2.",
       "WizardSiteTemplate": "Juursaidikogumi algmall, mis määrab paigutuse, teegid ja aktiveeritud funktsioonid.\n• STS#0 — Klassikaline meeskonnasait (toetatud kõigis versioonides SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — Kaasaegsed mallid (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Avaldamine, dokumendikeskus, viki (SharePoint Server).\n\nNäide: STS#0 - Team Site (Classic) SP 2010–2016 jaoks või STS#3 SP 2019/SE jaoks.",
       "WizardSiteLang": "Äsja loodava juursaidikogumi kasutajaliidese keel (LCID).\nMärkus: Valitud keel peab olema SharePointis juba installitud (baaskeelena või keelepaketina), vastasel juhul saidi loomine nurjub.\n\nNäide: 1033 - English (en-US) (alati saadaval) või 1045 - Polski (pl-PL) pärast poola keelepaketi installimist.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Active Directory domeeni lühike NetBIOS-nimi (kuni 15 märki, suurtähed, ilma punktideta), mida kasutatakse DOMEEN\\kasutaja sisselogimistel.\nIga muudatus uuendab automaatselt eesliite kõigis allolevates SharePointi ja SQL-i kontoväljades (sõltumata sellest, millistes pesastatud AD OU-des kontod asuvad).\n\nNäide: SPFARM (domeenile spfarm.local) või CORP (domeenile corp.company.local).",
       "AdPromoteDc": "Installib Active Directory Domain Services (AD DS) + DNS-i ja ülendab selle serveri Režiimis 3 automaatselt domeenikontrolleriks, kui arvuti on praegu WORKGROUP-is.\nTühjenda valik ainult siis, kui plaanid serveri esmalt käsitsi liita olemasoleva välise AD domeeniga.\n\nNäide: Märgitud eraldiseisvates Režiimi 3 laborites (käivitab pärast DC ülendamist 1 automaatse taaskäivituse).",
       "AdDsrmPassword": "Kataloogiteenuste taasterežiimi (DSRM) administraatori parool, mida nõutakse domeenikontrolleriks ülendamisel.\nKasutatakse ainult AD taastekäivitusel (erineb tavalistest domeeni sisselogimistest). Peab vastama Windowsi keerukusreeglitele (8+ märki, suur-/väiketähed, number, sümbol).\n\nNäide: Pa$$w0rd (laborites) või tugev paroolihoidlas säilitatav taasteparool.",
-      "AccountsPassword": "Algparool, mida kasutatakse AD teenusekontode (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) loomisel ja mis edastatakse farmi seadistamisele.\nTootmises määra igale kontole kordumatu parool või kasuta võimalusel gMSA-d.\n\nNäide: q1! (vaikimisi laboriparool Režiimi 3 kohalikus AD-s) või poliitikale vastav ettevõtte parool.",
+      "AccountsPassword": "Algparool, mida kasutatakse AD teenusekontode (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) loomisel ja mis edastatakse farmi seadistamisele.\nTootmises määra igale kontole kordumatu parool või kasuta võimalusel gMSA-d.\n\nNäide: q1! (vaikimisi laboriparool Režiimi 3 kohalikus AD-s) või poliitikale vastav ettevõtte parool.",
       "UseSqlGmsa": "Seadistab SQL Server Engine'i ja Agenti töötama rühmahallatavate teenusekontodega (gMSA lõpuga '$', nt SPFARM\\sql-engine$), mille paroole AD vahetab automaatselt.\nNõuab Active Directoryt (WS 2012+) ja KDS-i juurvõtit. Kaotab SQL-teenuse paroolide käsitsi haldamise.\n\nNäide: Luba turvalistes AD-keskkondades hooldusvabade SQL-paroolide jaoks; lihtsates laborites jäta märkimata.",
       "SpAuthMode": "Siht-Windowsi autentimisprotokoll SharePointi veebirakenduste ja diagnostika jaoks.\n• NTLM — lihtsaim seadistus, ei vaja SPN-e ega delegeerimist.\n• Kerberos (Negotiate) — väiksem DC koormus ja toetab double-hop delegeerimist SQL-ile/BI-le, nõuab HTTP SPN-e.\n\nNäide: NTLM kiireks seadistuseks või Kerberos (Negotiate) delegeeritud BI-/SQL-ühenduste korral.",
       "SqlAuthMode": "Siht-autentimisprotokoll SharePointi ja SQL Serveri vahelistele ühendustele.\nKui väärtuseks on Kerberos, kontrollib/registreerib tööriist sql-engine kontol MSSQLSvc SPN-id ja kontrollib SQL sys.dm_exec_connections vaatest auth_scheme = KERBEROS.\n\nNäide: NTLM (kohaliku SQL-i jaoks samas serveris) või Kerberos (soovitatav domeeni kaug-SQL serveritele).",
@@ -1521,9 +1548,9 @@
       "DlLangList": "Märkeruutudega loend SharePointi keelepakettidest.\nKlõpsa suvalisel real, et lülitada selle keelepaketi ja selle õigekirjakontrolli tööriistade allalaadimine sisse või välja.\n\nNäide: Märgi Polish (pl-PL) ja German (de-DE) ning klõpsa seejärel 'Rakenda ja sule'.",
       "ElevAdminUser": "Kohaliku administraatori õigustega kontonimi, mida kasutatakse installiprotsessi õiguste tõstmiseks (UAC).\nToetab nii kohalikku (.\\Administrator) kui ka domeeni süntaksit (DOMEEN\\kasutaja).\n\nNäide: .\\Administrator (kohalik administraator) või SPFARM\\Administrator (domeeni administraator).",
       "ElevAdminPass": "Ülal määratud Windowsi administraatorikonto parool, mida kasutatakse ainult kõrgendatud õigustega protsessi käivitamiseks.\n\nNäide: Kohaliku Administrator-konto parool (nt q1! labori VM-is).",
-      "SharePointAdOu": "Active Directory siht-organisatsiooniüksus (OU), kuhu luuakse UUED SharePointi teenusekontod (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nToetab suvalise sügavusega pesastatud OU-teid (nt OU=SharePoint,OU=ServiceAccounts) või täielikke DN-e. Olemasolevad kontod leitakse kogu domeeni alampuust ja neid ei teisaldata kunagi nende praegustest OU-dest ega turbagruppidest.\n\nNäide: OU=SharePoint,OU=ServiceAccounts või OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Active Directory siht-organisatsiooniüksus (OU), kuhu luuakse UUED SharePointi teenusekontod (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nToetab suvalise sügavusega pesastatud OU-teid (nt OU=SharePoint,OU=ServiceAccounts) või täielikke DN-e. Olemasolevad kontod leitakse kogu domeeni alampuust ja neid ei teisaldata kunagi nende praegustest OU-dest ega turbagruppidest.\n\nNäide: OU=SharePoint,OU=ServiceAccounts või OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Eraldi Active Directory organisatsiooniüksus (OU) või konteiner UUTELE SQL Serveri teenusekontodele (sql-engine / sql-agent, tavalised või gMSA) — sõltumatu SharePointi kontodest.\nToetab pesastatud OU-sid ja sisseehitatud gMSA konteinerit (CN=Managed Service Accounts). Olemasolevad SQL-kontod mis tahes OU-s tuvastatakse automaatselt kogu domeeni alampuu otsinguga.\n\nNäide: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra või CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Avab eraldi seadistusakna Active Directory domeeni (FQDN, NetBIOS, eraldi pesastatud OU-d SharePointile ja SQL-ile), kõigi teenusekontode (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), paroolide, farmi pääsufraasi ning NTLM / Kerberos (SPN) diagnostika jaoks.\n\nNäide: Klõpsa enne Režiimis 1 või 3 installimist, et kohandada AD domeeni, OU-teid, kontonimesid/paroole, lubada SQL gMSA või lülitada autentimine Kerberosele.",
+      "BtnAccountsKerberos": "Avab eraldi seadistusakna Active Directory domeeni (FQDN, NetBIOS, eraldi pesastatud OU-d SharePointile ja SQL-ile), kõigi teenusekontode (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), paroolide, farmi pääsufraasi ning NTLM / Kerberos (SPN) diagnostika jaoks.\n\nNäide: Klõpsa enne Režiimis 1 või 3 installimist, et kohandada AD domeeni, OU-teid, kontonimesid/paroole, lubada SQL gMSA või lülitada autentimine Kerberosele.",
       "AccKerbBtnVerify": "Käivitab kirjutuskaitstud diagnostikakontrolli (EI tee muudatusi AD-s, SQL-is, registris ega seadistusfailides) praeguste vormiväärtuste põhjal ja kuvab ülal [PASS]/[WARN]/[FAIL] aruande.\n\nKontrollib:\n• AD domeeni, DNS-i, AD DS/DNS funktsioone (Režiim 3) ja KDS juurvõtit (gMSA),\n• kõigi 8 konto olemasolu, lubatud olekut ja parooliga sisselogimist AD-s (sh kohalik administraator sp-installil ja mitte-administraator sp-crawlil),\n• DisableLoopbackCheck seadet, reaalajas SQL-ühenduvust ja SQL-rolle (dbcreator/securityadmin/sysadmin),\n• SPN-e (MSSQLSvc/*, HTTP/*), duplikaat-SPN-e (setspn -X) ja tegelikku SQL auth_scheme väärtust (NTLM/KERBEROS).\n\nNäide: Klõpsa pärast kontode või paroolide muutmist või Kerberosele üleminekut, et enne salvestamist näha, mis toimib ja mis puudub.",
       "AccKerbBtnProvision": "Salvestab praeguse seadistuse faili sp_accounts_config.json, loob kohe Windowsi/AD/SQL-i objektid ning käivitab automaatselt uuesti täieliku kontrolli (hoiab akna avatuna).\n\nTehtavad toimingud:\n• Register: määrab DisableLoopbackCheck=1 ja DisableStrictNameChecking=1,\n• AD (domeeniga liidetud olekus): loob puuduva KDS juurvõtme (gMSA/DC), puuduvad OU-d, teenusekasutajad või SQL gMSA kontod ning Kerberose delegeerimise/krüptimise (v.a sp-crawl); olemasolevad kontod jäävad oma OU-desse,\n• Windowsi grupid: lisab sp-installi ja sp-farmi gruppi Administrators ning vastavad SP-kontod gruppidesse WSS_WPG/WSS_ADMIN_WPG,\n• SPN-id ja SQL: registreerib MSSQLSvc/* ja HTTP/* (Kerberos) ning kui SQL on kättesaadav — loob sisselogimised ja määrab rollid (dbcreator/securityadmin; Režiimis 3 ka sysadmin).\n\nWORKGROUP-is salvestab ainult seadistuse (DC ülendamine ja loomine toimuvad Režiimi 3 1. sammus). Režiimis 2 keelatud.\n\nNäide: Klõpsa domeeniga liidetud serveris (Režiim 1 või Režiim 3 pärast DC ülendamist), et kohe luua puuduvad AD kontod, SPN-id ja SQL sisselogimised.",
       "AccKerbBtnSave": "Salvestab kõik selle akna seaded (AD domeen, OU-d, kõik 8 kontot, paroolid, farmi pääsufraas, gMSA, NTLM/Kerberose režiimid, SQL-eksemplar ja veebihost) faili config\\state\\sp_accounts_config.json, uuendab peamist installiakent ja sulgeb selle dialoogi.\n\nErinevalt nupust 'Loo AD kontod, SPN-id ja SQL' EI tee see praegu muudatusi AD-s, SQL-is ega registris — salvestatud väärtused rakendatakse automaatselt järgmistes installisammudes (AD DS, SQL, PSConfig). Režiimis 2 (Stand-alone) keelatud.\n\nNäide: Klõpsa Režiimis 3 enne installi alustamist (veel WORKGROUP-is) või Režiimis 1, kui AD/SQL kontod on juba olemas ja soovid need ainult installiprogrammi jaoks salvestada.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Turbevärskendus UEFI Secure Boot DBX tühistusandmebaasile Windows Server 2012 R2-s. Blokeerib teadaolevalt haavatavate alglaadurite käivitamise süsteemi käivitamisel.",
       "kb5031419": "Viimane igakuine turbe- ja kvaliteedivärskenduste koondpakett Windows Server 2012 R2 jaoks. Installib koondturbe- ja töökindluspaigad OS-i tuumale, IIS-ile, SMB-le, Kerberosele ja Windowsi põhiteenustele.",
       "kb5029915": "Turbe- ja kvaliteedivärskenduste koondpakett .NET Framework 3.5 jaoks Windows Server 2012 R2-s. Parandab turvanõrkused ja käitusaja vead .NET 3.5-s, mida kasutavad WIF 3.5 ja vanemad SharePointi komponendid.",
-      "kb5131083": "2026-11 Servicing Stack Update (SSU) Windows Server 2016 jaoks, mis uuendab Windowsi hooldusmootorit (CBS). Töökindla installimise tagamiseks tuleb see rakendada enne uusimat koondvärskendust.",
-      "kb5131291": "2026-11 koondvärskendus Windows Server 2016 jaoks. Installib kõik koondturbe- ja kvaliteediparandused Windowsi tuumale, IIS-ile, AD DS-ile, Kerberosele ja võrgule.",
+      "kb5134638": "2026-12 Servicing Stack Update (SSU) Windows Server 2016 jaoks, mis uuendab Windowsi hooldusmootorit (CBS). Töökindla installimise tagamiseks tuleb see rakendada enne uusimat koondvärskendust.",
+      "kb5143581": "2026-12 koondvärskendus Windows Server 2016 jaoks. Installib kõik koondturbe- ja kvaliteediparandused Windowsi tuumale, IIS-ile, AD DS-ile, Kerberosele ja võrgule.",
       "kb5005112": "Bridge Servicing Stack Update (SSU) Windows Server 2019 jaoks. Kohustuslik eeltingimus, mis võimaldab värsketel WS2019 tõmmistel installida uuemaid koondvärskendusi (LCU).",
-      "kb5136490": "2026-11 koondvärskendus Windows Server 2019 jaoks. Rakendab kõik koondturbe- ja töökindlusparandused OS-i tuumas, IIS-is, Kerberoses ja Active Directorys.",
+      "kb5143582": "2026-12 koondvärskendus Windows Server 2019 jaoks. Rakendab kõik koondturbe- ja töökindlusparandused OS-i tuumas, IIS-is, Kerberoses ja Active Directorys.",
       "kb974405": "Installib Windows Identity Foundationi (WIF) Windows 7 SP1 x64 jaoks (Server WIF funktsiooni kliendivaste). Pakub SharePoint 2010/2013 jaoks vajalikku nõudepõhist autentimist (Claims).",
       "kb976462": "WCF Data Servicesi kiirparandus Windows 7 SP1 x64 jaoks, mida nõuab SharePoint 2010. Tagab REST/OData andmeteenuste (ListData.svc) korrektse töö Windows 7 arendusinstallides.",
       "kb4490628": "2019-03 Bridge Servicing Stack Update (SSU) Windows 7 SP1 x64 jaoks. Vajalik eeltingimus enne SHA-2 koodiallkirjastamise toe ja hilisemate värskenduskomplektide installimist.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Installib Microsoft .NET Framework 4.8 käituskeskkonna võrguühenduseta. Tagab täieliku TLS 1.2 toe, kaasaegsed API-d PowerShelli/SSMS-i/SQL Serveri jaoks ja SharePointi nõutud uuendatud CLR-i.",
       "kb3191564": "Installib Windows Management Framework 5.1 (PowerShell 5.1) Windows Server 2012 R2 ja Windows 8.1 peale. Pakub kaasaegset PowerShelli mootorit installi automatiseerimiseks ja farmihalduse skriptideks.",
       "kb5031003": "Viimane turbe- ja kvaliteedivärskenduste koondpakett .NET Framework 4.8 jaoks Windows Server 2012 R2-s. Rakendab CLR-i ja ASP.NET-i koondturbe- ja töökindluspaigad.",
-      "kb5127684": "2026-10 koondvärskendus .NET Framework 4.8 jaoks Windows Server 2016-s. Uuendab .NET 4.8 ja ASP.NET-i käituskeskkondi uusimate turbe- ja töökindlusparandustega.",
-      "kb5127685": "2026-10 koondvärskendus .NET Framework 3.5 ja 4.8 jaoks Windows Server 2019-s. Pakub koondturbe- ja kvaliteediparandusi mõlemale SharePointi kasutatavale .NET-käituskeskkonnale.",
+      "kb5137295": "2026-12 koondvärskendus .NET Framework 4.8 jaoks Windows Server 2016-s. Uuendab .NET 4.8 ja ASP.NET-i käituskeskkondi uusimate turbe- ja töökindlusparandustega.",
+      "kb5137289": "2026-12 koondvärskendus .NET Framework 3.5 ja 4.8 jaoks Windows Server 2019-s. Pakub koondturbe- ja kvaliteediparandusi mõlemale SharePointi kasutatavale .NET-käituskeskkonnale.",
       "kb4532941": "2020-01 turbe- ja kvaliteedivärskenduste koondpakett .NET Framework 4.8 jaoks Windows 7 SP1 x64-s. Parandab turbeprobleeme ja suurendab .NET 4.8 käituskeskkonna stabiilsust.",
       "kb5020878": "2022-12 turbe- ja kvaliteedivärskenduste koondpakett .NET Framework 4.8 jaoks Windows 8.1 x64-s. Rakendab viimased turbe- ja kvaliteediparandused .NET 4.8 käituskeskkonnale.",
-      "kb5136487": "2026-11 koondvärskendus Windows Server 2022 (21H2) jaoks. Installib koondturbe- ja töökindluspaigad Windowsi tuumale, IIS-ile, Kerberosele ja Active Directoryle.",
-      "kb5127687": "2026-10 koondvärskendus .NET Framework 3.5 ja 4.8 jaoks Windows Server 2022-s. Uuendab mõlemat .NET-käituskeskkonda ajakohaste ASP.NET-i ja CLR-i turbe- ning stabiilsuspaikadega.",
+      "kb5143584": "2026-12 koondvärskendus Windows Server 2022 (21H2) jaoks. Installib koondturbe- ja töökindluspaigad Windowsi tuumale, IIS-ile, Kerberosele ja Active Directoryle.",
+      "kb5137287": "2026-12 koondvärskendus .NET Framework 3.5 ja 4.8 jaoks Windows Server 2022-s. Uuendab mõlemat .NET-käituskeskkonda ajakohaste ASP.NET-i ja CLR-i turbe- ning stabiilsuspaikadega.",
       "kb5066791": "2025-10 koondvärskendus Windows 10 versiooni 22H2 x64 jaoks. Viib Windows 10 kliendioperatsioonisüsteemi uusima turbe- ja töökindlustasemeni.",
       "kb5066135": "2025-10 koondvärskendus .NET Framework 3.5 ja 4.8 jaoks Windows 10 22H2 x64-s. Pakub .NET-käituskeskkondadele koondturbe- ja kvaliteediparandusi.",
       "kb5043080": "2024-09 kontrollpunkti koondvärskendus (Checkpoint Cumulative Update) Windows 24H2 (WS2025 / Windows 11) jaoks. Kohustuslik baaskontrollpunkt enne järgmiste 24H2 koondvärskenduste installimist.",
-      "kb5136489": "2026-11 koondvärskendus Windows Server 2025 (24H2) jaoks. Installib koondturbe- ja kvaliteedipaigad IIS-ile, AD DS-ile, võrgule ja OS-i tuumale.",
-      "kb5132061": "2026-11 koondvärskendus Windows 11 (24H2 / 25H2) x64 jaoks. Rakendab kliendioperatsioonisüsteemile koondturbe- ja töökindlusparandusi.",
-      "kb5127690": "2026-10 koondvärskendus .NET Framework 3.5 ja 4.8.1 jaoks Windows Server 2025 / Windows 11 24H2-s. Uuendab mõlemat .NET-käituskeskkonda ajakohaste turbe- ja töökindluspaikadega.",
+      "kb5143580": "2026-12 koondvärskendus Windows Server 2025 (24H2) jaoks. Installib koondturbe- ja kvaliteedipaigad IIS-ile, AD DS-ile, võrgule ja OS-i tuumale.",
+      "kb5143579": "2026-12 koondvärskendus Windows 11 (24H2 / 25H2) x64 jaoks. Rakendab kliendioperatsioonisüsteemile koondturbe- ja töökindlusparandusi.",
+      "kb5137282": "2026-12 koondvärskendus .NET Framework 3.5 ja 4.8.1 jaoks Windows Server 2025 / Windows 11 24H2-s. Uuendab mõlemat .NET-käituskeskkonda ajakohaste turbe- ja töökindluspaikadega.",
       "prep-7zip": "Pakib kaasaskantava arhiivitööriista 7-Zip (7z.exe) lahti kausta InstallersUnpacked\\7zip. Järgnevad ettevalmistussammud kasutavad seda ISO-tõmmiste, iselahtipakkivate EXE-pakettide ja CAB-arhiivide lahtipakkimiseks.",
       "prereq-sqlncli-2008r2": "Installib Microsoft SQL Server 2008 R2 SP3 Native Clienti koos TLS 1.2 toega (KB4057113). Nõutav SharePoint 2010 jaoks turvaliseks suhtluseks SQL Serveri andmebaasidega.",
       "prereq-sqlclr-2008r2": "Installib SQL Server 2008 R2 SP3 System CLR Types teegi (SQL-i andmetüübid geometry, geography ja hierarchyid). Vajalik eeltingimus SharePoint 2010 aruandlus- ja BI-komponentidele.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Installib AppFabric 1.1 koondvärskenduse Cumulative Update 7 (KB3092423). Viimane Microsofti värskenduskomplekt AppFabricile, mis parandab mälulekked, Distributed Cache hangumised ja klastri töökindluse probleemid.",
       "prereq-appfabric-hf": "Installib AppFabric 1.1 .NET 4.6+ Garbage Collectioni kiirparanduse (KB3199763). Hoiab ära Distributed Cache teenuse krahhid ja seiskumised .NET Framework 4.6 või 4.8 peal töötamisel.",
       "prereq-vcredist2012": "Installib Microsoft Visual C++ 2012 Update 4 Redistributable (x64). Nõutav C++ omapäraste komponentide (sh otsingu- ja indekseerimismootorite) jaoks SharePoint Server 2016 ja 2019 versioonides.",
-      "prereq-vcredist-v14": "Installib uusima ühtse Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37029.0). Täielikult tagasiühilduv v14 käituskeskkond, mis asendab vanemad VC++ 2015/2017/2019/2022 paketid SharePoint Server 2016, 2019 ja SE jaoks ajakohaste turbeparandustega ja ilma SQL Serveri konfliktideta.",
+      "prereq-vcredist-v14": "Installib uusima ühtse Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37025.0). Täielikult tagasiühilduv v14 käituskeskkond, mis asendab vanemad VC++ 2015/2017/2019/2022 paketid SharePoint Server 2016, 2019 ja SE jaoks ajakohaste turbeparandustega ja ilma SQL Serveri konfliktideta.",
       "install-adds-environment": "Seadistab Režiimi 3 Active Directory keskkonna: ülendab selle hosti uue AD DS + DNS metsa domeenikontrolleriks, loob KDS-i juurvõtme (gMSA jaoks), loob SharePointi/SQL-i OU-d ja teenusekontod ning registreerib Kerberose SPN-id.",
       "prep-sql-installer": "Pakib allalaaditud Microsoft SQL Serveri installimeedia või ISO lahti kausta InstallersUnpacked, valmistades failid ette kohaliku SHAREPOINT eksemplari järelevalveta installimiseks.",
       "sql-install": "Käivitab kohaliku Microsoft SQL Serveri eksemplari (SHAREPOINT) järelevalveta installi genereeritud failiga SETUP.INI (sortimisjärjestus Latin1_General_CI_AS_KS_WS, lubatud TCP/IP, seadistatud teenusekontod ja valikuline SQL Agent).",

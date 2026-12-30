@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Solution xmlns="http://schemas.microsoft.com/sharepoint/"
+          SolutionId="7A4C8F21-9E3B-4D15-A8C2-6B1E5F309D11"
+          SharePointProductVersion="__SHAREPOINT_VERSION__"
+          ResetWebServer="TRUE">
+  <Assemblies>
+    <Assembly Location="SPAdminExtensions.dll" DeploymentTarget="GlobalAssemblyCache" />
+  </Assemblies>
+  <RootFiles>
+__RESOURCE_ROOTFILES__
+  </RootFiles>
+  <TemplateFiles>
+    <TemplateFile Location="ADMIN\SPAdminExtensions\CreateSiteWithDb.aspx" />
+    <TemplateFile Location="ADMIN\SPAdminExtensions\RenameSiteAndDb.aspx" />
+    <TemplateFile Location="ADMIN\SPAdminExtensions\CreateFoundationServiceApp.aspx" />
+    <TemplateFile Location="ADMIN\SPAdminExtensions\KerberosDiagnostics.aspx" />
+  </TemplateFiles>
+  <FeatureManifests>
+    <FeatureManifest Location="SPAdminExtensions_CentralAdmin\Feature.xml" />
+  </FeatureManifests>
+</Solution>

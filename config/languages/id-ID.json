@@ -830,48 +830,48 @@
         "Name": "Pemeriksaan Mulai Ulang Sistem (setelah Pembaruan CU SharePoint {0})",
         "Phase": "Mulai Ulang Sistem"
       },
-      "kb5131083": {
-        "Name": "2026-11 Pembaruan Servicing Stack — SSU untuk Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Pembaruan Servicing Stack — SSU untuk Windows Server 2016 x64 (KB5134638)",
         "Phase": "Pembaruan OS"
       },
-      "kb5131291": {
-        "Name": "2026-11 Pembaruan Kumulatif untuk Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Pembaruan Kumulatif untuk Windows Server 2016 x64 (KB5143581)",
         "Phase": "Pembaruan OS"
       },
-      "kb5127684": {
-        "Name": "2026-10 Pembaruan Kumulatif untuk .NET Framework 4.8 pada Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Pembaruan Kumulatif untuk .NET Framework 4.8 pada Windows Server 2016 x64 (KB5137295)",
         "Phase": "Pembaruan OS"
       },
-      "kb5136490": {
-        "Name": "2026-11 Pembaruan Kumulatif untuk Windows Server 2019 x64 (KB5136490 — menggantikan KB5131085)",
+      "kb5143582": {
+        "Name": "2026-12 Pembaruan Kumulatif untuk Windows Server 2019 x64 (KB5143582 — menggantikan KB5134640)",
         "Phase": "Pembaruan OS"
       },
-      "kb5127685": {
-        "Name": "2026-10 Pembaruan Kumulatif untuk .NET Framework 3.5 & 4.8 pada Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Pembaruan Kumulatif untuk .NET Framework 3.5 & 4.8 pada Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "Pembaruan OS"
       },
-      "kb5136487": {
-        "Name": "2026-11 Pembaruan Kumulatif untuk Windows Server 2022 21H2 x64 (KB5136487 — menggantikan KB5131090)",
+      "kb5143584": {
+        "Name": "2026-12 Pembaruan Kumulatif untuk Windows Server 2022 21H2 x64 (KB5143584 — menggantikan KB5133464)",
         "Phase": "Pembaruan OS"
       },
-      "kb5127687": {
-        "Name": "2026-10 Pembaruan Kumulatif untuk .NET Framework 3.5 & 4.8 pada Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Pembaruan Kumulatif untuk .NET Framework 3.5 & 4.8 pada Windows Server 2022 x64 (KB5137287)",
         "Phase": "Pembaruan OS"
       },
       "kb5043080": {
         "Name": "2024-09 Pembaruan Kumulatif Titik Pemeriksaan untuk Sistem 24H2 x64 (KB5043080)",
         "Phase": "Pembaruan OS"
       },
-      "kb5136489": {
-        "Name": "2026-11 Pembaruan Kumulatif untuk Windows Server 2025 24H2 x64 (KB5136489 — menggantikan KB5131080)",
+      "kb5143580": {
+        "Name": "2026-12 Pembaruan Kumulatif untuk Windows Server 2025 24H2 x64 (KB5143580 — menggantikan KB5134635)",
         "Phase": "Pembaruan OS"
       },
-      "kb5132061": {
-        "Name": "2026-11 Pembaruan Kumulatif untuk Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Pembaruan Kumulatif untuk Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "Pembaruan OS"
       },
-      "kb5127690": {
-        "Name": "2026-10 Pembaruan Kumulatif untuk .NET Framework 3.5 & 4.8.1 pada 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 Pembaruan Kumulatif untuk .NET Framework 3.5 & 4.8.1 pada 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "Pembaruan OS"
       },
       "kb4490628": {
@@ -977,6 +977,17 @@
     "SqlDiagStep4": "4. Kesiapan SQL",
     "SqlDiagSection1Title": "1. Parameter SQL Server (Jaringan, Versi, DB Templat 'model', MAXDOP, Paralelisme, RAM)",
     "SqlDiagSection2Title": "2. Akun & Izin di SQL Server (Akun Pengaturan dan Akun Layanan Farm)",
+    "SqlDiagTabParams": "1. Parameter SQL & Akun",
+    "SqlDiagTabDatabasesFmt": "2. Database & Farm yang Ada ({0})",
+    "SqlDiagSection3Title": "Database Pengguna yang Ada di SQL Server (Pemilik & Akun Farm Terdeteksi)",
+    "SqlDiagColDbType": "Tipe",
+    "SqlDiagColDbName": "Database",
+    "SqlDiagColDbOwner": "Pemilik (Pembuat)",
+    "SqlDiagColDbAccounts": "Akun Farm / DB Terdeteksi",
+    "SqlDiagColDbCompatSize": "Kompat. / Ukuran",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "Tidak ada database pengguna yang ditemukan di instans SQL Server ini (instans bersih).",
+    "SqlDiagDbNotConnected": "Hubungkan ke SQL Server untuk memeriksa database pengguna yang ada, pemilik, dan akun farm.",
     "SqlDiagColCat": "Kat.",
     "SqlDiagColParam": "Parameter SQL / Jaringan",
     "SqlDiagColCurrent": "Nilai Saat Ini",
@@ -997,6 +1008,9 @@
     "SqlDiagStatusWarn": "⚠ PERINGATAN",
     "SqlDiagStatusFail": "✕ GAGAL",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (oto)",
+    "SqlDiagStatusOkOpt": "✓ OK (ops.)",
+    "SqlDiagStatusCheck": "? PERIKSA",
     "SqlDiagPillMode1": "[M1: FARM] Lengkap / Farm",
     "SqlDiagPillMode2": "[M2: AUTO] Mandiri / Stand-alone",
     "SqlDiagPillMode3": "[M3: 1-SRV] Farm Server Tunggal",
@@ -1011,6 +1025,19 @@
     "SqlDiagMsgApplyingFmt": "Menerapkan konfigurasi di SQL Server ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] Berhasil mengonfigurasi akun '{0}' dan parameter SQL (MAXDOP=1, model=120)!",
     "SqlDiagMsgApplyErrPrefix": "[X] Kesalahan",
+    "SqlDiagTipRowHint": "ℹ Arahkan kursor ke baris mana saja untuk detail, status sebelum terapkan ke SQL & nilai lain",
+    "SqlDiagTipSecAssessment": "Penilaian",
+    "SqlDiagTipSecBefore": "Sebelum diterapkan ke SQL",
+    "SqlDiagTipSecCurrent": "Nilai saat ini",
+    "SqlDiagTipSecApplyEffect": "Tindakan terapkan ke SQL",
+    "SqlDiagTipSecPossible": "Nilai lain yang mungkin",
+    "SqlDiagTipStateChanged": "DIUBAH saat diterapkan ke SQL",
+    "SqlDiagTipStateUnchanged": "Tidak berubah (nilai tetap sama)",
+    "SqlDiagTipStateNotRun": "Belum dijalankan pada sesi ini (status awal)",
+    "SqlDiagTipStateNotManaged": "Tidak diubah oleh penerapan ke SQL",
+    "SqlDiagMsgApplyChangedFmt": "[OK] Penerapan ke SQL selesai — berubah ({0}): {1}. Arahkan kursor ke baris untuk membandingkan sebelum/sesudah.",
+    "SqlDiagMsgApplyNoChange": "[OK] Penerapan ke SQL selesai — 0 perubahan (semua pengaturan SQL yang dipilih sudah dikonfigurasi).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Selesai tanpa perubahan mesin — mengubah MAXDOP, model, dan Cost/CLR memerlukan peran sysadmin.",
     "SqlDiagProgressStep1": "Langkah 1/4: Jaringan, alamat IP, port TCP, dan alias SQL Client...",
     "SqlDiagProgressStep2": "Langkah 2/4: Versi SQL, tingkat kompatibilitas DB 'model' (120), MAXDOP, dan Paralelisme...",
     "SqlDiagProgressStep3": "Langkah 3/4: Memverifikasi izin akun di SQL Server (dbcreator, securityadmin)...",
@@ -1172,7 +1199,7 @@
     "AccKerbColRole": "Peran Akun",
     "AccKerbColAccount": "Akun (DOMAIN\\pengguna atau gMSA$)",
     "AccKerbColDesc": "Izin yang Diperlukan & Tujuan",
-    "AccKerbRoleInstall": "Akun Pengaturan (sp-install):",
+    "AccKerbRoleInstall": "Akun Pengaturan (sp-installer):",
     "AccKerbDescInstall": "Administrator Lokal + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Akun Farm (sp-farm):",
     "AccKerbDescFarm": "Akun layanan ConfigDB, Administrasi Pusat & SPTimerV4",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Daftar unduhan komponen dengan kotak centang pilihan individual [v].\nUbah kotak centang di kolom pertama untuk menyertakan atau melewati file tertentu secara manual. Klik kanan baris untuk membuka artikel KB atau menyalin URL unduhan.\n\nContoh: Hapus centang SSMS secara manual jika Anda tidak memerlukan alat manajemen SQL pada host ini.",
       "ExtractShowAll": "Menampilkan paket yang sudah diekstrak dan siap bersama paket yang masih perlu diekstrak.\nSecara default tidak dicentang agar tampilan tetap berfokus pada item persiapan yang tertunda.\n\nContoh: Centang untuk memeriksa folder tujuan dan status kesiapan semua penginstal yang telah diekstrak.",
       "AutoLogon": "Secara otomatis masuk kembali ke akun Windows saat ini setelah mulai ulang yang diperlukan oleh Pembaruan Windows, promosi AD DS, dan Penyiapan SharePoint.\nMengatur Winlogon AutoAdminLogon sementara selama instalasi dan membersihkannya secara otomatis setelah selesai untuk pelaksanaan tanpa pengawasan dari awal hingga akhir.\n\nContoh: Aktifkan pada VM (Mode 3 memerlukan beberapa kali mulai ulang), masukkan kata sandi akun saat ini di sebelahnya, dan biarkan penyiapan berjalan otomatis.",
-      "AutoLogonPassword": "Kata sandi pengguna Windows yang sedang masuk, digunakan semata-mata oleh mekanisme AutoLogon di setiap mulai ulang selama instalasi.\nHarus cocok dengan kata sandi Windows saat ini milik pengguna interaktif yang aktif.\n\nContoh: Kata sandi untuk sp-install atau Administrator (mis. q1! pada VM lab).",
+      "AutoLogonPassword": "Kata sandi pengguna Windows yang sedang masuk, digunakan semata-mata oleh mekanisme AutoLogon di setiap mulai ulang selama instalasi.\nHarus cocok dengan kata sandi Windows saat ini milik pengguna interaktif yang aktif.\n\nContoh: Kata sandi untuk sp-installer atau Administrator (mis. q1! pada VM lab).",
       "InstallStepsSelect": "Kolom pemilihan langkah instalasi [v].\nCentang atau hapus centang langkah yang akan disertakan dalam eksekusi (dependensi wajib otomatis dicentang dan langkah yang sudah selesai dilewati). Klik header kolom [v] untuk mengalihkan semua langkah sekaligus.\n\nContoh: Hapus centang SSMS atau ULS Viewer jika Anda tidak memerlukan alat administrasi di server ini.",
       "WizardRunLive": "Menjalankan PSConfig dan perintah pemeliharaan secara langsung di dalam Tab 2 jendela ini dengan kemajuan waktu nyata dan analisis kesalahan PSCDiagnostics otomatis.\nHapus centang untuk menjalankan PSConfig.exe di jendela konsol klasik terpisah.\n\nContoh: Dicentang (direkomendasikan) untuk pelacakan kemajuan langkah 1–10 dan diagnostik akar masalah instan.",
       "WizardOpNewFarm": "Membuat farm server SharePoint yang benar-benar baru (psconfig -cmd configdb -create).\nMenyediakan basis data konfigurasi baru (SharePoint_Config) dan basis data konten Administrasi Pusat pada SQL Server target. Gunakan pada server pertama farm.\n\nContoh: Penyiapan awal Farm Server Tunggal Mode 3 baru atau node pertama farm multi-server.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Penyedia autentikasi Windows untuk Administrasi Pusat (NTLM atau Negotiate/Kerberos).\nNTLM langsung berfungsi tanpa SPN. Negotiate (Kerberos) menawarkan keamanan dan delegasi lebih kuat, tetapi memerlukan SPN HTTP yang valid di Active Directory.\n\nContoh: NTLM (default paling aman) atau Negotiate (Kerberos) pada lingkungan Kerberos ketat.",
       "WizardSkipHelp": "Melewati 'psconfig -cmd helpcollections -installall' (menginstal koleksi bantuan bawaan SharePoint).\nMenghemat sekitar 1–3 menit selama konfigurasi farm. Praktis untuk pembuatan ulang lab cepat; biarkan tidak dicentang di produksi.\n\nContoh: Dicentang untuk VM pengujian cepat; tidak dicentang untuk penerapan produksi penuh.",
       "WizardSaveJson": "Menyimpan parameter konfigurasi farm ke file jawaban JSON yang dapat digunakan ulang (sp_farm_config.json) di direktori status.\nMemungkinkan pemuatan ulang nama basis data, port, dan akun yang sama persis di kemudian hari melalui 'Muat JSON...'.\n\nContoh: Dicentang saat menstandarkan penerapan berulang di lingkungan dev, staging, dan produksi.",
-      "AccInstall": "Akun Penyiapan / Penginstal (mis. sp-install) yang digunakan untuk menjalankan Penyiapan SharePoint, PSConfig, dan administrasi PowerShell.\n\nPengaturan akun tambahan (di luar pengguna AD default):\n• AD: PasswordNeverExpires, CannotChangePassword; dengan Kerberos: TrustedForDelegation + enkripsi AES128/AES256/RC4 (OU SharePoint).\n• Grup Windows: Administrators lokal, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: login Windows + peran dbcreator dan securityadmin (juga sysadmin pada lab Mode 3).\n• SharePoint: Administrator Kumpulan Situs Utama default untuk situs akar (pisahkan dari AppPool IIS).\n\nContoh: SPFARM\\sp-install (Mode 3) atau CORP\\sp-install (Mode 1).",
+      "AccInstall": "Akun Penyiapan / Penginstal (mis. sp-installer) yang digunakan untuk menjalankan Penyiapan SharePoint, PSConfig, dan administrasi PowerShell.\n\nPengaturan akun tambahan (di luar pengguna AD default):\n• AD: PasswordNeverExpires, CannotChangePassword; dengan Kerberos: TrustedForDelegation + enkripsi AES128/AES256/RC4 (OU SharePoint).\n• Grup Windows: Administrators lokal, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: login Windows + peran dbcreator dan securityadmin (juga sysadmin pada lab Mode 3).\n• SharePoint: Administrator Kumpulan Situs Utama default untuk situs akar (pisahkan dari AppPool IIS).\n\nContoh: SPFARM\\sp-installer (Mode 3) atau CORP\\sp-installer (Mode 1).",
       "AccAppPool": "Identitas Kumpulan Aplikasi Web IIS (mis. sp-apppool) yang menjalankan proses pekerja w3wp.exe untuk melayani situs SharePoint pengguna akhir.\n\nPengaturan akun tambahan (di luar pengguna AD default):\n• AD: PasswordNeverExpires, CannotChangePassword; dengan Kerberos: TrustedForDelegation, AES128/AES256/RC4, dan SPN HTTP/<host> + HTTP/<host>.<domain> (OU SharePoint).\n• Grup Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (secara eksplisit dikecualikan dari Administrators dan WSS_ADMIN_WPG).\n• SQL Server: login Windows (CONNECT SQL di Mode 1; sysadmin di lab Mode 3) + db_owner pada basis data konten (diberikan oleh SharePoint).\n• SharePoint: terdaftar sebagai Akun Terkelola (SPManagedAccount).\n\nContoh: SPFARM\\sp-apppool (memisahkan proses konten web dari hak istimewa admin farm).",
       "AccServices": "Identitas Kumpulan Aplikasi Layanan SharePoint (mis. sp-services) yang menjalankan MMS, Secure Store, BDC, App Management, dan User Profile Service.\n\nPengaturan akun tambahan (di luar pengguna AD default):\n• AD: PasswordNeverExpires, CannotChangePassword; dengan Kerberos: TrustedForDelegation + enkripsi AES128/AES256/RC4 (OU SharePoint).\n• Grup Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (secara eksplisit dikecualikan dari Administrators dan WSS_ADMIN_WPG).\n• SQL Server: login Windows (CONNECT SQL di Mode 1; sysadmin di lab Mode 3).\n• SharePoint: terdaftar sebagai Akun Terkelola untuk kumpulan 'SharePoint Web Services Default'.\n\nContoh: SPFARM\\sp-services (pemisahan praktik terbaik dari sp-apppool dan sp-farm).",
       "AccSearch": "Akun Layanan Pencarian SharePoint khusus (mis. sp-search) untuk layanan OSearch / Host Controller dan kumpulan aplikasi Search.\n\nPengaturan akun tambahan (di luar pengguna AD default):\n• AD: PasswordNeverExpires, CannotChangePassword; dengan Kerberos: TrustedForDelegation + enkripsi AES128/AES256/RC4 (OU SharePoint).\n• Grup Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (secara eksplisit dikecualikan dari Administrators dan WSS_ADMIN_WPG).\n• SQL Server: login Windows (CONNECT SQL di Mode 1; sysadmin di lab Mode 3).\n• SharePoint: terdaftar sebagai Akun Terkelola, ditetapkan ke Search Service dan 'SharePoint Search Service Pool'.\n\nContoh: SPFARM\\sp-search (mengisolasi beban kerja pencarian dari aplikasi layanan lainnya).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Mode autentikasi pengguna untuk Aplikasi Web baru.\n• Claims NTLM — standar yang direkomendasikan (langsung bekerja tanpa SPN).\n• Claims Kerberos (Negotiate) — keamanan dan delegasi terkuat, memerlukan SPN HTTP.\n• Classic NTLM — mode lama khusus untuk SP 2010.\n\nContoh: Claims NTLM (paling umum) atau Claims Kerberos di domain yang dikonfigurasi untuk Kerberos.",
       "WizardWaDb": "Nama Basis Data Konten SQL Server yang menyimpan semua dokumen, daftar, dan halaman untuk Aplikasi Web ini.\n\nContoh: WSS_Content (default), WSS_Content_Intranet, atau SP_Content_Portal80.",
       "WizardSiteTitle": "Judul tampilan Kumpulan Situs akar yang terlihat di header portal dan tab browser.\nDapat diubah kapan saja nanti di Pengaturan Situs.\n\nContoh: SharePoint Intranet, Portal Perusahaan, atau Lab SP2013.",
-      "WizardSiteAdmin1": "Administrator Kumpulan Situs Utama dengan kontrol penuh atas situs akar baru.\nBiasanya akun penyiapan (sp-install) atau administrator SharePoint tertentu dalam format DOMAIN\\pengguna.\n\nContoh: SPFARM\\sp-install atau CORP\\budi.santoso.",
+      "WizardSiteAdmin1": "Administrator Kumpulan Situs Utama dengan kontrol penuh atas situs akar baru.\nBiasanya akun penyiapan (sp-installer) atau administrator SharePoint tertentu dalam format DOMAIN\\pengguna.\n\nContoh: SPFARM\\sp-installer atau CORP\\budi.santoso.",
       "WizardSiteAdmin2": "Administrator Kumpulan Situs cadangan opsional.\nDirekomendasikan di produksi untuk berjaga-jaga jika akun admin utama terkunci atau tidak tersedia; dapat dikosongkan di lab.\n\nContoh: Kosong di lab, atau SPFARM\\Administrator / CORP\\sp-admin2 di produksi.",
       "WizardSiteTemplate": "Templat awal untuk Kumpulan Situs akar yang menentukan tata letak, pustaka, dan fitur yang diaktifkan.\n• STS#0 — Situs Tim Klasik (didukung di semua versi SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — Templat modern (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Penerbitan, Pusat Dokumen, Wiki (SharePoint Server).\n\nContoh: STS#0 - Team Site (Classic) untuk SP 2010–2016, atau STS#3 untuk SP 2019/SE.",
       "WizardSiteLang": "Bahasa antarmuka pengguna (LCID) untuk Kumpulan Situs akar yang baru dibuat.\nCatatan: Bahasa yang dipilih harus sudah terinstal di SharePoint (sebagai bahasa dasar atau Paket Bahasa), jika tidak pembuatan situs akan gagal.\n\nContoh: 1033 - English (en-US) (selalu tersedia) atau 1057 - Bahasa Indonesia (id-ID) setelah menginstal paket bahasa Indonesia.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Nama NetBIOS pendek untuk domain Active Directory (maks. 15 karakter, huruf besar, tanpa titik), digunakan pada login DOMAIN\\pengguna.\nSetiap perubahan otomatis memperbarui awalan di semua bidang akun SharePoint dan SQL di bawah (terlepas dari OU AD bersarang tempat akun berada).\n\nContoh: SPFARM (untuk spfarm.local) atau CORP (untuk corp.company.local).",
       "AdPromoteDc": "Menginstal Active Directory Domain Services (AD DS) + DNS dan secara otomatis mempromosikan server ini menjadi Domain Controller di Mode 3 jika saat ini berada di WORKGROUP.\nHapus centang hanya jika Anda berencana menggabungkan server secara manual ke domain AD eksternal yang sudah ada terlebih dahulu.\n\nContoh: Dicentang untuk lab Mode 3 mandiri (memicu 1 kali mulai ulang otomatis setelah promosi DC).",
       "AdDsrmPassword": "Kata sandi administrator Directory Services Restore Mode (DSRM) yang wajib diisi saat mempromosikan Domain Controller.\nHanya digunakan saat boot pemulihan AD (terpisah dari login domain biasa). Harus memenuhi aturan kompleksitas Windows (8+ karakter, huruf besar/kecil, angka, simbol).\n\nContoh: Pa$$w0rd (di lab) atau kata sandi pemulihan kuat yang tersimpan di brankas.",
-      "AccountsPassword": "Kata sandi awal yang digunakan saat menyediakan akun layanan AD (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) dan diteruskan ke konfigurasi farm.\nDi produksi, tetapkan kata sandi unik per akun atau gunakan gMSA jika didukung.\n\nContoh: q1! (kata sandi lab default di AD lokal Mode 3) atau kata sandi perusahaan sesuai kebijakan.",
+      "AccountsPassword": "Kata sandi awal yang digunakan saat menyediakan akun layanan AD (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) dan diteruskan ke konfigurasi farm.\nDi produksi, tetapkan kata sandi unik per akun atau gunakan gMSA jika didukung.\n\nContoh: q1! (kata sandi lab default di AD lokal Mode 3) atau kata sandi perusahaan sesuai kebijakan.",
       "UseSqlGmsa": "Mengonfigurasi SQL Server Engine dan Agent agar berjalan di bawah Group Managed Service Accounts (gMSA berakhiran '$', mis. SPFARM\\sql-engine$) dengan rotasi kata sandi AD otomatis.\nMemerlukan Active Directory (WS 2012+) dan KDS Root Key. Menghilangkan pemeliharaan kata sandi layanan SQL secara manual.\n\nContoh: Aktifkan di lingkungan AD yang diperkuat untuk kata sandi SQL tanpa sentuhan; biarkan tidak dicentang untuk lab sederhana.",
       "SpAuthMode": "Protokol autentikasi Windows target untuk aplikasi web SharePoint dan diagnostik.\n• NTLM — penyiapan paling sederhana, tidak memerlukan SPN atau delegasi.\n• Kerberos (Negotiate) — beban DC lebih rendah dan mendukung delegasi double-hop ke SQL/BI, memerlukan SPN HTTP.\n\nContoh: NTLM untuk penyiapan cepat, atau Kerberos (Negotiate) saat menggunakan koneksi BI/SQL terdelegasi.",
       "SqlAuthMode": "Protokol autentikasi target untuk koneksi SharePoint ke SQL Server.\nSaat disetel ke Kerberos, alat akan memverifikasi/mendaftarkan SPN MSSQLSvc pada sql-engine dan memeriksa sys.dm_exec_connections SQL untuk auth_scheme = KERBEROS.\n\nContoh: NTLM (untuk SQL lokal pada server yang sama) atau Kerberos (direkomendasikan untuk server SQL domain jarak jauh).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "Daftar Paket Bahasa SharePoint yang dapat dicentang.\nKlik baris mana saja untuk mengaktifkan atau menonaktifkan pengunduhan Paket Bahasa tersebut beserta Alat Pemeriksanya (Proofing Tools).\n\nContoh: Centang Bahasa Indonesia (id-ID) dan Jerman (de-DE), lalu klik 'Terapkan & Tutup'.",
       "ElevAdminUser": "Nama akun dengan hak Administrator lokal yang digunakan untuk elevasi (UAC) proses penginstal.\nMendukung sintaksis lokal (.\\Administrator) maupun domain (DOMAIN\\pengguna).\n\nContoh: .\\Administrator (admin lokal) atau SPFARM\\Administrator (admin domain).",
       "ElevAdminPass": "Kata sandi untuk akun Administrator Windows di atas, digunakan semata-mata untuk meluncurkan proses dengan hak istimewa tinggi.\n\nContoh: Kata sandi Administrator lokal (mis. q1! pada VM lab).",
-      "SharePointAdOu": "Unit Organisasi (OU) Active Directory target tempat akun layanan SharePoint BARU (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) akan dibuat.\nMendukung jalur OU bersarang dengan kedalaman berapa pun (mis. OU=SharePoint,OU=ServiceAccounts) atau DN lengkap. Akun yang sudah ada ditemukan di seluruh subtree domain dan tidak pernah dipindahkan dari OU atau grup keamanannya saat ini.\n\nContoh: OU=SharePoint,OU=ServiceAccounts atau OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Unit Organisasi (OU) Active Directory target tempat akun layanan SharePoint BARU (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) akan dibuat.\nMendukung jalur OU bersarang dengan kedalaman berapa pun (mis. OU=SharePoint,OU=ServiceAccounts) atau DN lengkap. Akun yang sudah ada ditemukan di seluruh subtree domain dan tidak pernah dipindahkan dari OU atau grup keamanannya saat ini.\n\nContoh: OU=SharePoint,OU=ServiceAccounts atau OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Unit Organisasi (OU) atau kontainer Active Directory terpisah untuk akun layanan SQL Server BARU (sql-engine / sql-agent, standar atau gMSA) — terpisah dari akun SharePoint.\nMendukung OU bersarang dan kontainer gMSA bawaan (CN=Managed Service Accounts). Akun SQL yang sudah ada di OU mana pun otomatis ditemukan melalui pencarian subtree seluruh domain.\n\nContoh: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra, atau CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Membuka jendela konfigurasi khusus untuk domain Active Directory (FQDN, NetBIOS, OU bersarang terpisah untuk SharePoint dan SQL), semua akun layanan (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), kata sandi, frasa sandi farm, serta diagnostik NTLM / Kerberos (SPN).\n\nContoh: Klik sebelum menginstal di Mode 1 atau Mode 3 untuk menyesuaikan domain AD, jalur OU, nama/kata sandi akun, mengaktifkan SQL gMSA, atau beralih ke autentikasi Kerberos.",
-      "AccKerbBtnVerify": "Menjalankan pemeriksaan diagnostik baca-saja (TIDAK mengubah AD, SQL, registri, atau file konfigurasi) menggunakan nilai formulir saat ini dan menampilkan laporan [PASS]/[WARN]/[FAIL] di atas.\n\nMemeriksa:\n• domain AD, DNS, fitur AD DS/DNS (Mode 3), dan KDS Root Key (gMSA),\n• keberadaan, status aktif, dan logon kata sandi seluruh 8 akun di AD (serta Admin lokal pada sp-install dan non-admin pada sp-crawl),\n• DisableLoopbackCheck, konektivitas SQL langsung, dan peran SQL (dbcreator/securityadmin/sysadmin),\n• SPN (MSSQLSvc/*, HTTP/*), SPN duplikat (setspn -X), dan auth_scheme SQL langsung (NTLM/KERBEROS).\n\nContoh: Klik setelah mengedit akun, kata sandi, atau beralih ke Kerberos untuk memeriksa apa yang lulus dan apa yang masih kurang sebelum menyimpan.",
-      "AccKerbBtnProvision": "Menyimpan konfigurasi saat ini ke sp_accounts_config.json, segera menyediakan Windows/AD/SQL, lalu menjalankan ulang verifikasi penuh secara otomatis (jendela tetap terbuka).\n\nTindakan yang dilakukan:\n• Registri: menyetel DisableLoopbackCheck=1 dan DisableStrictNameChecking=1,\n• AD (saat tergabung domain): membuat KDS Root Key yang belum ada (gMSA/DC), OU yang belum ada, pengguna layanan atau akun SQL gMSA, serta delegasi/enkripsi Kerberos (kecuali sp-crawl); akun yang ada tetap di OU-nya,\n• Grup Windows: menambahkan sp-install & sp-farm ke Administrators dan akun SP yang sesuai ke WSS_WPG/WSS_ADMIN_WPG,\n• SPN & SQL: mendaftarkan MSSQLSvc/* dan HTTP/* (Kerberos), dan jika SQL dapat dijangkau — membuat login serta memberikan peran (dbcreator/securityadmin; juga sysadmin di Mode 3).\n\nDi WORKGROUP hanya menyimpan konfigurasi (promosi DC dan penyediaan berjalan pada Langkah 1 Mode 3). Dinonaktifkan di Mode 2.\n\nContoh: Klik pada server yang tergabung domain (Mode 1, atau Mode 3 setelah promosi DC) untuk langsung membuat akun AD, SPN, dan login SQL yang belum ada.",
+      "BtnAccountsKerberos": "Membuka jendela konfigurasi khusus untuk domain Active Directory (FQDN, NetBIOS, OU bersarang terpisah untuk SharePoint dan SQL), semua akun layanan (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), kata sandi, frasa sandi farm, serta diagnostik NTLM / Kerberos (SPN).\n\nContoh: Klik sebelum menginstal di Mode 1 atau Mode 3 untuk menyesuaikan domain AD, jalur OU, nama/kata sandi akun, mengaktifkan SQL gMSA, atau beralih ke autentikasi Kerberos.",
+      "AccKerbBtnVerify": "Menjalankan pemeriksaan diagnostik baca-saja (TIDAK mengubah AD, SQL, registri, atau file konfigurasi) menggunakan nilai formulir saat ini dan menampilkan laporan [PASS]/[WARN]/[FAIL] di atas.\n\nMemeriksa:\n• domain AD, DNS, fitur AD DS/DNS (Mode 3), dan KDS Root Key (gMSA),\n• keberadaan, status aktif, dan logon kata sandi seluruh 8 akun di AD (serta Admin lokal pada sp-installer dan non-admin pada sp-crawl),\n• DisableLoopbackCheck, konektivitas SQL langsung, dan peran SQL (dbcreator/securityadmin/sysadmin),\n• SPN (MSSQLSvc/*, HTTP/*), SPN duplikat (setspn -X), dan auth_scheme SQL langsung (NTLM/KERBEROS).\n\nContoh: Klik setelah mengedit akun, kata sandi, atau beralih ke Kerberos untuk memeriksa apa yang lulus dan apa yang masih kurang sebelum menyimpan.",
+      "AccKerbBtnProvision": "Menyimpan konfigurasi saat ini ke sp_accounts_config.json, segera menyediakan Windows/AD/SQL, lalu menjalankan ulang verifikasi penuh secara otomatis (jendela tetap terbuka).\n\nTindakan yang dilakukan:\n• Registri: menyetel DisableLoopbackCheck=1 dan DisableStrictNameChecking=1,\n• AD (saat tergabung domain): membuat KDS Root Key yang belum ada (gMSA/DC), OU yang belum ada, pengguna layanan atau akun SQL gMSA, serta delegasi/enkripsi Kerberos (kecuali sp-crawl); akun yang ada tetap di OU-nya,\n• Grup Windows: menambahkan sp-installer & sp-farm ke Administrators dan akun SP yang sesuai ke WSS_WPG/WSS_ADMIN_WPG,\n• SPN & SQL: mendaftarkan MSSQLSvc/* dan HTTP/* (Kerberos), dan jika SQL dapat dijangkau — membuat login serta memberikan peran (dbcreator/securityadmin; juga sysadmin di Mode 3).\n\nDi WORKGROUP hanya menyimpan konfigurasi (promosi DC dan penyediaan berjalan pada Langkah 1 Mode 3). Dinonaktifkan di Mode 2.\n\nContoh: Klik pada server yang tergabung domain (Mode 1, atau Mode 3 setelah promosi DC) untuk langsung membuat akun AD, SPN, dan login SQL yang belum ada.",
       "AccKerbBtnSave": "Menyimpan semua pengaturan dari jendela ini (domain AD, OU, seluruh 8 akun, kata sandi, Frasa Sandi Farm, gMSA, mode NTLM/Kerberos, instans SQL, dan host web) ke config\\state\\sp_accounts_config.json, memperbarui jendela penginstal utama, lalu menutup dialog ini.\n\nBerbeda dari 'Sediakan Akun AD, SPN & SQL', tombol ini TIDAK mengubah AD, SQL, atau registri sekarang — nilai yang disimpan akan diterapkan secara otomatis pada langkah instalasi berikutnya (AD DS, SQL, PSConfig). Dinonaktifkan pada Mode 2 (Mandiri).\n\nContoh: Klik di Mode 3 sebelum memulai penyiapan (saat masih di WORKGROUP) atau di Mode 1 saat akun AD/SQL sudah ada dan Anda hanya ingin menyimpannya untuk penginstal.",
       "AccKerbBtnCancel": "Menutup jendela konfigurasi akun tanpa menyimpan perubahan yang belum disimpan di bidang formulir dan tanpa memperbarui bidang di jendela penginstal utama.\n\nCatatan: Jika sebelumnya Anda sudah mengklik 'Sediakan Akun AD, SPN & SQL', konfigurasi tersebut sudah tersimpan dan perubahan yang telah diterapkan ke AD/SQL/registri tidak dibatalkan.\n\nContoh: Klik untuk keluar dari inspeksi baca-saja (mis. Mode 2 Mandiri) atau membuang perubahan nama akun dan kata sandi yang tidak disengaja.",
       "AccKerbChkRelaxPwd": "Opsi sukarela khusus untuk lab Mode 3 terisolasi (Domain Controller AD DS lokal). Jika dicentang, penginstal dapat melonggarkan Kebijakan Kata Sandi Domain Default pada DC lokal apabila kata sandi akun layanan yang dimasukkan tidak memenuhi kompleksitas AD. Dinonaktifkan secara default demi keamanan dan diblokir permanen di Mode 1 (domain produksi yang ada).\n\nContoh: Biarkan tidak dicentang dengan kata sandi kuat (mis. Pa$$w0rd!2026), atau aktifkan secara sadar hanya pada VM lab Mode 3 sementara.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Pembaruan keamanan untuk basis data pencabutan UEFI Secure Boot DBX pada Windows Server 2012 R2. Memblokir bootloader rentan yang diketahui agar tidak berjalan saat sistem mulai.",
       "kb5031419": "Security Monthly Quality Rollup terakhir untuk Windows Server 2012 R2. Menginstal patch keamanan dan keandalan kumulatif pada kernel OS, IIS, SMB, Kerberos, dan layanan inti Windows.",
       "kb5029915": "Security and Quality Rollup untuk .NET Framework 3.5 pada Windows Server 2012 R2. Menambal kerentanan keamanan dan bug runtime pada .NET 3.5 yang digunakan WIF 3.5 serta komponen SharePoint lama.",
-      "kb5131083": "Servicing Stack Update (SSU) 2026-11 untuk Windows Server 2016 yang memperbarui mesin servis Windows (CBS). Harus diterapkan sebelum Pembaruan Kumulatif terbaru agar instalasi berjalan andal.",
-      "kb5131291": "Pembaruan Kumulatif 2026-11 untuk Windows Server 2016. Menginstal seluruh perbaikan keamanan dan kualitas kumulatif untuk kernel Windows, IIS, AD DS, Kerberos, dan jaringan.",
+      "kb5134638": "Servicing Stack Update (SSU) 2026-12 untuk Windows Server 2016 yang memperbarui mesin servis Windows (CBS). Harus diterapkan sebelum Pembaruan Kumulatif terbaru agar instalasi berjalan andal.",
+      "kb5143581": "Pembaruan Kumulatif 2026-12 untuk Windows Server 2016. Menginstal seluruh perbaikan keamanan dan kualitas kumulatif untuk kernel Windows, IIS, AD DS, Kerberos, dan jaringan.",
       "kb5005112": "Bridge Servicing Stack Update (SSU) untuk Windows Server 2019. Langkah prasyarat wajib yang memungkinkan image WS2019 baru menginstal Latest Cumulative Updates (LCU) modern.",
-      "kb5136490": "Pembaruan Kumulatif 2026-11 untuk Windows Server 2019. Menerapkan seluruh peningkatan keamanan dan keandalan kumulatif pada kernel OS, IIS, Kerberos, dan Active Directory.",
+      "kb5143582": "Pembaruan Kumulatif 2026-12 untuk Windows Server 2019. Menerapkan seluruh peningkatan keamanan dan keandalan kumulatif pada kernel OS, IIS, Kerberos, dan Active Directory.",
       "kb974405": "Menginstal Windows Identity Foundation (WIF) untuk Windows 7 SP1 x64 (padanan klien dari fitur WIF Server). Menyediakan autentikasi berbasis klaim (Claims) yang diperlukan oleh SharePoint 2010/2013.",
       "kb976462": "Perbaikan cepat WCF Data Services untuk Windows 7 SP1 x64 yang diperlukan SharePoint 2010. Memungkinkan pengoperasian layanan data REST/OData (ListData.svc) yang tepat pada instalasi pengembangan Windows 7.",
       "kb4490628": "Bridge Servicing Stack Update (SSU) 2019-03 untuk Windows 7 SP1 x64. Prasyarat wajib sebelum menginstal dukungan penandatanganan kode SHA-2 dan rollup selanjutnya.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Menginstal runtime Microsoft .NET Framework 4.8 secara offline. Menyediakan dukungan TLS 1.2 penuh, API modern untuk PowerShell/SSMS/SQL Server, serta CLR terbaru yang diperlukan SharePoint.",
       "kb3191564": "Menginstal Windows Management Framework 5.1 (PowerShell 5.1) pada Windows Server 2012 R2 dan Windows 8.1. Menyediakan mesin PowerShell modern yang diperlukan oleh otomatisasi penginstal dan skrip manajemen farm.",
       "kb5031003": "Security and Quality Rollup terakhir untuk .NET Framework 4.8 pada Windows Server 2012 R2. Menerapkan patch keamanan dan keandalan kumulatif untuk CLR dan ASP.NET.",
-      "kb5127684": "Pembaruan Kumulatif 2026-10 untuk .NET Framework 4.8 pada Windows Server 2016. Memperbarui runtime .NET 4.8 dan ASP.NET dengan perbaikan keamanan dan keandalan terbaru.",
-      "kb5127685": "Pembaruan Kumulatif 2026-10 untuk .NET Framework 3.5 & 4.8 pada Windows Server 2019. Menyampaikan perbaikan keamanan dan kualitas kumulatif untuk kedua runtime .NET yang digunakan SharePoint.",
+      "kb5137295": "Pembaruan Kumulatif 2026-12 untuk .NET Framework 4.8 pada Windows Server 2016. Memperbarui runtime .NET 4.8 dan ASP.NET dengan perbaikan keamanan dan keandalan terbaru.",
+      "kb5137289": "Pembaruan Kumulatif 2026-12 untuk .NET Framework 3.5 & 4.8 pada Windows Server 2019. Menyampaikan perbaikan keamanan dan kualitas kumulatif untuk kedua runtime .NET yang digunakan SharePoint.",
       "kb4532941": "Security and Quality Rollup 2020-01 untuk .NET Framework 4.8 pada Windows 7 SP1 x64. Menambal masalah keamanan dan meningkatkan stabilitas runtime .NET 4.8.",
       "kb5020878": "Security and Quality Rollup 2022-12 untuk .NET Framework 4.8 pada Windows 8.1 x64. Menerapkan perbaikan keamanan dan kualitas terakhir pada runtime .NET 4.8.",
-      "kb5136487": "Pembaruan Kumulatif 2026-11 untuk Windows Server 2022 (21H2). Menginstal patch keamanan dan keandalan kumulatif pada kernel Windows, IIS, Kerberos, dan Active Directory.",
-      "kb5127687": "Pembaruan Kumulatif 2026-10 untuk .NET Framework 3.5 & 4.8 pada Windows Server 2022. Memperbarui kedua runtime .NET dengan patch keamanan dan stabilitas ASP.NET dan CLR terkini.",
+      "kb5143584": "Pembaruan Kumulatif 2026-12 untuk Windows Server 2022 (21H2). Menginstal patch keamanan dan keandalan kumulatif pada kernel Windows, IIS, Kerberos, dan Active Directory.",
+      "kb5137287": "Pembaruan Kumulatif 2026-12 untuk .NET Framework 3.5 & 4.8 pada Windows Server 2022. Memperbarui kedua runtime .NET dengan patch keamanan dan stabilitas ASP.NET dan CLR terkini.",
       "kb5066791": "Pembaruan Kumulatif 2025-10 untuk Windows 10 Versi 22H2 x64. Membawa OS klien Windows 10 ke tingkat patch keamanan dan keandalan terbaru.",
       "kb5066135": "Pembaruan Kumulatif 2025-10 untuk .NET Framework 3.5 & 4.8 pada Windows 10 22H2 x64. Menyampaikan perbaikan keamanan dan kualitas kumulatif untuk runtime .NET.",
       "kb5043080": "Checkpoint Cumulative Update 2024-09 untuk Windows 24H2 (WS2025 / Windows 11). Titik pemeriksaan dasar wajib sebelum menginstal pembaruan kumulatif 24H2 berikutnya.",
-      "kb5136489": "Pembaruan Kumulatif 2026-11 untuk Windows Server 2025 (24H2). Menginstal patch keamanan dan kualitas kumulatif pada IIS, AD DS, jaringan, dan kernel OS.",
-      "kb5132061": "Pembaruan Kumulatif 2026-11 untuk Windows 11 (24H2 / 25H2) x64. Menerapkan peningkatan keamanan dan keandalan kumulatif pada OS klien.",
-      "kb5127690": "Pembaruan Kumulatif 2026-10 untuk .NET Framework 3.5 & 4.8.1 pada Windows Server 2025 / Windows 11 24H2. Memperbarui kedua runtime .NET dengan patch keamanan dan keandalan terkini.",
+      "kb5143580": "Pembaruan Kumulatif 2026-12 untuk Windows Server 2025 (24H2). Menginstal patch keamanan dan kualitas kumulatif pada IIS, AD DS, jaringan, dan kernel OS.",
+      "kb5143579": "Pembaruan Kumulatif 2026-12 untuk Windows 11 (24H2 / 25H2) x64. Menerapkan peningkatan keamanan dan keandalan kumulatif pada OS klien.",
+      "kb5137282": "Pembaruan Kumulatif 2026-12 untuk .NET Framework 3.5 & 4.8.1 pada Windows Server 2025 / Windows 11 24H2. Memperbarui kedua runtime .NET dengan patch keamanan dan keandalan terkini.",
       "prep-7zip": "Mengekstrak utilitas arsip portabel 7-Zip (7z.exe) ke InstallersUnpacked\\7zip. Langkah persiapan berikutnya mengandalkannya untuk mengekstrak image ISO, paket EXE self-extracting, dan arsip CAB.",
       "prereq-sqlncli-2008r2": "Menginstal Microsoft SQL Server 2008 R2 SP3 Native Client dengan dukungan TLS 1.2 (KB4057113). Diperlukan SharePoint 2010 untuk berkomunikasi secara aman dengan basis data SQL Server.",
       "prereq-sqlclr-2008r2": "Menginstal SQL Server 2008 R2 SP3 System CLR Types (tipe data SQL geometry, geography, dan hierarchyid). Prasyarat wajib bagi komponen pelaporan dan BI SharePoint 2010.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Menginstal Cumulative Update 7 untuk AppFabric 1.1 (KB3092423). Rollup Microsoft terbaru untuk AppFabric yang memperbaiki kebocoran memori, kemacetan Distributed Cache, dan masalah keandalan klaster.",
       "prereq-appfabric-hf": "Menginstal hotfix Garbage Collection .NET 4.6+ untuk AppFabric 1.1 (KB3199763). Mencegah crash dan kemacetan layanan Distributed Cache saat berjalan di .NET Framework 4.6 atau 4.8.",
       "prereq-vcredist2012": "Menginstal Microsoft Visual C++ 2012 Update 4 Redistributable (x64). Diperlukan komponen C++ native (termasuk mesin pencarian dan pengindeksan) di SharePoint Server 2016 dan 2019.",
-      "prereq-vcredist-v14": "Menginstal Microsoft Visual C++ v14 Redistributable terpadu terbaru (2015–2026, x64 — 14.52.37029.0). Runtime v14 yang sepenuhnya kompatibel mundur menggantikan VC++ 2015/2017/2019/2022 lama untuk SharePoint Server 2016, 2019, dan SE dengan perbaikan keamanan terkini dan tanpa konflik SQL Server.",
+      "prereq-vcredist-v14": "Menginstal Microsoft Visual C++ v14 Redistributable terpadu terbaru (2015–2026, x64 — 14.52.37025.0). Runtime v14 yang sepenuhnya kompatibel mundur menggantikan VC++ 2015/2017/2019/2022 lama untuk SharePoint Server 2016, 2019, dan SE dengan perbaikan keamanan terkini dan tanpa konflik SQL Server.",
       "install-adds-environment": "Mengonfigurasi lingkungan Active Directory Mode 3: mempromosikan host ini menjadi Domain Controller forest AD DS + DNS baru, membuat KDS root key (untuk gMSA), membuat OU dan akun layanan SharePoint/SQL, serta mendaftarkan SPN Kerberos.",
       "prep-sql-installer": "Mengekstrak media penyiapan atau ISO Microsoft SQL Server yang diunduh ke InstallersUnpacked, menyiapkan file untuk instalasi tanpa pengawasan instans lokal SHAREPOINT.",
       "sql-install": "Menjalankan instalasi tanpa pengawasan instans Microsoft SQL Server lokal (SHAREPOINT) menggunakan SETUP.INI yang dihasilkan (kolasi Latin1_General_CI_AS_KS_WS, TCP/IP aktif, akun layanan terkonfigurasi, dan SQL Agent opsional).",

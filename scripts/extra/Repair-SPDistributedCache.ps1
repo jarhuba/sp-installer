@@ -14,7 +14,9 @@
       4. Provisions farm-level SPDistributedCacheService, initializes SPDistributedCacheClusterInfo,
          and provisions or rebuilds SPDistributedCacheServiceInstance across all install modes
          (resolves 'cacheHostInfo is null', Event ID 2137, and Event ID 2138).
-      5. Tunes VM Distributed Cache client timeouts (ChannelOpenTimeout / RequestTimeout = 3000 ms),
+      5. Configures AppFabricCachingService for Automatic (Delayed Start) with failure auto-restart
+         recovery (for remote SQL boot races), tunes VM Distributed Cache client settings
+         (ChannelOpenTimeout / RequestTimeout = 3000 ms, MaxConnectionsToServer = 2..8 by vCPU),
          grants cache client access, starts the cache host (port 22233), and re-evaluates/clears
          SharePoint Health Analyzer rules (Event ID 2137 & 2138).
 
@@ -535,6 +537,10 @@ $dcInstance    = (& $GetLocalDcInstance)
 if ($hasClusterXml) {
     try {
         Set-Service -Name "AppFabricCachingService" -StartupType Automatic -ErrorAction SilentlyContinue
+        & sc.exe config AppFabricCachingService start= delayed-auto >$null 2>&1
+        & sc.exe failure AppFabricCachingService reset= 86400 actions= restart/60000/restart/60000/restart/60000 >$null 2>&1
+        & sc.exe failureflag AppFabricCachingService 1 >$null 2>&1
+        Write-DcLog "Configured AppFabricCachingService: Automatic (Delayed Start) + auto-restart recovery (60s x3, reset 24h)." "Success"
         $svcWin = Get-Service -Name "AppFabricCachingService" -ErrorAction SilentlyContinue
         if ($svcWin -and $svcWin.Status -ne "Running") {
             Start-Service -Name "AppFabricCachingService" -ErrorAction SilentlyContinue
@@ -606,20 +612,36 @@ if ($hasClusterXml) {
     }
 
     # Tune VM Distributed Cache client timeouts (default 20ms causes ERRCA0017/ERRCA0018 on VMs)
+    # and MaxConnectionsToServer (default 1 serializes concurrent w3wp.exe threads; scale with vCPU 2..8)
     try {
         if (Get-Command Get-SPDistributedCacheClientSetting -ErrorAction SilentlyContinue) {
+            $cpuCountDc = try { [int][Environment]::ProcessorCount } catch { 4 }
+            $targetMaxConn = [Math]::Max(2, [Math]::Min(8, $cpuCountDc))
             $containerTypes = [System.Enum]::GetValues([Microsoft.SharePoint.DistributedCaching.Utilities.SPDistributedCacheContainerType])
             foreach ($cType in $containerTypes) {
                 try {
                     $dlgt = Get-SPDistributedCacheClientSetting -ContainerType $cType -ErrorAction SilentlyContinue
-                    if ($dlgt -and ($dlgt.ChannelOpenTimeout -lt 3000 -or $dlgt.RequestTimeout -lt 3000)) {
-                        $dlgt.ChannelOpenTimeout = 3000
-                        $dlgt.RequestTimeout     = 3000
-                        Set-SPDistributedCacheClientSetting -ContainerType $cType -DistributedCacheClientSettings $dlgt -ErrorAction SilentlyContinue
+                    if ($dlgt) {
+                        $needsClientUpdate = $false
+                        if ($dlgt.ChannelOpenTimeout -lt 3000) {
+                            $dlgt.ChannelOpenTimeout = 3000
+                            $needsClientUpdate = $true
+                        }
+                        if ($dlgt.RequestTimeout -lt 3000) {
+                            $dlgt.RequestTimeout = 3000
+                            $needsClientUpdate = $true
+                        }
+                        if ($null -ne $dlgt.PSObject.Properties['MaxConnectionsToServer'] -and [int]$dlgt.MaxConnectionsToServer -lt $targetMaxConn) {
+                            $dlgt.MaxConnectionsToServer = $targetMaxConn
+                            $needsClientUpdate = $true
+                        }
+                        if ($needsClientUpdate) {
+                            Set-SPDistributedCacheClientSetting -ContainerType $cType -DistributedCacheClientSettings $dlgt -ErrorAction SilentlyContinue
+                        }
                     }
                 } catch { $null = $_ }
             }
-            Write-DcLog "Tuned Distributed Cache client timeouts (ChannelOpenTimeout=3000ms, RequestTimeout=3000ms) for VM stability." "Success"
+            Write-DcLog "Tuned Distributed Cache client settings (ChannelOpenTimeout=3000ms, RequestTimeout=3000ms, MaxConnectionsToServer=$targetMaxConn) for VM stability." "Success"
         }
     } catch { $null = $_ }
 

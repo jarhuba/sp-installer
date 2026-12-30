@@ -1,37 +1,16 @@
 ﻿<#
 .SYNOPSIS
-    SharePoint (2010 - Subscription Edition) & SQL Server Accounts, Active Directory, NTLM & Kerberos Configuration and Verification GUI.
+    Active Directory, SharePoint & SQL Server Accounts, NTLM & Kerberos verification and provisioning backend module.
+
 .DESCRIPTION
-    Detects Active Directory domain membership and domain name dynamically (without hardcoded domain names),
-    configures all SharePoint and SQL Server service accounts, allows choosing NTLM vs Kerberos for both
-    SharePoint and SQL Server, verifies all AD/NTLM/Kerberos requirements (accounts, permissions, LoopbackCheck,
-    KDS Root Key, SQL/HTTP SPNs, duplicate SPNs, Kerberos delegation, live SQL auth_scheme), and provisions
-    accounts and SPNs for Single-Server Farm (Mode 3) and Complete Farm (Mode 1).
+    Provides domain detection, sp_accounts_config.json persistence, AD OU/account/gMSA/SPN provisioning,
+    and read-only NTLM/Kerberos verification used by the SharePoint Products Configuration Wizard
+    and installation pipeline steps (no standalone GUI window).
+
+.NOTES
+    Module:   SPInstaller.Accounts.ps1
+    Encoding: UTF-8 with BOM
 #>
-[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingPlainTextForPassword', '')]
-[Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingUsernameAndPasswordParams', '')]
-param(
-    [ValidateSet("1", "2", "3")]
-    [string]$InstallMode = "3",
-    [string]$ProjectRoot = "",
-    [Alias("Lang", "Language")]
-    [string]$UiLanguage = "",
-    [switch]$ReturnResultOnly
-)
-
-Add-Type -AssemblyName System.Windows.Forms
-Add-Type -AssemblyName System.Drawing
-
-if ([string]::IsNullOrWhiteSpace($ProjectRoot)) {
-    $ProjectRoot = if ($PSScriptRoot) { Split-Path -Parent $PSScriptRoot } else { (Get-Location).Path }
-}
-
-foreach ($_modName in @("SPInstaller.Core.ps1", "SPInstaller.Catalog.ps1", "SPInstaller.SqlDiagnostics.ps1")) {
-    $_modCandidate = Join-Path $ProjectRoot "scripts\modules\$_modName"
-    if (Test-Path -LiteralPath $_modCandidate) {
-        . $_modCandidate
-    }
-}
 
 function Get-SPDomainDetectionInfo {
     [CmdletBinding()]
@@ -148,7 +127,7 @@ function Get-SPAccountsConfiguration {
         try {
             $saved = Get-Content -LiteralPath $cfgPath -Raw -Encoding UTF8 | ConvertFrom-Json
             if ($saved) {
-                foreach ($propName in @("InstallMode", "DomainFqdn", "DomainNetBios", "SharePointAdOu", "SqlAdOu", "InstallAccount", "FarmAccount", "AppPoolAccount", "ServicesAccount", "SearchAccount", "CrawlAccount", "SqlEngineAccount", "SqlAgentAccount", "AccountPassword", "SafeModePassword", "FarmPassphrase", "SpAuthMode", "SqlAuthMode", "SqlServerInstance", "SpWebHost")) {
+                foreach ($propName in @("InstallMode", "DomainFqdn", "DomainNetBios", "SharePointAdOu", "SqlAdOu", "InstallAccount", "FarmAccount", "AppPoolAccount", "ServicesAccount", "SearchAccount", "CrawlAccount", "SqlEngineAccount", "SqlAgentAccount", "AccountPassword", "InstallPassword", "AppPoolPassword", "ServicesPassword", "SearchPassword", "CrawlPassword", "SafeModePassword", "FarmPassphrase", "SpAuthMode", "SqlAuthMode", "SqlServerInstance", "SpWebHost")) {
                     if ($saved.PSObject.Properties[$propName] -and $null -ne $saved.$propName) {
                         $rawProp = $saved.$propName
                         $cleanProp = ConvertFrom-SPPlainTextValue -RawValue $rawProp
@@ -235,11 +214,11 @@ function Get-SPAccountsConfiguration {
         DomainFqdn         = [string]$effFqdn
         DomainNetBios      = [string]$effNetBios
         DomainController   = [string]$domInfo.DomainController
-        SharePointAdOu     = if ($saved -and $saved.PSObject.Properties['SharePointAdOu'] -and -not [string]::IsNullOrWhiteSpace([string]$saved.SharePointAdOu)) { ConvertFrom-SPPlainTextValue -RawValue $saved.SharePointAdOu } else { "OU=SharePoint,OU=ServiceAccounts" }
+        SharePointAdOu     = if ($saved -and $saved.PSObject.Properties['SharePointAdOu'] -and -not [string]::IsNullOrWhiteSpace([string]$saved.SharePointAdOu)) { ConvertFrom-SPPlainTextValue -RawValue $saved.SharePointAdOu } else { "OU=SP,OU=SharePoint,OU=ServiceAccounts" }
         SqlAdOu            = if ($saved -and $saved.PSObject.Properties['SqlAdOu'] -and -not [string]::IsNullOrWhiteSpace([string]$saved.SqlAdOu)) { ConvertFrom-SPPlainTextValue -RawValue $saved.SqlAdOu } else { "OU=SQL,OU=ServiceAccounts" }
         PromoteToDcInMode3     = if ($null -ne $saved -and $null -ne $saved.PromoteToDcInMode3) { [bool]$saved.PromoteToDcInMode3 } else { (-not $domInfo.IsDomainJoined) }
         RelaxLabPasswordPolicy = if ($null -ne $saved -and $saved.PSObject.Properties['RelaxLabPasswordPolicy'] -and $null -ne $saved.RelaxLabPasswordPolicy) { [bool]$saved.RelaxLabPasswordPolicy } else { $false }
-        InstallAccount         = & $replacePrefixIfMismatch ($saved.InstallAccount) "sp-install"
+        InstallAccount         = & $replacePrefixIfMismatch ($saved.InstallAccount) "sp-installer"
         FarmAccount        = & $replacePrefixIfMismatch ($saved.FarmAccount) "sp-farm"
         AppPoolAccount     = & $replacePrefixIfMismatch ($saved.AppPoolAccount) "sp-apppool"
         ServicesAccount    = & $replacePrefixIfMismatch ($saved.ServicesAccount) "sp-services"
@@ -248,7 +227,13 @@ function Get-SPAccountsConfiguration {
         SqlEngineAccount   = & $replacePrefixIfMismatch ($saved.SqlEngineAccount) "sql-engine"
         SqlAgentAccount    = & $replacePrefixIfMismatch ($saved.SqlAgentAccount) "sql-agent"
         UseSqlGmsa         = if ($null -ne $saved -and $null -ne $saved.UseSqlGmsa) { [bool]$saved.UseSqlGmsa } else { $false }
+        UseSinglePassword  = if ($null -ne $saved -and $saved.PSObject.Properties['UseSinglePassword'] -and $null -ne $saved.UseSinglePassword) { [bool]$saved.UseSinglePassword } else { $false }
         AccountPassword    = if ($saved -and $saved.AccountPassword) { ConvertFrom-SPPlainTextValue -RawValue $saved.AccountPassword } elseif ($fallbackPwd) { [string]$fallbackPwd } else { 'Pa$$w0rd' }
+        InstallPassword    = if ($saved -and $saved.PSObject.Properties['InstallPassword'] -and -not [string]::IsNullOrEmpty([string]$saved.InstallPassword)) { ConvertFrom-SPPlainTextValue -RawValue $saved.InstallPassword } else { "" }
+        AppPoolPassword    = if ($saved -and $saved.PSObject.Properties['AppPoolPassword'] -and -not [string]::IsNullOrEmpty([string]$saved.AppPoolPassword)) { ConvertFrom-SPPlainTextValue -RawValue $saved.AppPoolPassword } else { "" }
+        ServicesPassword   = if ($saved -and $saved.PSObject.Properties['ServicesPassword'] -and -not [string]::IsNullOrEmpty([string]$saved.ServicesPassword)) { ConvertFrom-SPPlainTextValue -RawValue $saved.ServicesPassword } else { "" }
+        SearchPassword     = if ($saved -and $saved.PSObject.Properties['SearchPassword'] -and -not [string]::IsNullOrEmpty([string]$saved.SearchPassword)) { ConvertFrom-SPPlainTextValue -RawValue $saved.SearchPassword } else { "" }
+        CrawlPassword      = if ($saved -and $saved.PSObject.Properties['CrawlPassword'] -and -not [string]::IsNullOrEmpty([string]$saved.CrawlPassword)) { ConvertFrom-SPPlainTextValue -RawValue $saved.CrawlPassword } else { "" }
         SafeModePassword   = if ($saved -and $saved.SafeModePassword) { ConvertFrom-SPPlainTextValue -RawValue $saved.SafeModePassword } else { 'Pa$$w0rd' }
         FarmPassphrase     = if ($saved -and $saved.FarmPassphrase) { ConvertFrom-SPPlainTextValue -RawValue $saved.FarmPassphrase } elseif ($fallbackPhrase) { [string]$fallbackPhrase } else { 'Pa$$w0rd' }
         SpAuthMode         = if ($saved -and $saved.SpAuthMode) { ConvertFrom-SPPlainTextValue -RawValue $saved.SpAuthMode } else { "NTLM" }
@@ -325,7 +310,7 @@ function Resolve-SPAdContainerDn {
     param(
         [string]$OuPath,
         [string]$DomainDn,
-        [string]$DefaultRelative = "OU=SharePoint,OU=ServiceAccounts"
+        [string]$DefaultRelative = "OU=SP,OU=SharePoint,OU=ServiceAccounts"
     )
     $raw = if ([string]::IsNullOrWhiteSpace($OuPath)) { $DefaultRelative } else { $OuPath.Trim() }
     if ($raw -ieq $DomainDn) { return $DomainDn }
@@ -609,7 +594,7 @@ function Invoke-SPAccountsAndAuthVerification {
 
     # 2. Accounts Existence & Password Verification
     $accountList = @(
-        @{ Role = "Setup Account (sp-install)";        Name = [string]$Config.InstallAccount;  CheckAdmin = $true;  CheckNonAdmin = $false }
+        @{ Role = "Setup Account (sp-installer)";        Name = [string]$Config.InstallAccount;  CheckAdmin = $true;  CheckNonAdmin = $false }
         @{ Role = "Farm Account (sp-farm)";            Name = [string]$Config.FarmAccount;     CheckAdmin = $false; CheckNonAdmin = $false }
         @{ Role = "AppPool Account (sp-apppool)";      Name = [string]$Config.AppPoolAccount;  CheckAdmin = $false; CheckNonAdmin = $false }
         @{ Role = "Services Account (sp-services)";    Name = [string]$Config.ServicesAccount; CheckAdmin = $false; CheckNonAdmin = $false }
@@ -686,9 +671,9 @@ function Invoke-SPAccountsAndAuthVerification {
         if ($acc.CheckAdmin -and $adFound) {
             $isMemberAdmin = Test-SPAccountInLocalAdministrators -ShortUser $shortUser -IsDomainController $domInfo.IsDomainController
             if ($isMemberAdmin) {
-                & $addCheck "Accounts" "Local Administrators (sp-install)" "PASS" ("'{0}' has local Administrator privileges (direct or via nested AD group)." -f $accName)
+                & $addCheck "Accounts" "Local Administrators (sp-installer)" "PASS" ("'{0}' has local Administrator privileges (direct or via nested AD group)." -f $accName)
             } else {
-                & $addCheck "Accounts" "Local Administrators (sp-install)" "WARN" ("'{0}' is not a member of local Administrators (directly or via nested AD group). Click 'Prepare / Provision' to grant local Admin." -f $accName)
+                & $addCheck "Accounts" "Local Administrators (sp-installer)" "WARN" ("'{0}' is not a member of local Administrators (directly or via nested AD group). Click 'Prepare / Provision' to grant local Admin." -f $accName)
             }
         }
         if ($acc.CheckNonAdmin -and $adFound) {
@@ -1011,7 +996,7 @@ function Invoke-SPProvisionAccountsAndSpns {
             }
             $spOuRaw  = if ($Config.PSObject.Properties['SharePointAdOu']) { [string]$Config.SharePointAdOu } else { "" }
             $sqlOuRaw = if ($Config.PSObject.Properties['SqlAdOu'])        { [string]$Config.SqlAdOu }        else { "" }
-            $spOuTargetDn  = Resolve-SPAdContainerDn -OuPath $spOuRaw  -DomainDn $adDom.DistinguishedName -DefaultRelative "OU=SharePoint,OU=ServiceAccounts"
+            $spOuTargetDn  = Resolve-SPAdContainerDn -OuPath $spOuRaw  -DomainDn $adDom.DistinguishedName -DefaultRelative "OU=SP,OU=SharePoint,OU=ServiceAccounts"
             $sqlOuTargetDn = Resolve-SPAdContainerDn -OuPath $sqlOuRaw -DomainDn $adDom.DistinguishedName -DefaultRelative "OU=SQL,OU=ServiceAccounts"
             $ensuredOus = @{}
 
@@ -1127,7 +1112,7 @@ function Invoke-SPProvisionAccountsAndSpns {
 
             $spOuRaw  = if ($Config.PSObject.Properties['SharePointAdOu']) { [string]$Config.SharePointAdOu } else { "" }
             $sqlOuRaw = if ($Config.PSObject.Properties['SqlAdOu'])        { [string]$Config.SqlAdOu }        else { "" }
-            $spOuTargetDn  = Resolve-SPAdContainerDn -OuPath $spOuRaw  -DomainDn $adDomDn -DefaultRelative "OU=SharePoint,OU=ServiceAccounts"
+            $spOuTargetDn  = Resolve-SPAdContainerDn -OuPath $spOuRaw  -DomainDn $adDomDn -DefaultRelative "OU=SP,OU=SharePoint,OU=ServiceAccounts"
             $sqlOuTargetDn = Resolve-SPAdContainerDn -OuPath $sqlOuRaw -DomainDn $adDomDn -DefaultRelative "OU=SQL,OU=ServiceAccounts"
             $ensuredOus = @{}
             $wantsKerb = ($Config.SpAuthMode -match 'Kerberos' -or $Config.SqlAuthMode -match 'Kerberos')
@@ -1238,7 +1223,7 @@ function Invoke-SPProvisionAccountsAndSpns {
         }
     }
 
-    # 4. Least-privilege Local Administrators: in Mode 1 only sp-install (never sp-farm); in Mode 3 sp-install + sp-farm if local DC
+    # 4. Least-privilege Local Administrators: in Mode 1 only sp-installer (never sp-farm); in Mode 3 sp-installer + sp-farm if local DC
     $localAdminTargets = if ($Config.InstallMode -eq "1") {
         @($Config.InstallAccount)
     } else {
@@ -1379,15 +1364,13 @@ function Invoke-SPProvisionAccountsAndSpns {
     $sqlConn = New-Object System.Data.SqlClient.SqlConnection($sqlConnStr)
     try {
         $sqlConn.Open()
-        # Least-privilege SQL across BOTH Mode 1 and Mode 3:
-        # InstallAccount gets sysadmin ONLY on local Mode 3 SQL (dbcreator+securityadmin in Mode 1);
-        # FarmAccount gets dbcreator+securityadmin only; AppPool/Services/Search get CONNECT SQL login only!
+        # Microsoft least-privilege SQL provisioning across BOTH Mode 1 and Mode 3:
+        # Only the Setup/Install account receives server-level roles (dbcreator + securityadmin in Mode 1;
+        # sysadmin on local Mode 3 SQL). SharePoint itself automatically creates least-privilege SQL logins
+        # and database roles for FarmAccount (PSConfig), AppPoolAccount (New-SPWebApplication), and
+        # ServicesAccount / SearchAccount (only for services actually provisioned).
         $roleSpecs = @(
-            @{ Account = $Config.InstallAccount;  GrantSetupRoles = $true;  GrantSysAdmin = ($Config.InstallMode -eq "3") },
-            @{ Account = $Config.FarmAccount;     GrantSetupRoles = $true;  GrantSysAdmin = $false },
-            @{ Account = $Config.AppPoolAccount;  GrantSetupRoles = $false; GrantSysAdmin = $false },
-            @{ Account = $Config.ServicesAccount; GrantSetupRoles = $false; GrantSysAdmin = $false },
-            @{ Account = $Config.SearchAccount;   GrantSetupRoles = $false; GrantSysAdmin = $false }
+            @{ Account = $Config.InstallAccount; GrantSetupRoles = $true; GrantSysAdmin = ($Config.InstallMode -eq "3") }
         )
         foreach ($spec in $roleSpecs) {
             $loginAcc = [string]$spec.Account
@@ -1458,819 +1441,4 @@ END$roleSql
 
     & $writeLog "Preparation completed." "PASS"
     return $true
-}
-
-function Show-SPAccountsKerberosDialog {
-    [CmdletBinding()]
-    param(
-        [ValidateSet("1", "2", "3")]
-        [string]$InstallMode = "3",
-        [string]$ProjectRoot = "",
-        [Alias("Lang", "Language")]
-        [string]$UiLanguage = "",
-        [string]$EditionCode = "",
-        [System.Windows.Forms.Form]$OwnerForm = $null
-    )
-
-    if ([string]::IsNullOrWhiteSpace($ProjectRoot)) {
-        $ProjectRoot = if ($PSScriptRoot) { Split-Path -Parent $PSScriptRoot } else { (Get-Location).Path }
-    }
-
-    $cfg = Get-SPAccountsConfiguration -RootPath $ProjectRoot -Mode $InstallMode
-    $domInfo = Get-SPDomainDetectionInfo
-
-    $stateDir = Split-Path -Parent (Get-SPAccountsConfigPath -RootPath $ProjectRoot)
-    if ([string]::IsNullOrWhiteSpace($EditionCode)) {
-        $edFileAcc = Join-Path $stateDir "selected_sp_edition.txt"
-        if (Test-Path -LiteralPath $edFileAcc) {
-            try { $EditionCode = (Get-Content -LiteralPath $edFileAcc -Raw -Encoding UTF8).Trim() } catch {}
-        }
-    }
-    if ([string]::IsNullOrWhiteSpace($EditionCode)) { $EditionCode = "SPF2013" }
-    $EditionCode = $EditionCode.Trim().ToUpperInvariant()
-    if (Get-Command Resolve-SPUiLanguage -ErrorAction SilentlyContinue) {
-        $UiLanguage = Resolve-SPUiLanguage -ExplicitLanguage $UiLanguage -StateDir $stateDir -DefaultCulture "en-US"
-    } elseif ([string]::IsNullOrWhiteSpace($UiLanguage)) {
-        $langFile = Join-Path $stateDir "install_language.txt"
-        if (Test-Path -LiteralPath $langFile) {
-            try { $UiLanguage = (Get-Content -LiteralPath $langFile -Raw -Encoding UTF8).Trim() } catch {}
-        }
-    }
-    if ([string]::IsNullOrWhiteSpace($UiLanguage)) { $UiLanguage = "en-US" }
-    $langStrings = if (Get-Command Get-SPLanguageStrings -ErrorAction SilentlyContinue) {
-        Get-SPLanguageStrings -Culture $UiLanguage
-    } else {
-        $loTmp = if (Get-Command Get-SPLanguageObject -ErrorAction SilentlyContinue) { Get-SPLanguageObject -Culture $UiLanguage } else { $null }
-        if ($loTmp -and $loTmp.PSObject.Properties["strings"]) { $loTmp.strings } else { $null }
-    }
-    $T = {
-        param([string]$Key, [string]$Default)
-        if ($langStrings -and $langStrings.PSObject.Properties[$Key] -and -not [string]::IsNullOrWhiteSpace([string]$langStrings.$Key)) {
-            return [string]$langStrings.$Key
-        }
-        return $Default
-    }
-
-    $regularFont = New-Object System.Drawing.Font("Segoe UI", 9, [System.Drawing.FontStyle]::Regular)
-    $boldFont    = New-Object System.Drawing.Font("Segoe UI", 9, [System.Drawing.FontStyle]::Bold)
-    $subHdrFont  = New-Object System.Drawing.Font("Segoe UI", 8.5, [System.Drawing.FontStyle]::Bold)
-
-    $form = New-Object System.Windows.Forms.Form
-    $form.Text = (& $T "AccKerbTitle" "SharePoint & SQL Accounts, AD & NTLM/Kerberos Configuration")
-    $form.Size = New-Object System.Drawing.Size(880, 742)
-    $form.StartPosition = if ($OwnerForm) { [System.Windows.Forms.FormStartPosition]::CenterParent } else { [System.Windows.Forms.FormStartPosition]::CenterScreen }
-    $form.FormBorderStyle = [System.Windows.Forms.FormBorderStyle]::FixedDialog
-    $form.MaximizeBox = $false
-    $form.MinimizeBox = $false
-    $form.Font = $regularFont
-
-    $headerTitleFont = New-Object System.Drawing.Font("Segoe UI", 12, [System.Drawing.FontStyle]::Bold)
-    $headerSubFont   = New-Object System.Drawing.Font("Segoe UI", 8.5)
-    $monoFont        = New-Object System.Drawing.Font("Consolas", 9)
-
-    # --- HEADER BANNER ---
-    $pnlHeader = New-Object System.Windows.Forms.Panel
-    $pnlHeader.Dock = [System.Windows.Forms.DockStyle]::Top
-    $pnlHeader.Height = 56
-    $pnlHeader.BackColor = [System.Drawing.Color]::FromArgb(0, 82, 147)
-
-    $lblHeaderTitle = New-Object System.Windows.Forms.Label
-    $lblHeaderTitle.Text = (& $T "AccKerbBannerTitle" "Active Directory Accounts, SQL Service Logins & NTLM / Kerberos Verification")
-    $lblHeaderTitle.Font = $headerTitleFont
-    $lblHeaderTitle.ForeColor = [System.Drawing.Color]::White
-    $lblHeaderTitle.Location = New-Object System.Drawing.Point(16, 6)
-    $lblHeaderTitle.Size = New-Object System.Drawing.Size(830, 23)
-    $pnlHeader.Controls.Add($lblHeaderTitle)
-
-    $isStandaloneView = ($InstallMode -eq "2")
-
-    $lblHeaderSub = New-Object System.Windows.Forms.Label
-    $domBannerText = if ($isStandaloneView) {
-        (& $T "AccKerbBannerStandalone" "Mode 2 (Stand-alone — informational read-only view): SharePoint uses built-in NT AUTHORITY\NetworkService and local SQL (no AD/Kerberos).")
-    } elseif ($domInfo.IsDomainJoined) {
-        $subFmt = (& $T "AccKerbBannerSubFmt" "Detected AD Environment: {0} | DC: {1}")
-        $dcLabel = if ($domInfo.DomainController) { "$($domInfo.DomainController) | $($domInfo.CurrentUser)" } else { $domInfo.CurrentUser }
-        ($subFmt -f "$($domInfo.DomainFqdn) ($($domInfo.DomainNetBios))", $dcLabel)
-    } else {
-        (& $T "LblCompleteNoDomain" "Domain Status: WORKGROUP (Not Joined). Mode 1 (Complete) is blocked. Mode 3 (Single-Server Farm) can install AD DS & promote the server.")
-    }
-    $lblHeaderSub.Text = $domBannerText
-    $lblHeaderSub.Font = $headerSubFont
-    $lblHeaderSub.ForeColor = if ($isStandaloneView) { [System.Drawing.Color]::FromArgb(255, 238, 185) } elseif ($domInfo.IsDomainJoined) { [System.Drawing.Color]::FromArgb(215, 238, 255) } else { [System.Drawing.Color]::FromArgb(255, 230, 160) }
-    $lblHeaderSub.Location = New-Object System.Drawing.Point(16, 31)
-    $lblHeaderSub.Size = New-Object System.Drawing.Size(835, 19)
-    $pnlHeader.Controls.Add($lblHeaderSub)
-    $form.Controls.Add($pnlHeader)
-
-    # --- SECTION: ACTIVE DIRECTORY DOMAIN & OU CONTAINERS ---
-    $grpDomain = New-Object System.Windows.Forms.GroupBox
-    $grpDomain.Text = (& $T "AccKerbGrpDom" "Active Directory Domain & OU Containers")
-    $grpDomain.Location = New-Object System.Drawing.Point(14, 62)
-    $grpDomain.Size = New-Object System.Drawing.Size(840, 110)
-
-    $lblDomFqdn = New-Object System.Windows.Forms.Label
-    $lblDomFqdn.Text = (& $T "AccKerbLblDomFqdn" "AD Forest / DNS Domain:")
-    $lblDomFqdn.Location = New-Object System.Drawing.Point(12, 24)
-    $lblDomFqdn.Size = New-Object System.Drawing.Size(185, 20)
-    $grpDomain.Controls.Add($lblDomFqdn)
-
-    $txtDomFqdn = New-Object System.Windows.Forms.TextBox
-    $txtDomFqdn.Text = $cfg.DomainFqdn
-    $txtDomFqdn.ReadOnly = $domInfo.IsDomainJoined
-    $txtDomFqdn.Location = New-Object System.Drawing.Point(200, 21)
-    $txtDomFqdn.Size = New-Object System.Drawing.Size(205, 23)
-    $grpDomain.Controls.Add($txtDomFqdn)
-
-    $lblDomNetBios = New-Object System.Windows.Forms.Label
-    $lblDomNetBios.Text = (& $T "AccKerbLblDomNetBios" "Domain NetBIOS:")
-    $lblDomNetBios.Location = New-Object System.Drawing.Point(425, 24)
-    $lblDomNetBios.Size = New-Object System.Drawing.Size(185, 20)
-    $grpDomain.Controls.Add($lblDomNetBios)
-
-    $txtDomNetBios = New-Object System.Windows.Forms.TextBox
-    $txtDomNetBios.Text = $cfg.DomainNetBios
-    $txtDomNetBios.ReadOnly = $domInfo.IsDomainJoined
-    $txtDomNetBios.Location = New-Object System.Drawing.Point(615, 21)
-    $txtDomNetBios.Size = New-Object System.Drawing.Size(210, 23)
-    $grpDomain.Controls.Add($txtDomNetBios)
-
-    $chkPromoteDc = New-Object System.Windows.Forms.CheckBox
-    $chkPromoteDc.Text = (& $T "AccKerbChkLocalAd" "Install AD DS & Promote Server to Domain Controller if not in domain (Mode 3)")
-    $chkPromoteDc.Checked = [bool]$cfg.PromoteToDcInMode3
-    $chkPromoteDc.Enabled = (-not $domInfo.IsDomainJoined)
-    $chkPromoteDc.Location = New-Object System.Drawing.Point(15, 51)
-    $chkPromoteDc.Size = New-Object System.Drawing.Size(510, 22)
-    $grpDomain.Controls.Add($chkPromoteDc)
-
-    $lblSafePass = New-Object System.Windows.Forms.Label
-    $lblSafePass.Text = (& $T "AccKerbLblSafeModePass" "DSRM SafeMode Password:")
-    $lblSafePass.Location = New-Object System.Drawing.Point(530, 53)
-    $lblSafePass.Size = New-Object System.Drawing.Size(160, 20)
-    $grpDomain.Controls.Add($lblSafePass)
-
-    $txtSafePass = New-Object System.Windows.Forms.TextBox
-    $txtSafePass.Text = $cfg.SafeModePassword
-    $txtSafePass.UseSystemPasswordChar = $true
-    $txtSafePass.Location = New-Object System.Drawing.Point(695, 50)
-    $txtSafePass.Size = New-Object System.Drawing.Size(130, 23)
-    $grpDomain.Controls.Add($txtSafePass)
-
-    $lblSpOu = New-Object System.Windows.Forms.Label
-    $lblSpOu.Text = (& $T "AccKerbLblSpOu" "SharePoint AD OU:")
-    $lblSpOu.Location = New-Object System.Drawing.Point(12, 82)
-    $lblSpOu.Size = New-Object System.Drawing.Size(185, 20)
-    $grpDomain.Controls.Add($lblSpOu)
-
-    $txtSpOu = New-Object System.Windows.Forms.TextBox
-    $txtSpOu.Text = [string]$cfg.SharePointAdOu
-    $txtSpOu.Location = New-Object System.Drawing.Point(200, 79)
-    $txtSpOu.Size = New-Object System.Drawing.Size(205, 23)
-    $grpDomain.Controls.Add($txtSpOu)
-
-    $lblSqlOu = New-Object System.Windows.Forms.Label
-    $lblSqlOu.Text = (& $T "AccKerbLblSqlOu" "SQL Server AD OU:")
-    $lblSqlOu.Location = New-Object System.Drawing.Point(425, 82)
-    $lblSqlOu.Size = New-Object System.Drawing.Size(185, 20)
-    $grpDomain.Controls.Add($lblSqlOu)
-
-    $txtSqlOu = New-Object System.Windows.Forms.TextBox
-    $txtSqlOu.Text = [string]$cfg.SqlAdOu
-    $txtSqlOu.Location = New-Object System.Drawing.Point(615, 79)
-    $txtSqlOu.Size = New-Object System.Drawing.Size(210, 23)
-    $grpDomain.Controls.Add($txtSqlOu)
-    $form.Controls.Add($grpDomain)
-
-    # --- SECTION: SHAREPOINT & SQL SERVICE ACCOUNTS ---
-    $grpAccounts = New-Object System.Windows.Forms.GroupBox
-    $grpAccounts.Text = (& $T "AccKerbGrpAcc" "SharePoint & SQL Server Service Accounts")
-    $grpAccounts.Location = New-Object System.Drawing.Point(14, 178)
-    $grpAccounts.Size = New-Object System.Drawing.Size(840, 252)
-
-    $lblSubSp = New-Object System.Windows.Forms.Label
-    $lblSubSp.Text = (& $T "AccKerbSubSharePoint" "SharePoint Accounts")
-    $lblSubSp.Font = $subHdrFont
-    $lblSubSp.Tag = "KeepFont"
-    $lblSubSp.ForeColor = [System.Drawing.Color]::FromArgb(0, 82, 147)
-    $lblSubSp.Location = New-Object System.Drawing.Point(12, 20)
-    $lblSubSp.Size = New-Object System.Drawing.Size(400, 18)
-    $grpAccounts.Controls.Add($lblSubSp)
-
-    $lblInstAcc = New-Object System.Windows.Forms.Label
-    $lblInstAcc.Text = (& $T "AccKerbRoleInstall" "Setup Account (sp-install):")
-    $lblInstAcc.Location = New-Object System.Drawing.Point(12, 43)
-    $lblInstAcc.Size = New-Object System.Drawing.Size(185, 20)
-    $grpAccounts.Controls.Add($lblInstAcc)
-
-    $txtInstAcc = New-Object System.Windows.Forms.TextBox
-    $txtInstAcc.Text = $cfg.InstallAccount
-    $txtInstAcc.Location = New-Object System.Drawing.Point(200, 40)
-    $txtInstAcc.Size = New-Object System.Drawing.Size(205, 23)
-    $grpAccounts.Controls.Add($txtInstAcc)
-
-    $lblFarmAcc = New-Object System.Windows.Forms.Label
-    $lblFarmAcc.Text = (& $T "AccKerbRoleFarm" "Farm Account (sp-farm):")
-    $lblFarmAcc.Location = New-Object System.Drawing.Point(425, 43)
-    $lblFarmAcc.Size = New-Object System.Drawing.Size(185, 20)
-    $grpAccounts.Controls.Add($lblFarmAcc)
-
-    $txtFarmAcc = New-Object System.Windows.Forms.TextBox
-    $txtFarmAcc.Text = $cfg.FarmAccount
-    $txtFarmAcc.Location = New-Object System.Drawing.Point(615, 40)
-    $txtFarmAcc.Size = New-Object System.Drawing.Size(210, 23)
-    $grpAccounts.Controls.Add($txtFarmAcc)
-
-    $lblAppAcc = New-Object System.Windows.Forms.Label
-    $lblAppAcc.Text = (& $T "AccKerbRolePool" "Web AppPool (sp-apppool):")
-    $lblAppAcc.Location = New-Object System.Drawing.Point(12, 71)
-    $lblAppAcc.Size = New-Object System.Drawing.Size(185, 20)
-    $grpAccounts.Controls.Add($lblAppAcc)
-
-    $txtAppAcc = New-Object System.Windows.Forms.TextBox
-    $txtAppAcc.Text = $cfg.AppPoolAccount
-    $txtAppAcc.Location = New-Object System.Drawing.Point(200, 68)
-    $txtAppAcc.Size = New-Object System.Drawing.Size(205, 23)
-    $grpAccounts.Controls.Add($txtAppAcc)
-
-    $lblSvcAcc = New-Object System.Windows.Forms.Label
-    $lblSvcAcc.Text = (& $T "AccKerbRoleSvc" "Service Apps (sp-services):")
-    $lblSvcAcc.Location = New-Object System.Drawing.Point(425, 71)
-    $lblSvcAcc.Size = New-Object System.Drawing.Size(185, 20)
-    $grpAccounts.Controls.Add($lblSvcAcc)
-
-    $txtSvcAcc = New-Object System.Windows.Forms.TextBox
-    $txtSvcAcc.Text = $cfg.ServicesAccount
-    $txtSvcAcc.Location = New-Object System.Drawing.Point(615, 68)
-    $txtSvcAcc.Size = New-Object System.Drawing.Size(210, 23)
-    $grpAccounts.Controls.Add($txtSvcAcc)
-
-    $lblSearchAcc = New-Object System.Windows.Forms.Label
-    $lblSearchAcc.Text = (& $T "AccKerbRoleSearch" "Search Service (sp-search):")
-    $lblSearchAcc.Location = New-Object System.Drawing.Point(12, 99)
-    $lblSearchAcc.Size = New-Object System.Drawing.Size(185, 20)
-    $grpAccounts.Controls.Add($lblSearchAcc)
-
-    $txtSearchAcc = New-Object System.Windows.Forms.TextBox
-    $txtSearchAcc.Text = $cfg.SearchAccount
-    $txtSearchAcc.Location = New-Object System.Drawing.Point(200, 96)
-    $txtSearchAcc.Size = New-Object System.Drawing.Size(205, 23)
-    $grpAccounts.Controls.Add($txtSearchAcc)
-
-    $lblCrawlAcc = New-Object System.Windows.Forms.Label
-    $lblCrawlAcc.Text = (& $T "AccKerbRoleCrawl" "Search Crawler (sp-crawl):")
-    $lblCrawlAcc.Location = New-Object System.Drawing.Point(425, 99)
-    $lblCrawlAcc.Size = New-Object System.Drawing.Size(185, 20)
-    $grpAccounts.Controls.Add($lblCrawlAcc)
-
-    $txtCrawlAcc = New-Object System.Windows.Forms.TextBox
-    $txtCrawlAcc.Text = $cfg.CrawlAccount
-    $txtCrawlAcc.Location = New-Object System.Drawing.Point(615, 96)
-    $txtCrawlAcc.Size = New-Object System.Drawing.Size(210, 23)
-    $grpAccounts.Controls.Add($txtCrawlAcc)
-
-    $lblSubSql = New-Object System.Windows.Forms.Label
-    $lblSubSql.Text = (& $T "AccKerbSubSql" "SQL Server Accounts")
-    $lblSubSql.Font = $subHdrFont
-    $lblSubSql.Tag = "KeepFont"
-    $lblSubSql.ForeColor = [System.Drawing.Color]::FromArgb(0, 82, 147)
-    $lblSubSql.Location = New-Object System.Drawing.Point(12, 123)
-    $lblSubSql.Size = New-Object System.Drawing.Size(400, 18)
-    $grpAccounts.Controls.Add($lblSubSql)
-
-    $lblSqlEng = New-Object System.Windows.Forms.Label
-    $lblSqlEng.Text = (& $T "AccKerbRoleSqlEng" "SQL Engine (sql-engine):")
-    $lblSqlEng.Location = New-Object System.Drawing.Point(12, 146)
-    $lblSqlEng.Size = New-Object System.Drawing.Size(185, 20)
-    $grpAccounts.Controls.Add($lblSqlEng)
-
-    $txtSqlEng = New-Object System.Windows.Forms.TextBox
-    $txtSqlEng.Text = $cfg.SqlEngineAccount
-    $txtSqlEng.Location = New-Object System.Drawing.Point(200, 143)
-    $txtSqlEng.Size = New-Object System.Drawing.Size(205, 23)
-    $grpAccounts.Controls.Add($txtSqlEng)
-
-    $lblSqlAgt = New-Object System.Windows.Forms.Label
-    $lblSqlAgt.Text = (& $T "AccKerbRoleSqlAgt" "SQL Agent (sql-agent):")
-    $lblSqlAgt.Location = New-Object System.Drawing.Point(425, 146)
-    $lblSqlAgt.Size = New-Object System.Drawing.Size(185, 20)
-    $grpAccounts.Controls.Add($lblSqlAgt)
-
-    $txtSqlAgt = New-Object System.Windows.Forms.TextBox
-    $txtSqlAgt.Text = $cfg.SqlAgentAccount
-    $txtSqlAgt.Location = New-Object System.Drawing.Point(615, 143)
-    $txtSqlAgt.Size = New-Object System.Drawing.Size(210, 23)
-    $grpAccounts.Controls.Add($txtSqlAgt)
-
-    $lblAccPass = New-Object System.Windows.Forms.Label
-    $lblAccPass.Text = (& $T "AccKerbLblPassword" "Accounts Password:")
-    $lblAccPass.Location = New-Object System.Drawing.Point(12, 175)
-    $lblAccPass.Size = New-Object System.Drawing.Size(185, 20)
-    $grpAccounts.Controls.Add($lblAccPass)
-
-    $txtAccPass = New-Object System.Windows.Forms.TextBox
-    $txtAccPass.Text = $cfg.AccountPassword
-    $txtAccPass.UseSystemPasswordChar = $true
-    $txtAccPass.Location = New-Object System.Drawing.Point(200, 172)
-    $txtAccPass.Size = New-Object System.Drawing.Size(205, 23)
-    $grpAccounts.Controls.Add($txtAccPass)
-
-    $lblFarmPhrase = New-Object System.Windows.Forms.Label
-    $lblFarmPhrase.Text = (& $T "AccKerbLblPassphrase" "Farm Passphrase:")
-    $lblFarmPhrase.Location = New-Object System.Drawing.Point(425, 175)
-    $lblFarmPhrase.Size = New-Object System.Drawing.Size(185, 20)
-    $grpAccounts.Controls.Add($lblFarmPhrase)
-
-    $txtFarmPhrase = New-Object System.Windows.Forms.TextBox
-    $txtFarmPhrase.Text = $cfg.FarmPassphrase
-    $txtFarmPhrase.UseSystemPasswordChar = $true
-    $txtFarmPhrase.Location = New-Object System.Drawing.Point(615, 172)
-    $txtFarmPhrase.Size = New-Object System.Drawing.Size(210, 23)
-    $grpAccounts.Controls.Add($txtFarmPhrase)
-
-    $ComputeNetBiosFromFqdn = {
-        param([string]$Fqdn)
-        $t = if ($Fqdn) { $Fqdn.Trim() } else { "" }
-        if ([string]::IsNullOrWhiteSpace($t)) { return "" }
-        $first = ($t.Split('.')[0] -replace '[^A-Za-z0-9\-]', '').ToUpperInvariant()
-        if ($first.Length -gt 15) { $first = $first.Substring(0, 15) }
-        return $first
-    }
-
-    $ApplyNetBiosPrefixToAccounts = {
-        param([string]$NetBios)
-        $nb = if ($NetBios) { $NetBios.Trim() } else { "" }
-        if ([string]::IsNullOrWhiteSpace($nb)) { return }
-        foreach ($tb in @($txtInstAcc, $txtFarmAcc, $txtAppAcc, $txtSvcAcc, $txtSearchAcc, $txtCrawlAcc, $txtSqlEng, $txtSqlAgt)) {
-            $cur = $tb.Text.Trim()
-            $short = if ($cur -match '^[^\\]+\\(.*)$') { $matches[1] } else { $cur }
-            $newVal = "$nb\$short"
-            if ($tb.Text -cne $newVal) {
-                $tb.Text = $newVal
-            }
-        }
-    }
-
-    $script:SyncingDomainFields = $false
-    $initDerivedNb = & $ComputeNetBiosFromFqdn $txtDomFqdn.Text
-    $script:LastAutoNetBios = if ($txtDomNetBios.Text.Trim() -ieq $initDerivedNb) { $initDerivedNb } else { "__CUSTOM__" }
-
-    $txtDomFqdn.add_TextChanged({
-        if ($script:SyncingDomainFields) { return }
-        $script:SyncingDomainFields = $true
-        try {
-            $derived = & $ComputeNetBiosFromFqdn $txtDomFqdn.Text
-            $curNb = $txtDomNetBios.Text.Trim()
-            if ([string]::IsNullOrWhiteSpace($curNb) -or $curNb -ieq $script:LastAutoNetBios) {
-                $script:LastAutoNetBios = $derived
-                if ($txtDomNetBios.Text -cne $derived) {
-                    $txtDomNetBios.Text = $derived
-                }
-                & $ApplyNetBiosPrefixToAccounts $derived
-            }
-        } finally {
-            $script:SyncingDomainFields = $false
-        }
-    })
-
-    $txtDomNetBios.add_TextChanged({
-        if ($script:SyncingDomainFields) { return }
-        $script:SyncingDomainFields = $true
-        try {
-            $curNb = $txtDomNetBios.Text.Trim()
-            $derived = & $ComputeNetBiosFromFqdn $txtDomFqdn.Text
-            if ([string]::IsNullOrWhiteSpace($curNb) -or $curNb -ieq $derived) {
-                $script:LastAutoNetBios = $derived
-            } else {
-                $script:LastAutoNetBios = "__CUSTOM__"
-            }
-            & $ApplyNetBiosPrefixToAccounts $curNb
-        } finally {
-            $script:SyncingDomainFields = $false
-        }
-    })
-
-    $chkUseGmsa = New-Object System.Windows.Forms.CheckBox
-    $chkUseGmsa.Text = (& $T "AccKerbChkGmsa" "Use Group Managed Service Accounts (gMSA: sql-engine$, sql-agent$) for SQL Server")
-    $chkUseGmsa.Checked = [bool]$cfg.UseSqlGmsa
-    $chkUseGmsa.Location = New-Object System.Drawing.Point(15, 200)
-    $chkUseGmsa.Size = New-Object System.Drawing.Size(580, 22)
-    $chkUseGmsa.add_CheckedChanged({
-        if ($isStandaloneView -or $script:SyncingDomainFields) { return }
-        $nb = $txtDomNetBios.Text.Trim()
-        if ([string]::IsNullOrWhiteSpace($nb)) {
-            $nb = & $ComputeNetBiosFromFqdn $txtDomFqdn.Text
-        }
-        if ($chkUseGmsa.Checked) {
-            $engShort = if ($txtSqlEng.Text.Trim() -match '^[^\\]+\\(.+)$') { $matches[1] } else { $txtSqlEng.Text.Trim() }
-            $agtShort = if ($txtSqlAgt.Text.Trim() -match '^[^\\]+\\(.+)$') { $matches[1] } else { $txtSqlAgt.Text.Trim() }
-            if ([string]::IsNullOrWhiteSpace($engShort)) { $engShort = "sql-engine" }
-            if ([string]::IsNullOrWhiteSpace($agtShort)) { $agtShort = "sql-agent" }
-            if (-not $engShort.EndsWith('$')) { $engShort += '$' }
-            if (-not $agtShort.EndsWith('$')) { $agtShort += '$' }
-            $txtSqlEng.Text = if ($nb) { "$nb\$engShort" } else { $engShort }
-            $txtSqlAgt.Text = if ($nb) { "$nb\$agtShort" } else { $agtShort }
-        } else {
-            $txtSqlEng.Text = $txtSqlEng.Text.TrimEnd('$')
-            $txtSqlAgt.Text = $txtSqlAgt.Text.TrimEnd('$')
-        }
-    })
-    $grpAccounts.Controls.Add($chkUseGmsa)
-
-    $chkShowSecrets = New-Object System.Windows.Forms.CheckBox
-    $chkShowSecrets.Text = (& $T "AccKerbChkShowPass" "Show passwords")
-    $chkShowSecrets.Location = New-Object System.Drawing.Point(615, 200)
-    $chkShowSecrets.Size = New-Object System.Drawing.Size(210, 22)
-    $chkShowSecrets.add_CheckedChanged({
-        $hide = (-not $chkShowSecrets.Checked)
-        $txtAccPass.UseSystemPasswordChar = $hide
-        $txtFarmPhrase.UseSystemPasswordChar = $hide
-        $txtSafePass.UseSystemPasswordChar = $hide
-    })
-    $grpAccounts.Controls.Add($chkShowSecrets)
-
-    $chkRelaxPwdPolicy = New-Object System.Windows.Forms.CheckBox
-    $chkRelaxPwdPolicy.Text = if ($UiLanguage -like "pl*") {
-        (& $T "AccKerbChkRelaxPwd" "Tryb 3 (Lab DC): zezw$([char]0x00F3)l na z$([char]0x0142)agodzenie polityki hase$([char]0x0142) lokalnego kontrolera domeny dla kr$([char]0x00F3)tkich hase$([char]0x0142) testowych")
-    } else {
-        (& $T "AccKerbChkRelaxPwd" "Mode 3 (Lab DC): allow relaxing local DC password policy for short lab service passwords")
-    }
-    $chkRelaxPwdPolicy.Checked = ($InstallMode -eq "3") -and ($cfg.PSObject.Properties['RelaxLabPasswordPolicy'] -and [bool]$cfg.RelaxLabPasswordPolicy)
-    $chkRelaxPwdPolicy.Enabled = ($InstallMode -eq "3") -and (-not $isStandaloneView)
-    $chkRelaxPwdPolicy.Location = New-Object System.Drawing.Point(15, 224)
-    $chkRelaxPwdPolicy.Size = New-Object System.Drawing.Size(810, 22)
-    $grpAccounts.Controls.Add($chkRelaxPwdPolicy)
-    $form.Controls.Add($grpAccounts)
-
-    # --- SECTION: AUTHENTICATION PROTOCOL (NTLM vs KERBEROS) FOR SHAREPOINT & SQL ---
-    $grpAuth = New-Object System.Windows.Forms.GroupBox
-    $grpAuth.Text = (& $T "AccKerbGrpAuth" "Authentication Protocol (NTLM vs Kerberos) & SPNs")
-    $grpAuth.Location = New-Object System.Drawing.Point(14, 436)
-    $grpAuth.Size = New-Object System.Drawing.Size(840, 84)
-
-    $lblSpAuth = New-Object System.Windows.Forms.Label
-    $lblSpAuth.Text = (& $T "AccKerbLblSpAuth" "SharePoint Auth Mode:")
-    $lblSpAuth.Location = New-Object System.Drawing.Point(12, 25)
-    $lblSpAuth.Size = New-Object System.Drawing.Size(185, 20)
-    $grpAuth.Controls.Add($lblSpAuth)
-
-    $cmbSpAuth = New-Object System.Windows.Forms.ComboBox
-    $cmbSpAuth.DropDownStyle = [System.Windows.Forms.ComboBoxStyle]::DropDownList
-    $null = $cmbSpAuth.Items.Add("NTLM")
-    $null = $cmbSpAuth.Items.Add("Kerberos (Negotiate)")
-    $cmbSpAuth.SelectedIndex = if ($cfg.SpAuthMode -match 'Kerberos|Negotiate') { 1 } else { 0 }
-    $cmbSpAuth.Location = New-Object System.Drawing.Point(200, 22)
-    $cmbSpAuth.Size = New-Object System.Drawing.Size(205, 23)
-    $grpAuth.Controls.Add($cmbSpAuth)
-
-    $lblSqlAuth = New-Object System.Windows.Forms.Label
-    $lblSqlAuth.Text = (& $T "AccKerbLblSqlAuth" "SQL Server Auth Mode:")
-    $lblSqlAuth.Location = New-Object System.Drawing.Point(425, 25)
-    $lblSqlAuth.Size = New-Object System.Drawing.Size(185, 20)
-    $grpAuth.Controls.Add($lblSqlAuth)
-
-    $cmbSqlAuth = New-Object System.Windows.Forms.ComboBox
-    $cmbSqlAuth.DropDownStyle = [System.Windows.Forms.ComboBoxStyle]::DropDownList
-    $null = $cmbSqlAuth.Items.Add("NTLM")
-    $null = $cmbSqlAuth.Items.Add("Kerberos")
-    $cmbSqlAuth.SelectedIndex = if ($cfg.SqlAuthMode -match 'Kerberos') { 1 } else { 0 }
-    $cmbSqlAuth.Location = New-Object System.Drawing.Point(615, 22)
-    $cmbSqlAuth.Size = New-Object System.Drawing.Size(210, 23)
-    $grpAuth.Controls.Add($cmbSqlAuth)
-
-    $lblSqlInst = New-Object System.Windows.Forms.Label
-    $lblSqlInst.Text = (& $T "AccKerbLblSqlInst" "SQL Server Instance:")
-    $lblSqlInst.Location = New-Object System.Drawing.Point(12, 55)
-    $lblSqlInst.Size = New-Object System.Drawing.Size(185, 20)
-    $grpAuth.Controls.Add($lblSqlInst)
-
-    $txtSqlInst = New-Object System.Windows.Forms.TextBox
-    $txtSqlInst.Text = $cfg.SqlServerInstance
-    $txtSqlInst.Location = New-Object System.Drawing.Point(200, 52)
-    $txtSqlInst.Size = New-Object System.Drawing.Size(205, 23)
-    $grpAuth.Controls.Add($txtSqlInst)
-
-    $lblWebHost = New-Object System.Windows.Forms.Label
-    $lblWebHost.Text = (& $T "AccKerbLblWebHost" "SharePoint Host / FQDN:")
-    $lblWebHost.Location = New-Object System.Drawing.Point(425, 55)
-    $lblWebHost.Size = New-Object System.Drawing.Size(185, 20)
-    $grpAuth.Controls.Add($lblWebHost)
-
-    $txtWebHost = New-Object System.Windows.Forms.TextBox
-    $txtWebHost.Text = $cfg.SpWebHost
-    $txtWebHost.Location = New-Object System.Drawing.Point(615, 52)
-    $txtWebHost.Size = New-Object System.Drawing.Size(210, 23)
-    $grpAuth.Controls.Add($txtWebHost)
-    $form.Controls.Add($grpAuth)
-
-    # --- SECTION: VERIFICATION & PROVISIONING DIAGNOSTICS ---
-    $grpVerify = New-Object System.Windows.Forms.GroupBox
-    $grpVerify.Text = (& $T "AccKerbGrpVerify" "AD, Accounts, SQL Permissions, NTLM & Kerberos (SPN) Verification")
-    $grpVerify.Location = New-Object System.Drawing.Point(14, 526)
-    $grpVerify.Size = New-Object System.Drawing.Size(840, 122)
-
-    $rtbVerify = New-Object System.Windows.Forms.RichTextBox
-    $rtbVerify.Location = New-Object System.Drawing.Point(12, 20)
-    $rtbVerify.Size = New-Object System.Drawing.Size(816, 94)
-    $rtbVerify.ReadOnly = $true
-    $rtbVerify.BackColor = [System.Drawing.Color]::FromArgb(20, 24, 32)
-    $rtbVerify.ForeColor = [System.Drawing.Color]::FromArgb(220, 228, 240)
-    $rtbVerify.Font = $monoFont
-    $rtbVerify.Tag = "KeepFont"
-    $grpVerify.Controls.Add($rtbVerify)
-    $form.Controls.Add($grpVerify)
-
-    # Bold GroupBox titles only; keep child inputs and labels regular (except tagged sub-headers & monospace log)
-    foreach ($grpBox in @($grpDomain, $grpAccounts, $grpAuth, $grpVerify)) {
-        $grpBox.Font = $boldFont
-        foreach ($childCtrl in $grpBox.Controls) {
-            if ($childCtrl.Tag -ne "KeepFont") {
-                $childCtrl.Font = $regularFont
-            }
-        }
-    }
-
-    # In Mode 2 (Stand-alone), populate built-in/empty informational values and render all inputs grayed-out read-only (keeping hover tooltips active)
-    if ($isStandaloneView) {
-        $script:SyncingDomainFields = $true
-        try {
-            $isStandaloneSqlFull = ($EditionCode -notmatch '^SPF')
-            $netSvcStandalone = try { (New-Object System.Security.Principal.SecurityIdentifier("S-1-5-20")).Translate([System.Security.Principal.NTAccount]).Value } catch { "NT AUTHORITY\NETWORK SERVICE" }
-            $txtDomFqdn.Text    = if ($domInfo.IsDomainJoined) { [string]$domInfo.DomainFqdn } else { "" }
-            $txtDomNetBios.Text = if ($domInfo.IsDomainJoined) { [string]$domInfo.DomainNetBios } else { "" }
-            $chkPromoteDc.Checked = $false
-            $txtSafePass.Text   = ""
-            $txtSpOu.Text       = ""
-            $txtSqlOu.Text      = ""
-            $txtInstAcc.Text    = [string]$domInfo.CurrentUser
-            $txtFarmAcc.Text    = $netSvcStandalone
-            $txtAppAcc.Text     = $netSvcStandalone
-            $txtSvcAcc.Text     = $netSvcStandalone
-            $txtSearchAcc.Text  = $netSvcStandalone
-            $txtCrawlAcc.Text   = $netSvcStandalone
-            $txtSqlEng.Text     = $netSvcStandalone
-            $txtSqlAgt.Text     = if ($isStandaloneSqlFull) { $netSvcStandalone } else { "" }
-            $txtAccPass.Text    = ""
-            $txtFarmPhrase.Text = ""
-            $chkUseGmsa.Checked     = $false
-            $chkShowSecrets.Checked = $false
-            $cmbSpAuth.SelectedIndex  = 0
-            $cmbSqlAuth.SelectedIndex = 0
-            $txtSqlInst.Text    = "localhost\SHAREPOINT"
-            $txtWebHost.Text    = [string]$domInfo.ComputerName
-
-            $roBg = [System.Drawing.Color]::FromArgb(241, 245, 249)
-            $roFg = [System.Drawing.Color]::FromArgb(100, 116, 139)
-            foreach ($tbRo in @($txtDomFqdn, $txtDomNetBios, $txtSafePass, $txtSpOu, $txtSqlOu, $txtInstAcc, $txtFarmAcc, $txtAppAcc, $txtSvcAcc, $txtSearchAcc, $txtCrawlAcc, $txtSqlEng, $txtSqlAgt, $txtAccPass, $txtFarmPhrase, $txtSqlInst, $txtWebHost)) {
-                $tbRo.ReadOnly  = $true
-                $tbRo.BackColor = $roBg
-                $tbRo.ForeColor = $roFg
-                $tbRo.TabStop   = $false
-            }
-            foreach ($cbDis in @($chkPromoteDc, $chkUseGmsa, $chkShowSecrets, $chkRelaxPwdPolicy, $cmbSpAuth, $cmbSqlAuth)) {
-                $cbDis.Enabled = $false
-            }
-        } finally {
-            $script:SyncingDomainFields = $false
-        }
-    }
-
-    # Rich hover tooltips for every fillable/selectable field and paired label
-    $accTip = $null
-    if (Get-Command New-SPFieldToolTip -ErrorAction SilentlyContinue) {
-        $accTip = New-SPFieldToolTip
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtDomFqdn, $lblDomFqdn)     -Key "AdDomainFqdn"        -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtDomNetBios, $lblDomNetBios) -Key "AdDomainNetBios"   -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($chkPromoteDc)                -Key "AdPromoteDc"         -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtSafePass, $lblSafePass)   -Key "AdDsrmPassword"      -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtSpOu, $lblSpOu)           -Key "SharePointAdOu"      -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtSqlOu, $lblSqlOu)         -Key "SqlAdOu"             -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtInstAcc, $lblInstAcc)     -Key "AccInstall"          -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtFarmAcc, $lblFarmAcc)     -Key "FarmAccount"         -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtAppAcc, $lblAppAcc)       -Key "AccAppPool"          -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtSvcAcc, $lblSvcAcc)       -Key "AccServices"         -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtSearchAcc, $lblSearchAcc) -Key "AccSearch"           -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtCrawlAcc, $lblCrawlAcc)   -Key "AccCrawl"            -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtSqlEng, $lblSqlEng)       -Key "AccSqlEngine"        -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtSqlAgt, $lblSqlAgt)       -Key "AccSqlAgent"         -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtAccPass, $lblAccPass)     -Key "AccountsPassword"    -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtFarmPhrase, $lblFarmPhrase) -Key "FarmPassphrase"    -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($chkUseGmsa)                  -Key "UseSqlGmsa"          -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($chkShowSecrets)              -Key "ShowPasswords"       -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($chkRelaxPwdPolicy)           -Key "AccKerbChkRelaxPwd"  -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($cmbSpAuth, $lblSpAuth)       -Key "SpAuthMode"          -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($cmbSqlAuth, $lblSqlAuth)     -Key "SqlAuthMode"         -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtSqlInst, $lblSqlInst)     -Key "SqlSpnInstance"      -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($txtWebHost, $lblWebHost)     -Key "SpWebHostSpn"        -Language $UiLanguage
-    }
-
-    $BuildCurrentConfig = {
-        $spAuthStr = if ($cmbSpAuth.SelectedIndex -eq 1) { "Kerberos" } else { "NTLM" }
-        $sqlAuthStr = if ($cmbSqlAuth.SelectedIndex -eq 1) { "Kerberos" } else { "NTLM" }
-        $preservedPort = if ($cfg.PSObject.Properties['SqlTcpPort'] -and [int]$cfg.SqlTcpPort -ge 1 -and [int]$cfg.SqlTcpPort -le 65535) { [int]$cfg.SqlTcpPort } else { 1433 }
-        return [PSCustomObject]@{
-            InstallMode            = $InstallMode
-            EditionCode            = $EditionCode
-            IsDomainJoined         = $domInfo.IsDomainJoined
-            IsDomainController     = $domInfo.IsDomainController
-            DomainFqdn             = $txtDomFqdn.Text.Trim()
-            DomainNetBios          = $txtDomNetBios.Text.Trim()
-            DomainController       = $domInfo.DomainController
-            SharePointAdOu         = $txtSpOu.Text.Trim()
-            SqlAdOu                = $txtSqlOu.Text.Trim()
-            PromoteToDcInMode3     = [bool]$chkPromoteDc.Checked
-            RelaxLabPasswordPolicy = ($InstallMode -eq "3") -and [bool]$chkRelaxPwdPolicy.Checked
-            InstallAccount         = $txtInstAcc.Text.Trim()
-            FarmAccount            = $txtFarmAcc.Text.Trim()
-            AppPoolAccount         = $txtAppAcc.Text.Trim()
-            ServicesAccount        = $txtSvcAcc.Text.Trim()
-            SearchAccount          = $txtSearchAcc.Text.Trim()
-            CrawlAccount           = $txtCrawlAcc.Text.Trim()
-            SqlEngineAccount       = $txtSqlEng.Text.Trim()
-            SqlAgentAccount        = $txtSqlAgt.Text.Trim()
-            UseSqlGmsa             = [bool]$chkUseGmsa.Checked
-            AccountPassword        = $txtAccPass.Text
-            SafeModePassword       = $txtSafePass.Text
-            FarmPassphrase         = $txtFarmPhrase.Text
-            SpAuthMode             = $spAuthStr
-            SqlAuthMode            = $sqlAuthStr
-            SqlServerInstance      = $txtSqlInst.Text.Trim()
-            SqlTcpPort             = $preservedPort
-            SpWebHost              = $txtWebHost.Text.Trim()
-            LastVerifiedUtc        = (Get-Date).ToUniversalTime().ToString("o")
-            LastVerifiedPassed     = $script:LastVerificationPassed
-        }
-    }
-
-    $AppendRtbLine = {
-        param([string]$Text, [System.Drawing.Color]$Color)
-        $rtbVerify.SelectionStart = $rtbVerify.TextLength
-        $rtbVerify.SelectionLength = 0
-        $rtbVerify.SelectionColor = $Color
-        $rtbVerify.AppendText($Text + [Environment]::NewLine)
-        $rtbVerify.ScrollToCaret()
-    }
-
-    $script:LastVerificationPassed = [bool]$cfg.LastVerifiedPassed
-    $RunVerificationAction = {
-        $rtbVerify.Clear()
-        $curCfg = & $BuildCurrentConfig
-        & $AppendRtbLine ("=== NTLM & Kerberos Verification ({0} | SharePoint: {1} | SQL: {2}) ===" -f (Get-Date -Format "HH:mm:ss"), $curCfg.SpAuthMode, $curCfg.SqlAuthMode) ([System.Drawing.Color]::FromArgb(130, 200, 255))
-        $checks = Invoke-SPAccountsAndAuthVerification -Config $curCfg
-        $failCount = 0
-        $warnCount = 0
-        foreach ($c in $checks) {
-            $clr = switch ($c.Status) {
-                "PASS" { [System.Drawing.Color]::FromArgb(110, 235, 140) }
-                "WARN" { $warnCount++; [System.Drawing.Color]::FromArgb(255, 210, 100) }
-                "FAIL" { $failCount++; [System.Drawing.Color]::FromArgb(255, 110, 110) }
-                default { [System.Drawing.Color]::FromArgb(190, 205, 225) }
-            }
-            & $AppendRtbLine ("[{0}] [{1}] {2}: {3}" -f $c.Status, $c.Category, $c.Item, $c.Detail) $clr
-        }
-        $script:LastVerificationPassed = ($failCount -eq 0)
-        $sumClr = if ($failCount -eq 0) { [System.Drawing.Color]::FromArgb(110, 235, 140) } else { [System.Drawing.Color]::FromArgb(255, 110, 110) }
-        & $AppendRtbLine ("=== Summary: {0} failed, {1} warnings ===" -f $failCount, $warnCount) $sumClr
-    }
-
-    # --- FOOTER ACTION BUTTONS ---
-    $btnVerify = New-Object System.Windows.Forms.Button
-    $btnVerify.Text = (& $T "AccKerbBtnVerify" "Verify All (NTLM & Kerberos)")
-    $btnVerify.Font = $boldFont
-    $btnVerify.BackColor = [System.Drawing.Color]::FromArgb(230, 242, 255)
-    $btnVerify.Location = New-Object System.Drawing.Point(14, 656)
-    $btnVerify.Size = New-Object System.Drawing.Size(225, 36)
-    $btnVerify.add_Click($RunVerificationAction)
-    $form.Controls.Add($btnVerify)
-
-    $btnProvision = New-Object System.Windows.Forms.Button
-    $btnProvision.Text = (& $T "AccKerbBtnProvision" "Prepare / Provision AD, SPNs & SQL")
-    $btnProvision.Font = $boldFont
-    $btnProvision.BackColor = [System.Drawing.Color]::FromArgb(225, 248, 230)
-    $btnProvision.Location = New-Object System.Drawing.Point(248, 656)
-    $btnProvision.Size = New-Object System.Drawing.Size(265, 36)
-    $btnProvision.add_Click({
-        $btnVerify.Enabled    = $false
-        $btnProvision.Enabled = $false
-        $btnSave.Enabled      = $false
-        $form.UseWaitCursor   = $true
-        try {
-            $rtbVerify.Clear()
-            $curCfg = & $BuildCurrentConfig
-            $null = Save-SPAccountsConfiguration -RootPath $ProjectRoot -ConfigObject $curCfg
-            $logCb = {
-                param([string]$Msg, [string]$Level)
-                $clr = switch ($Level) {
-                    "PASS" { [System.Drawing.Color]::FromArgb(110, 235, 140) }
-                    "WARN" { [System.Drawing.Color]::FromArgb(255, 210, 100) }
-                    "FAIL" { [System.Drawing.Color]::FromArgb(255, 110, 110) }
-                    default { [System.Drawing.Color]::FromArgb(190, 215, 245) }
-                }
-                & $AppendRtbLine $Msg $clr
-                [System.Windows.Forms.Application]::DoEvents()
-            }
-            $null = Invoke-SPProvisionAccountsAndSpns -Config $curCfg -StateDir $stateDir -OnLog $logCb
-            & $AppendRtbLine "" ([System.Drawing.Color]::White)
-            $checks = Invoke-SPAccountsAndAuthVerification -Config $curCfg
-            $failCount = 0
-            foreach ($c in $checks) {
-                if ($c.Status -eq "FAIL") { $failCount++ }
-                $clr = switch ($c.Status) {
-                    "PASS" { [System.Drawing.Color]::FromArgb(110, 235, 140) }
-                    "WARN" { [System.Drawing.Color]::FromArgb(255, 210, 100) }
-                    "FAIL" { [System.Drawing.Color]::FromArgb(255, 110, 110) }
-                    default { [System.Drawing.Color]::FromArgb(190, 205, 225) }
-                }
-                & $AppendRtbLine ("[{0}] [{1}] {2}: {3}" -f $c.Status, $c.Category, $c.Item, $c.Detail) $clr
-            }
-            $script:LastVerificationPassed = ($failCount -eq 0)
-        } finally {
-            $form.UseWaitCursor   = $false
-            $btnVerify.Enabled    = $true
-            $btnProvision.Enabled = (-not $isStandaloneView)
-            $btnSave.Enabled      = (-not $isStandaloneView)
-        }
-    })
-    $form.Controls.Add($btnProvision)
-
-    $script:SavedConfigResult = $null
-    $btnSave = New-Object System.Windows.Forms.Button
-    $btnSave.Text = (& $T "AccKerbBtnSave" "Save & Apply")
-    $btnSave.Font = $boldFont
-    $btnSave.Location = New-Object System.Drawing.Point(525, 656)
-    $btnSave.Size = New-Object System.Drawing.Size(205, 36)
-    $btnSave.DialogResult = [System.Windows.Forms.DialogResult]::OK
-    $btnSave.add_Click({
-        $curCfg = & $BuildCurrentConfig
-        $null = Save-SPAccountsConfiguration -RootPath $ProjectRoot -ConfigObject $curCfg
-        $script:SavedConfigResult = $curCfg
-    })
-    $form.Controls.Add($btnSave)
-
-    $btnClose = New-Object System.Windows.Forms.Button
-    $btnClose.Text = (& $T "AccKerbBtnCancel" "Close")
-    $btnClose.Location = New-Object System.Drawing.Point(740, 656)
-    $btnClose.Size = New-Object System.Drawing.Size(114, 36)
-    $btnClose.DialogResult = [System.Windows.Forms.DialogResult]::Cancel
-    $form.Controls.Add($btnClose)
-
-    if ($isStandaloneView) {
-        $btnProvision.Enabled   = $false
-        $btnProvision.BackColor = [System.Drawing.Color]::FromArgb(241, 245, 249)
-        $btnSave.Enabled        = $false
-        $btnSave.BackColor      = [System.Drawing.Color]::FromArgb(241, 245, 249)
-    }
-
-    if ($accTip -and (Get-Command Set-SPFieldToolTip -ErrorAction SilentlyContinue)) {
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($btnVerify)    -Key "AccKerbBtnVerify"    -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($btnProvision) -Key "AccKerbBtnProvision" -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($btnSave)      -Key "AccKerbBtnSave"      -Language $UiLanguage
-        Set-SPFieldToolTip -ToolTip $accTip -Controls @($btnClose)     -Key "AccKerbBtnCancel"    -Language $UiLanguage
-        if (Get-Command Enable-SPDisabledControlToolTips -ErrorAction SilentlyContinue) {
-            $null = Enable-SPDisabledControlToolTips -RootControl $form -SourceToolTip $accTip
-        }
-    }
-
-    $form.add_Load({
-        try {
-            $scr = if ($OwnerForm) { [System.Windows.Forms.Screen]::FromControl($OwnerForm) } else { [System.Windows.Forms.Screen]::PrimaryScreen }
-            $wa = $scr.WorkingArea
-            if ($form.Height -gt $wa.Height) {
-                $shrink = [Math]::Min($form.Height - $wa.Height + 6, 48)
-                $grpVerify.Height = [Math]::Max(74, $grpVerify.Height - $shrink)
-                $rtbVerify.Height = [Math]::Max(46, $rtbVerify.Height - $shrink)
-                foreach ($fb in @($btnVerify, $btnProvision, $btnSave, $btnClose)) {
-                    $fb.Top = $grpVerify.Bottom + 8
-                }
-                $form.Height = [Math]::Min($wa.Height, $form.Height - $shrink)
-            }
-            $newX = [Math]::Max($wa.Left, [Math]::Min($form.Left, $wa.Right - $form.Width))
-            $newY = [Math]::Max($wa.Top,  [Math]::Min($form.Top,  $wa.Bottom - $form.Height))
-            $form.Location = New-Object System.Drawing.Point($newX, $newY)
-        } catch {}
-    })
-
-    $form.add_Shown({
-        & $RunVerificationAction
-    })
-
-    $dlgRes = [System.Windows.Forms.DialogResult]::Cancel
-    try {
-        $dlgRes = if ($OwnerForm) { $form.ShowDialog($OwnerForm) } else { $form.ShowDialog() }
-    } finally {
-        $form.Dispose()
-        if ($accTip)          { $accTip.Dispose() }
-        if ($regularFont)     { $regularFont.Dispose() }
-        if ($boldFont)        { $boldFont.Dispose() }
-        if ($subHdrFont)      { $subHdrFont.Dispose() }
-        if ($headerTitleFont) { $headerTitleFont.Dispose() }
-        if ($headerSubFont)   { $headerSubFont.Dispose() }
-        if ($monoFont)        { $monoFont.Dispose() }
-    }
-    if ($dlgRes -eq [System.Windows.Forms.DialogResult]::OK -and $script:SavedConfigResult) {
-        return $script:SavedConfigResult
-    }
-    return $null
-}
-
-if ($MyInvocation.InvocationName -ne '.' -and -not $ReturnResultOnly) {
-    $null = Show-SPAccountsKerberosDialog -InstallMode $InstallMode -ProjectRoot $ProjectRoot -UiLanguage $UiLanguage
 }

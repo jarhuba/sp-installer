@@ -845,48 +845,48 @@
         "Name": "Rendszer-újraindítás ellenőrzése (SharePoint CU frissítés {0} után)",
         "Phase": "Rendszer-újraindítás"
       },
-      "kb5131083": {
-        "Name": "2026-11 Servicing Stack Update — SSU for Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Servicing Stack Update — SSU for Windows Server 2016 x64 (KB5134638)",
         "Phase": "OS frissítések"
       },
-      "kb5131291": {
-        "Name": "2026-11 Cumulative Update for Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Cumulative Update for Windows Server 2016 x64 (KB5143581)",
         "Phase": "OS frissítések"
       },
-      "kb5127684": {
-        "Name": "2026-10 Cumulative Update for .NET Framework 4.8 on Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Cumulative Update for .NET Framework 4.8 on Windows Server 2016 x64 (KB5137295)",
         "Phase": "OS frissítések"
       },
-      "kb5136490": {
-        "Name": "2026-11 Cumulative Update for Windows Server 2019 x64 (KB5136490 — supersedes KB5131085)",
+      "kb5143582": {
+        "Name": "2026-12 Cumulative Update for Windows Server 2019 x64 (KB5143582 — supersedes KB5134640)",
         "Phase": "OS frissítések"
       },
-      "kb5127685": {
-        "Name": "2026-10 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "OS frissítések"
       },
-      "kb5136487": {
-        "Name": "2026-11 Cumulative Update for Windows Server 2022 21H2 x64 (KB5136487 — supersedes KB5131090)",
+      "kb5143584": {
+        "Name": "2026-12 Cumulative Update for Windows Server 2022 21H2 x64 (KB5143584 — supersedes KB5133464)",
         "Phase": "OS frissítések"
       },
-      "kb5127687": {
-        "Name": "2026-10 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2022 x64 (KB5137287)",
         "Phase": "OS frissítések"
       },
       "kb5043080": {
         "Name": "2024-09 Checkpoint Cumulative Update for 24H2 x64 Systems (KB5043080)",
         "Phase": "OS frissítések"
       },
-      "kb5136489": {
-        "Name": "2026-11 Cumulative Update for Windows Server 2025 24H2 x64 (KB5136489 — supersedes KB5131080)",
+      "kb5143580": {
+        "Name": "2026-12 Cumulative Update for Windows Server 2025 24H2 x64 (KB5143580 — supersedes KB5134635)",
         "Phase": "OS frissítések"
       },
-      "kb5132061": {
-        "Name": "2026-11 Cumulative Update for Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Cumulative Update for Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "OS frissítések"
       },
-      "kb5127690": {
-        "Name": "2026-10 Cumulative Update for .NET Framework 3.5 & 4.8.1 on 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 Cumulative Update for .NET Framework 3.5 & 4.8.1 on 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "OS frissítések"
       },
       "kb4490628": {
@@ -1002,6 +1002,17 @@
     "SqlDiagStep4": "4. SQL-készenlét",
     "SqlDiagSection1Title": "1. SQL Server paraméterek (Hálózat, Verzió, 'model' sablonadatbázis, MAXDOP, párhuzamosság, RAM)",
     "SqlDiagSection2Title": "2. Fiókok és jogosultságok az SQL Serveren (Telepítői fiók és Farm szolgáltatásfiók)",
+    "SqlDiagTabParams": "1. SQL paraméterek és fiókok",
+    "SqlDiagTabDatabasesFmt": "2. Meglévő adatbázisok és farmok ({0})",
+    "SqlDiagSection3Title": "Meglévő felhasználói adatbázisok az SQL Serveren (Tulajdonos és észlelt farmfiókok)",
+    "SqlDiagColDbType": "Típus",
+    "SqlDiagColDbName": "Adatbázis",
+    "SqlDiagColDbOwner": "Tulajdonos (Létrehozó)",
+    "SqlDiagColDbAccounts": "Észlelt farm / DB fiókok",
+    "SqlDiagColDbCompatSize": "Kompat. / Méret",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "Nem találhatók felhasználói adatbázisok ezen az SQL Server példányon (tiszta példány).",
+    "SqlDiagDbNotConnected": "Csatlakozzon az SQL Serverhez a meglévő adatbázisok, tulajdonosok és farmfiókok megtekintéséhez.",
     "SqlDiagColCat": "Kat.",
     "SqlDiagColParam": "SQL-paraméter / Hálózat",
     "SqlDiagColCurrent": "Jelenlegi érték",
@@ -1022,6 +1033,9 @@
     "SqlDiagStatusWarn": "⚠ FIGYELM.",
     "SqlDiagStatusFail": "✕ HIBA",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (auto)",
+    "SqlDiagStatusOkOpt": "✓ OK (opc.)",
+    "SqlDiagStatusCheck": "? ELLENŐRIZ",
     "SqlDiagPillMode1": "[M1: FARM] Teljes / Farm",
     "SqlDiagPillMode2": "[M2: AUTO] Önálló",
     "SqlDiagPillMode3": "[M3: 1-SRV] Egykiszolgálós farm",
@@ -1036,6 +1050,19 @@
     "SqlDiagMsgApplyingFmt": "Konfiguráció alkalmazása az SQL Serveren ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] A(z) '{0}' fiók és az SQL-paraméterek (MAXDOP=1, model=120) sikeresen konfigurálva!",
     "SqlDiagMsgApplyErrPrefix": "[X] Hiba",
+    "SqlDiagTipRowHint": "ℹ Vigye az egeret egy sorra: részletek, SQL előtti állapot és lehetséges értékek",
+    "SqlDiagTipSecAssessment": "Értékelés",
+    "SqlDiagTipSecBefore": "SQL alkalmazás előtti állapot",
+    "SqlDiagTipSecCurrent": "Jelenlegi érték",
+    "SqlDiagTipSecApplyEffect": "SQL alkalmazás hatása",
+    "SqlDiagTipSecPossible": "Egyéb lehetséges értékek",
+    "SqlDiagTipStateChanged": "MÓDOSÍTVA az SQL alkalmazással",
+    "SqlDiagTipStateUnchanged": "Változatlan (az érték már azonos volt)",
+    "SqlDiagTipStateNotRun": "Ebben a munkamenetben még nem futott (kezdeti állapot)",
+    "SqlDiagTipStateNotManaged": "Nem módosítja az SQL alkalmazás",
+    "SqlDiagMsgApplyChangedFmt": "[OK] SQL beállítás kész — módosítva ({0}): {1}. Vigye az egeret a sorokra az előtte/utána összehasonlításhoz.",
+    "SqlDiagMsgApplyNoChange": "[OK] SQL beállítás kész — 0 módosítás (minden kiválasztott SQL-beállítás már konfigurálva volt).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Motorparaméter-módosítás nélkül kész — a MAXDOP, model és Cost/CLR módosítása sysadmin jogosultságot igényel.",
     "SqlDiagProgressStep1": "1/4. lépés: Hálózat, IP-címek, TCP-port és SQL Client alias...",
     "SqlDiagProgressStep2": "2/4. lépés: SQL-verzió, 'model' adatbázis kompatibilitási szintje (120), MAXDOP és párhuzamosság...",
     "SqlDiagProgressStep3": "3/4. lépés: Fiókjogosultságok ellenőrzése az SQL Serveren (dbcreator, securityadmin)...",
@@ -1322,7 +1349,7 @@
     "AccKerbColRole": "Fiók szerepköre",
     "AccKerbColAccount": "Fiók (TARTOMÁNY\\felhasználó vagy gMSA$)",
     "AccKerbColDesc": "Szükséges jogosultságok és cél",
-    "AccKerbRoleInstall": "Telepítői fiók (sp-install):",
+    "AccKerbRoleInstall": "Telepítői fiók (sp-installer):",
     "AccKerbDescInstall": "Helyi rendszergazda + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Farmfiók (sp-farm):",
     "AccKerbDescFarm": "ConfigDB, Központi felügyelet és SPTimerV4 szolgáltatásfiók",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Letöltendő összetevők listája egyedi [v] kijelölő négyzetekkel.\nAz első oszlopban lévő négyzetekkel kézzel felvehet vagy kihagyhat egyes fájlokat. Kattintson jobb gombbal egy sorra a KB-cikk megnyitásához vagy a letöltési URL másolásához.\n\nPélda: Törölje kézzel az SSMS jelölését, ha ezen a gépen nincs szüksége SQL felügyeleti eszközökre.",
       "ExtractShowAll": "A még kibontásra váró csomagok mellett a már kibontott és használatra kész csomagokat is megjeleníti.\nAlapértelmezés szerint nincs bejelölve, hogy a nézet a függőben lévő előkészítési elemekre összpontosítson.\n\nPélda: Jelölje be az összes kibontott telepítő célmappájának és készültségi állapotának áttekintéséhez.",
       "AutoLogon": "Automatikusan bejelentkezteti az aktuális Windows-fiókot a Windows-frissítések, az AD DS előléptetés és a SharePoint telepítése által megkövetelt újraindítások után.\nA telepítés idejére ideiglenesen beállítja a Winlogon AutoAdminLogon funkciót, majd befejezéskor automatikusan eltávolítja a teljesen felügyelet nélküli futáshoz.\n\nPélda: Engedélyezze virtuális gépeken (a 3. mód több újraindítást igényel), adja meg mellette az aktuális fiók jelszavát, és hagyja a telepítőt önállóan lefutni.",
-      "AutoLogonPassword": "A jelenleg bejelentkezett Windows-felhasználó jelszava, amelyet kizárólag az AutoLogon mechanizmus használ a telepítési újraindítások során.\nMeg kell egyeznie az aktív interaktív felhasználó aktuális Windows-jelszavával.\n\nPélda: Az sp-install vagy Administrator fiók jelszava (pl. q1! labor virtuális gépen).",
+      "AutoLogonPassword": "A jelenleg bejelentkezett Windows-felhasználó jelszava, amelyet kizárólag az AutoLogon mechanizmus használ a telepítési újraindítások során.\nMeg kell egyeznie az aktív interaktív felhasználó aktuális Windows-jelszavával.\n\nPélda: Az sp-installer vagy Administrator fiók jelszava (pl. q1! labor virtuális gépen).",
       "InstallStepsSelect": "Telepítési lépések kijelölési oszlopa [v].\nJelölje be vagy törölje a futtatásba bevonni kívánt lépéseket (a szükséges függőségek automatikusan kijelölődnek, a már elvégzett lépések kimaradnak). Kattintson a [v] oszlopfejlécre az összes lépés egyidejű váltásához.\n\nPélda: Törölje az SSMS vagy az ULS Viewer jelölését, ha ezen a kiszolgálón nincs szüksége adminisztrációs eszközökre.",
       "WizardRunLive": "A PSConfig és karbantartási parancsokat élőben futtatja ezen ablak 2. lapján, valós idejű folyamatjelzéssel és automatikus PSCDiagnostics hibaelemzéssel.\nTörölje a jelölést a PSConfig.exe különálló klasszikus konzolablakban való indításához.\n\nPélda: Bejelölve (ajánlott) az 1–10. lépések követéséhez és azonnali gyökérok-diagnosztikához.",
       "WizardOpNewFarm": "Teljesen új SharePoint kiszolgálófarmot hoz létre (psconfig -cmd configdb -create).\nÚj konfigurációs adatbázist (SharePoint_Config) és Központi felügyelet tartalomadatbázist hoz létre a cél SQL Serveren. Használja a farm első kiszolgálóján.\n\nPélda: Új 3. módú egykiszolgálós farm kezdeti beállítása vagy egy többkiszolgálós farm első csomópontja.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Windows-hitelesítési szolgáltató a Központi felügyelethez (NTLM vagy Negotiate/Kerberos).\nAz NTLM azonnal működik SPN-ek nélkül. A Negotiate (Kerberos) erősebb biztonságot és delegálást kínál, de érvényes HTTP SPN-eket igényel az Active Directoryban.\n\nPélda: NTLM (legbiztonságosabb alapértelmezett) vagy Negotiate (Kerberos) szigorú Kerberos környezetekben.",
       "WizardSkipHelp": "Kihagyja a 'psconfig -cmd helpcollections -installall' parancsot (a beépített SharePoint súgógyűjtemények telepítését).\nKörülbelül 1–3 percet takarít meg a farm konfigurálása során. Praktikus gyors labor-újraépítéseknél; éles környezetben hagyja bejelöletlenül.\n\nPélda: Bejelölve gyors teszt virtuális gépekhez; nincs bejelölve teljes éles telepítésekhez.",
       "WizardSaveJson": "Elmenti a farm konfigurációs paramétereit egy újrahasználható JSON válaszfájlba (sp_farm_config.json) az állapotkönyvtárban.\nLehetővé teszi pontosan ugyanazok az adatbázisnevek, portok és fiókok későbbi visszatöltését a 'JSON betöltése...' gombbal.\n\nPélda: Bejelölve, ha szabványosítja az ismételhető telepítéseket fejlesztői, teszt és éles környezetek között.",
-      "AccInstall": "Telepítő fiók (Setup Account, pl. sp-install) a SharePoint telepítő, a PSConfig és a PowerShell-felügyelet futtatásához.\n\nTovábbi fiókbeállítások (az alapértelmezett AD-felhasználón túl):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos esetén: TrustedForDelegation + AES128/AES256/RC4 titkosítás (SharePoint OU).\n• Windows-csoportok: helyi Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows-bejelentkezés + dbcreator és securityadmin szerepkörök (a 3. módú laborban sysadmin is).\n• SharePoint: alapértelmezett elsődleges webhelygyűjtemény-rendszergazda a gyökérwebhelyhez (tartsa elkülönítve az IIS alkalmazáskészletektől).\n\nPélda: SPFARM\\sp-install (3. mód) vagy CORP\\sp-install (1. mód).",
+      "AccInstall": "Telepítő fiók (Setup Account, pl. sp-installer) a SharePoint telepítő, a PSConfig és a PowerShell-felügyelet futtatásához.\n\nTovábbi fiókbeállítások (az alapértelmezett AD-felhasználón túl):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos esetén: TrustedForDelegation + AES128/AES256/RC4 titkosítás (SharePoint OU).\n• Windows-csoportok: helyi Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows-bejelentkezés + dbcreator és securityadmin szerepkörök (a 3. módú laborban sysadmin is).\n• SharePoint: alapértelmezett elsődleges webhelygyűjtemény-rendszergazda a gyökérwebhelyhez (tartsa elkülönítve az IIS alkalmazáskészletektől).\n\nPélda: SPFARM\\sp-installer (3. mód) vagy CORP\\sp-installer (1. mód).",
       "AccAppPool": "IIS webalkalmazás-készlet identitása (pl. sp-apppool), amely a végfelhasználói SharePoint webhelyeket kiszolgáló w3wp.exe feldolgozó folyamatokat futtatja.\n\nTovábbi fiókbeállítások (az alapértelmezett AD-felhasználón túl):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos esetén: TrustedForDelegation, AES128/AES256/RC4, valamint HTTP/<állomás> + HTTP/<állomás>.<tartomány> SPN-ek (SharePoint OU).\n• Windows-csoportok: WSS_WPG, Performance Monitor Users, Performance Log Users (kifejezetten kizárva az Administrators és WSS_ADMIN_WPG csoportokból).\n• SQL Server: Windows-bejelentkezés (CONNECT SQL az 1. módban; sysadmin a 3. módú laborban) + db_owner a tartalomadatbázisokon (a SharePoint adja meg).\n• SharePoint: felügyelt fiókként (SPManagedAccount) regisztrálva.\n\nPélda: SPFARM\\sp-apppool (elkülöníti a webes tartalomfolyamatokat a farm-rendszergazdai jogosultságoktól).",
       "AccServices": "SharePoint szolgáltatásalkalmazás-készlet identitása (pl. sp-services) az MMS, Secure Store, BDC, App Management és User Profile Service futtatásához.\n\nTovábbi fiókbeállítások (az alapértelmezett AD-felhasználón túl):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos esetén: TrustedForDelegation + AES128/AES256/RC4 titkosítás (SharePoint OU).\n• Windows-csoportok: WSS_WPG, Performance Monitor Users, Performance Log Users (kifejezetten kizárva az Administrators és WSS_ADMIN_WPG csoportokból).\n• SQL Server: Windows-bejelentkezés (CONNECT SQL az 1. módban; sysadmin a 3. módú laborban).\n• SharePoint: felügyelt fiókként regisztrálva a 'SharePoint Web Services Default' készlethez.\n\nPélda: SPFARM\\sp-services (ajánlott elkülönítés az sp-apppool és sp-farm fiókoktól).",
       "AccSearch": "Dedikált SharePoint Search szolgáltatásfiók (pl. sp-search) az OSearch / Host Controller szolgáltatásokhoz és a Search alkalmazáskészlethez.\n\nTovábbi fiókbeállítások (az alapértelmezett AD-felhasználón túl):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos esetén: TrustedForDelegation + AES128/AES256/RC4 titkosítás (SharePoint OU).\n• Windows-csoportok: WSS_WPG, Performance Monitor Users, Performance Log Users (kifejezetten kizárva az Administrators és WSS_ADMIN_WPG csoportokból).\n• SQL Server: Windows-bejelentkezés (CONNECT SQL az 1. módban; sysadmin a 3. módú laborban).\n• SharePoint: felügyelt fiókként regisztrálva, hozzárendelve a Search Service-hez és a 'SharePoint Search Service Pool' készlethez.\n\nPélda: SPFARM\\sp-search (elkülöníti a keresési terhelést a többi szolgáltatásalkalmazástól).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Felhasználói hitelesítési mód az új webalkalmazáshoz.\n• Claims NTLM — ajánlott szabvány (azonnal működik SPN-ek nélkül).\n• Claims Kerberos (Negotiate) — legerősebb biztonság és delegálás, HTTP SPN-eket igényel.\n• Classic NTLM — örökölt mód kizárólag SP 2010 esetén.\n\nPélda: Claims NTLM (leggyakoribb) vagy Claims Kerberos Kerberosra konfigurált tartományokban.",
       "WizardWaDb": "Az SQL Server tartalomadatbázisának neve, amely a webalkalmazás összes dokumentumát, listáját és oldalát tárolja.\n\nPélda: WSS_Content (alapértelmezett), WSS_Content_Intranet vagy SP_Content_Portal80.",
       "WizardSiteTitle": "A gyökér webhelygyűjtemény megjelenítési címe a portál fejlécében és a böngészőfülön.\nKésőbb bármikor módosítható a Webhelybeállításokban.\n\nPélda: SharePoint Intranet, Vállalati portál vagy SP2013 Labor.",
-      "WizardSiteAdmin1": "Elsődleges webhelygyűjtemény-rendszergazda teljes körű vezérléssel az új gyökérwebhely felett.\nÁltalában a telepítő fiók (sp-install) vagy egy nevesített SharePoint-rendszergazda TARTOMÁNY\\felhasználó formátumban.\n\nPélda: SPFARM\\sp-install vagy CORP\\kovacs.janos.",
+      "WizardSiteAdmin1": "Elsődleges webhelygyűjtemény-rendszergazda teljes körű vezérléssel az új gyökérwebhely felett.\nÁltalában a telepítő fiók (sp-installer) vagy egy nevesített SharePoint-rendszergazda TARTOMÁNY\\felhasználó formátumban.\n\nPélda: SPFARM\\sp-installer vagy CORP\\kovacs.janos.",
       "WizardSiteAdmin2": "Opcionális másodlagos (tartalék) webhelygyűjtemény-rendszergazda.\nÉles környezetben ajánlott arra az esetre, ha az elsődleges rendszergazdai fiók zárolódik vagy nem elérhető; laborokban üresen hagyható.\n\nPélda: Üres laborban, vagy SPFARM\\Administrator / CORP\\sp-admin2 éles környezetben.",
       "WizardSiteTemplate": "A gyökér webhelygyűjtemény kezdősablonja, amely meghatározza az elrendezést, a tárakat és az aktivált funkciókat.\n• STS#0 — Klasszikus csapatwebhely (minden SP 2010–SE verzión támogatott).\n• STS#3 / SITEPAGEPUBLISHING#0 — Modern sablonok (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Közzétételi portál, Dokumentumközpont, Wiki (SharePoint Server).\n\nPélda: STS#0 - Team Site (Classic) SP 2010–2016 esetén, vagy STS#3 SP 2019/SE esetén.",
       "WizardSiteLang": "Az újonnan létrehozott gyökér webhelygyűjtemény felületi nyelve (LCID).\nMegjegyzés: A kiválasztott nyelvnek már telepítve kell lennie a SharePointban (alapnyelvként vagy nyelvi csomagként), különben a webhely létrehozása sikertelen lesz.\n\nPélda: 1033 - English (en-US) (mindig elérhető) vagy 1038 - Magyar (hu-HU) a magyar nyelvi csomag telepítése után.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Az Active Directory tartomány rövid NetBIOS-neve (legfeljebb 15 karakter, nagybetűs, pontok nélkül), amelyet a TARTOMÁNY\\felhasználó bejelentkezések használnak.\nMinden módosítás automatikusan frissíti az előtagot az alábbi összes SharePoint- és SQL-fiókmezőben (függetlenül attól, mely beágyazott AD OU-kban találhatók a fiókok).\n\nPélda: SPFARM (az spfarm.local tartományhoz) vagy CORP (a corp.company.local tartományhoz).",
       "AdPromoteDc": "Telepíti az Active Directory Domain Services (AD DS) + DNS szerepköröket, és a 3. módban automatikusan tartományvezérlővé lépteti elő a kiszolgálót, ha az jelenleg munkacsoportban (WORKGROUP) van.\nCsak akkor törölje a jelölést, ha előbb kézzel kívánja csatlakoztatni a gépet egy meglévő külső AD tartományhoz.\n\nPélda: Bejelölve önálló 3. módú laborokhoz (1 automatikus újraindítást vált ki a DC előléptetés után).",
       "AdDsrmPassword": "A címtárszolgáltatások visszaállítási módjának (DSRM — Directory Services Restore Mode) rendszergazdai jelszava, amely a tartományvezérlő előléptetéséhez szükséges.\nCsak AD-helyreállítási indításkor használatos (elkülönül a normál tartományi bejelentkezésektől). Meg kell felelnie a Windows összetettségi szabályainak (8+ karakter, kis-/nagybetű, szám, szimbólum).\n\nPélda: Pa$$w0rd (laborban) vagy erős, széfben tárolt helyreállítási jelszó.",
-      "AccountsPassword": "Az AD szolgáltatásfiókok (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) létrehozásakor használt és a farmkonfigurációnak átadott kezdeti jelszó.\nÉles környezetben állítson be egyedi jelszavakat fiókonként, vagy használjon gMSA-t, ahol támogatott.\n\nPélda: q1! (alapértelmezett laborjelszó a 3. módú helyi AD-ban) vagy házirendnek megfelelő vállalati jelszó.",
+      "AccountsPassword": "Az AD szolgáltatásfiókok (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) létrehozásakor használt és a farmkonfigurációnak átadott kezdeti jelszó.\nÉles környezetben állítson be egyedi jelszavakat fiókonként, vagy használjon gMSA-t, ahol támogatott.\n\nPélda: q1! (alapértelmezett laborjelszó a 3. módú helyi AD-ban) vagy házirendnek megfelelő vállalati jelszó.",
       "UseSqlGmsa": "Beállítja az SQL Server Engine és Agent szolgáltatásokat, hogy csoportosan felügyelt szolgáltatásfiókok (gMSA, '$' végződéssel, pl. SPFARM\\sql-engine$) alatt fussanak automatikus AD jelszórotációval.\nActive Directory (WS 2012+) és KDS gyökérkulcs szükséges hozzá. Megszünteti az SQL szolgáltatásjelszavak kézi karbantartását.\n\nPélda: Engedélyezze megerősített AD környezetekben karbantartásmentes SQL-jelszavakhoz; egyszerű laborokban hagyja bejelöletlenül.",
       "SpAuthMode": "Cél Windows-hitelesítési protokoll a SharePoint webalkalmazásokhoz és a diagnosztikához.\n• NTLM — legegyszerűbb beállítás, nem igényel SPN-eket vagy delegálást.\n• Kerberos (Negotiate) — kisebb DC-terhelés és kétlépcsős (double-hop) delegálás támogatása SQL/BI felé, HTTP SPN-eket igényel.\n\nPélda: NTLM gyors beállításhoz, vagy Kerberos (Negotiate) delegált BI/SQL kapcsolatok használatakor.",
       "SqlAuthMode": "Cél hitelesítési protokoll a SharePoint és az SQL Server közötti kapcsolatokhoz.\nKerberos beállítás esetén az eszköz ellenőrzi/regisztrálja az MSSQLSvc SPN-eket az sql-engine fiókon, és megvizsgálja az SQL sys.dm_exec_connections nézetben az auth_scheme = KERBEROS értéket.\n\nPélda: NTLM (ugyanazon a kiszolgálón futó helyi SQL esetén) vagy Kerberos (távoli tartományi SQL kiszolgálókhoz ajánlott).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "A SharePoint nyelvi csomagok bejelölhető listája.\nKattintson bármely sorra az adott nyelvi csomag és a hozzá tartozó nyelvi ellenőrző eszközök (Proofing Tools) letöltésének ki- vagy bekapcsolásához.\n\nPélda: Jelölje be a Magyar (hu-HU) és Német (de-DE) csomagot, majd kattintson az 'Alkalmaz és bezár' gombra.",
       "ElevAdminUser": "Helyi rendszergazdai jogosultsággal rendelkező fióknév, amely a telepítő folyamat jogosultságának emelésére (UAC) szolgál.\nTámogatja a helyi (.\\Administrator) és a tartományi (TARTOMÁNY\\felhasználó) formátumot is.\n\nPélda: .\\Administrator (helyi rendszergazda) vagy SPFARM\\Administrator (tartományi rendszergazda).",
       "ElevAdminPass": "A fenti Windows rendszergazdai fiók jelszava, kizárólag az emelt jogosultságú folyamat elindításához használva.\n\nPélda: A helyi Administrator fiók jelszava (pl. q1! labor virtuális gépen).",
-      "SharePointAdOu": "Cél Active Directory szervezeti egység (OU), ahol az ÚJ SharePoint szolgáltatásfiókok (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) létrejönnek.\nTámogat tetszőleges mélységben beágyazott OU-útvonalakat (pl. OU=SharePoint,OU=ServiceAccounts) vagy teljes DN-eket. A meglévő fiókokat a teljes tartományi részfában megkeresi, és soha nem helyezi át az aktuális OU-jukból vagy biztonsági csoportjaikból.\n\nPélda: OU=SharePoint,OU=ServiceAccounts vagy OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Cél Active Directory szervezeti egység (OU), ahol az ÚJ SharePoint szolgáltatásfiókok (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl) létrejönnek.\nTámogat tetszőleges mélységben beágyazott OU-útvonalakat (pl. OU=SharePoint,OU=ServiceAccounts) vagy teljes DN-eket. A meglévő fiókokat a teljes tartományi részfában megkeresi, és soha nem helyezi át az aktuális OU-jukból vagy biztonsági csoportjaikból.\n\nPélda: OU=SharePoint,OU=ServiceAccounts vagy OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Különálló Active Directory szervezeti egység (OU) vagy tároló az ÚJ SQL Server szolgáltatásfiókok számára (sql-engine / sql-agent, normál vagy gMSA) — függetlenül a SharePoint-fiókoktól.\nTámogatja a beágyazott OU-kat és a beépített gMSA tárolót (CN=Managed Service Accounts). A bármely OU-ban már létező SQL-fiókokat a teljes tartományi részfa keresés automatikusan megtalálja.\n\nPélda: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra vagy CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Megnyitja a dedikált konfigurációs ablakot az Active Directory tartományhoz (FQDN, NetBIOS, különálló beágyazott OU-k a SharePoint és SQL számára), az összes szolgáltatásfiókhoz (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), jelszavakhoz, farm biztonsági kifejezéshez és NTLM / Kerberos (SPN) diagnosztikához.\n\nPélda: Kattintson telepítés előtt az 1. vagy 3. módban az AD-tartomány, az OU-útvonalak, a fióknevek/jelszavak testreszabásához, az SQL gMSA engedélyezéséhez vagy a Kerberosra váltáshoz.",
-      "AccKerbBtnVerify": "Csak olvasható diagnosztikai ellenőrzést futtat (NEM végez módosítást az AD-ban, az SQL-ben, a beállításjegyzékben vagy konfigurációs fájlokban) az aktuális űrlapértékekkel, és fent [PASS]/[WARN]/[FAIL] jelentést jelenít meg.\n\nEllenőrzi:\n• AD-tartomány, DNS, AD DS/DNS funkciók (3. mód) és KDS gyökérkulcs (gMSA),\n• mind a 8 fiók létezése, engedélyezett állapota és jelszavas bejelentkezése az AD-ban (plusz helyi rendszergazdai jog az sp-install fiókon és annak hiánya az sp-crawl fiókon),\n• DisableLoopbackCheck, élő SQL-kapcsolat és SQL-szerepkörök (dbcreator/securityadmin/sysadmin),\n• SPN-ek (MSSQLSvc/*, HTTP/*), duplikált SPN-ek (setspn -X) és élő SQL auth_scheme (NTLM/KERBEROS).\n\nPélda: Kattintson fiókok, jelszavak szerkesztése vagy Kerberosra váltás után, hogy mentés előtt ellenőrizze, mi felel meg és mi hiányzik.",
-      "AccKerbBtnProvision": "Elmenti az aktuális konfigurációt a sp_accounts_config.json fájlba, azonnal kiépíti a Windows/AD/SQL beállításokat, majd automatikusan újrafuttatja a teljes ellenőrzést (az ablak nyitva marad).\n\nVégrehajtott műveletek:\n• Beállításjegyzék: beállítja a DisableLoopbackCheck=1 és DisableStrictNameChecking=1 értékeket,\n• AD (tartományhoz csatlakoztatva): létrehozza a hiányzó KDS gyökérkulcsot (gMSA/DC), a hiányzó OU-kat, szolgáltatásfiókokat vagy SQL gMSA fiókokat, valamint a Kerberos-delegálást/titkosítást (az sp-crawl kivételével); a meglévő fiókok az eredeti OU-jukban maradnak,\n• Windows-csoportok: hozzáadja az sp-install és sp-farm fiókot az Administrators csoporthoz, a jogosult SP-fiókokat pedig a WSS_WPG/WSS_ADMIN_WPG csoportokhoz,\n• SPN-ek és SQL: regisztrálja az MSSQLSvc/* és HTTP/* (Kerberos) SPN-eket, és ha az SQL elérhető — létrehozza a bejelentkezéseket és megadja a szerepköröket (dbcreator/securityadmin; 3. módban sysadmin is).\n\nMunkacsoportban (WORKGROUP) csak a konfigurációt menti (a DC előléptetés és kiépítés a 3. mód 1. lépésében fut le). A 2. módban le van tiltva.\n\nPélda: Kattintson tartományhoz csatlakozott kiszolgálón (1. mód, vagy 3. mód DC előléptetés után) a hiányzó AD-fiókok, SPN-ek és SQL-bejelentkezések azonnali létrehozásához.",
+      "BtnAccountsKerberos": "Megnyitja a dedikált konfigurációs ablakot az Active Directory tartományhoz (FQDN, NetBIOS, különálló beágyazott OU-k a SharePoint és SQL számára), az összes szolgáltatásfiókhoz (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), jelszavakhoz, farm biztonsági kifejezéshez és NTLM / Kerberos (SPN) diagnosztikához.\n\nPélda: Kattintson telepítés előtt az 1. vagy 3. módban az AD-tartomány, az OU-útvonalak, a fióknevek/jelszavak testreszabásához, az SQL gMSA engedélyezéséhez vagy a Kerberosra váltáshoz.",
+      "AccKerbBtnVerify": "Csak olvasható diagnosztikai ellenőrzést futtat (NEM végez módosítást az AD-ban, az SQL-ben, a beállításjegyzékben vagy konfigurációs fájlokban) az aktuális űrlapértékekkel, és fent [PASS]/[WARN]/[FAIL] jelentést jelenít meg.\n\nEllenőrzi:\n• AD-tartomány, DNS, AD DS/DNS funkciók (3. mód) és KDS gyökérkulcs (gMSA),\n• mind a 8 fiók létezése, engedélyezett állapota és jelszavas bejelentkezése az AD-ban (plusz helyi rendszergazdai jog az sp-installer fiókon és annak hiánya az sp-crawl fiókon),\n• DisableLoopbackCheck, élő SQL-kapcsolat és SQL-szerepkörök (dbcreator/securityadmin/sysadmin),\n• SPN-ek (MSSQLSvc/*, HTTP/*), duplikált SPN-ek (setspn -X) és élő SQL auth_scheme (NTLM/KERBEROS).\n\nPélda: Kattintson fiókok, jelszavak szerkesztése vagy Kerberosra váltás után, hogy mentés előtt ellenőrizze, mi felel meg és mi hiányzik.",
+      "AccKerbBtnProvision": "Elmenti az aktuális konfigurációt a sp_accounts_config.json fájlba, azonnal kiépíti a Windows/AD/SQL beállításokat, majd automatikusan újrafuttatja a teljes ellenőrzést (az ablak nyitva marad).\n\nVégrehajtott műveletek:\n• Beállításjegyzék: beállítja a DisableLoopbackCheck=1 és DisableStrictNameChecking=1 értékeket,\n• AD (tartományhoz csatlakoztatva): létrehozza a hiányzó KDS gyökérkulcsot (gMSA/DC), a hiányzó OU-kat, szolgáltatásfiókokat vagy SQL gMSA fiókokat, valamint a Kerberos-delegálást/titkosítást (az sp-crawl kivételével); a meglévő fiókok az eredeti OU-jukban maradnak,\n• Windows-csoportok: hozzáadja az sp-installer és sp-farm fiókot az Administrators csoporthoz, a jogosult SP-fiókokat pedig a WSS_WPG/WSS_ADMIN_WPG csoportokhoz,\n• SPN-ek és SQL: regisztrálja az MSSQLSvc/* és HTTP/* (Kerberos) SPN-eket, és ha az SQL elérhető — létrehozza a bejelentkezéseket és megadja a szerepköröket (dbcreator/securityadmin; 3. módban sysadmin is).\n\nMunkacsoportban (WORKGROUP) csak a konfigurációt menti (a DC előléptetés és kiépítés a 3. mód 1. lépésében fut le). A 2. módban le van tiltva.\n\nPélda: Kattintson tartományhoz csatlakozott kiszolgálón (1. mód, vagy 3. mód DC előléptetés után) a hiányzó AD-fiókok, SPN-ek és SQL-bejelentkezések azonnali létrehozásához.",
       "AccKerbBtnSave": "Elmenti az ablak összes beállítását (AD-tartomány, OU-k, mind a 8 fiók, jelszavak, farm biztonsági kifejezés, gMSA, NTLM/Kerberos módok, SQL-példány és webes állomásnév) a config\\state\\sp_accounts_config.json fájlba, frissíti a fő telepítőablakot, majd bezárja ezt a párbeszédpanelt.\n\nAz 'AD-fiókok, SPN-ek és SQL létrehozása' gombbal ellentétben jelenleg NEM módosítja az AD-t, az SQL-t vagy a beállításjegyzéket — a mentett értékeket a következő telepítési lépések (AD DS, SQL, PSConfig) automatikusan alkalmazzák. A 2. módban (Önálló) le van tiltva.\n\nPélda: Kattintson 3. módban a telepítés megkezdése előtt (még WORKGROUP-ban) vagy 1. módban, ha az AD/SQL fiókok már léteznek, és csak menteni szeretné őket a telepítő számára.",
       "AccKerbBtnCancel": "Bezárja a fiókkonfigurációs ablakot az űrlapmezőkben végzett nem mentett módosítások mentése és a fő telepítőablak mezőinek frissítése nélkül.\n\nMegjegyzés: Ha korábban már rákattintott az 'AD-fiókok, SPN-ek és SQL létrehozása' gombra, az a konfiguráció már mentésre került, és az AD-ban/SQL-ben/beállításjegyzékben már végrehajtott módosítások nem vonódnak vissza.\n\nPélda: Kattintson csak olvasható megtekintésből való kilépéshez (pl. 2. mód Önálló) vagy véletlen fióknév- és jelszómódosítások elvetéséhez.",
       "AccKerbChkRelaxPwd": "Kifejezetten elszigetelt 3. módú laborhoz (helyi AD DS tartományvezérlő) szánt opcionális beállítás. Bejelölése esetén a telepítő enyhítheti a helyi DC alapértelmezett tartományi jelszóházirendjét, ha a megadott szolgáltatásfiók-jelszó nem felel meg az AD-összetettségnek. Biztonsági okokból alapértelmezés szerint le van tiltva, és az 1. módban (meglévő éles tartomány) véglegesen blokkolt.\n\nPélda: Hagyja bejelöletlenül erős jelszóval (pl. Pa$$w0rd!2026), vagy engedélyezze kifejezetten csak eldobható 3. módú labor virtuális gépen.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Biztonsági frissítés az UEFI Secure Boot DBX visszavonási adatbázishoz Windows Server 2012 R2 rendszeren. Megakadályozza az ismert sebezhető rendszerbetöltők futtatását a rendszerindítás során.",
       "kb5031419": "Utolsó havi biztonsági és minőségi összegző csomag Windows Server 2012 R2 rendszerhez. Összegző biztonsági és megbízhatósági javításokat telepít a rendszermag, az IIS, az SMB, a Kerberos és az alapvető Windows-szolgáltatások számára.",
       "kb5029915": "Biztonsági és minőségi összegző csomag a .NET Framework 3.5 keretrendszerhez Windows Server 2012 R2 rendszeren. Javítja a WIF 3.5 és az örökölt SharePoint-összetevők által használt .NET 3.5 biztonsági réseit és futásidejű hibáit.",
-      "kb5131083": "2026-11 karbantartási verem frissítése (SSU) Windows Server 2016 rendszerhez, amely frissíti a Windows karbantartási motorját (CBS). A megbízható telepítéshez a legújabb összegző frissítés előtt kell alkalmazni.",
-      "kb5131291": "2026-11 összegző frissítés Windows Server 2016 rendszerhez. Telepíti az összes kumulatív biztonsági és minőségi javítást a Windows rendszermaghoz, az IIS-hez, az AD DS-hez, a Kerberoshoz és a hálózathoz.",
+      "kb5134638": "2026-12 karbantartási verem frissítése (SSU) Windows Server 2016 rendszerhez, amely frissíti a Windows karbantartási motorját (CBS). A megbízható telepítéshez a legújabb összegző frissítés előtt kell alkalmazni.",
+      "kb5143581": "2026-12 összegző frissítés Windows Server 2016 rendszerhez. Telepíti az összes kumulatív biztonsági és minőségi javítást a Windows rendszermaghoz, az IIS-hez, az AD DS-hez, a Kerberoshoz és a hálózathoz.",
       "kb5005112": "Áthidaló karbantartási verem frissítés (Bridge SSU) Windows Server 2019 rendszerhez. Kötelező előfeltétel, amely lehetővé teszi a friss WS2019 lemezképek számára a modern összegző frissítések (LCU) telepítését.",
-      "kb5136490": "2026-11 összegző frissítés Windows Server 2019 rendszerhez. Alkalmazza az összes kumulatív biztonsági és megbízhatósági javítást a rendszermagra, az IIS-re, a Kerberosra és az Active Directoryra.",
+      "kb5143582": "2026-12 összegző frissítés Windows Server 2019 rendszerhez. Alkalmazza az összes kumulatív biztonsági és megbízhatósági javítást a rendszermagra, az IIS-re, a Kerberosra és az Active Directoryra.",
       "kb974405": "Telepíti a Windows Identity Foundation (WIF) összetevőt Windows 7 SP1 x64 rendszerre (a kiszolgálói WIF-funkció ügyfél-megfelelője). Biztosítja a SharePoint 2010/2013 által igényelt Claims-alapú hitelesítést.",
       "kb976462": "A SharePoint 2010 által igényelt WCF Data Services gyorsjavítás Windows 7 SP1 x64 rendszerhez. Lehetővé teszi a REST/OData adatszolgáltatások (ListData.svc) megfelelő működését Windows 7 fejlesztői telepítéseken.",
       "kb4490628": "2019-03 áthidaló karbantartási verem frissítés (Bridge SSU) Windows 7 SP1 x64 rendszerhez. Kötelező előfeltétel az SHA-2 kódaláírási támogatás és a későbbi összegző csomagok telepítése előtt.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Offline módban telepíti a Microsoft .NET Framework 4.8 futtatókörnyezetet. Teljes TLS 1.2 támogatást, modern API-kat biztosít a PowerShell/SSMS/SQL Server számára, valamint a SharePoint által megkövetelt frissített CLR-t.",
       "kb3191564": "Telepíti a Windows Management Framework 5.1 (PowerShell 5.1) csomagot Windows Server 2012 R2 és Windows 8.1 rendszerekre. Biztosítja a telepítő automatizálásához és a farmfelügyeleti szkriptekhez szükséges modern PowerShell-motort.",
       "kb5031003": "Utolsó biztonsági és minőségi összegző csomag a .NET Framework 4.8 keretrendszerhez Windows Server 2012 R2 rendszeren. Összegző CLR és ASP.NET biztonsági és megbízhatósági javításokat alkalmaz.",
-      "kb5127684": "2026-10 összegző frissítés a .NET Framework 4.8 keretrendszerhez Windows Server 2016 rendszeren. Frissíti a .NET 4.8 és az ASP.NET futtatókörnyezetet a legújabb biztonsági és megbízhatósági javításokkal.",
-      "kb5127685": "2026-10 összegző frissítés a .NET Framework 3.5 és 4.8 keretrendszerhez Windows Server 2019 rendszeren. Összegző biztonsági és minőségi javításokat szállít mindkét SharePoint által használt .NET futtatókörnyezethez.",
+      "kb5137295": "2026-12 összegző frissítés a .NET Framework 4.8 keretrendszerhez Windows Server 2016 rendszeren. Frissíti a .NET 4.8 és az ASP.NET futtatókörnyezetet a legújabb biztonsági és megbízhatósági javításokkal.",
+      "kb5137289": "2026-12 összegző frissítés a .NET Framework 3.5 és 4.8 keretrendszerhez Windows Server 2019 rendszeren. Összegző biztonsági és minőségi javításokat szállít mindkét SharePoint által használt .NET futtatókörnyezethez.",
       "kb4532941": "2020-01 biztonsági és minőségi összegző csomag a .NET Framework 4.8 keretrendszerhez Windows 7 SP1 x64 rendszeren. Biztonsági problémákat javít és növeli a .NET 4.8 futtatókörnyezet stabilitását.",
       "kb5020878": "2022-12 biztonsági és minőségi összegző csomag a .NET Framework 4.8 keretrendszerhez Windows 8.1 x64 rendszeren. Alkalmazza az utolsó biztonsági és minőségi javításokat a .NET 4.8 futtatókörnyezetre.",
-      "kb5136487": "2026-11 összegző frissítés Windows Server 2022 (21H2) rendszerhez. Összegző biztonsági és megbízhatósági javításokat telepít a Windows rendszermagra, az IIS-re, a Kerberosra és az Active Directoryra.",
-      "kb5127687": "2026-10 összegző frissítés a .NET Framework 3.5 és 4.8 keretrendszerhez Windows Server 2022 rendszeren. Aktuális ASP.NET és CLR biztonsági és stabilitási javításokkal frissíti mindkét .NET futtatókörnyezetet.",
+      "kb5143584": "2026-12 összegző frissítés Windows Server 2022 (21H2) rendszerhez. Összegző biztonsági és megbízhatósági javításokat telepít a Windows rendszermagra, az IIS-re, a Kerberosra és az Active Directoryra.",
+      "kb5137287": "2026-12 összegző frissítés a .NET Framework 3.5 és 4.8 keretrendszerhez Windows Server 2022 rendszeren. Aktuális ASP.NET és CLR biztonsági és stabilitási javításokkal frissíti mindkét .NET futtatókörnyezetet.",
       "kb5066791": "2025-10 összegző frissítés a Windows 10 22H2 x64 verzióhoz. A Windows 10 kliens operációs rendszert a legfrissebb biztonsági és megbízhatósági javítási szintre hozza.",
       "kb5066135": "2025-10 összegző frissítés a .NET Framework 3.5 és 4.8 keretrendszerhez Windows 10 22H2 x64 rendszeren. Összegző biztonsági és minőségi javításokat szállít a .NET futtatókörnyezetekhez.",
       "kb5043080": "2024-09 ellenőrzőpont összegző frissítés (Checkpoint Cumulative Update) Windows 24H2 (WS2025 / Windows 11) rendszerhez. Kötelező kiindulási ellenőrzőpont a későbbi 24H2 összegző frissítések telepítése előtt.",
-      "kb5136489": "2026-11 összegző frissítés Windows Server 2025 (24H2) rendszerhez. Összegző biztonsági és minőségi javításokat telepít az IIS, az AD DS, a hálózat és az operációs rendszer magja számára.",
-      "kb5132061": "2026-11 összegző frissítés Windows 11 (24H2 / 25H2) x64 rendszerhez. Összegző biztonsági és megbízhatósági fejlesztéseket alkalmaz a kliens operációs rendszerre.",
-      "kb5127690": "2026-10 összegző frissítés a .NET Framework 3.5 és 4.8.1 keretrendszerhez Windows Server 2025 / Windows 11 24H2 rendszeren. Aktuális biztonsági és megbízhatósági javításokkal frissíti mindkét .NET futtatókörnyezetet.",
+      "kb5143580": "2026-12 összegző frissítés Windows Server 2025 (24H2) rendszerhez. Összegző biztonsági és minőségi javításokat telepít az IIS, az AD DS, a hálózat és az operációs rendszer magja számára.",
+      "kb5143579": "2026-12 összegző frissítés Windows 11 (24H2 / 25H2) x64 rendszerhez. Összegző biztonsági és megbízhatósági fejlesztéseket alkalmaz a kliens operációs rendszerre.",
+      "kb5137282": "2026-12 összegző frissítés a .NET Framework 3.5 és 4.8.1 keretrendszerhez Windows Server 2025 / Windows 11 24H2 rendszeren. Aktuális biztonsági és megbízhatósági javításokkal frissíti mindkét .NET futtatókörnyezetet.",
       "prep-7zip": "Kibontja a hordozható 7-Zip archiváló segédprogramot (7z.exe) az InstallersUnpacked\\7zip mappába. A következő előkészítési lépések erre támaszkodnak az ISO-képek, önkibontó EXE-csomagok és CAB-archívumok kicsomagolásához.",
       "prereq-sqlncli-2008r2": "Telepíti a Microsoft SQL Server 2008 R2 SP3 Native Client illesztőprogramot TLS 1.2 támogatással (KB4057113). A SharePoint 2010 igényli az SQL Server adatbázisokkal való biztonságos kommunikációhoz.",
       "prereq-sqlclr-2008r2": "Telepíti az SQL Server 2008 R2 SP3 System CLR Types csomagot (SQL geometry, geography és hierarchyid adattípusok). Kötelező előfeltétel a SharePoint 2010 jelentéskészítő és BI-összetevőihez.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Telepíti az AppFabric 1.1 Cumulative Update 7 (KB3092423) frissítését. A Microsoft legújabb AppFabric összegző csomagja, amely kijavítja a memóriaszivárgásokat, a Distributed Cache lefagyásait és a fürtmegbízhatósági hibákat.",
       "prereq-appfabric-hf": "Telepíti az AppFabric 1.1 .NET 4.6+ Garbage Collection gyorsjavítást (KB3199763). Megelőzi a Distributed Cache szolgáltatás összeomlását és elakadását .NET Framework 4.6 vagy 4.8 futtatásakor.",
       "prereq-vcredist2012": "Telepíti a Microsoft Visual C++ 2012 Update 4 Redistributable (x64) csomagot. A SharePoint Server 2016 és 2019 natív C++ összetevői (köztük a kereső- és indexelőmotorok) igénylik.",
-      "prereq-vcredist-v14": "Telepíti a legújabb egységes Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37029.0) csomagot. Teljes mértékben visszafelé kompatibilis v14 futtatókörnyezet, amely a régi VC++ 2015/2017/2019/2022 csomagokat váltja ki SharePoint Server 2016, 2019 és SE alatt aktuális biztonsági javításokkal és SQL Server ütközések nélkül.",
+      "prereq-vcredist-v14": "Telepíti a legújabb egységes Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37025.0) csomagot. Teljes mértékben visszafelé kompatibilis v14 futtatókörnyezet, amely a régi VC++ 2015/2017/2019/2022 csomagokat váltja ki SharePoint Server 2016, 2019 és SE alatt aktuális biztonsági javításokkal és SQL Server ütközések nélkül.",
       "install-adds-environment": "Konfigurálja a 3. módú Active Directory környezetet: új AD DS + DNS erdő tartományvezérlőjévé lépteti elő a kiszolgálót, létrehozza a KDS gyökérkulcsot (gMSA-hoz), létrehozza a SharePoint/SQL OU-kat és szolgáltatásfiókokat, valamint regisztrálja a Kerberos SPN-eket.",
       "prep-sql-installer": "Kibontja a letöltött Microsoft SQL Server telepítő adathordozót vagy ISO-t az InstallersUnpacked mappába, előkészítve a fájlokat a helyi SHAREPOINT példány felügyelet nélküli telepítéséhez.",
       "sql-install": "Felügyelet nélküli telepítést hajt végre a helyi Microsoft SQL Server példányhoz (SHAREPOINT) a létrehozott SETUP.INI alapján (Latin1_General_CI_AS_KS_WS rendezési sorrend, engedélyezett TCP/IP, konfigurált szolgáltatásfiókok és opcionális SQL Agent).",

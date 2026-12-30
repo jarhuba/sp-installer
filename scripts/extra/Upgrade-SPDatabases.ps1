@@ -3,10 +3,11 @@
     Upgrades all SharePoint databases that have the NeedsUpgrade flag set.
 
 .DESCRIPTION
-    Queries the SharePoint farm for databases where NeedsUpgrade is True, prompts for console
-    confirmation with live language switching [L] (unless -Force is specified), runs
-    Upgrade-SPContentDatabase (for content databases) or $db.Upgrade($true) (for service/config
-    databases), and triggers Upgrade-SPFarm if required.
+    Queries the SharePoint farm for databases where NeedsUpgrade / NeedsUpgradeIncludeChildren is True
+    or IsBackwardsCompatible is False, prompts for console confirmation with live language switching [L]
+    (unless -Force is specified), runs Upgrade-SPContentDatabase (for content databases) and
+    psconfig.exe -cmd upgrade -inplace b2b -wait -force / Upgrade-SPFarm (for service/config databases,
+    avoiding raw SPDatabase.Upgrade calls which fail in the global upgrade session).
 
 .PARAMETER Force
     Skips the interactive confirmation prompt and upgrades all flagged databases immediately.
@@ -74,7 +75,7 @@ Write-Host " SHAREPOINT DATABASE UPGRADE" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 
 try {
-    $databases = @(Get-SPDatabase -ErrorAction Stop | Where-Object { $_.NeedsUpgrade -or $_.NeedsUpgradeIncludeChildren })
+    $databases = @(Get-SPDatabase -ErrorAction Stop | Where-Object { $_.NeedsUpgrade -or $_.NeedsUpgradeIncludeChildren -or ([string]$_.IsBackwardsCompatible -eq 'False') })
 } catch {
     Write-Host "[ERROR] Failed to retrieve database list: $($_.Exception.Message)" -ForegroundColor Red
     exit 1
@@ -87,7 +88,7 @@ if ($databases.Count -eq 0) {
 
 Write-Host "`nFound $($databases.Count) database(s) requiring upgrade:" -ForegroundColor Yellow
 foreach ($db in $databases) {
-    Write-Host "  - $($db.Name) [Type: $($db.Type), NeedsUpgrade=$($db.NeedsUpgrade), Children=$($db.NeedsUpgradeIncludeChildren)]" -ForegroundColor Gray
+    Write-Host "  - $($db.Name) [Type: $($db.Type), NeedsUpgrade=$($db.NeedsUpgrade), Children=$($db.NeedsUpgradeIncludeChildren), BackwardsCompatible=$($db.IsBackwardsCompatible)]" -ForegroundColor Gray
 }
 
 if (-not $Force) {
@@ -106,20 +107,83 @@ if (-not $Force) {
 
 $successCount = 0
 $failCount = 0
+$nonContentDbs = New-Object System.Collections.ArrayList
 
 foreach ($db in $databases) {
-    Write-Host "`nUpgrading database: $($db.Name)..." -ForegroundColor Cyan
-    try {
-        if ($db -is [Microsoft.SharePoint.Administration.SPContentDatabase]) {
+    if ($db -is [Microsoft.SharePoint.Administration.SPContentDatabase]) {
+        Write-Host "`nUpgrading content database: $($db.Name)..." -ForegroundColor Cyan
+        try {
             Upgrade-SPContentDatabase -Identity $db -Confirm:$false -ErrorAction Stop | Out-Null
-        } else {
-            $db.Upgrade($true)
+            Write-Host "  -> [OK] Content database $($db.Name) upgraded successfully." -ForegroundColor Green
+            $successCount++
+        } catch {
+            Write-Host "  -> [ERROR] Failed to upgrade $($db.Name): $($_.Exception.Message)" -ForegroundColor Red
+            $failCount++
         }
-        Write-Host "  -> [OK] Database $($db.Name) upgraded successfully." -ForegroundColor Green
-        $successCount++
-    } catch {
-        Write-Host "  -> [ERROR] Failed to upgrade $($db.Name): $($_.Exception.Message)" -ForegroundColor Red
+    } else {
+        if ($db.GetType().Name -eq 'StateDatabase') {
+            try {
+                $farmDefAcctU = (Get-SPFarm -ErrorAction SilentlyContinue).DefaultServiceAccount
+                if ($farmDefAcctU -and (-not [string]::IsNullOrEmpty([string]$farmDefAcctU.Name)) -and $db.PSObject.Methods['GrantAccessToProcessIdentity']) {
+                    $db.GrantAccessToProcessIdentity([string]$farmDefAcctU.Name)
+                }
+            } catch { $null = $_ }
+            if (([string]$db.IsBackwardsCompatible -eq 'False') -and (Get-Command Initialize-SPStateServiceDatabase -ErrorAction SilentlyContinue)) {
+                try { $null = Initialize-SPStateServiceDatabase -Identity $db -ErrorAction SilentlyContinue } catch { $null = $_ }
+            }
+        }
+        $null = $nonContentDbs.Add($db)
+    }
+}
+
+if ($nonContentDbs.Count -gt 0) {
+    $ncNamesU = (($nonContentDbs | ForEach-Object { [string]$_.Name }) -join ", ")
+    Write-Host "`nUpgrading $($nonContentDbs.Count) service/system database(s) via PSConfig B2B ($ncNamesU)..." -ForegroundColor Cyan
+    $psCfgBinU = ""
+    $hiveCandList = if ($hiveInfo -and (-not [string]::IsNullOrEmpty([string]$hiveInfo.Hive))) { @([string]$hiveInfo.Hive, "16", "15", "14") } else { @("16", "15", "14") }
+    foreach ($hc in $hiveCandList) {
+        $candPath = Join-Path $env:CommonProgramFiles "Microsoft Shared\Web Server Extensions\$hc\BIN\psconfig.exe"
+        if (Test-Path -LiteralPath $candPath) {
+            $psCfgBinU = $candPath
+            break
+        }
+    }
+    if (-not [string]::IsNullOrEmpty($psCfgBinU)) {
+        & $psCfgBinU -cmd upgrade -inplace b2b -wait -force
+        if ($LASTEXITCODE -eq 0) {
+            Write-Host "  -> [OK] PSConfig B2B upgrade completed cleanly." -ForegroundColor Green
+        } else {
+            Write-Host "  -> [ERROR] PSConfig B2B upgrade exited with code $LASTEXITCODE." -ForegroundColor Red
+            $failCount++
+        }
+    } elseif (Get-Command Upgrade-SPFarm -ErrorAction SilentlyContinue) {
+        try {
+            Upgrade-SPFarm -Confirm:$false -ErrorAction Stop -Verbose
+            Write-Host "  -> [OK] Upgrade-SPFarm completed." -ForegroundColor Green
+        } catch {
+            Write-Host "  -> [ERROR] Upgrade-SPFarm failed: $($_.Exception.Message)" -ForegroundColor Red
+            $failCount++
+        }
+    } else {
+        Write-Host "  -> [ERROR] Neither psconfig.exe nor Upgrade-SPFarm is available to upgrade non-content databases." -ForegroundColor Red
         $failCount++
+    }
+    foreach ($stRemU in @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { $_.GetType().Name -eq 'StateDatabase' -and ([string]$_.IsBackwardsCompatible -eq 'False') })) {
+        try {
+            $stRemU.Provision()
+            Write-Host "  -> [OK] Re-provisioned StateDatabase schema: $($stRemU.Name)" -ForegroundColor Green
+        } catch {
+            Write-Host "  -> [WARN] Re-provisioning StateDatabase '$($stRemU.Name)': $($_.Exception.Message)" -ForegroundColor Yellow
+        }
+    }
+    $stillPendingU = @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { (-not ($_ -is [Microsoft.SharePoint.Administration.SPContentDatabase])) -and ($_.NeedsUpgrade -or $_.NeedsUpgradeIncludeChildren -or ([string]$_.IsBackwardsCompatible -eq 'False')) })
+    $upgradedNcCount = [Math]::Max(0, ($nonContentDbs.Count - $stillPendingU.Count))
+    $successCount += $upgradedNcCount
+    if ($stillPendingU.Count -gt 0) {
+        foreach ($spDb in $stillPendingU) {
+            Write-Host "  -> [WARN] Database still reports upgrade needed: $($spDb.Name)" -ForegroundColor Yellow
+        }
+        $failCount += $stillPendingU.Count
     }
 }
 

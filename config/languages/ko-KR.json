@@ -845,48 +845,48 @@
         "Name": "시스템 다시 시작 확인 (SharePoint CU 업데이트 {0} 후)",
         "Phase": "시스템 다시 시작"
       },
-      "kb5131083": {
-        "Name": "2026-11 서비스 스택 업데이트 — Windows Server 2016 x64용 SSU (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 서비스 스택 업데이트 — Windows Server 2016 x64용 SSU (KB5134638)",
         "Phase": "OS 업데이트"
       },
-      "kb5131291": {
-        "Name": "2026-11 Windows Server 2016 x64용 누적 업데이트 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Windows Server 2016 x64용 누적 업데이트 (KB5143581)",
         "Phase": "OS 업데이트"
       },
-      "kb5127684": {
-        "Name": "2026-10 Windows Server 2016 x64용 .NET Framework 4.8 누적 업데이트 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Windows Server 2016 x64용 .NET Framework 4.8 누적 업데이트 (KB5137295)",
         "Phase": "OS 업데이트"
       },
-      "kb5136490": {
-        "Name": "2026-11 Windows Server 2019 x64용 누적 업데이트 (KB5136490 — KB5131085 대체)",
+      "kb5143582": {
+        "Name": "2026-12 Windows Server 2019 x64용 누적 업데이트 (KB5143582 — KB5134640 대체)",
         "Phase": "OS 업데이트"
       },
-      "kb5127685": {
-        "Name": "2026-10 Windows Server 2019 x64용 .NET Framework 3.5 및 4.8 누적 업데이트 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Windows Server 2019 x64용 .NET Framework 3.5 및 4.8 누적 업데이트 (KB5137289 / KB5139772)",
         "Phase": "OS 업데이트"
       },
-      "kb5136487": {
-        "Name": "2026-11 Windows Server 2022 21H2 x64용 누적 업데이트 (KB5136487 — KB5131090 대체)",
+      "kb5143584": {
+        "Name": "2026-12 Windows Server 2022 21H2 x64용 누적 업데이트 (KB5143584 — KB5133464 대체)",
         "Phase": "OS 업데이트"
       },
-      "kb5127687": {
-        "Name": "2026-10 Windows Server 2022 x64용 .NET Framework 3.5 및 4.8 누적 업데이트 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Windows Server 2022 x64용 .NET Framework 3.5 및 4.8 누적 업데이트 (KB5137287)",
         "Phase": "OS 업데이트"
       },
       "kb5043080": {
         "Name": "2024-09 24H2 x64 시스템용 검사점 누적 업데이트 (KB5043080)",
         "Phase": "OS 업데이트"
       },
-      "kb5136489": {
-        "Name": "2026-11 Windows Server 2025 24H2 x64용 누적 업데이트 (KB5136489 — KB5131080 대체)",
+      "kb5143580": {
+        "Name": "2026-12 Windows Server 2025 24H2 x64용 누적 업데이트 (KB5143580 — KB5134635 대체)",
         "Phase": "OS 업데이트"
       },
-      "kb5132061": {
-        "Name": "2026-11 Windows 11 24H2 / 25H2 x64용 누적 업데이트 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Windows 11 24H2 / 25H2 x64용 누적 업데이트 (KB5143579)",
         "Phase": "OS 업데이트"
       },
-      "kb5127690": {
-        "Name": "2026-10 24H2 / 25H2 x64용 .NET Framework 3.5 및 4.8.1 누적 업데이트 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 24H2 / 25H2 x64용 .NET Framework 3.5 및 4.8.1 누적 업데이트 (KB5137282)",
         "Phase": "OS 업데이트"
       },
       "kb4490628": {
@@ -1002,6 +1002,17 @@
     "SqlDiagStep4": "4. SQL 준비 상태",
     "SqlDiagSection1Title": "1. SQL Server 매개 변수 (네트워크, 버전, 템플릿 DB 'model', MAXDOP, 병렬 처리, RAM)",
     "SqlDiagSection2Title": "2. SQL Server의 계정 및 권한 (설치 계정 및 팜 서비스 계정)",
+    "SqlDiagTabParams": "1. SQL 매개 변수 및 계정",
+    "SqlDiagTabDatabasesFmt": "2. 기존 데이터베이스 및 팜 ({0})",
+    "SqlDiagSection3Title": "SQL Server의 기존 사용자 데이터베이스(소유자 및 감지된 팜 계정)",
+    "SqlDiagColDbType": "유형",
+    "SqlDiagColDbName": "데이터베이스",
+    "SqlDiagColDbOwner": "소유자(생성자)",
+    "SqlDiagColDbAccounts": "감지된 팜 / DB 계정",
+    "SqlDiagColDbCompatSize": "호환성 / 크기",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "이 SQL Server 인스턴스에 사용자 데이터베이스가 없습니다(깨끗한 인스턴스).",
+    "SqlDiagDbNotConnected": "기존 사용자 데이터베이스, 소유자 및 팜 계정을 확인하려면 SQL Server에 연결하세요.",
     "SqlDiagColCat": "범주",
     "SqlDiagColParam": "SQL 매개 변수 / 네트워크",
     "SqlDiagColCurrent": "현재 값",
@@ -1022,6 +1033,9 @@
     "SqlDiagStatusWarn": "⚠ 경고",
     "SqlDiagStatusFail": "✕ 실패",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (자동)",
+    "SqlDiagStatusOkOpt": "✓ OK (선택)",
+    "SqlDiagStatusCheck": "? 확인 필요",
     "SqlDiagPillMode1": "[M1: FARM] 전체 / 팜",
     "SqlDiagPillMode2": "[M2: AUTO] 단독 설치",
     "SqlDiagPillMode3": "[M3: 1-SRV] 단일 서버 팜",
@@ -1036,6 +1050,19 @@
     "SqlDiagMsgApplyingFmt": "SQL Server({0})에 구성을 적용하는 중...",
     "SqlDiagMsgApplyOkFmt": "[OK] 계정 '{0}' 및 SQL 매개 변수(MAXDOP=1, model=120)를 성공적으로 구성했습니다!",
     "SqlDiagMsgApplyErrPrefix": "[X] 오류",
+    "SqlDiagTipRowHint": "ℹ 행에 마우스를 올리면 설명, SQL 적용 전 상태 및 가능한 값을 볼 수 있습니다",
+    "SqlDiagTipSecAssessment": "평가",
+    "SqlDiagTipSecBefore": "SQL 적용 전 상태",
+    "SqlDiagTipSecCurrent": "현재 값",
+    "SqlDiagTipSecApplyEffect": "SQL 적용 동작",
+    "SqlDiagTipSecPossible": "다른 가능한 값",
+    "SqlDiagTipStateChanged": "SQL 적용으로 변경됨",
+    "SqlDiagTipStateUnchanged": "변경 없음 (동일한 값 유지)",
+    "SqlDiagTipStateNotRun": "이 세션에서 아직 실행되지 않음 (초기 상태)",
+    "SqlDiagTipStateNotManaged": "SQL 적용으로 수정되지 않음",
+    "SqlDiagMsgApplyChangedFmt": "[OK] SQL 적용 완료 — 변경됨 ({0}): {1}. 행에 마우스를 올려 전/후를 비교하세요.",
+    "SqlDiagMsgApplyNoChange": "[OK] SQL 적용 완료 — 0개 변경 (선택한 모든 SQL 설정이 이미 구성되어 있습니다).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] 엔진 매개변수 변경 없이 완료됨 — MAXDOP, model, Cost/CLR 변경에는 sysadmin 권한이 필요합니다.",
     "SqlDiagProgressStep1": "단계 1/4: 네트워크, IP 주소, TCP 포트 및 SQL 클라이언트 별칭 확인 중...",
     "SqlDiagProgressStep2": "단계 2/4: SQL 버전, 'model' DB 호환성 수준(120), MAXDOP 및 병렬 처리 확인 중...",
     "SqlDiagProgressStep3": "단계 3/4: SQL Server의 계정 권한 확인 중 (dbcreator, securityadmin)...",
@@ -1322,7 +1349,7 @@
     "AccKerbColRole": "계정 역할",
     "AccKerbColAccount": "계정 (DOMAIN\\user 또는 gMSA$)",
     "AccKerbColDesc": "필요한 권한 및 용도",
-    "AccKerbRoleInstall": "설치 계정 (sp-install):",
+    "AccKerbRoleInstall": "설치 계정 (sp-installer):",
     "AccKerbDescInstall": "로컬 관리자 + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "팜 계정 (sp-farm):",
     "AccKerbDescFarm": "ConfigDB, 중앙 관리 및 SPTimerV4 서비스 계정",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "개별 [v] 선택 확인란이 있는 구성 요소 다운로드 목록입니다.\n첫 번째 열의 확인란을 전환해 특정 파일을 수동으로 포함하거나 건너뛸 수 있습니다. 행을 마우스 오른쪽 단추로 클릭하면 KB 문서를 열거나 다운로드 URL을 복사할 수 있습니다.\n\n예: 이 호스트에 SQL 관리 도구가 필요 없으면 SSMS를 수동으로 선택 해제합니다.",
       "ExtractShowAll": "아직 압축 해제가 필요한 패키지와 함께 이미 압축 해제되어 준비된 패키지도 표시합니다.\n대기 중인 준비 항목에 집중할 수 있도록 기본적으로 선택 해제되어 있습니다.\n\n예: 압축 해제된 모든 설치 관리자의 대상 폴더와 준비 상태를 점검하려면 선택하세요.",
       "AutoLogon": "Windows 업데이트, AD DS 승격 및 SharePoint 설치에 필요한 다시 시작 후 현재 Windows 계정으로 자동 로그인합니다.\n설치 중 레지스트리에 Winlogon AutoAdminLogon을 임시로 설정하고 완료되면 자동으로 정리하여 처음부터 끝까지 무인 실행을 지원합니다.\n\n예: VM에서 활성화하고(모드 3은 여러 번의 다시 시작 필요) 옆 필드에 현재 계정 암호를 입력하면 hands-free로 설치가 진행됩니다.",
-      "AutoLogonPassword": "설치 도중 다시 시작 시 AutoLogon 메커니즘에서만 사용되는 현재 로그인된 Windows 사용자의 암호입니다.\n활성 대화형 사용자의 현재 Windows 암호와 일치해야 합니다.\n\n예: sp-install 또는 Administrator의 암호(예: 랩 VM의 q1!).",
+      "AutoLogonPassword": "설치 도중 다시 시작 시 AutoLogon 메커니즘에서만 사용되는 현재 로그인된 Windows 사용자의 암호입니다.\n활성 대화형 사용자의 현재 Windows 암호와 일치해야 합니다.\n\n예: sp-installer 또는 Administrator의 암호(예: 랩 VM의 q1!).",
       "InstallStepsSelect": "설치 단계 선택 열 [v]입니다.\n실행에 포함할 단계를 선택하거나 선택 해제하세요(필수 종속 항목은 자동 선택되며 이미 완료된 단계는 건너뜁니다). [v] 열 머리글을 클릭하면 모든 단계를 한 번에 전환할 수 있습니다.\n\n예: 이 서버에 관리 도구가 필요 없으면 SSMS 또는 ULS Viewer를 선택 해제합니다.",
       "WizardRunLive": "실시간 진행률과 자동 PSCDiagnostics 오류 분석 기능으로 이 창의 탭 2 내에서 PSConfig 및 유지 관리 명령을 실시간 실행합니다.\n별도의 기존 콘솔 창에서 PSConfig.exe를 실행하려면 선택을 해제하세요.\n\n예: 선택됨(권장) — 1–10단계 진행률 추적 및 즉각적인 근본 원인 진단을 제공합니다.",
       "WizardOpNewFarm": "완전히 새로운 SharePoint 서버 팜을 생성합니다(psconfig -cmd configdb -create).\n대상 SQL Server에 새 구성 데이터베이스(SharePoint_Config)와 중앙 관리 콘텐츠 DB를 프로비전합니다. 팜의 첫 번째 서버에서 사용하세요.\n\n예: 새 모드 3 단일 서버 팜 또는 다중 서버 팜의 첫 번째 노드 초기 설정.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "중앙 관리용 Windows 인증 공급자입니다(NTLM 또는 Negotiate/Kerberos).\nNTLM은 SPN 없이 즉시 작동합니다. Negotiate(Kerberos)는 더 강력한 보안과 위임을 제공하지만 Active Directory에 유효한 HTTP SPN이 필요합니다.\n\n예: NTLM(가장 안전한 기본값) 또는 엄격한 Kerberos 환경의 Negotiate(Kerberos).",
       "WizardSkipHelp": "'psconfig -cmd helpcollections -installall'(SharePoint 기본 제공 도움말 컬렉션 설치)을 건너뜁니다.\n팜 구성 시간을 약 1–3분 단축합니다. 빠른 랩 재구축에 편리하며 프로덕션에서는 선택 해제 상태로 두세요.\n\n예: 빠른 테스트 VM에서는 선택; 전체 프로덕션 배포에서는 선택 해제.",
       "WizardSaveJson": "팜 구성 매개 변수를 상태 디렉터리의 재사용 가능한 JSON 응답 파일(sp_farm_config.json)에 저장합니다.\n나중에 'JSON 불러오기...'를 통해 동일한 DB 이름, 포트 및 계정을 다시 로드할 수 있습니다.\n\n예: 개발, 스테이징 및 프로덕션 전반에서 반복 가능한 배포를 표준화할 때 선택합니다.",
-      "AccInstall": "SharePoint 설치 프로그램, PSConfig 및 PowerShell 관리 작업 실행에 사용되는 설치 계정(Setup / Installer Account, 예: sp-install)입니다.\n\n추가 계정 설정(기본 AD 사용자 외):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos 사용 시: TrustedForDelegation + AES128/AES256/RC4 암호화(SharePoint OU).\n• Windows 그룹: 로컬 Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows 로그인 + dbcreator 및 securityadmin 역할(모드 3 랩에서는 sysadmin 포함).\n• SharePoint: 루트 사이트의 기본 주 사이트 모음 관리자(IIS AppPool과 분리 유지).\n\n예: SPFARM\\sp-install(모드 3) 또는 CORP\\sp-install(모드 1).",
+      "AccInstall": "SharePoint 설치 프로그램, PSConfig 및 PowerShell 관리 작업 실행에 사용되는 설치 계정(Setup / Installer Account, 예: sp-installer)입니다.\n\n추가 계정 설정(기본 AD 사용자 외):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos 사용 시: TrustedForDelegation + AES128/AES256/RC4 암호화(SharePoint OU).\n• Windows 그룹: 로컬 Administrators, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: Windows 로그인 + dbcreator 및 securityadmin 역할(모드 3 랩에서는 sysadmin 포함).\n• SharePoint: 루트 사이트의 기본 주 사이트 모음 관리자(IIS AppPool과 분리 유지).\n\n예: SPFARM\\sp-installer(모드 3) 또는 CORP\\sp-installer(모드 1).",
       "AccAppPool": "최종 사용자 SharePoint 사이트를 제공하는 w3wp.exe 작업자 프로세스를 실행하는 IIS 웹 응용 프로그램 풀 ID(예: sp-apppool)입니다.\n\n추가 계정 설정(기본 AD 사용자 외):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos 사용 시: TrustedForDelegation, AES128/AES256/RC4 및 HTTP/<host> + HTTP/<host>.<domain> SPN(SharePoint OU).\n• Windows 그룹: WSS_WPG, Performance Monitor Users, Performance Log Users(Administrators 및 WSS_ADMIN_WPG에서 명시적으로 제외).\n• SQL Server: Windows 로그인(모드 1에서 CONNECT SQL; 모드 3 랩에서 sysadmin) + 콘텐츠 DB의 db_owner(SharePoint에서 부여).\n• SharePoint: 관리 계정(SPManagedAccount)으로 등록.\n\n예: SPFARM\\sp-apppool(웹 콘텐츠 프로세스를 팜 관리자 권한과 격리).",
       "AccServices": "MMS, Secure Store, BDC, App Management 및 User Profile Service를 실행하는 SharePoint 서비스 응용 프로그램 풀 ID(예: sp-services)입니다.\n\n추가 계정 설정(기본 AD 사용자 외):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos 사용 시: TrustedForDelegation + AES128/AES256/RC4 암호화(SharePoint OU).\n• Windows 그룹: WSS_WPG, Performance Monitor Users, Performance Log Users(Administrators 및 WSS_ADMIN_WPG에서 명시적으로 제외).\n• SQL Server: Windows 로그인(모드 1에서 CONNECT SQL; 모드 3 랩에서 sysadmin).\n• SharePoint: 'SharePoint Web Services Default' 풀의 관리 계정으로 등록.\n\n예: SPFARM\\sp-services(sp-apppool 및 sp-farm과의 모범 사례 분리).",
       "AccSearch": "OSearch / Host Controller 서비스 및 Search 응용 프로그램 풀용 전용 SharePoint Search 서비스 계정(예: sp-search)입니다.\n\n추가 계정 설정(기본 AD 사용자 외):\n• AD: PasswordNeverExpires, CannotChangePassword; Kerberos 사용 시: TrustedForDelegation + AES128/AES256/RC4 암호화(SharePoint OU).\n• Windows 그룹: WSS_WPG, Performance Monitor Users, Performance Log Users(Administrators 및 WSS_ADMIN_WPG에서 명시적으로 제외).\n• SQL Server: Windows 로그인(모드 1에서 CONNECT SQL; 모드 3 랩에서 sysadmin).\n• SharePoint: 관리 계정으로 등록되며 Search Service 및 'SharePoint Search Service Pool'에 할당.\n\n예: SPFARM\\sp-search(검색 워크로드를 다른 서비스 응용 프로그램과 격리).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "새 웹 응용 프로그램의 사용자 인증 모드입니다.\n• Claims NTLM — 권장 표준(SPN 없이 즉시 작동).\n• Claims Kerberos (Negotiate) — 가장 강력한 보안과 위임, HTTP SPN 필요.\n• Classic NTLM — SP 2010 전용 레거시 모드.\n\n예: Claims NTLM(가장 일반적) 또는 Kerberos가 구성된 도메인의 Claims Kerberos.",
       "WizardWaDb": "이 웹 응용 프로그램의 모든 문서, 목록 및 페이지를 저장하는 SQL Server 콘텐츠 데이터베이스(Content Database) 이름입니다.\n\n예: WSS_Content(기본값), WSS_Content_Intranet 또는 SP_Content_Portal80.",
       "WizardSiteTitle": "포털 머리글과 브라우저 탭에 표시되는 루트 사이트 모음의 표시 제목입니다.\n나중에 사이트 설정에서 언제든지 변경할 수 있습니다.\n\n예: SharePoint Intranet, 기업 포털 또는 SP2013 Lab.",
-      "WizardSiteAdmin1": "새 루트 사이트에 대한 모든 권한을 가진 주 사이트 모음 관리자(Primary Site Collection Administrator)입니다.\n일반적으로 설치 계정(sp-install)이나 DOMAIN\\user 형식의 지정된 SharePoint 관리자 계정입니다.\n\n예: SPFARM\\sp-install 또는 CORP\\john.doe.",
+      "WizardSiteAdmin1": "새 루트 사이트에 대한 모든 권한을 가진 주 사이트 모음 관리자(Primary Site Collection Administrator)입니다.\n일반적으로 설치 계정(sp-installer)이나 DOMAIN\\user 형식의 지정된 SharePoint 관리자 계정입니다.\n\n예: SPFARM\\sp-installer 또는 CORP\\john.doe.",
       "WizardSiteAdmin2": "선택적 보조 사이트 모음 관리자(Secondary Site Collection Administrator)입니다.\n주 관리자 계정이 잠기거나 사용할 수 없는 경우를 대비해 프로덕션에서 권장되며 랩에서는 비워 둘 수 있습니다.\n\n예: 랩에서는 비워 둠, 프로덕션에서는 SPFARM\\Administrator / CORP\\sp-admin2.",
       "WizardSiteTemplate": "레이아웃, 라이브러리 및 활성화된 기능을 정의하는 루트 사이트 모음의 시작 템플릿입니다.\n• STS#0 — 클래식 팀 사이트(SP 2010–SE 전 버전 지원).\n• STS#3 / SITEPAGEPUBLISHING#0 — 최신 템플릿(SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — 게시, 문서 센터, Wiki(SharePoint Server).\n\n예: SP 2010–2016용 STS#0 - Team Site (Classic) 또는 SP 2019/SE용 STS#3.",
       "WizardSiteLang": "새로 생성되는 루트 사이트 모음의 UI 언어(LCID)입니다.\n참고: 선택한 언어가 SharePoint에 이미 설치되어 있어야 하며(기본 언어 또는 언어 팩) 그렇지 않으면 사이트 생성이 실패합니다.\n\n예: 1033 - English (en-US)(항상 사용 가능) 또는 한국어 언어 팩 설치 후 1042 - 한국어 (ko-KR).",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "DOMAIN\\user 로그인에 사용되는 Active Directory 도메인의 짧은 NetBIOS 이름입니다(최대 15자, 대문자, 마침표 불가).\n변경하면 계정이 어떤 중첩 AD OU에 있든 관계없이 아래 모든 SharePoint 및 SQL 계정 필드의 접두사가 자동으로 업데이트됩니다.\n\n예: SPFARM(spfarm.local용) 또는 CORP(corp.company.local용).",
       "AdPromoteDc": "현재 WORKGROUP에 있는 경우 모드 3에서 Active Directory Domain Services(AD DS) + DNS를 설치하고 이 서버를 도메인 컨트롤러(DC)로 자동 승격합니다.\n기존 외부 AD 도메인에 먼저 수동으로 가입할 계획인 경우에만 선택을 해제하세요.\n\n예: 독립형 모드 3 랩에서는 선택(DC 승격 후 자동 다시 시작 1회 수행).",
       "AdDsrmPassword": "도메인 컨트롤러를 승격할 때 필요한 디렉터리 서비스 복원 모드(DSRM) 관리자 암호입니다.\nAD 복구 부팅 시에만 사용됩니다(일반 도메인 로그인과 별개). Windows 복잡성 규칙(8자 이상, 대/소문자, 숫자, 특수 문자)을 충족해야 합니다.\n\n예: Pa$$w0rd(랩) 또는 안전하게 보관된 강력한 복구 암호.",
-      "AccountsPassword": "AD 서비스 계정(sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent)을 프로비전할 때 사용되며 팜 구성에 전달되는 초기 암호입니다.\n프로덕션에서는 계정별로 고유한 암호를 설정하거나 지원되는 경우 gMSA를 사용하세요.\n\n예: q1!(모드 3 로컬 AD 기본 랩 암호) 또는 정책을 준수하는 기업 암호.",
+      "AccountsPassword": "AD 서비스 계정(sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent)을 프로비전할 때 사용되며 팜 구성에 전달되는 초기 암호입니다.\n프로덕션에서는 계정별로 고유한 암호를 설정하거나 지원되는 경우 gMSA를 사용하세요.\n\n예: q1!(모드 3 로컬 AD 기본 랩 암호) 또는 정책을 준수하는 기업 암호.",
       "UseSqlGmsa": "자동 AD 암호 순환 기능이 있는 그룹 관리 서비스 계정('$'로 끝나는 gMSA, 예: SPFARM\\sql-engine$)으로 SQL Server 엔진 및 에이전트를 실행하도록 구성합니다.\nActive Directory(WS 2012+)와 KDS 루트 키가 필요합니다. 수동 SQL 서비스 암호 관리가 필요 없어집니다.\n\n예: 보안이 강화된 AD 환경에서 무관리 SQL 암호를 위해 활성화; 간단한 랩에서는 선택 해제.",
       "SpAuthMode": "SharePoint 웹 응용 프로그램 및 진단용 대상 Windows 인증 프로토콜입니다.\n• NTLM — 가장 간단한 설정, SPN이나 위임 불필요.\n• Kerberos (Negotiate) — DC 부하를 줄이고 SQL/BI로의 이중 홉 위임을 지원, HTTP SPN 필요.\n\n예: 빠른 설정을 위한 NTLM 또는 위임된 BI/SQL 연결을 사용하는 경우 Kerberos (Negotiate).",
       "SqlAuthMode": "SharePoint에서 SQL Server로의 연결에 사용할 대상 인증 프로토콜입니다.\nKerberos로 설정하면 도구가 sql-engine의 MSSQLSvc SPN을 확인/등록하고 SQL sys.dm_exec_connections에서 auth_scheme = KERBEROS를 점검합니다.\n\n예: NTLM(동일 서버의 로컬 SQL) 또는 Kerberos(원격 도메인 SQL 서버에 권장).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "선택 가능한 SharePoint 언어 팩 목록입니다.\n행의 항목을 클릭하면 해당 언어 팩과 교정 도구(Proofing Tools)의 다운로드 포함 여부를 전환합니다.\n\n예: 한국어(ko-KR) 및 일본어(ja-JP)를 선택한 뒤 '적용 및 닫기'를 클릭하세요.",
       "ElevAdminUser": "설치 관리자 프로세스의 권한 상승(UAC)에 사용되는 로컬 관리자 권한 보유 계정 이름입니다.\n로컬(.\\Administrator) 및 도메인(DOMAIN\\user) 구문을 모두 지원합니다.\n\n예: .\\Administrator(로컬 관리자) 또는 SPFARM\\Administrator(도메인 관리자).",
       "ElevAdminPass": "위에 지정한 Windows 관리자 계정의 암호이며 권한 상승된 프로세스를 시작할 때만 사용됩니다.\n\n예: 로컬 Administrator 암호(예: 랩 VM의 q1!).",
-      "SharePointAdOu": "새 SharePoint 서비스 계정(sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl)이 생성될 대상 Active Directory 조직 구성 단위(OU)입니다.\n임의로 중첩된 OU 경로(예: OU=SharePoint,OU=ServiceAccounts) 또는 전체 DN을 지원합니다. 기존 계정은 전체 도메인 하위 트리에서 검색되며 현재 OU나 보안 그룹에서 이동되지 않습니다.\n\n예: OU=SharePoint,OU=ServiceAccounts 또는 OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "새 SharePoint 서비스 계정(sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl)이 생성될 대상 Active Directory 조직 구성 단위(OU)입니다.\n임의로 중첩된 OU 경로(예: OU=SharePoint,OU=ServiceAccounts) 또는 전체 DN을 지원합니다. 기존 계정은 전체 도메인 하위 트리에서 검색되며 현재 OU나 보안 그룹에서 이동되지 않습니다.\n\n예: OU=SharePoint,OU=ServiceAccounts 또는 OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "새 SQL Server 서비스 계정(sql-engine / sql-agent, 표준 또는 gMSA)용 별도 Active Directory 조직 구성 단위(OU) 또는 컨테이너입니다(SharePoint 계정과 독립적).\n중첩 OU와 기본 제공 gMSA 컨테이너(CN=Managed Service Accounts)를 지원합니다. 어느 OU에 있는 기존 SQL 계정이든 전체 도메인 하위 트리 검색으로 자동 검색됩니다.\n\n예: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra 또는 CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Active Directory 도메인(FQDN, NetBIOS, SharePoint 및 SQL용 개별 중첩 OU), 모든 서비스 계정(sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), 암호, 팜 암호 구문 및 NTLM / Kerberos(SPN) 진단을 위한 전용 구성 창을 엽니다.\n\n예: 모드 1 또는 모드 3에서 설치하기 전에 클릭하여 AD 도메인, OU 경로, 계정 이름/암호를 사용자 지정하거나 SQL gMSA를 활성화하거나 인증을 Kerberos로 전환합니다.",
+      "BtnAccountsKerberos": "Active Directory 도메인(FQDN, NetBIOS, SharePoint 및 SQL용 개별 중첩 OU), 모든 서비스 계정(sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), 암호, 팜 암호 구문 및 NTLM / Kerberos(SPN) 진단을 위한 전용 구성 창을 엽니다.\n\n예: 모드 1 또는 모드 3에서 설치하기 전에 클릭하여 AD 도메인, OU 경로, 계정 이름/암호를 사용자 지정하거나 SQL gMSA를 활성화하거나 인증을 Kerberos로 전환합니다.",
       "AccKerbBtnVerify": "현재 양식 값을 사용하여 읽기 전용 진단 검사를 실행하고(AD, SQL, 레지스트리 또는 구성 파일에 변경 사항을 적용하지 않음) 위에 [PASS]/[WARN]/[FAIL] 보고서를 출력합니다.\n\n검사 항목:\n• AD 도메인, DNS, AD DS/DNS 기능(모드 3) 및 KDS 루트 키(gMSA),\n• AD 전체에서 8개 계정 모두의 존재 여부, 활성 상태 및 암호 로그인(sp-install의 로컬 관리자 권한 및 sp-crawl의 비관리자 상태 포함),\n• DisableLoopbackCheck, 실시간 SQL 연결 및 SQL 역할(dbcreator/securityadmin/sysadmin),\n• SPN(MSSQLSvc/*, HTTP/*), 중복 SPN(setspn -X) 및 실시간 SQL auth_scheme(NTLM/KERBEROS).\n\n예: 계정이나 암호를 편집하거나 Kerberos로 전환한 후 저장하기 전에 통과 항목과 누락 항목을 확인하려면 클릭하세요.",
-      "AccKerbBtnProvision": "현재 구성을 sp_accounts_config.json에 저장하고, Windows/AD/SQL을 즉시 프로비전한 다음 전체 검증을 자동으로 다시 실행합니다(이 창은 열린 상태로 유지됨).\n\n수행 작업:\n• 레지스트리: DisableLoopbackCheck=1 및 DisableStrictNameChecking=1 설정,\n• AD(도메인 가입 시): 누락된 KDS 루트 키(gMSA/DC), 누락된 OU, 서비스 사용자 또는 SQL gMSA 계정, Kerberos 위임/암호화 생성(sp-crawl 제외); 기존 계정은 기존 OU 유지,\n• Windows 그룹: sp-install 및 sp-farm을 Administrators에 추가하고 해당 SP 계정을 WSS_WPG/WSS_ADMIN_WPG에 추가,\n• SPN 및 SQL: MSSQLSvc/* 및 HTTP/*(Kerberos)를 등록하며, SQL에 연결 가능한 경우 로그인을 만들고 역할(dbcreator/securityadmin; 모드 3에서는 sysadmin 포함)을 부여.\n\nWORKGROUP에서는 구성만 저장합니다(DC 승격과 프로비전은 모드 3의 1단계에서 실행). 모드 2에서는 비활성화됩니다.\n\n예: 도메인에 가입된 서버(모드 1 또는 DC 승격 후 모드 3)에서 클릭하여 누락된 AD 계정, SPN 및 SQL 로그인을 즉시 생성합니다.",
+      "AccKerbBtnProvision": "현재 구성을 sp_accounts_config.json에 저장하고, Windows/AD/SQL을 즉시 프로비전한 다음 전체 검증을 자동으로 다시 실행합니다(이 창은 열린 상태로 유지됨).\n\n수행 작업:\n• 레지스트리: DisableLoopbackCheck=1 및 DisableStrictNameChecking=1 설정,\n• AD(도메인 가입 시): 누락된 KDS 루트 키(gMSA/DC), 누락된 OU, 서비스 사용자 또는 SQL gMSA 계정, Kerberos 위임/암호화 생성(sp-crawl 제외); 기존 계정은 기존 OU 유지,\n• Windows 그룹: sp-installer 및 sp-farm을 Administrators에 추가하고 해당 SP 계정을 WSS_WPG/WSS_ADMIN_WPG에 추가,\n• SPN 및 SQL: MSSQLSvc/* 및 HTTP/*(Kerberos)를 등록하며, SQL에 연결 가능한 경우 로그인을 만들고 역할(dbcreator/securityadmin; 모드 3에서는 sysadmin 포함)을 부여.\n\nWORKGROUP에서는 구성만 저장합니다(DC 승격과 프로비전은 모드 3의 1단계에서 실행). 모드 2에서는 비활성화됩니다.\n\n예: 도메인에 가입된 서버(모드 1 또는 DC 승격 후 모드 3)에서 클릭하여 누락된 AD 계정, SPN 및 SQL 로그인을 즉시 생성합니다.",
       "AccKerbBtnSave": "이 창의 모든 설정(AD 도메인, OU, 8개 계정, 암호, 팜 암호 구문, gMSA, NTLM/Kerberos 모드, SQL 인스턴스 및 웹 호스트)을 config\\state\\sp_accounts_config.json에 저장하고 주 설치 관리자 창을 업데이트한 뒤 이 대화 상자를 닫습니다.\n\n'AD 계정, SPN 및 SQL 프로비전'과 달리 지금은 AD, SQL 또는 레지스트리에 변경을 가하지 않으며, 저장된 값은 이후 설치 단계(AD DS, SQL, PSConfig)에서 자동으로 적용됩니다. 모드 2(단독 설치)에서는 비활성화됩니다.\n\n예: 모드 3에서 설치를 시작하기 전(WORKGROUP 상태) 또는 AD/SQL 계정이 이미 존재하여 설치 관리자용으로 저장만 하려는 모드 1에서 클릭합니다.",
       "AccKerbBtnCancel": "양식 필드에서 저장하지 않은 편집 내용을 저장하지 않고 주 설치 관리자 창의 필드를 업데이트하지 않은 채 계정 구성 창을 닫습니다.\n\n참고: 이전에 'AD 계정, SPN 및 SQL 프로비전'을 이미 클릭한 경우 해당 구성은 이미 저장되었으며 AD/SQL/레지스트리에 이미 적용된 변경 사항은 롤백되지 않습니다.\n\n예: 읽기 전용 확인(예: 모드 2 단독 설치)에서 나가거나 계정 이름 및 암호의 실수 편집을 취소하려면 클릭하세요.",
       "AccKerbChkRelaxPwd": "격리된 모드 3 랩(로컬 AD DS 도메인 컨트롤러) 전용 선택 옵션입니다. 선택하면 입력한 서비스 계정 암호가 AD 복잡성을 충족하지 않을 때 설치 관리자가 로컬 DC의 기본 도메인 암호 정책을 완화할 수 있습니다. 보안을 위해 기본적으로 비활성화되어 있으며 모드 1(기존 프로덕션 도메인)에서는 영구적으로 차단됩니다.\n\n예: 강력한 암호(예: Pa$$w0rd!2026)와 함께 선택 해제 상태로 두거나 일회용 모드 3 랩 VM에서만 명시적으로 활성화하세요.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Windows Server 2012 R2의 UEFI Secure Boot DBX 해지 데이터베이스용 보안 업데이트입니다. 시스템 시작 시 알려진 취약한 부트로더의 실행을 차단합니다.",
       "kb5031419": "Windows Server 2012 R2용 최종 월간 보안 품질 롤업입니다. OS 커널, IIS, SMB, Kerberos 및 핵심 Windows 서비스 전반에 누적 보안 및 안정성 패치를 설치합니다.",
       "kb5029915": "Windows Server 2012 R2의 .NET Framework 3.5용 보안 및 품질 롤업입니다. WIF 3.5 및 레거시 SharePoint 구성 요소에서 사용하는 .NET 3.5의 보안 취약점과 런타임 버그를 패치합니다.",
-      "kb5131083": "Windows 서비스 엔진(CBS)을 업데이트하는 Windows Server 2016용 2026-11 서비스 스택 업데이트(SSU)입니다. 안정적인 설치를 위해 최신 누적 업데이트보다 먼저 적용해야 합니다.",
-      "kb5131291": "Windows Server 2016용 2026-11 누적 업데이트입니다. Windows 커널, IIS, AD DS, Kerberos 및 네트워킹에 대한 모든 누적 보안 및 품질 수정 사항을 설치합니다.",
+      "kb5134638": "Windows 서비스 엔진(CBS)을 업데이트하는 Windows Server 2016용 2026-12 서비스 스택 업데이트(SSU)입니다. 안정적인 설치를 위해 최신 누적 업데이트보다 먼저 적용해야 합니다.",
+      "kb5143581": "Windows Server 2016용 2026-12 누적 업데이트입니다. Windows 커널, IIS, AD DS, Kerberos 및 네트워킹에 대한 모든 누적 보안 및 품질 수정 사항을 설치합니다.",
       "kb5005112": "Windows Server 2019용 브리지 서비스 스택 업데이트(SSU)입니다. 새로 설치한 WS2019 이미지가 최신 누적 업데이트(LCU)를 설치할 수 있도록 하는 필수 선행 단계입니다.",
-      "kb5136490": "Windows Server 2019용 2026-11 누적 업데이트입니다. OS 커널, IIS, Kerberos 및 Active Directory 전반에 모든 누적 보안 및 안정성 개선 사항을 적용합니다.",
+      "kb5143582": "Windows Server 2019용 2026-12 누적 업데이트입니다. OS 커널, IIS, Kerberos 및 Active Directory 전반에 모든 누적 보안 및 안정성 개선 사항을 적용합니다.",
       "kb974405": "Windows 7 SP1 x64용 Windows Identity Foundation(WIF)을 설치합니다(Server WIF 기능의 클라이언트 버전). SharePoint 2010/2013에 필요한 클레임 기반 인증을 제공합니다.",
       "kb976462": "SharePoint 2010에 필요한 Windows 7 SP1 x64용 WCF Data Services 핫픽스입니다. Windows 7 개발 설치 환경에서 REST/OData 데이터 서비스(ListData.svc)가 올바르게 작동하도록 지원합니다.",
       "kb4490628": "Windows 7 SP1 x64용 2019-03 브리지 서비스 스택 업데이트(SSU)입니다. SHA-2 코드 서명 지원 및 후속 롤업을 설치하기 전에 필요한 필수 구성 요소입니다.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Microsoft .NET Framework 4.8 런타임을 오프라인으로 설치합니다. 완전한 TLS 1.2 지원, PowerShell/SSMS/SQL Server용 최신 API 및 SharePoint에 필요한 업데이트된 CLR을 제공합니다.",
       "kb3191564": "Windows Server 2012 R2 및 Windows 8.1에 Windows Management Framework 5.1(PowerShell 5.1)을 설치합니다. 설치 관리자 자동화 및 팜 관리 스크립트에 필요한 최신 PowerShell 엔진을 제공합니다.",
       "kb5031003": "Windows Server 2012 R2의 .NET Framework 4.8용 최종 보안 및 품질 롤업입니다. 누적 CLR 및 ASP.NET 보안 및 안정성 패치를 적용합니다.",
-      "kb5127684": "Windows Server 2016의 .NET Framework 4.8용 2026-10 누적 업데이트입니다. 최신 보안 및 안정성 수정 사항으로 .NET 4.8 및 ASP.NET 런타임을 업데이트합니다.",
-      "kb5127685": "Windows Server 2019의 .NET Framework 3.5 및 4.8용 2026-10 누적 업데이트입니다. SharePoint에서 사용하는 두 .NET 런타임 모두에 누적 보안 및 품질 수정 사항을 제공합니다.",
+      "kb5137295": "Windows Server 2016의 .NET Framework 4.8용 2026-12 누적 업데이트입니다. 최신 보안 및 안정성 수정 사항으로 .NET 4.8 및 ASP.NET 런타임을 업데이트합니다.",
+      "kb5137289": "Windows Server 2019의 .NET Framework 3.5 및 4.8용 2026-12 누적 업데이트입니다. SharePoint에서 사용하는 두 .NET 런타임 모두에 누적 보안 및 품질 수정 사항을 제공합니다.",
       "kb4532941": "Windows 7 SP1 x64의 .NET Framework 4.8용 2020-01 보안 및 품질 롤업입니다. 보안 문제를 패치하고 .NET 4.8 런타임 안정성을 향상합니다.",
       "kb5020878": "Windows 8.1 x64의 .NET Framework 4.8용 2022-12 보안 및 품질 롤업입니다. .NET 4.8 런타임에 최종 보안 및 품질 수정 사항을 적용합니다.",
-      "kb5136487": "Windows Server 2022(21H2)용 2026-11 누적 업데이트입니다. Windows 커널, IIS, Kerberos 및 Active Directory 전반에 누적 보안 및 안정성 패치를 설치합니다.",
-      "kb5127687": "Windows Server 2022의 .NET Framework 3.5 및 4.8용 2026-10 누적 업데이트입니다. 최신 ASP.NET 및 CLR 보안/안정성 패치로 두 .NET 런타임을 업데이트합니다.",
+      "kb5143584": "Windows Server 2022(21H2)용 2026-12 누적 업데이트입니다. Windows 커널, IIS, Kerberos 및 Active Directory 전반에 누적 보안 및 안정성 패치를 설치합니다.",
+      "kb5137287": "Windows Server 2022의 .NET Framework 3.5 및 4.8용 2026-12 누적 업데이트입니다. 최신 ASP.NET 및 CLR 보안/안정성 패치로 두 .NET 런타임을 업데이트합니다.",
       "kb5066791": "Windows 10 버전 22H2 x64용 2025-10 누적 업데이트입니다. Windows 10 클라이언트 OS를 최신 보안 및 안정성 패치 수준으로 업데이트합니다.",
       "kb5066135": "Windows 10 22H2 x64의 .NET Framework 3.5 및 4.8용 2025-10 누적 업데이트입니다. .NET 런타임에 누적 보안 및 품질 수정 사항을 제공합니다.",
       "kb5043080": "Windows 24H2(WS2025 / Windows 11)용 2024-09 체크포인트 누적 업데이트입니다. 후속 24H2 누적 업데이트를 설치하기 전에 필요한 필수 기준 체크포인트입니다.",
-      "kb5136489": "Windows Server 2025(24H2)용 2026-11 누적 업데이트입니다. IIS, AD DS, 네트워킹 및 OS 커널 전반에 누적 보안 및 품질 패치를 설치합니다.",
-      "kb5132061": "Windows 11(24H2 / 25H2) x64용 2026-11 누적 업데이트입니다. 클라이언트 OS에 누적 보안 및 안정성 개선 사항을 적용합니다.",
-      "kb5127690": "Windows Server 2025 / Windows 11 24H2의 .NET Framework 3.5 및 4.8.1용 2026-10 누적 업데이트입니다. 최신 보안 및 안정성 패치로 두 .NET 런타임을 업데이트합니다.",
+      "kb5143580": "Windows Server 2025(24H2)용 2026-12 누적 업데이트입니다. IIS, AD DS, 네트워킹 및 OS 커널 전반에 누적 보안 및 품질 패치를 설치합니다.",
+      "kb5143579": "Windows 11(24H2 / 25H2) x64용 2026-12 누적 업데이트입니다. 클라이언트 OS에 누적 보안 및 안정성 개선 사항을 적용합니다.",
+      "kb5137282": "Windows Server 2025 / Windows 11 24H2의 .NET Framework 3.5 및 4.8.1용 2026-12 누적 업데이트입니다. 최신 보안 및 안정성 패치로 두 .NET 런타임을 업데이트합니다.",
       "prep-7zip": "휴대용 7-Zip 압축 유틸리티(7z.exe)를 InstallersUnpacked\\7zip에 압축 해제합니다. 이후 준비 단계에서 ISO 이미지, 자동 압축 풀림 EXE 패키지 및 CAB 아카이브를 추출하는 데 사용합니다.",
       "prereq-sqlncli-2008r2": "TLS 1.2 지원(KB4057113)이 포함된 Microsoft SQL Server 2008 R2 SP3 Native Client를 설치합니다. SharePoint 2010이 SQL Server 데이터베이스와 안전하게 통신하는 데 필요합니다.",
       "prereq-sqlclr-2008r2": "SQL Server 2008 R2 SP3 System CLR Types(SQL geometry, geography 및 hierarchyid 데이터 형식)를 설치합니다. SharePoint 2010 보고 및 BI 구성 요소의 필수 구성 요소입니다.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "AppFabric 1.1용 누적 업데이트 7(KB3092423)을 설치합니다. 메모리 누수, Distributed Cache 중단 및 클러스터 안정성 문제를 수정하는 AppFabric용 최신 Microsoft 롤업입니다.",
       "prereq-appfabric-hf": "AppFabric 1.1 .NET 4.6+ 가비지 수집(Garbage Collection) 핫픽스(KB3199763)를 설치합니다. .NET Framework 4.6 또는 4.8에서 실행 시 Distributed Cache 서비스의 충돌 및 지연을 방지합니다.",
       "prereq-vcredist2012": "Microsoft Visual C++ 2012 Update 4 재배포 가능 패키지(x64)를 설치합니다. SharePoint Server 2016 및 2019의 네이티브 C++ 구성 요소(검색 및 인덱싱 엔진 포함)에 필요합니다.",
-      "prereq-vcredist-v14": "최신 통합 Microsoft Visual C++ v14 재배포 가능 패키지(2015–2026, x64 — 14.52.37029.0)를 설치합니다. 최신 보안 수정이 포함되고 SQL Server 충돌이 없으며 SharePoint Server 2016, 2019 및 SE용 레거시 VC++ 2015/2017/2019/2022를 대체하는 완전한 하위 호환 v14 런타임입니다.",
+      "prereq-vcredist-v14": "최신 통합 Microsoft Visual C++ v14 재배포 가능 패키지(2015–2026, x64 — 14.52.37025.0)를 설치합니다. 최신 보안 수정이 포함되고 SQL Server 충돌이 없으며 SharePoint Server 2016, 2019 및 SE용 레거시 VC++ 2015/2017/2019/2022를 대체하는 완전한 하위 호환 v14 런타임입니다.",
       "install-adds-environment": "모드 3 Active Directory 환경을 구성합니다. 이 호스트를 새 AD DS + DNS 포리스트 도메인 컨트롤러(DC)로 승격하고, KDS 루트 키(gMSA용)를 생성하며, SharePoint/SQL OU와 서비스 계정을 만들고 Kerberos SPN을 등록합니다.",
       "prep-sql-installer": "다운로드한 Microsoft SQL Server 설치 미디어 또는 ISO를 InstallersUnpacked에 추출하여 로컬 SHAREPOINT 인스턴스의 무인 설치 파일을 준비합니다.",
       "sql-install": "생성된 SETUP.INI(Latin1_General_CI_AS_KS_WS 데이터 정렬, TCP/IP 활성화, 구성된 서비스 계정 및 선택적 SQL 에이전트)를 사용하여 로컬 Microsoft SQL Server 인스턴스(SHAREPOINT)의 무인 설치를 실행합니다.",

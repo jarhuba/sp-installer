@@ -830,48 +830,48 @@
         "Name": "Comprobación de reinicio do sistema (tras a actualización acumulativa CU de SharePoint {0})",
         "Phase": "Reinicio do sistema"
       },
-      "kb5131083": {
-        "Name": "Actualización da pila de servizo 2026-11 — SSU para Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "Actualización da pila de servizo 2026-12 — SSU para Windows Server 2016 x64 (KB5134638)",
         "Phase": "Actualizacións do OS"
       },
-      "kb5131291": {
-        "Name": "Actualización acumulativa 2026-11 para Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "Actualización acumulativa 2026-12 para Windows Server 2016 x64 (KB5143581)",
         "Phase": "Actualizacións do OS"
       },
-      "kb5127684": {
-        "Name": "Actualización acumulativa 2026-10 para .NET Framework 4.8 en Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "Actualización acumulativa 2026-12 para .NET Framework 4.8 en Windows Server 2016 x64 (KB5137295)",
         "Phase": "Actualizacións do OS"
       },
-      "kb5136490": {
-        "Name": "Actualización acumulativa 2026-11 para Windows Server 2019 x64 (KB5136490 — substitúe a KB5131085)",
+      "kb5143582": {
+        "Name": "Actualización acumulativa 2026-12 para Windows Server 2019 x64 (KB5143582 — substitúe a KB5134640)",
         "Phase": "Actualizacións do OS"
       },
-      "kb5127685": {
-        "Name": "Actualización acumulativa 2026-10 para .NET Framework 3.5 e 4.8 en Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "Actualización acumulativa 2026-12 para .NET Framework 3.5 e 4.8 en Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "Actualizacións do OS"
       },
-      "kb5136487": {
-        "Name": "Actualización acumulativa 2026-11 para Windows Server 2022 21H2 x64 (KB5136487 — substitúe a KB5131090)",
+      "kb5143584": {
+        "Name": "Actualización acumulativa 2026-12 para Windows Server 2022 21H2 x64 (KB5143584 — substitúe a KB5133464)",
         "Phase": "Actualizacións do OS"
       },
-      "kb5127687": {
-        "Name": "Actualización acumulativa 2026-10 para .NET Framework 3.5 e 4.8 en Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "Actualización acumulativa 2026-12 para .NET Framework 3.5 e 4.8 en Windows Server 2022 x64 (KB5137287)",
         "Phase": "Actualizacións do OS"
       },
       "kb5043080": {
         "Name": "Actualización acumulativa de punto de control 2024-09 para sistemas 24H2 x64 (KB5043080)",
         "Phase": "Actualizacións do OS"
       },
-      "kb5136489": {
-        "Name": "Actualización acumulativa 2026-11 para Windows Server 2025 24H2 x64 (KB5136489 — substitúe a KB5131080)",
+      "kb5143580": {
+        "Name": "Actualización acumulativa 2026-12 para Windows Server 2025 24H2 x64 (KB5143580 — substitúe a KB5134635)",
         "Phase": "Actualizacións do OS"
       },
-      "kb5132061": {
-        "Name": "Actualización acumulativa 2026-11 para Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "Actualización acumulativa 2026-12 para Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "Actualizacións do OS"
       },
-      "kb5127690": {
-        "Name": "Actualización acumulativa 2026-10 para .NET Framework 3.5 e 4.8.1 en 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "Actualización acumulativa 2026-12 para .NET Framework 3.5 e 4.8.1 en 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "Actualizacións do OS"
       },
       "kb4490628": {
@@ -977,6 +977,17 @@
     "SqlDiagStep4": "4. Dispoñibilidade de SQL",
     "SqlDiagSection1Title": "1. Parámetros de SQL Server (Rede, versión, BD modelo 'model', MAXDOP, paralelismo, RAM)",
     "SqlDiagSection2Title": "2. Contas e permisos en SQL Server (Conta de instalación e conta de servizo da granxa)",
+    "SqlDiagTabParams": "1. Parámetros SQL e contas",
+    "SqlDiagTabDatabasesFmt": "2. Bases de datos e granxas existentes ({0})",
+    "SqlDiagSection3Title": "Bases de datos de usuario existentes en SQL Server (Propietario e contas de granxa detectadas)",
+    "SqlDiagColDbType": "Tipo",
+    "SqlDiagColDbName": "Base de datos",
+    "SqlDiagColDbOwner": "Propietario (Creador)",
+    "SqlDiagColDbAccounts": "Contas de granxa / BD detectadas",
+    "SqlDiagColDbCompatSize": "Compat. / Tamaño",
+    "SqlDiagPillDbsFmt": "[BD] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "Non se atoparon bases de datos de usuario nesta instancia de SQL Server (instancia limpa).",
+    "SqlDiagDbNotConnected": "Conéctese a SQL Server para inspeccionar as bases de datos existentes, propietarios e contas de granxa.",
     "SqlDiagColCat": "Cat.",
     "SqlDiagColParam": "Parámetro SQL / Rede",
     "SqlDiagColCurrent": "Valor actual",
@@ -997,6 +1008,9 @@
     "SqlDiagStatusWarn": "⚠ AVISO",
     "SqlDiagStatusFail": "✕ ERRO",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (auto)",
+    "SqlDiagStatusOkOpt": "✓ OK (opc.)",
+    "SqlDiagStatusCheck": "? REVISAR",
     "SqlDiagPillMode1": "[M1: FARM] Completa / Granxa",
     "SqlDiagPillMode2": "[M2: AUTO] Autónomo",
     "SqlDiagPillMode3": "[M3: 1-SRV] Granxa de servidor único",
@@ -1011,6 +1025,19 @@
     "SqlDiagMsgApplyingFmt": "Aplicando configuración en SQL Server ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] Configuráronse correctamente a conta '{0}' e os parámetros SQL (MAXDOP=1, model=120)!",
     "SqlDiagMsgApplyErrPrefix": "[X] Erro",
+    "SqlDiagTipRowHint": "ℹ Pase o cursor sobre unha fila: detalles, estado previo a SQL e outros valores posibles",
+    "SqlDiagTipSecAssessment": "Avaliación",
+    "SqlDiagTipSecBefore": "Antes de aplicar en SQL",
+    "SqlDiagTipSecCurrent": "Valor actual",
+    "SqlDiagTipSecApplyEffect": "Acción de aplicar en SQL",
+    "SqlDiagTipSecPossible": "Outros valores posibles",
+    "SqlDiagTipStateChanged": "CAMBIADO ao aplicar en SQL",
+    "SqlDiagTipStateUnchanged": "Sen cambios (o valor xa era o mesmo)",
+    "SqlDiagTipStateNotRun": "Aínda non executado nesta sesión (estado inicial)",
+    "SqlDiagTipStateNotManaged": "Non modificado ao aplicar en SQL",
+    "SqlDiagMsgApplyChangedFmt": "[OK] Aplicación en SQL completada — cambiado ({0}): {1}. Pase o cursor polas filas para comparar antes/despois.",
+    "SqlDiagMsgApplyNoChange": "[OK] Aplicación en SQL completada — 0 cambios (todos os parámetros SQL seleccionados xa estaban configurados).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Completado sen cambios do motor — modificar MAXDOP, model e Cost/CLR require sysadmin.",
     "SqlDiagProgressStep1": "Paso 1/4: Rede, enderezos IP, porto TCP e alias de cliente SQL...",
     "SqlDiagProgressStep2": "Paso 2/4: Versión SQL, nivel de compatibilidade da BD 'model' (120), MAXDOP e paralelismo...",
     "SqlDiagProgressStep3": "Paso 3/4: Comprobando permisos de contas en SQL Server (dbcreator, securityadmin)...",
@@ -1172,7 +1199,7 @@
     "AccKerbColRole": "Rol da conta",
     "AccKerbColAccount": "Conta (DOMINIO\\usuario ou gMSA$)",
     "AccKerbColDesc": "Permisos requiridos e propósito",
-    "AccKerbRoleInstall": "Conta de instalación (sp-install):",
+    "AccKerbRoleInstall": "Conta de instalación (sp-installer):",
     "AccKerbDescInstall": "Administrador local + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Conta da granxa (sp-farm):",
     "AccKerbDescFarm": "Conta de servizo ConfigDB, Administración central e SPTimerV4",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Lista de descarga de compoñentes con caixas de selección individuais [v].\nActiva ou desactiva as caixas da primeira columna para incluír ou omitir ficheiros específicos manualmente. Fai clic co botón dereito nunha fila para abrir o seu artigo KB ou copiar a URL de descarga.\n\nExemplo: Desmarca SSMS manualmente se non precisas ferramentas de administración SQL neste host.",
       "ExtractShowAll": "Amosa os paquetes que xa están descomprimidos e listos xunto cos que aínda precisan extracción.\nDesmarcado por defecto para manter a vista centrada nos elementos de preparación pendentes.\n\nExemplo: Márcao para revisar os cartafoles de destino e o estado de dispoñibilidade de todos os instaladores descomprimidos.",
       "AutoLogon": "Inicia sesión automaticamente coa conta de Windows actual tras os reinicios requiridos por Windows Updates, a promoción AD DS e o instalador de SharePoint.\nConfigura temporalmente Winlogon AutoAdminLogon durante a instalación e límpao automaticamente ao rematar para execucións desatendidas de principio a fin.\n\nExemplo: Actívao en máquinas virtuais (o Modo 3 require varios reinicios), introduce o contrasinal da conta actual ao lado e deixa que a instalación se execute sen intervención.",
-      "AutoLogonPassword": "Contrasinal do usuario de Windows con sesión iniciada actualmente, usado unicamente polo mecanismo AutoLogon durante os reinicios da instalación.\nDebe coincidir co contrasinal actual de Windows do usuario interactivo activo.\n\nExemplo: Contrasinal de sp-install ou Administrator (p. ex. q1! nunha VM de laboratorio).",
+      "AutoLogonPassword": "Contrasinal do usuario de Windows con sesión iniciada actualmente, usado unicamente polo mecanismo AutoLogon durante os reinicios da instalación.\nDebe coincidir co contrasinal actual de Windows do usuario interactivo activo.\n\nExemplo: Contrasinal de sp-installer ou Administrator (p. ex. q1! nunha VM de laboratorio).",
       "InstallStepsSelect": "Columna de selección de pasos de instalación [v].\nMarca ou desmarca os pasos que se incluirán na execución (as dependencias requiridas márcanse automaticamente e os pasos xa completados omítense). Fai clic na cabeceira da columna [v] para alternar todos os pasos á vez.\n\nExemplo: Desmarca SSMS ou ULS Viewer se non precisas ferramentas de administración neste servidor.",
       "WizardRunLive": "Executa PSConfig e os comandos de mantemento en directo dentro da lapela 2 desta xanela con progreso en tempo real e análise automática de erros de PSCDiagnostics.\nDesmárcao para iniciar PSConfig.exe nunha xanela de consola clásica separada.\n\nExemplo: Marcado (recomendado) para o seguimento de progreso dos pasos 1–10 e diagnóstico instantáneo da causa raíz.",
       "WizardOpNewFarm": "Crea unha granxa de servidores SharePoint totalmente nova (psconfig -cmd configdb -create).\nAprovisiona unha nova base de datos de configuración (SharePoint_Config) e a BD de contido de Administración central no SQL Server de destino. Úsao no primeiro servidor dunha granxa.\n\nExemplo: Configuración inicial dunha nova Granxa de servidor único do Modo 3 ou o primeiro nodo dunha granxa multiservidor.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Provedor de autenticación de Windows para a Administración central (NTLM ou Negotiate/Kerberos).\nNTLM funciona de inmediato sen SPN. Negotiate (Kerberos) ofrece maior seguridade e delegación, pero require SPN HTTP válidos en Active Directory.\n\nExemplo: NTLM (valor predeterminado máis seguro) ou Negotiate (Kerberos) en contornas estritas con Kerberos.",
       "WizardSkipHelp": "Omite 'psconfig -cmd helpcollections -installall' (instalación das coleccións de axuda integradas de SharePoint).\nAforra aproximadamente entre 1 e 3 minutos durante a configuración da granxa. Cómodo para reconstrucións rápidas de laboratorio; déixao desmarcado en produción.\n\nExemplo: Marcado para VMs de probas rápidas; desmarcado para despregamentos completos de produción.",
       "WizardSaveJson": "Garda os parámetros de configuración da granxa nun ficheiro de resposta JSON reutilizable (sp_farm_config.json) no directorio de estado.\nPermite recargar despois exactamente os mesmos nomes de BD, portos e contas mediante 'Cargar JSON...'.\n\nExemplo: Marcado ao estandarizar despregamentos repetibles en desenvolvemento, preprodución e produción.",
-      "AccInstall": "Conta de instalación (Setup / Installer Account, p. ex. sp-install) usada para executar o instalador de SharePoint, PSConfig e a administración con PowerShell.\n\nAxustes adicionais da conta (ademais dun usuario AD predeterminado):\n• AD: PasswordNeverExpires, CannotChangePassword; con Kerberos: TrustedForDelegation + cifrado AES128/AES256/RC4 (OU SharePoint).\n• Grupos de Windows: Administrators local, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: inicio de sesión de Windows + roles dbcreator e securityadmin (tamén sysadmin en laboratorio do Modo 3).\n• SharePoint: Administrador principal predeterminado da colección de sitios raíz (mantelo separado dos grupos de aplicacións IIS).\n\nExemplo: SPFARM\\sp-install (Modo 3) ou CORP\\sp-install (Modo 1).",
+      "AccInstall": "Conta de instalación (Setup / Installer Account, p. ex. sp-installer) usada para executar o instalador de SharePoint, PSConfig e a administración con PowerShell.\n\nAxustes adicionais da conta (ademais dun usuario AD predeterminado):\n• AD: PasswordNeverExpires, CannotChangePassword; con Kerberos: TrustedForDelegation + cifrado AES128/AES256/RC4 (OU SharePoint).\n• Grupos de Windows: Administrators local, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: inicio de sesión de Windows + roles dbcreator e securityadmin (tamén sysadmin en laboratorio do Modo 3).\n• SharePoint: Administrador principal predeterminado da colección de sitios raíz (mantelo separado dos grupos de aplicacións IIS).\n\nExemplo: SPFARM\\sp-installer (Modo 3) ou CORP\\sp-installer (Modo 1).",
       "AccAppPool": "Identidade do grupo de aplicacións web de IIS (p. ex. sp-apppool) que executa os procesos de traballo w3wp.exe que serven os sitios SharePoint aos usuarios finais.\n\nAxustes adicionais da conta (ademais dun usuario AD predeterminado):\n• AD: PasswordNeverExpires, CannotChangePassword; con Kerberos: TrustedForDelegation, AES128/AES256/RC4 e SPN HTTP/<host> + HTTP/<host>.<domain> (OU SharePoint).\n• Grupos de Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (excluída explicitamente de Administrators e WSS_ADMIN_WPG).\n• SQL Server: inicio de sesión de Windows (CONNECT SQL no Modo 1; sysadmin en laboratorio do Modo 3) + db_owner nas BD de contido (concedido por SharePoint).\n• SharePoint: rexistrada como conta xestionada (SPManagedAccount).\n\nExemplo: SPFARM\\sp-apppool (separa os procesos de contido web dos privilexios de administración da granxa).",
       "AccServices": "Identidade do grupo de aplicacións de servizo de SharePoint (p. ex. sp-services) que executa MMS, Secure Store, BDC, App Management e User Profile Service.\n\nAxustes adicionais da conta (ademais dun usuario AD predeterminado):\n• AD: PasswordNeverExpires, CannotChangePassword; con Kerberos: TrustedForDelegation + cifrado AES128/AES256/RC4 (OU SharePoint).\n• Grupos de Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (excluída explicitamente de Administrators e WSS_ADMIN_WPG).\n• SQL Server: inicio de sesión de Windows (CONNECT SQL no Modo 1; sysadmin en laboratorio do Modo 3).\n• SharePoint: rexistrada como conta xestionada para o grupo 'SharePoint Web Services Default'.\n\nExemplo: SPFARM\\sp-services (separación recomendada respecto a sp-apppool e sp-farm).",
       "AccSearch": "Conta dedicada do servizo SharePoint Search (p. ex. sp-search) para os servizos OSearch / Host Controller e o grupo de aplicacións de Search.\n\nAxustes adicionais da conta (ademais dun usuario AD predeterminado):\n• AD: PasswordNeverExpires, CannotChangePassword; con Kerberos: TrustedForDelegation + cifrado AES128/AES256/RC4 (OU SharePoint).\n• Grupos de Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (excluída explicitamente de Administrators e WSS_ADMIN_WPG).\n• SQL Server: inicio de sesión de Windows (CONNECT SQL no Modo 1; sysadmin en laboratorio do Modo 3).\n• SharePoint: rexistrada como conta xestionada, asignada a Search Service e ao grupo 'SharePoint Search Service Pool'.\n\nExemplo: SPFARM\\sp-search (ílla as cargas de busca respecto doutras aplicacións de servizo).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Modo de autenticación de usuarios para a nova aplicación web.\n• Claims NTLM — estándar recomendado (funciona de inmediato sen SPN).\n• Claims Kerberos (Negotiate) — máxima seguridade e delegación, require SPN HTTP.\n• Classic NTLM — modo herdado só para SP 2010.\n\nExemplo: Claims NTLM (o máis habitual) ou Claims Kerberos en dominios configurados con Kerberos.",
       "WizardWaDb": "Nome da base de datos de contido en SQL Server que almacena todos os documentos, listas e páxinas desta aplicación web.\n\nExemplo: WSS_Content (predeterminado), WSS_Content_Intranet ou SP_Content_Portal80.",
       "WizardSiteTitle": "Título visible da colección de sitios raíz mostrado na cabeceira do portal e na lapela do navegador.\nPode cambiarse en calquera momento posterior en Configuración do sitio.\n\nExemplo: SharePoint Intranet, Portal corporativo ou Laboratorio SP2013.",
-      "WizardSiteAdmin1": "Administrador principal da colección de sitios con control total sobre o novo sitio raíz.\nHabitualmente a conta de instalación (sp-install) ou un administrador de SharePoint designado en formato DOMINIO\\usuario.\n\nExemplo: SPFARM\\sp-install ou CORP\\xoan.perez.",
+      "WizardSiteAdmin1": "Administrador principal da colección de sitios con control total sobre o novo sitio raíz.\nHabitualmente a conta de instalación (sp-installer) ou un administrador de SharePoint designado en formato DOMINIO\\usuario.\n\nExemplo: SPFARM\\sp-installer ou CORP\\xoan.perez.",
       "WizardSiteAdmin2": "Administrador secundario opcional da colección de sitios.\nRecomendado en produción por se a conta de administrador principal se bloquea ou non está dispoñible; pode deixarse baleiro en laboratorios.\n\nExemplo: Baleiro en laboratorios, ou SPFARM\\Administrator / CORP\\sp-admin2 en produción.",
       "WizardSiteTemplate": "Modelo inicial da colección de sitios raíz que define o seu deseño, bibliotecas e características activadas.\n• STS#0 — Sitio de equipo clásico (compatible con todas as versións SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — Modelos modernos (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Publicación, Centro de documentos, Wiki (SharePoint Server).\n\nExemplo: STS#0 - Team Site (Classic) para SP 2010–2016, ou STS#3 para SP 2019/SE.",
       "WizardSiteLang": "Idioma de interface (LCID) da nova colección de sitios raíz.\nNota: O idioma seleccionado xa debe estar instalado en SharePoint (como idioma base ou paquete de idioma); en caso contrario fallará a creación do sitio.\n\nExemplo: 1033 - English (en-US) (sempre dispoñible) ou 1110 - Galego (gl-ES) tras instalar o paquete de idioma galego.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Nome curto NetBIOS do dominio de Active Directory (máx. 15 caracteres, maiúsculas, sen puntos), usado nos inicios de sesión DOMINIO\\usuario.\nCalquera edición actualiza automaticamente o prefixo en todos os campos de contas SharePoint e SQL de abaixo (con independencia das OU aniñadas de AD onde residan as contas).\n\nExemplo: SPFARM (para spfarm.local) ou CORP (para corp.company.local).",
       "AdPromoteDc": "Instala Active Directory Domain Services (AD DS) + DNS e promociona automaticamente este servidor a controlador de dominio no Modo 3 cando está nun grupo de traballo (WORKGROUP).\nDesmárcao só se pensas unir primeiro manualmente o servidor a un dominio AD externo existente.\n\nExemplo: Marcado para laboratorios autónomos do Modo 3 (provoca 1 reinicio automático despois da promoción a DC).",
       "AdDsrmPassword": "Contrasinal do administrador do Modo de Restauración de Servizos de Directorio (DSRM) requirido ao promocionar un controlador de dominio.\nÚsase só durante o arranque de recuperación de AD (independente dos inicios de sesión habituais do dominio). Debe cumprir as regras de complexidade de Windows (8+ caracteres, maiúscula/minúscula/díxito/símbolo).\n\nExemplo: Pa$$w0rd (en laboratorios) ou un contrasinal de recuperación robusto gardado en caixa forte.",
-      "AccountsPassword": "Contrasinal inicial usado ao aprovisionar as contas de servizo de AD (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) e pasado á configuración da granxa.\nEn produción, establece contrasinais únicos por conta ou usa gMSA onde sexa compatible.\n\nExemplo: q1! (contrasinal de laboratorio predeterminado en AD local do Modo 3) ou un contrasinal corporativo conforme á política.",
+      "AccountsPassword": "Contrasinal inicial usado ao aprovisionar as contas de servizo de AD (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) e pasado á configuración da granxa.\nEn produción, establece contrasinais únicos por conta ou usa gMSA onde sexa compatible.\n\nExemplo: q1! (contrasinal de laboratorio predeterminado en AD local do Modo 3) ou un contrasinal corporativo conforme á política.",
       "UseSqlGmsa": "Configura SQL Server Engine e Agent para executarse baixo Group Managed Service Accounts (gMSA rematadas en '$', p. ex. SPFARM\\sql-engine$) con rotación automática de contrasinais por AD.\nRequire Active Directory (WS 2012+) e unha clave raíz KDS. Elimina o mantemento manual de contrasinais dos servizos SQL.\n\nExemplo: Actívao en contornas AD reforzadas para contrasinais SQL sen mantemento; déixao desmarcado en laboratorios sinxelos.",
       "SpAuthMode": "Protocolo de autenticación de Windows de destino para aplicacións web de SharePoint e diagnósticos.\n• NTLM — configuración máis sinxela, non require SPN nin delegación.\n• Kerberos (Negotiate) — menor carga no DC e admite delegación de dobre salto a SQL/BI, require SPN HTTP.\n\nExemplo: NTLM para unha posta en marcha rápida, ou Kerberos (Negotiate) ao usar conexións BI/SQL delegadas.",
       "SqlAuthMode": "Protocolo de autenticación de destino para conexións entre SharePoint e SQL Server.\nCando se establece en Kerberos, a ferramenta verifica/rexistra os SPN MSSQLSvc en sql-engine e comproba sys.dm_exec_connections en SQL para auth_scheme = KERBEROS.\n\nExemplo: NTLM (para SQL local no mesmo servidor) ou Kerberos (recomendado para servidores SQL remotos do dominio).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "Lista marcable de paquetes de idioma de SharePoint.\nFai clic en calquera fila para activar ou desactivar a descarga dese paquete de idioma xunto coas súas ferramentas de corrección.\n\nExemplo: Marca Galego (gl-ES) e Alemán (de-DE) e logo fai clic en 'Aplicar e pechar'.",
       "ElevAdminUser": "Nome da conta con privilexios de Administrador local utilizada para elevar (UAC) o proceso do instalador.\nAdmite tanto a sintaxe local (.\\Administrator) como a de dominio (DOMINIO\\usuario).\n\nExemplo: .\\Administrator (administrador local) ou SPFARM\\Administrator (administrador do dominio).",
       "ElevAdminPass": "Contrasinal da conta de Administrador de Windows especificada arriba, usado unicamente para iniciar o proceso elevado.\n\nExemplo: Contrasinal do Administrator local (p. ex. q1! nunha VM de laboratorio).",
-      "SharePointAdOu": "Unidade organizativa (OU) de Active Directory de destino onde se crearán as NOVAS contas de servizo de SharePoint (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nAdmite rutas de OU aniñadas arbitrariamente (p. ex. OU=SharePoint,OU=ServiceAccounts) ou DN completos. As contas existentes descóbrense en toda a subárbore do dominio e nunca se moven das súas OU ou grupos de seguridade actuais.\n\nExemplo: OU=SharePoint,OU=ServiceAccounts ou OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Unidade organizativa (OU) de Active Directory de destino onde se crearán as NOVAS contas de servizo de SharePoint (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nAdmite rutas de OU aniñadas arbitrariamente (p. ex. OU=SharePoint,OU=ServiceAccounts) ou DN completos. As contas existentes descóbrense en toda a subárbore do dominio e nunca se moven das súas OU ou grupos de seguridade actuais.\n\nExemplo: OU=SharePoint,OU=ServiceAccounts ou OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Unidade organizativa (OU) ou contedor de Active Directory independente para as NOVAS contas de servizo de SQL Server (sql-engine / sql-agent, estándar ou gMSA) — separado das contas de SharePoint.\nAdmite OU aniñadas e o contedor integrado gMSA (CN=Managed Service Accounts). As contas SQL existentes en calquera OU descóbrense automaticamente mediante busca en toda a subárbore do dominio.\n\nExemplo: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra ou CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Abre a xanela dedicada de configuración do dominio de Active Directory (FQDN, NetBIOS, OU aniñadas separadas para SharePoint e SQL), todas as contas de servizo (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), contrasinais, frase de paso da granxa e diagnósticos NTLM / Kerberos (SPN).\n\nExemplo: Fai clic antes de instalar no Modo 1 ou Modo 3 para personalizar o dominio AD, as rutas de OU, os nomes/contrasinais das contas, activar SQL gMSA ou cambiar a autenticación a Kerberos.",
-      "AccKerbBtnVerify": "Executa unha comprobación diagnóstica de só lectura (NON realiza cambios en AD, SQL, o Rexistro nin ficheiros de configuración) usando os valores actuais do formulario e amosa un informe [PASS]/[WARN]/[FAIL] arriba.\n\nComproba:\n• dominio AD, DNS, características AD DS/DNS (Modo 3) e clave raíz KDS (gMSA),\n• existencia, estado activado e inicio de sesión por contrasinal das 8 contas en AD (ademais de Admin local en sp-install e sen permisos de admin en sp-crawl),\n• DisableLoopbackCheck, conectividade SQL en directo e roles SQL (dbcreator/securityadmin/sysadmin),\n• SPN (MSSQLSvc/*, HTTP/*), SPN duplicados (setspn -X) e auth_scheme SQL en directo (NTLM/KERBEROS).\n\nExemplo: Fai clic tras editar contas, contrasinais ou cambiar a Kerberos para comprobar que pasa e que falta antes de gardar.",
-      "AccKerbBtnProvision": "Garda a configuración actual en sp_accounts_config.json, aprovisiona inmediatamente Windows/AD/SQL e volve executar automaticamente a verificación completa (mantén esta xanela aberta).\n\nAccións realizadas:\n• Rexistro: establece DisableLoopbackCheck=1 e DisableStrictNameChecking=1,\n• AD (cando está unido a un dominio): crea a clave raíz KDS que falte (gMSA/DC), as OU faltantes, os usuarios de servizo ou contas SQL gMSA e a delegación/cifrado Kerberos (agás sp-crawl); as contas existentes permanecen nas súas OU,\n• Grupos de Windows: engade sp-install e sp-farm a Administrators e as contas SP correspondentes a WSS_WPG/WSS_ADMIN_WPG,\n• SPN e SQL: rexistra MSSQLSvc/* e HTTP/* (Kerberos) e, se SQL é accesible — crea inicios de sesión e concede roles (dbcreator/securityadmin; tamén sysadmin no Modo 3).\n\nEn WORKGROUP só garda a configuración (a promoción a DC e o aprovisionamento execútanse no Paso 1 do Modo 3). Desactivado no Modo 2.\n\nExemplo: Fai clic nun servidor unido a un dominio (Modo 1, ou Modo 3 tras a promoción a DC) para crear inmediatamente contas AD, SPN e inicios de sesión SQL que falten.",
+      "BtnAccountsKerberos": "Abre a xanela dedicada de configuración do dominio de Active Directory (FQDN, NetBIOS, OU aniñadas separadas para SharePoint e SQL), todas as contas de servizo (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), contrasinais, frase de paso da granxa e diagnósticos NTLM / Kerberos (SPN).\n\nExemplo: Fai clic antes de instalar no Modo 1 ou Modo 3 para personalizar o dominio AD, as rutas de OU, os nomes/contrasinais das contas, activar SQL gMSA ou cambiar a autenticación a Kerberos.",
+      "AccKerbBtnVerify": "Executa unha comprobación diagnóstica de só lectura (NON realiza cambios en AD, SQL, o Rexistro nin ficheiros de configuración) usando os valores actuais do formulario e amosa un informe [PASS]/[WARN]/[FAIL] arriba.\n\nComproba:\n• dominio AD, DNS, características AD DS/DNS (Modo 3) e clave raíz KDS (gMSA),\n• existencia, estado activado e inicio de sesión por contrasinal das 8 contas en AD (ademais de Admin local en sp-installer e sen permisos de admin en sp-crawl),\n• DisableLoopbackCheck, conectividade SQL en directo e roles SQL (dbcreator/securityadmin/sysadmin),\n• SPN (MSSQLSvc/*, HTTP/*), SPN duplicados (setspn -X) e auth_scheme SQL en directo (NTLM/KERBEROS).\n\nExemplo: Fai clic tras editar contas, contrasinais ou cambiar a Kerberos para comprobar que pasa e que falta antes de gardar.",
+      "AccKerbBtnProvision": "Garda a configuración actual en sp_accounts_config.json, aprovisiona inmediatamente Windows/AD/SQL e volve executar automaticamente a verificación completa (mantén esta xanela aberta).\n\nAccións realizadas:\n• Rexistro: establece DisableLoopbackCheck=1 e DisableStrictNameChecking=1,\n• AD (cando está unido a un dominio): crea a clave raíz KDS que falte (gMSA/DC), as OU faltantes, os usuarios de servizo ou contas SQL gMSA e a delegación/cifrado Kerberos (agás sp-crawl); as contas existentes permanecen nas súas OU,\n• Grupos de Windows: engade sp-installer e sp-farm a Administrators e as contas SP correspondentes a WSS_WPG/WSS_ADMIN_WPG,\n• SPN e SQL: rexistra MSSQLSvc/* e HTTP/* (Kerberos) e, se SQL é accesible — crea inicios de sesión e concede roles (dbcreator/securityadmin; tamén sysadmin no Modo 3).\n\nEn WORKGROUP só garda a configuración (a promoción a DC e o aprovisionamento execútanse no Paso 1 do Modo 3). Desactivado no Modo 2.\n\nExemplo: Fai clic nun servidor unido a un dominio (Modo 1, ou Modo 3 tras a promoción a DC) para crear inmediatamente contas AD, SPN e inicios de sesión SQL que falten.",
       "AccKerbBtnSave": "Garda todos os axustes desta xanela (dominio AD, OU, as 8 contas, contrasinais, frase de paso da granxa, gMSA, modos NTLM/Kerberos, instancia SQL e host web) en config\\state\\sp_accounts_config.json, actualiza a xanela principal do instalador e pecha este diálogo.\n\nA diferenza de 'Aprovisionar contas AD, SPN e SQL', NON realiza cambios en AD, SQL nin no Rexistro agora mesmo — os valores gardados aplicaranse automaticamente nos pasos de instalación seguintes (AD DS, SQL, PSConfig). Desactivado no Modo 2 (Autónomo).\n\nExemplo: Fai clic no Modo 3 antes de iniciar a instalación (en WORKGROUP) ou no Modo 1 cando as contas AD/SQL xa existen e só queres gardalas para o instalador.",
       "AccKerbBtnCancel": "Pecha a xanela de configuración de contas sen gardar os cambios non gardados nos campos do formulario e sen actualizar os campos na xanela principal do instalador.\n\nNota: Se xa fixeches clic en 'Aprovisionar contas AD, SPN e SQL' anteriormente, esa configuración xa se gardou e os cambios aplicados en AD/SQL/Rexistro non se reverten.\n\nExemplo: Fai clic para saír dunha inspección de só lectura (p. ex. Modo 2 Autónomo) ou descartar edicións accidentais en nomes de conta e contrasinais.",
       "AccKerbChkRelaxPwd": "Opción voluntaria estritamente para un laboratorio illado do Modo 3 (controlador de dominio AD DS local). Cando está marcada, o instalador pode relaxar a política predeterminada de contrasinais do DC local se o contrasinal introducido para as contas de servizo non cumpre a complexidade de AD. Desactivada por defecto por seguridade e bloqueada permanentemente no Modo 1 (dominio de produción existente).\n\nExemplo: Déixaa desmarcada cun contrasinal forte (p. ex. Pa$$w0rd!2026), ou actívaa explicitamente só nunha VM de laboratorio desbotable do Modo 3.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Actualización de seguridade para a base de datos de revogación UEFI Secure Boot DBX en Windows Server 2012 R2. Impide que cargadores de arranque vulnerables coñecidos se executen durante o inicio do sistema.",
       "kb5031419": "Último paquete acumulativo mensual de calidade e seguridade para Windows Server 2012 R2. Instala parches acumulativos de seguridade e fiabilidade no núcleo do SO, IIS, SMB, Kerberos e servizos esenciais de Windows.",
       "kb5029915": "Paquete acumulativo de seguridade e calidade para .NET Framework 3.5 en Windows Server 2012 R2. Parchea vulnerabilidades de seguridade e erros en tempo de execución en .NET 3.5 usado por WIF 3.5 e compoñentes herdados de SharePoint.",
-      "kb5131083": "Actualización da pila de servizo (SSU) 2026-11 para Windows Server 2016 que actualiza o motor de mantemento de Windows (CBS). Debe aplicarse antes da última actualización acumulativa para garantir unha instalación fiable.",
-      "kb5131291": "Actualización acumulativa 2026-11 para Windows Server 2016. Instala todas as correccións acumulativas de seguridade e calidade para o núcleo de Windows, IIS, AD DS, Kerberos e rede.",
+      "kb5134638": "Actualización da pila de servizo (SSU) 2026-12 para Windows Server 2016 que actualiza o motor de mantemento de Windows (CBS). Debe aplicarse antes da última actualización acumulativa para garantir unha instalación fiable.",
+      "kb5143581": "Actualización acumulativa 2026-12 para Windows Server 2016. Instala todas as correccións acumulativas de seguridade e calidade para o núcleo de Windows, IIS, AD DS, Kerberos e rede.",
       "kb5005112": "Actualización ponte da pila de servizo (Bridge SSU) para Windows Server 2019. Paso previo obrigatorio que permite ás imaxes recentes de WS2019 instalar as últimas actualizacións acumulativas modernas (LCU).",
-      "kb5136490": "Actualización acumulativa 2026-11 para Windows Server 2019. Aplica todas as melloras acumulativas de seguridade e fiabilidade no núcleo do SO, IIS, Kerberos e Active Directory.",
+      "kb5143582": "Actualización acumulativa 2026-12 para Windows Server 2019. Aplica todas as melloras acumulativas de seguridade e fiabilidade no núcleo do SO, IIS, Kerberos e Active Directory.",
       "kb974405": "Instala Windows Identity Foundation (WIF) para Windows 7 SP1 x64 (equivalente cliente da característica WIF de servidor). Proporciona a autenticación baseada en notificacións requirida por SharePoint 2010/2013.",
       "kb976462": "Corrección rápida de WCF Data Services para Windows 7 SP1 x64 requirida por SharePoint 2010. Permite o funcionamento correcto dos servizos de datos REST/OData (ListData.svc) en instalacións de desenvolvemento en Windows 7.",
       "kb4490628": "Actualización ponte da pila de servizo (Bridge SSU) 2019-03 para Windows 7 SP1 x64. Requisito previo obrigatorio antes de instalar a compatibilidade coa sinatura de código SHA-2 e paquetes acumulativos posteriores.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Instala o tempo de execución Microsoft .NET Framework 4.8 sen conexión. Proporciona compatibilidade total con TLS 1.2, APIs modernas para PowerShell/SSMS/SQL Server e o CLR actualizado requirido por SharePoint.",
       "kb3191564": "Instala Windows Management Framework 5.1 (WMF 5.1 / PowerShell 5.1) en Windows Server 2012 R2 e Windows 8.1. Proporciona o motor PowerShell moderno requirido pola automatización do instalador e os scripts de xestión da granxa.",
       "kb5031003": "Último paquete acumulativo de seguridade e calidade para .NET Framework 4.8 en Windows Server 2012 R2. Aplica parches acumulativos de seguridade e fiabilidade de CLR e ASP.NET.",
-      "kb5127684": "Actualización acumulativa 2026-10 para .NET Framework 4.8 en Windows Server 2016. Actualiza os tempos de execución .NET 4.8 e ASP.NET coas últimas correccións de seguridade e fiabilidade.",
-      "kb5127685": "Actualización acumulativa 2026-10 para .NET Framework 3.5 e 4.8 en Windows Server 2019. Ofrece correccións acumulativas de seguridade e calidade para ambos os tempos de execución .NET usados por SharePoint.",
+      "kb5137295": "Actualización acumulativa 2026-12 para .NET Framework 4.8 en Windows Server 2016. Actualiza os tempos de execución .NET 4.8 e ASP.NET coas últimas correccións de seguridade e fiabilidade.",
+      "kb5137289": "Actualización acumulativa 2026-12 para .NET Framework 3.5 e 4.8 en Windows Server 2019. Ofrece correccións acumulativas de seguridade e calidade para ambos os tempos de execución .NET usados por SharePoint.",
       "kb4532941": "Paquete acumulativo de seguridade e calidade 2020-01 para .NET Framework 4.8 en Windows 7 SP1 x64. Parchea problemas de seguridade e mellora a estabilidade do tempo de execución .NET 4.8.",
       "kb5020878": "Paquete acumulativo de seguridade e calidade 2022-12 para .NET Framework 4.8 en Windows 8.1 x64. Aplica as correccións finais de seguridade e calidade ao tempo de execución .NET 4.8.",
-      "kb5136487": "Actualización acumulativa 2026-11 para Windows Server 2022 (21H2). Instala parches acumulativos de seguridade e fiabilidade no núcleo de Windows, IIS, Kerberos e Active Directory.",
-      "kb5127687": "Actualización acumulativa 2026-10 para .NET Framework 3.5 e 4.8 en Windows Server 2022. Actualiza ambos os tempos de execución .NET cos parches actuais de seguridade e estabilidade de ASP.NET e CLR.",
+      "kb5143584": "Actualización acumulativa 2026-12 para Windows Server 2022 (21H2). Instala parches acumulativos de seguridade e fiabilidade no núcleo de Windows, IIS, Kerberos e Active Directory.",
+      "kb5137287": "Actualización acumulativa 2026-12 para .NET Framework 3.5 e 4.8 en Windows Server 2022. Actualiza ambos os tempos de execución .NET cos parches actuais de seguridade e estabilidade de ASP.NET e CLR.",
       "kb5066791": "Actualización acumulativa 2025-10 para Windows 10 versión 22H2 x64. Leva o sistema operativo cliente Windows 10 ao seu último nivel de parches de seguridade e fiabilidade.",
       "kb5066135": "Actualización acumulativa 2025-10 para .NET Framework 3.5 e 4.8 en Windows 10 22H2 x64. Ofrece correccións acumulativas de seguridade e calidade para os tempos de execución .NET.",
       "kb5043080": "Actualización acumulativa de punto de control 2024-09 para Windows 24H2 (WS2025 / Windows 11). Punto de control base obrigatorio antes de instalar actualizacións acumulativas 24H2 posteriores.",
-      "kb5136489": "Actualización acumulativa 2026-11 para Windows Server 2025 (24H2). Instala parches acumulativos de seguridade e calidade en IIS, AD DS, rede e o núcleo do SO.",
-      "kb5132061": "Actualización acumulativa 2026-11 para Windows 11 (24H2 / 25H2) x64. Aplica melloras acumulativas de seguridade e fiabilidade ao sistema operativo cliente.",
-      "kb5127690": "Actualización acumulativa 2026-10 para .NET Framework 3.5 e 4.8.1 en Windows Server 2025 / Windows 11 24H2. Actualiza ambos os tempos de execución .NET cos parches actuais de seguridade e fiabilidade.",
+      "kb5143580": "Actualización acumulativa 2026-12 para Windows Server 2025 (24H2). Instala parches acumulativos de seguridade e calidade en IIS, AD DS, rede e o núcleo do SO.",
+      "kb5143579": "Actualización acumulativa 2026-12 para Windows 11 (24H2 / 25H2) x64. Aplica melloras acumulativas de seguridade e fiabilidade ao sistema operativo cliente.",
+      "kb5137282": "Actualización acumulativa 2026-12 para .NET Framework 3.5 e 4.8.1 en Windows Server 2025 / Windows 11 24H2. Actualiza ambos os tempos de execución .NET cos parches actuais de seguridade e fiabilidade.",
       "prep-7zip": "Descomprime a utilidade portátil de arquivado 7-Zip (7z.exe) en InstallersUnpacked\\7zip. Os pasos de preparación posteriores dependen dela para extraer imaxes ISO, paquetes EXE autoextraíbles e arquivos CAB.",
       "prereq-sqlncli-2008r2": "Instala Microsoft SQL Server 2008 R2 SP3 Native Client con soporte TLS 1.2 (KB4057113). Requirido por SharePoint 2010 para comunicarse de xeito seguro coas bases de datos SQL Server.",
       "prereq-sqlclr-2008r2": "Instala SQL Server 2008 R2 SP3 System CLR Types (tipos de datos SQL geometry, geography e hierarchyid). Requisito previo obrigatorio para compoñentes de informes e BI de SharePoint 2010.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Instala a actualización acumulativa 7 de AppFabric 1.1 (KB3092423). Último paquete acumulativo de Microsoft para AppFabric que corrixe fugas de memoria, bloqueos de Distributed Cache e problemas de fiabilidade do clúster.",
       "prereq-appfabric-hf": "Instala a corrección rápida de Garbage Collection de .NET 4.6+ para AppFabric 1.1 (KB3199763). Impide fallos e bloqueos no servizo Distributed Cache ao executarse baixo .NET Framework 4.6 ou 4.8.",
       "prereq-vcredist2012": "Instala Microsoft Visual C++ 2012 Update 4 Redistributable (x64). Requirido por compoñentes nativos C++ (incluídos os motores de busca e indexación) en SharePoint Server 2016 e 2019.",
-      "prereq-vcredist-v14": "Instala o último Microsoft Visual C++ v14 Redistributable unificado (2015–2026, x64 — 14.52.37029.0). Tempo de execución v14 totalmente retrocompatible que substitúe os antigos VC++ 2015/2017/2019/2022 para SharePoint Server 2016, 2019 e SE con correccións de seguridade actuais e sen conflitos con SQL Server.",
+      "prereq-vcredist-v14": "Instala o último Microsoft Visual C++ v14 Redistributable unificado (2015–2026, x64 — 14.52.37025.0). Tempo de execución v14 totalmente retrocompatible que substitúe os antigos VC++ 2015/2017/2019/2022 para SharePoint Server 2016, 2019 e SE con correccións de seguridade actuais e sen conflitos con SQL Server.",
       "install-adds-environment": "Configura o contorno de Active Directory do Modo 3: promociona este host a controlador de dominio dun novo bosque AD DS + DNS, crea a clave raíz KDS (para gMSA), crea as OU e contas de servizo de SharePoint/SQL e rexistra os SPN Kerberos.",
       "prep-sql-installer": "Extrae o soporte de instalación ou imaxe ISO de Microsoft SQL Server descargada en InstallersUnpacked, preparando os ficheiros para a instalación desatendida da instancia local SHAREPOINT.",
       "sql-install": "Executa unha instalación desatendida da instancia local de Microsoft SQL Server (SHAREPOINT) usando o SETUP.INI xerado (ordenación Latin1_General_CI_AS_KS_WS, TCP/IP activado, contas de servizo configuradas e SQL Agent opcional).",

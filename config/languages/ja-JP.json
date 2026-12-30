@@ -845,48 +845,48 @@
         "Name": "システム再起動チェック (SharePoint CU 更新 {0} の後)",
         "Phase": "システム再起動"
       },
-      "kb5131083": {
-        "Name": "2026-11 サービス スタック更新プログラム — Windows Server 2016 x64 用 SSU (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 サービス スタック更新プログラム — Windows Server 2016 x64 用 SSU (KB5134638)",
         "Phase": "OS 更新"
       },
-      "kb5131291": {
-        "Name": "2026-11 Windows Server 2016 x64 用累積的な更新プログラム (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Windows Server 2016 x64 用累積的な更新プログラム (KB5143581)",
         "Phase": "OS 更新"
       },
-      "kb5127684": {
-        "Name": "2026-10 Windows Server 2016 x64 上の .NET Framework 4.8 用累積的な更新プログラム (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Windows Server 2016 x64 上の .NET Framework 4.8 用累積的な更新プログラム (KB5137295)",
         "Phase": "OS 更新"
       },
-      "kb5136490": {
-        "Name": "2026-11 Windows Server 2019 x64 用累積的な更新プログラム (KB5136490 — KB5131085 を置換)",
+      "kb5143582": {
+        "Name": "2026-12 Windows Server 2019 x64 用累積的な更新プログラム (KB5143582 — KB5134640 を置換)",
         "Phase": "OS 更新"
       },
-      "kb5127685": {
-        "Name": "2026-10 Windows Server 2019 x64 上の .NET Framework 3.5 および 4.8 用累積的な更新プログラム (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Windows Server 2019 x64 上の .NET Framework 3.5 および 4.8 用累積的な更新プログラム (KB5137289 / KB5139772)",
         "Phase": "OS 更新"
       },
-      "kb5136487": {
-        "Name": "2026-11 Windows Server 2022 21H2 x64 用累積的な更新プログラム (KB5136487 — KB5131090 を置換)",
+      "kb5143584": {
+        "Name": "2026-12 Windows Server 2022 21H2 x64 用累積的な更新プログラム (KB5143584 — KB5133464 を置換)",
         "Phase": "OS 更新"
       },
-      "kb5127687": {
-        "Name": "2026-10 Windows Server 2022 x64 上の .NET Framework 3.5 および 4.8 用累積的な更新プログラム (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Windows Server 2022 x64 上の .NET Framework 3.5 および 4.8 用累積的な更新プログラム (KB5137287)",
         "Phase": "OS 更新"
       },
       "kb5043080": {
         "Name": "2024-09 24H2 x64 システム用チェックポイント累積更新プログラム (KB5043080)",
         "Phase": "OS 更新"
       },
-      "kb5136489": {
-        "Name": "2026-11 Windows Server 2025 24H2 x64 用累積的な更新プログラム (KB5136489 — KB5131080 を置換)",
+      "kb5143580": {
+        "Name": "2026-12 Windows Server 2025 24H2 x64 用累積的な更新プログラム (KB5143580 — KB5134635 を置換)",
         "Phase": "OS 更新"
       },
-      "kb5132061": {
-        "Name": "2026-11 Windows 11 24H2 / 25H2 x64 用累積的な更新プログラム (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Windows 11 24H2 / 25H2 x64 用累積的な更新プログラム (KB5143579)",
         "Phase": "OS 更新"
       },
-      "kb5127690": {
-        "Name": "2026-10 24H2 / 25H2 x64 上の .NET Framework 3.5 および 4.8.1 用累積的な更新プログラム (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 24H2 / 25H2 x64 上の .NET Framework 3.5 および 4.8.1 用累積的な更新プログラム (KB5137282)",
         "Phase": "OS 更新"
       },
       "kb4490628": {
@@ -1002,6 +1002,17 @@
     "SqlDiagStep4": "4. SQL 準備状況",
     "SqlDiagSection1Title": "1. SQL Server パラメーター (ネットワーク、バージョン、テンプレート DB 'model'、MAXDOP、並列処理、RAM)",
     "SqlDiagSection2Title": "2. SQL Server のアカウントと権限 (セットアップ アカウントおよびファーム サービス アカウント)",
+    "SqlDiagTabParams": "1. SQL パラメーターとアカウント",
+    "SqlDiagTabDatabasesFmt": "2. 既存のデータベースとファーム ({0})",
+    "SqlDiagSection3Title": "SQL Server 上の既存ユーザー データベース (所有者および検出されたファーム アカウント)",
+    "SqlDiagColDbType": "種類",
+    "SqlDiagColDbName": "データベース",
+    "SqlDiagColDbOwner": "所有者 (作成者)",
+    "SqlDiagColDbAccounts": "検出されたファーム / DB アカウント",
+    "SqlDiagColDbCompatSize": "互換性 / サイズ",
+    "SqlDiagPillDbsFmt": "[DB] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "この SQL Server インスタンスにはユーザー データベースがありません (クリーンなインスタンス)。",
+    "SqlDiagDbNotConnected": "既存のデータベース、所有者、ファーム アカウントを確認するには SQL Server に接続してください。",
     "SqlDiagColCat": "分類",
     "SqlDiagColParam": "SQL パラメーター / ネットワーク",
     "SqlDiagColCurrent": "現在の値",
@@ -1022,6 +1033,9 @@
     "SqlDiagStatusWarn": "⚠ 警告",
     "SqlDiagStatusFail": "✕ 失敗",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (自動)",
+    "SqlDiagStatusOkOpt": "✓ OK (任意)",
+    "SqlDiagStatusCheck": "? 要確認",
     "SqlDiagPillMode1": "[M1: FARM] 完全 / ファーム",
     "SqlDiagPillMode2": "[M2: AUTO] スタンドアロン",
     "SqlDiagPillMode3": "[M3: 1-SRV] 単一サーバー ファーム",
@@ -1036,6 +1050,19 @@
     "SqlDiagMsgApplyingFmt": "SQL Server ({0}) に構成を適用中...",
     "SqlDiagMsgApplyOkFmt": "[OK] アカウント '{0}' と SQL パラメーター (MAXDOP=1、model=120) を正常に構成しました!",
     "SqlDiagMsgApplyErrPrefix": "[X] エラー",
+    "SqlDiagTipRowHint": "ℹ 行にカーソルを合わせると詳細、SQL 適用前の状態、他の設定値を確認できます",
+    "SqlDiagTipSecAssessment": "評価",
+    "SqlDiagTipSecBefore": "SQL 適用前の状態",
+    "SqlDiagTipSecCurrent": "現在の値",
+    "SqlDiagTipSecApplyEffect": "SQL 適用時の動作",
+    "SqlDiagTipSecPossible": "その他の可能な値",
+    "SqlDiagTipStateChanged": "SQL 適用により変更されました",
+    "SqlDiagTipStateUnchanged": "変更なし (値は同じままです)",
+    "SqlDiagTipStateNotRun": "このセッションでは未実行 (初期状態)",
+    "SqlDiagTipStateNotManaged": "SQL 適用では変更されません",
+    "SqlDiagMsgApplyChangedFmt": "[OK] SQL 適用完了 — 変更あり ({0}): {1}。行にカーソルを合わせて変更前後を比較できます。",
+    "SqlDiagMsgApplyNoChange": "[OK] SQL 適用完了 — 変更なし (選択された SQL 設定はすでに構成済みです)。",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] SQL 適用はエンジン設定を変更せずに完了しました — MAXDOP、model、Cost/CLR の変更には sysadmin 権限が必要です。",
     "SqlDiagProgressStep1": "ステップ 1/4: ネットワーク、IP アドレス、TCP ポート、SQL クライアント エイリアス...",
     "SqlDiagProgressStep2": "ステップ 2/4: SQL バージョン、'model' DB 互換性レベル (120)、MAXDOP、並列処理...",
     "SqlDiagProgressStep3": "ステップ 3/4: SQL Server のアカウント権限 (dbcreator、securityadmin) を確認中...",
@@ -1322,7 +1349,7 @@
     "AccKerbColRole": "アカウント ロール",
     "AccKerbColAccount": "アカウント (DOMAIN\\user または gMSA$)",
     "AccKerbColDesc": "必要な権限と用途",
-    "AccKerbRoleInstall": "セットアップ アカウント (sp-install):",
+    "AccKerbRoleInstall": "セットアップ アカウント (sp-installer):",
     "AccKerbDescInstall": "ローカル管理者 + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "ファーム アカウント (sp-farm):",
     "AccKerbDescFarm": "ConfigDB、サーバーの全体管理、SPTimerV4 サービス アカウント",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "個別の [v] 選択チェックボックスが付いたコンポーネント ダウンロード一覧です。\n最初の列のチェックボックスを切り替えて、特定のファイルを手動で含めたりスキップしたりできます。行を右クリックすると KB 記事を開くかダウンロード URL をコピーできます。\n\n例: このホストに SQL 管理ツールが不要な場合は、手動で SSMS のチェックを外します。",
       "ExtractShowAll": "抽出が必要なパッケージだけでなく、すでに展開済みで準備完了のパッケージも併せて表示します。\n未完了の準備項目に集中できるよう、既定ではチェックが外れています。\n\n例: 展開済みのすべてのインストーラーの出力先フォルダーと準備状況を確認したい場合にチェックします。",
       "AutoLogon": "Windows Update、AD DS 昇格、および SharePoint セットアップで必要となる再起動の後に、現在の Windows アカウントで自動サインインします。\nインストール中のみ Winlogon AutoAdminLogon を一時設定し、完了後に自動削除するため、エンドツーエンドの無人実行が可能です。\n\n例: VM (モード 3 は複数回の再起動が必要) で有効にし、横に現在のアカウント パスワードを入力して完全自動で実行します。",
-      "AutoLogonPassword": "現在サインインしている Windows ユーザーのパスワードです。インストール時の再起動をまたぐ AutoLogon 機構でのみ使用されます。\nアクティブな対話ユーザーの現在の Windows パスワードと一致している必要があります。\n\n例: sp-install または Administrator のパスワード (ラボ VM では例: q1!)。",
+      "AutoLogonPassword": "現在サインインしている Windows ユーザーのパスワードです。インストール時の再起動をまたぐ AutoLogon 機構でのみ使用されます。\nアクティブな対話ユーザーの現在の Windows パスワードと一致している必要があります。\n\n例: sp-installer または Administrator のパスワード (ラボ VM では例: q1!)。",
       "InstallStepsSelect": "インストール ステップの選択列 [v] です。\n実行に含めるステップをチェックまたは解除します (必須の依存関係は自動でチェックされ、完了済みステップはスキップされます)。[v] 列ヘッダーをクリックすると全ステップを一括切り替えできます。\n\n例: このサーバーに管理ツールが不要な場合は、SSMS や ULS Viewer のチェックを外します。",
       "WizardRunLive": "このウィンドウのタブ 2 内で PSConfig およびメンテナンス コマンドをライブ実行し、リアルタイム進捗と PSCDiagnostics による自動エラー解析を行います。\nチェックを外すと、別のクラシック コンソール ウィンドウで PSConfig.exe が起動します。\n\n例: チェック済み (推奨) にすると、ステップ 1～10 の進捗追跡と即時の根本原因診断が利用できます。",
       "WizardOpNewFarm": "まったく新しい SharePoint サーバー ファームを作成します (psconfig -cmd configdb -create)。\n対象の SQL Server 上に新しい構成データベース (SharePoint_Config) と全体管理コンテンツ DB をプロビジョニングします。ファームの最初のサーバーで使用します。\n\n例: 新規モード 3 単一サーバー ファームの初期セットアップ、またはマルチサーバー ファームの最初のノード。",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "全体管理の Windows 認証プロバイダーです (NTLM または Negotiate/Kerberos)。\nNTLM は SPN なしで即座に動作します。Negotiate (Kerberos) はより強固なセキュリティと委任を提供しますが、Active Directory に有効な HTTP SPN が必要です。\n\n例: NTLM (最も安全な既定) または厳格な Kerberos 対応環境での Negotiate (Kerberos)。",
       "WizardSkipHelp": "'psconfig -cmd helpcollections -installall' (SharePoint 組み込みヘルプ コレクションのインストール) をスキップします。\nファーム構成時間を約 1～3 分短縮できます。迅速なラボ再構築に便利ですが、運用環境ではチェックを外したままにしてください。\n\n例: 高速なテスト VM ではチェック、完全な運用展開ではチェックを外します。",
       "WizardSaveJson": "ファーム構成パラメーターを、状態ディレクトリの再利用可能な JSON 応答ファイル (sp_farm_config.json) に保存します。\n後から「JSON を読み込み...」で同じ DB 名、ポート、アカウントを再読み込みできます。\n\n例: 開発、ステージング、運用にわたる再現可能な展開を標準化する場合にチェックします。",
-      "AccInstall": "SharePoint セットアップ、PSConfig、および PowerShell 管理の実行に使用するセットアップ / インストーラー アカウント (例: sp-install) です。\n\n追加のアカウント設定 (既定の AD ユーザー設定に加えて):\n• AD: PasswordNeverExpires、CannotChangePassword。Kerberos 使用時: TrustedForDelegation + AES128/AES256/RC4 暗号化 (SharePoint OU)。\n• Windows グループ: ローカル Administrators、WSS_ADMIN_WPG、WSS_WPG、Performance Monitor Users、Performance Log Users。\n• SQL Server: Windows ログイン + dbcreator および securityadmin ロール (モード 3 ラボでは sysadmin も付与)。\n• SharePoint: ルート サイトの既定プライマリ サイト コレクション管理者 (IIS AppPool とは分離してください)。\n\n例: SPFARM\\sp-install (モード 3) または CORP\\sp-install (モード 1)。",
+      "AccInstall": "SharePoint セットアップ、PSConfig、および PowerShell 管理の実行に使用するセットアップ / インストーラー アカウント (例: sp-installer) です。\n\n追加のアカウント設定 (既定の AD ユーザー設定に加えて):\n• AD: PasswordNeverExpires、CannotChangePassword。Kerberos 使用時: TrustedForDelegation + AES128/AES256/RC4 暗号化 (SharePoint OU)。\n• Windows グループ: ローカル Administrators、WSS_ADMIN_WPG、WSS_WPG、Performance Monitor Users、Performance Log Users。\n• SQL Server: Windows ログイン + dbcreator および securityadmin ロール (モード 3 ラボでは sysadmin も付与)。\n• SharePoint: ルート サイトの既定プライマリ サイト コレクション管理者 (IIS AppPool とは分離してください)。\n\n例: SPFARM\\sp-installer (モード 3) または CORP\\sp-installer (モード 1)。",
       "AccAppPool": "エンドユーザー向け SharePoint サイトを提供する w3wp.exe ワーカー プロセスを実行する IIS Web アプリケーション プール ID (例: sp-apppool) です。\n\n追加のアカウント設定 (既定の AD ユーザー設定に加えて):\n• AD: PasswordNeverExpires、CannotChangePassword。Kerberos 使用時: TrustedForDelegation、AES128/AES256/RC4、および HTTP/<host> + HTTP/<host>.<domain> SPN (SharePoint OU)。\n• Windows グループ: WSS_WPG、Performance Monitor Users、Performance Log Users (Administrators および WSS_ADMIN_WPG からは明示的に除外)。\n• SQL Server: Windows ログイン (モード 1 は CONNECT SQL、モード 3 ラボは sysadmin) + コンテンツ DB 上の db_owner (SharePoint が付与)。\n• SharePoint: 管理アカウント (SPManagedAccount) として登録。\n\n例: SPFARM\\sp-apppool (Web コンテンツ プロセスをファーム管理者権限から分離します)。",
       "AccServices": "MMS、Secure Store、BDC、App Management、および User Profile Service を実行する SharePoint サービス アプリケーション プール ID (例: sp-services) です。\n\n追加のアカウント設定 (既定の AD ユーザー設定に加えて):\n• AD: PasswordNeverExpires、CannotChangePassword。Kerberos 使用時: TrustedForDelegation + AES128/AES256/RC4 暗号化 (SharePoint OU)。\n• Windows グループ: WSS_WPG、Performance Monitor Users、Performance Log Users (Administrators および WSS_ADMIN_WPG からは明示的に除外)。\n• SQL Server: Windows ログイン (モード 1 は CONNECT SQL、モード 3 ラボは sysadmin)。\n• SharePoint: 「SharePoint Web Services Default」プール用の管理アカウントとして登録。\n\n例: SPFARM\\sp-services (sp-apppool および sp-farm との分離がベスト プラクティス)。",
       "AccSearch": "OSearch / Host Controller サービスおよび Search アプリケーション プール用の専用 SharePoint Search サービス アカウント (例: sp-search) です。\n\n追加のアカウント設定 (既定の AD ユーザー設定に加えて):\n• AD: PasswordNeverExpires、CannotChangePassword。Kerberos 使用時: TrustedForDelegation + AES128/AES256/RC4 暗号化 (SharePoint OU)。\n• Windows グループ: WSS_WPG、Performance Monitor Users、Performance Log Users (Administrators および WSS_ADMIN_WPG からは明示的に除外)。\n• SQL Server: Windows ログイン (モード 1 は CONNECT SQL、モード 3 ラボは sysadmin)。\n• SharePoint: 管理アカウントとして登録され、Search Service および「SharePoint Search Service Pool」に割り当てられます。\n\n例: SPFARM\\sp-search (検索ワークロードを他のサービス アプリケーションから分離します)。",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "新しい Web アプリケーションのユーザー認証モードです。\n• Claims NTLM — 推奨標準 (SPN なしで即座に動作)。\n• Claims Kerberos (Negotiate) — 最も強固なセキュリティと委任、HTTP SPN が必要。\n• Classic NTLM — SP 2010 専用のレガシ モード。\n\n例: Claims NTLM (最も一般的) または Kerberos 構成済みドメインでの Claims Kerberos。",
       "WizardWaDb": "この Web アプリケーションのすべてのドキュメント、リスト、ページを格納する SQL Server コンテンツ データベース名です。\n\n例: WSS_Content (既定)、WSS_Content_Intranet、または SP_Content_Portal80。",
       "WizardSiteTitle": "ポータル ヘッダーおよびブラウザー タブに表示されるルート サイト コレクションのタイトルです。\n後から「サイトの設定」でいつでも変更できます。\n\n例: SharePoint Intranet、企業ポータル、または SP2013 ラボ。",
-      "WizardSiteAdmin1": "新しいルート サイトの完全な制御権を持つプライマリ サイト コレクション管理者です。\n通常はセットアップ アカウント (sp-install) または指定の SharePoint 管理者を DOMAIN\\user 形式で指定します。\n\n例: SPFARM\\sp-install または CORP\\taro.yamada。",
+      "WizardSiteAdmin1": "新しいルート サイトの完全な制御権を持つプライマリ サイト コレクション管理者です。\n通常はセットアップ アカウント (sp-installer) または指定の SharePoint 管理者を DOMAIN\\user 形式で指定します。\n\n例: SPFARM\\sp-installer または CORP\\taro.yamada。",
       "WizardSiteAdmin2": "任意の予備 (セカンダリ) サイト コレクション管理者です。\nプライマリ管理者アカウントがロックまたは利用不能になった場合に備え運用環境で推奨されます。ラボでは空白でも構いません。\n\n例: ラボでは空白、運用環境では SPFARM\\Administrator または CORP\\sp-admin2。",
       "WizardSiteTemplate": "レイアウト、ライブラリ、有効化される機能を定義するルート サイト コレクションの初期テンプレートです。\n• STS#0 — クラシック チーム サイト (SP 2010–SE の全バージョンでサポート)。\n• STS#3 / SITEPAGEPUBLISHING#0 — モダン テンプレート (SP 2019 / SE)。\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — 発行、ドキュメント センター、Wiki (SharePoint Server)。\n\n例: SP 2010–2016 には STS#0 - Team Site (Classic)、SP 2019/SE には STS#3。",
       "WizardSiteLang": "新規作成されるルート サイト コレクションの UI 言語 (LCID) です。\n注: 選択した言語は SharePoint に既にインストール済み (基本言語または言語パック) である必要があります。未インストールの場合はサイト作成が失敗します。\n\n例: 1033 - English (en-US) (常に利用可能) または日本語言語パック インストール後の 1041 - 日本語 (ja-JP)。",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "DOMAIN\\user ログインで使用される Active Directory ドメインの短い NetBIOS 名 (最大 15 文字、大文字、ドットなし) です。\n変更すると、下のすべての SharePoint および SQL アカウント フィールドのプレフィックスが自動更新されます (アカウントがどの入れ子 AD OU に存在していても適用)。\n\n例: SPFARM (spfarm.local の場合) または CORP (corp.company.local の場合)。",
       "AdPromoteDc": "現在 WORKGROUP に属している場合、モード 3 で Active Directory Domain Services (AD DS) + DNS をインストールし、このサーバーを自動的にドメイン コントローラーへ昇格します。\n先に手動で既存の外部 AD ドメインへ参加させる予定がある場合のみチェックを外してください。\n\n例: スタンドアロン モード 3 ラボではチェック (DC 昇格後に自動再起動が 1 回発生します)。",
       "AdDsrmPassword": "ドメイン コントローラー昇格時に必須となるディレクトリ サービス復元モード (DSRM — Directory Services Restore Mode) の管理者パスワードです。\nAD 回復起動時のみ使用されます (通常のドメイン ログインとは別)。Windows 複雑性要件 (8 文字以上、大文字/小文字/数字/記号) を満たす必要があります。\n\n例: Pa$$w0rd (ラボ) または安全に保管された強力な回復用パスワード。",
-      "AccountsPassword": "AD サービス アカウント (sp-install、sp-farm、sp-apppool、sp-services、sp-search、sp-crawl、sql-engine、sql-agent) のプロビジョニング時に使用され、ファーム構成へ渡される初期パスワードです。\n運用環境ではアカウントごとに個別のパスワードを設定するか、対応箇所で gMSA を使用してください。\n\n例: q1! (モード 3 ローカル AD の既定ラボ パスワード) またはポリシー準拠の企業パスワード。",
+      "AccountsPassword": "AD サービス アカウント (sp-installer、sp-farm、sp-apppool、sp-services、sp-search、sp-crawl、sql-engine、sql-agent) のプロビジョニング時に使用され、ファーム構成へ渡される初期パスワードです。\n運用環境ではアカウントごとに個別のパスワードを設定するか、対応箇所で gMSA を使用してください。\n\n例: q1! (モード 3 ローカル AD の既定ラボ パスワード) またはポリシー準拠の企業パスワード。",
       "UseSqlGmsa": "AD による自動パスワード ローテーションを行うグループ管理サービス アカウント (末尾に '$' が付く gMSA、例: SPFARM\\sql-engine$) で SQL Server Engine および Agent を実行するよう構成します。\nActive Directory (WS 2012+) と KDS ルート キーが必要です。SQL サービス パスワードの手動管理が不要になります。\n\n例: 強化された AD 環境でパスワード自動管理を行う場合に有効にし、簡易ラボではチェックを外します。",
       "SpAuthMode": "SharePoint Web アプリケーションおよび診断の対象 Windows 認証プロトコルです。\n• NTLM — 最も簡単で、SPN や委任は不要です。\n• Kerberos (Negotiate) — DC 負荷が低く SQL/BI へのダブルホップ委任をサポートしますが、HTTP SPN が必要です。\n\n例: 迅速な構築には NTLM、委任された BI/SQL 接続を使用する場合は Kerberos (Negotiate)。",
       "SqlAuthMode": "SharePoint から SQL Server への接続の対象認証プロトコルです。\nKerberos に設定すると、ツールは sql-engine 上の MSSQLSvc SPN を検証/登録し、SQL の sys.dm_exec_connections で auth_scheme = KERBEROS を確認します。\n\n例: NTLM (同一サーバー上のローカル SQL) または Kerberos (リモートのドメイン SQL サーバーに推奨)。",
@@ -1521,11 +1548,11 @@
       "DlLangList": "チェック可能な SharePoint 言語パックの一覧です。\n任意の行をクリックして、その言語パックおよび校正ツール (Proofing Tools) のダウンロードを切り替えます。\n\n例: 日本語 (ja-JP) とドイツ語 (de-DE) をチェックし、「適用して閉じる」をクリックします。",
       "ElevAdminUser": "インストーラー プロセスの権限昇格 (UAC) に使用するローカル管理者権限を持つアカウント名です。\nローカル (.\\Administrator) およびドメイン (DOMAIN\\user) の両方の構文に対応します。\n\n例: .\\Administrator (ローカル管理者) または SPFARM\\Administrator (ドメイン管理者)。",
       "ElevAdminPass": "上記で指定した Windows 管理者アカウントのパスワードです。昇格プロセスの起動のみに使用されます。\n\n例: ローカル Administrator パスワード (ラボ VM では例: q1!)。",
-      "SharePointAdOu": "新規の SharePoint サービス アカウント (sp-install、sp-farm、sp-apppool、sp-services、sp-search、sp-crawl) を作成する対象の Active Directory 組織単位 (OU) です。\n任意の階層に入れ子にされた OU パス (例: OU=SharePoint,OU=ServiceAccounts) や完全 DN に対応します。既存アカウントはドメイン サブツリー全体から自動検出され、現在の OU やセキュリティ グループから移動されることはありません。\n\n例: OU=SharePoint,OU=ServiceAccounts または OU=SP2013,OU=Apps,OU=ServiceAccounts。",
+      "SharePointAdOu": "新規の SharePoint サービス アカウント (sp-installer、sp-farm、sp-apppool、sp-services、sp-search、sp-crawl) を作成する対象の Active Directory 組織単位 (OU) です。\n任意の階層に入れ子にされた OU パス (例: OU=SharePoint,OU=ServiceAccounts) や完全 DN に対応します。既存アカウントはドメイン サブツリー全体から自動検出され、現在の OU やセキュリティ グループから移動されることはありません。\n\n例: OU=SharePoint,OU=ServiceAccounts または OU=SP2013,OU=Apps,OU=ServiceAccounts。",
       "SqlAdOu": "SharePoint アカウントとは独立した、新規 SQL Server サービス アカウント (sql-engine / sql-agent、標準または gMSA) 用の別個の Active Directory 組織単位 (OU) またはコンテナーです。\n入れ子 OU および組み込み gMSA コンテナー (CN=Managed Service Accounts) に対応します。任意の OU に既に存在する SQL アカウントは、ドメイン全体のサブツリー検索によって自動検出されます。\n\n例: OU=SQL,OU=ServiceAccounts、OU=Databases,OU=Infra、または CN=Managed Service Accounts。",
-      "BtnAccountsKerberos": "Active Directory ドメイン (FQDN、NetBIOS、SharePoint と SQL それぞれ独立した入れ子 OU)、全サービス アカウント (sp-install、sp-farm、sp-apppool、sp-services、sp-search、sp-crawl、sql-engine/gMSA、sql-agent/gMSA)、パスワード、ファーム パスフレーズ、および NTLM / Kerberos (SPN) 診断の専用構成ウィンドウを開きます。\n\n例: モード 1 またはモード 3 のインストール前にクリックし、AD ドメイン、OU パス、アカウント名/パスワードのカスタマイズ、SQL gMSA の有効化、または Kerberos 認証への切り替えを行います。",
-      "AccKerbBtnVerify": "現在のフォーム値を使用して読み取り専用の診断チェックを実行し (AD、SQL、レジストリ、構成ファイルは一切変更しません)、上に [PASS]/[WARN]/[FAIL] レポートを出力します。\n\nチェック項目:\n• AD ドメイン、DNS、AD DS/DNS 機能 (モード 3)、および KDS ルート キー (gMSA)、\n• AD 全体の全 8 アカウントの存在、有効状態、およびパスワード ログオン (さらに sp-install のローカル管理者権限と sp-crawl の非管理者確認)、\n• DisableLoopbackCheck、ライブ SQL 接続性、および SQL ロール (dbcreator/securityadmin/sysadmin)、\n• SPN (MSSQLSvc/*、HTTP/*)、重複 SPN (setspn -X)、および実際の SQL auth_scheme (NTLM/KERBEROS)。\n\n例: アカウントやパスワードを編集した後、または Kerberos に切り替えた後にクリックし、保存前に合格項目と不足項目を確認します。",
-      "AccKerbBtnProvision": "現在の構成を sp_accounts_config.json に保存し、直ちに Windows/AD/SQL をプロビジョニングした上で、完全検証を自動再実行します (このウィンドウは開いたまま維持されます)。\n\n実行される処理:\n• レジストリ: DisableLoopbackCheck=1 および DisableStrictNameChecking=1 を設定、\n• AD (ドメイン参加時): 不足している KDS ルート キー (gMSA/DC)、不足している OU、サービス ユーザーまたは SQL gMSA アカウント、および Kerberos 委任/暗号化を作成 (sp-crawl を除く)。既存アカウントは現在の OU に維持、\n• Windows グループ: sp-install と sp-farm を Administrators に追加し、対象の SP アカウントを WSS_WPG/WSS_ADMIN_WPG に追加、\n• SPN および SQL: MSSQLSvc/* と HTTP/* (Kerberos) を登録し、SQL へ接続可能であればログイン作成とロール付与を実施 (dbcreator/securityadmin、モード 3 では sysadmin も付与)。\n\nWORKGROUP では構成保存のみを行います (DC 昇格とプロビジョニングはモード 3 ステップ 1 で実行)。モード 2 では無効です。\n\n例: ドメイン参加済みサーバー (モード 1、または DC 昇格後のモード 3) でクリックし、不足している AD アカウント、SPN、SQL ログインを即座に作成します。",
+      "BtnAccountsKerberos": "Active Directory ドメイン (FQDN、NetBIOS、SharePoint と SQL それぞれ独立した入れ子 OU)、全サービス アカウント (sp-installer、sp-farm、sp-apppool、sp-services、sp-search、sp-crawl、sql-engine/gMSA、sql-agent/gMSA)、パスワード、ファーム パスフレーズ、および NTLM / Kerberos (SPN) 診断の専用構成ウィンドウを開きます。\n\n例: モード 1 またはモード 3 のインストール前にクリックし、AD ドメイン、OU パス、アカウント名/パスワードのカスタマイズ、SQL gMSA の有効化、または Kerberos 認証への切り替えを行います。",
+      "AccKerbBtnVerify": "現在のフォーム値を使用して読み取り専用の診断チェックを実行し (AD、SQL、レジストリ、構成ファイルは一切変更しません)、上に [PASS]/[WARN]/[FAIL] レポートを出力します。\n\nチェック項目:\n• AD ドメイン、DNS、AD DS/DNS 機能 (モード 3)、および KDS ルート キー (gMSA)、\n• AD 全体の全 8 アカウントの存在、有効状態、およびパスワード ログオン (さらに sp-installer のローカル管理者権限と sp-crawl の非管理者確認)、\n• DisableLoopbackCheck、ライブ SQL 接続性、および SQL ロール (dbcreator/securityadmin/sysadmin)、\n• SPN (MSSQLSvc/*、HTTP/*)、重複 SPN (setspn -X)、および実際の SQL auth_scheme (NTLM/KERBEROS)。\n\n例: アカウントやパスワードを編集した後、または Kerberos に切り替えた後にクリックし、保存前に合格項目と不足項目を確認します。",
+      "AccKerbBtnProvision": "現在の構成を sp_accounts_config.json に保存し、直ちに Windows/AD/SQL をプロビジョニングした上で、完全検証を自動再実行します (このウィンドウは開いたまま維持されます)。\n\n実行される処理:\n• レジストリ: DisableLoopbackCheck=1 および DisableStrictNameChecking=1 を設定、\n• AD (ドメイン参加時): 不足している KDS ルート キー (gMSA/DC)、不足している OU、サービス ユーザーまたは SQL gMSA アカウント、および Kerberos 委任/暗号化を作成 (sp-crawl を除く)。既存アカウントは現在の OU に維持、\n• Windows グループ: sp-installer と sp-farm を Administrators に追加し、対象の SP アカウントを WSS_WPG/WSS_ADMIN_WPG に追加、\n• SPN および SQL: MSSQLSvc/* と HTTP/* (Kerberos) を登録し、SQL へ接続可能であればログイン作成とロール付与を実施 (dbcreator/securityadmin、モード 3 では sysadmin も付与)。\n\nWORKGROUP では構成保存のみを行います (DC 昇格とプロビジョニングはモード 3 ステップ 1 で実行)。モード 2 では無効です。\n\n例: ドメイン参加済みサーバー (モード 1、または DC 昇格後のモード 3) でクリックし、不足している AD アカウント、SPN、SQL ログインを即座に作成します。",
       "AccKerbBtnSave": "このウィンドウ内のすべての設定 (AD ドメイン、OU、全 8 アカウント、パスワード、ファーム パスフレーズ、gMSA、NTLM/Kerberos モード、SQL インスタンス、Web ホスト) を config\\state\\sp_accounts_config.json に保存し、メイン インストーラー ウィンドウを更新してこのダイアログを閉じます。\n\n「AD アカウント、SPN、SQL をプロビジョニング」とは異なり、この時点では AD、SQL、レジストリへの変更を一切行いません。保存された値は後続のインストール ステップ (AD DS、SQL、PSConfig) で自動適用されます。モード 2 (スタンドアロン) では無効です。\n\n例: モード 3 のセットアップ開始前 (WORKGROUP の状態)、またはモード 1 で AD/SQL アカウントが既に存在しインストーラー用に保存だけしたい場合にクリックします。",
       "AccKerbBtnCancel": "フォーム フィールドの未保存の編集を保存せず、メイン インストーラー ウィンドウのフィールドも更新せずにアカウント構成ウィンドウを閉じます。\n\n注: 以前に「AD アカウント、SPN、SQL をプロビジョニング」をクリック済みの場合は、その構成はすでに保存されており、AD/SQL/レジストリに適用済みの変更はロールバックされません。\n\n例: 読み取り専用での確認を終了する場合 (例: モード 2 スタンドアロン) や、アカウント名およびパスワードの誤編集を破棄する場合にクリックします。",
       "AccKerbChkRelaxPwd": "隔離されたモード 3 ラボ (ローカル AD DS ドメイン コントローラー) 専用の任意オプションです。チェックすると、入力したサービス アカウント パスワードが AD 複雑性要件を満たさない場合に、インストーラーがローカル DC の既定ドメイン パスワード ポリシーを緩和できます。セキュリティ上、既定では無効であり、モード 1 (既存の運用ドメイン) では恒久的にブロックされています。\n\n例: 強力なパスワード (例: Pa$$w0rd!2026) を使用してチェックを外したままにするか、使い捨てのモード 3 ラボ VM でのみ明示的に有効にしてください。",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Windows Server 2012 R2 の UEFI Secure Boot DBX 失効データベースに対するセキュリティ更新プログラムです。システム起動時に既知の脆弱なブートローダーが実行されるのをブロックします。",
       "kb5031419": "Windows Server 2012 R2 用の最終マンスリー セキュリティ品質ロールアップです。OS カーネル、IIS、SMB、Kerberos、およびコア Windows サービス全体に累積セキュリティおよび信頼性パッチをインストールします。",
       "kb5029915": "Windows Server 2012 R2 上の .NET Framework 3.5 用セキュリティおよび品質ロールアップです。WIF 3.5 やレガシ SharePoint コンポーネントが使用する .NET 3.5 の脆弱性とランタイム バグを修正します。",
-      "kb5131083": "Windows サービス エンジン (CBS) を更新する Windows Server 2016 用の 2026-11 サービス スタック更新プログラム (SSU) です。最新の累積的な更新プログラムを確実に適用するため、事前に適用する必要があります。",
-      "kb5131291": "Windows Server 2016 用の 2026-11 累積的な更新プログラムです。Windows カーネル、IIS、AD DS、Kerberos、およびネットワークに関する累積セキュリティおよび品質修正をすべてインストールします。",
+      "kb5134638": "Windows サービス エンジン (CBS) を更新する Windows Server 2016 用の 2026-12 サービス スタック更新プログラム (SSU) です。最新の累積的な更新プログラムを確実に適用するため、事前に適用する必要があります。",
+      "kb5143581": "Windows Server 2016 用の 2026-12 累積的な更新プログラムです。Windows カーネル、IIS、AD DS、Kerberos、およびネットワークに関する累積セキュリティおよび品質修正をすべてインストールします。",
       "kb5005112": "Windows Server 2019 用のブリッジ サービス スタック更新プログラム (Bridge SSU) です。新規の WS2019 イメージに最新の累積的な更新プログラム (LCU) をインストールするための必須前提ステップです。",
-      "kb5136490": "Windows Server 2019 用の 2026-11 累積的な更新プログラムです。OS カーネル、IIS、Kerberos、および Active Directory 全体にわたる累積セキュリティおよび信頼性の向上を適用します。",
+      "kb5143582": "Windows Server 2019 用の 2026-12 累積的な更新プログラムです。OS カーネル、IIS、Kerberos、および Active Directory 全体にわたる累積セキュリティおよび信頼性の向上を適用します。",
       "kb974405": "Windows 7 SP1 x64 用の Windows Identity Foundation (WIF) (Server の WIF 機能に相当するクライアント版) をインストールします。SharePoint 2010/2013 に必要なクレーム ベース認証を提供します。",
       "kb976462": "SharePoint 2010 で必要な Windows 7 SP1 x64 用 WCF Data Services 修正プログラムです。Windows 7 開発環境で REST/OData データ サービス (ListData.svc) が正常に動作するようにします。",
       "kb4490628": "Windows 7 SP1 x64 用の 2019-03 ブリッジ サービス スタック更新プログラム (Bridge SSU) です。SHA-2 コード署名サポートおよび以降のロールアップをインストールする前の必須前提条件です。",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Microsoft .NET Framework 4.8 ランタイムをオフラインでインストールします。完全な TLS 1.2 サポート、PowerShell/SSMS/SQL Server 向けの最新 API、および SharePoint に必要な更新済み CLR を提供します。",
       "kb3191564": "Windows Server 2012 R2 および Windows 8.1 に Windows Management Framework 5.1 (PowerShell 5.1) をインストールします。インストーラーの自動化およびファーム管理スクリプトに必要な最新 PowerShell エンジンを提供します。",
       "kb5031003": "Windows Server 2012 R2 上の .NET Framework 4.8 用最終セキュリティおよび品質ロールアップです。CLR および ASP.NET に累積セキュリティと信頼性パッチを適用します。",
-      "kb5127684": "Windows Server 2016 上の .NET Framework 4.8 用 2026-10 累積的な更新プログラムです。.NET 4.8 および ASP.NET ランタイムを最新のセキュリティと信頼性修正で更新します。",
-      "kb5127685": "Windows Server 2019 上の .NET Framework 3.5 & 4.8 用 2026-10 累積的な更新プログラムです。SharePoint が使用する両方の .NET ランタイムに累積セキュリティと品質修正を提供します。",
+      "kb5137295": "Windows Server 2016 上の .NET Framework 4.8 用 2026-12 累積的な更新プログラムです。.NET 4.8 および ASP.NET ランタイムを最新のセキュリティと信頼性修正で更新します。",
+      "kb5137289": "Windows Server 2019 上の .NET Framework 3.5 & 4.8 用 2026-12 累積的な更新プログラムです。SharePoint が使用する両方の .NET ランタイムに累積セキュリティと品質修正を提供します。",
       "kb4532941": "Windows 7 SP1 x64 上の .NET Framework 4.8 用 2020-01 セキュリティおよび品質ロールアップです。セキュリティ問題を修正し、.NET 4.8 ランタイムの安定性を向上させます。",
       "kb5020878": "Windows 8.1 x64 上の .NET Framework 4.8 用 2022-12 セキュリティおよび品質ロールアップです。.NET 4.8 ランタイムに最終セキュリティおよび品質修正を適用します。",
-      "kb5136487": "Windows Server 2022 (21H2) 用の 2026-11 累積的な更新プログラムです。Windows カーネル、IIS、Kerberos、および Active Directory 全体に累積セキュリティおよび信頼性パッチをインストールします。",
-      "kb5127687": "Windows Server 2022 上の .NET Framework 3.5 & 4.8 用 2026-10 累積的な更新プログラムです。最新の ASP.NET および CLR セキュリティ/安定性パッチで両方の .NET ランタイムを更新します。",
+      "kb5143584": "Windows Server 2022 (21H2) 用の 2026-12 累積的な更新プログラムです。Windows カーネル、IIS、Kerberos、および Active Directory 全体に累積セキュリティおよび信頼性パッチをインストールします。",
+      "kb5137287": "Windows Server 2022 上の .NET Framework 3.5 & 4.8 用 2026-12 累積的な更新プログラムです。最新の ASP.NET および CLR セキュリティ/安定性パッチで両方の .NET ランタイムを更新します。",
       "kb5066791": "Windows 10 バージョン 22H2 x64 用の 2025-10 累積的な更新プログラムです。クライアント OS の Windows 10 を最新のセキュリティおよび信頼性パッチ レベルにします。",
       "kb5066135": "Windows 10 22H2 x64 上の .NET Framework 3.5 & 4.8 用 2025-10 累積的な更新プログラムです。.NET ランタイム向けに累積セキュリティおよび品質修正を提供します。",
       "kb5043080": "Windows 24H2 (WS2025 / Windows 11) 用の 2024-09 チェックポイント累積的な更新プログラムです。以降の 24H2 累積的な更新プログラムをインストールする前に必須のベースライン チェックポイントです。",
-      "kb5136489": "Windows Server 2025 (24H2) 用の 2026-11 累積的な更新プログラムです。IIS、AD DS、ネットワーク、および OS カーネルに累積セキュリティおよび品質パッチをインストールします。",
-      "kb5132061": "Windows 11 (24H2 / 25H2) x64 用の 2026-11 累積的な更新プログラムです。クライアント OS に累積的なセキュリティと信頼性の向上を適用します。",
-      "kb5127690": "Windows Server 2025 / Windows 11 24H2 上の .NET Framework 3.5 & 4.8.1 用 2026-10 累積的な更新プログラムです。最新のセキュリティおよび信頼性パッチで両方の .NET ランタイムを更新します。",
+      "kb5143580": "Windows Server 2025 (24H2) 用の 2026-12 累積的な更新プログラムです。IIS、AD DS、ネットワーク、および OS カーネルに累積セキュリティおよび品質パッチをインストールします。",
+      "kb5143579": "Windows 11 (24H2 / 25H2) x64 用の 2026-12 累積的な更新プログラムです。クライアント OS に累積的なセキュリティと信頼性の向上を適用します。",
+      "kb5137282": "Windows Server 2025 / Windows 11 24H2 上の .NET Framework 3.5 & 4.8.1 用 2026-12 累積的な更新プログラムです。最新のセキュリティおよび信頼性パッチで両方の .NET ランタイムを更新します。",
       "prep-7zip": "ポータブル 7-Zip アーカイブ ユーティリティ (7z.exe) を InstallersUnpacked\\7zip に展開します。後続の準備ステップで ISO イメージ、自己解凍 EXE パッケージ、および CAB アーカイブの抽出に使用されます。",
       "prereq-sqlncli-2008r2": "TLS 1.2 対応の Microsoft SQL Server 2008 R2 SP3 Native Client (KB4057113) をインストールします。SharePoint 2010 が SQL Server データベースと安全に通信するために必要です。",
       "prereq-sqlclr-2008r2": "SQL Server 2008 R2 SP3 System CLR Types (SQL の geometry、geography、hierarchyid データ型) をインストールします。SharePoint 2010 のレポートおよび BI コンポーネントに必須の前提条件です。",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "AppFabric 1.1 用 Cumulative Update 7 (KB3092423) をインストールします。メモリ リーク、分散キャッシュのハング、およびクラスター信頼性の問題を修正する AppFabric 向けの最新 Microsoft ロールアップです。",
       "prereq-appfabric-hf": "AppFabric 1.1 の .NET 4.6+ ガベージ コレクション修正プログラム (KB3199763) をインストールします。.NET Framework 4.6 または 4.8 上での分散キャッシュ サービスのクラッシュや停止を防ぎます。",
       "prereq-vcredist2012": "Microsoft Visual C++ 2012 Update 4 Redistributable (x64) をインストールします。SharePoint Server 2016 および 2019 のネイティブ C++ コンポーネント (検索およびインデックス作成エンジンを含む) に必要です。",
-      "prereq-vcredist-v14": "最新の統合 Microsoft Visual C++ v14 Redistributable (2015–2026、x64 — 14.52.37029.0) をインストールします。SharePoint Server 2016、2019、SE 向けの旧 VC++ 2015/2017/2019/2022 を置き換える完全な下位互換 v14 ランタイムで、最新セキュリティ修正を含み SQL Server との競合もありません。",
+      "prereq-vcredist-v14": "最新の統合 Microsoft Visual C++ v14 Redistributable (2015–2026、x64 — 14.52.37025.0) をインストールします。SharePoint Server 2016、2019、SE 向けの旧 VC++ 2015/2017/2019/2022 を置き換える完全な下位互換 v14 ランタイムで、最新セキュリティ修正を含み SQL Server との競合もありません。",
       "install-adds-environment": "モード 3 の Active Directory 環境を構成します。このホストを新しい AD DS + DNS フォレストのドメイン コントローラーに昇格し、KDS ルート キー (gMSA 用) と SharePoint/SQL の OU およびサービス アカウントを作成し、Kerberos SPN を登録します。",
       "prep-sql-installer": "ダウンロードした Microsoft SQL Server セットアップ メディアまたは ISO を InstallersUnpacked に抽出し、ローカル SHAREPOINT インスタンスの無人インストール用にファイルを準備します。",
       "sql-install": "生成された SETUP.INI (照合順序 Latin1_General_CI_AS_KS_WS、TCP/IP 有効、構成済みサービス アカウント、任意の SQL Agent) を使用して、ローカル Microsoft SQL Server インスタンス (SHAREPOINT) を無人インストールします。",

@@ -940,13 +940,13 @@
       "hotfixId": "KB5029915"
     },
     {
-      "id": "kb5131083",
-      "name": "Install 2026-11 Servicing Stack Update for Windows Server 2016 (KB5131083)",
-      "descriptionPl": "Aktualizacja stosu obsługi (SSU, 2026-11) dla Windows Server 2016 — aktualizuje silnik serwisowania Windows (CBS). Instalowana przed pakietem zbiorczym, aby zapewnić bezbłędne wdrożenie najnowszej poprawki CU.",
-      "descriptionEn": "2026-11 Servicing Stack Update (SSU) for Windows Server 2016 that updates the Windows servicing engine (CBS). Must be applied before the latest Cumulative Update for reliable installation.",
+      "id": "kb5134638",
+      "name": "Install 2026-12 Servicing Stack Update for Windows Server 2016 (KB5134638)",
+      "descriptionPl": "Aktualizacja stosu obsługi (SSU, 2026-12) dla Windows Server 2016 — aktualizuje silnik serwisowania Windows (CBS). Instalowana przed pakietem zbiorczym, aby zapewnić bezbłędne wdrożenie najnowszej poprawki CU.",
+      "descriptionEn": "2026-12 Servicing Stack Update (SSU) for Windows Server 2016 that updates the Windows servicing engine (CBS). Must be applied before the latest Cumulative Update for reliable installation.",
       "category": "windows_updates_2016",
       "categoryOrder": 20,
-      "versionBuild": "10.0.14393.9685 (KB5131083)",
+      "versionBuild": "10.0.14393.9773 (KB5134638)",
       "status": "UNPREPARED",
       "requirementChain": {
         "requires": [
@@ -979,27 +979,27 @@
       "applyToLanguage": "all",
       "restart": "FORCE SKIP until NEXT",
       "configFile": [],
-      "hotfixId": "KB5131083",
+      "hotfixId": "KB5134638",
       "appliedBySystemBuilds": {
-        "WS2016": 9685
+        "WS2016": 9773
       }
     },
     {
-      "id": "kb5131291",
-      "name": "Install 2026-11 Cumulative Update for Windows Server 2016 (KB5131291)",
-      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2026-11) dla Windows Server 2016. Instaluje wszystkie skumulowane poprawki zabezpieczeń i jakości dla jądra Windows, IIS, AD DS, Kerberos i sieci.",
-      "descriptionEn": "2026-11 Cumulative Update for Windows Server 2016. Installs all cumulative security and quality fixes for the Windows kernel, IIS, AD DS, Kerberos, and networking.",
+      "id": "kb5143581",
+      "name": "Install 2026-12 OOB Cumulative Update for Windows Server 2016 (KB5143581)",
+      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2026-12) dla Windows Server 2016. Instaluje wszystkie skumulowane poprawki zabezpieczeń i jakości dla jądra Windows, IIS, AD DS, Kerberos i sieci.",
+      "descriptionEn": "2026-12 Cumulative Update for Windows Server 2016. Installs all cumulative security and quality fixes for the Windows kernel, IIS, AD DS, Kerberos, and networking.",
       "category": "windows_updates_2016",
       "categoryOrder": 20,
-      "versionBuild": "10.0.14393.9688 (KB5131291)",
+      "versionBuild": "10.0.14393.9784 (KB5143581)",
       "status": "UNPREPARED",
       "requirementChain": {
         "requires": [
-          "kb5131083"
+          "kb5134638"
         ],
         "orderBefore": [],
         "orderAfter": [
-          "kb5131083"
+          "kb5134638"
         ],
         "triggersAfter": []
       },
@@ -1022,9 +1022,9 @@
       "applyToLanguage": "all",
       "restart": "FORCED RESTART",
       "configFile": [],
-      "hotfixId": "KB5131291",
+      "hotfixId": "KB5143581",
       "appliedBySystemBuilds": {
-        "WS2016": 9688
+        "WS2016": 9784
       }
     },
     {
@@ -1076,13 +1076,13 @@
       }
     },
     {
-      "id": "kb5136490",
-      "name": "Install 2026-11 Cumulative Update for Windows Server 2019 (KB5136490)",
-      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2026-11) dla Windows Server 2019. Wdraża wszystkie skumulowane poprawki zabezpieczeń i stabilności dla jądra systemu, IIS, Kerberos oraz Active Directory.",
-      "descriptionEn": "2026-11 Cumulative Update for Windows Server 2019. Applies all cumulative security and reliability improvements across the OS kernel, IIS, Kerberos, and Active Directory.",
+      "id": "kb5143582",
+      "name": "Install 2026-12 OOB Cumulative Update for Windows Server 2019 (KB5143582)",
+      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2026-12) dla Windows Server 2019. Wdraża wszystkie skumulowane poprawki zabezpieczeń i stabilności dla jądra systemu, IIS, Kerberos oraz Active Directory.",
+      "descriptionEn": "2026-12 Cumulative Update for Windows Server 2019. Applies all cumulative security and reliability improvements across the OS kernel, IIS, Kerberos, and Active Directory.",
       "category": "windows_updates_2019",
       "categoryOrder": 20,
-      "versionBuild": "10.0.17763.9488 (KB5136490)",
+      "versionBuild": "10.0.17763.9625 (KB5143582)",
       "status": "UNPREPARED",
       "requirementChain": {
         "requires": [
@@ -1114,9 +1114,9 @@
       "applyToLanguage": "all",
       "restart": "FORCED RESTART",
       "configFile": [],
-      "hotfixId": "KB5136490",
+      "hotfixId": "KB5143582",
       "appliedBySystemBuilds": {
-        "WS2019": 9488
+        "WS2019": 9625
       }
     },
     {
@@ -1538,8 +1538,8 @@
         "orderBefore": [],
         "orderAfter": [
           "kb5029915",
-          "kb5131291",
-          "kb5136490",
+          "kb5143581",
+          "kb5143582",
           "kb4532945",
           "kb5020862"
         ],
@@ -1665,23 +1665,23 @@
       "hotfixId": "KB5031003"
     },
     {
-      "id": "kb5127684",
-      "name": "Install 2026-10 Cumulative Update for .NET Framework 4.8 on WS2016 (KB5127684)",
-      "descriptionPl": "Pakiet zbiorczy (2026-10) dla .NET Framework 4.8 na Windows Server 2016. Aktualizuje środowisko .NET 4.8 i ASP.NET o najnowsze poprawki bezpieczeństwa i stabilności.",
-      "descriptionEn": "2026-10 Cumulative Update for .NET Framework 4.8 on Windows Server 2016. Updates the .NET 4.8 and ASP.NET runtimes with the latest security and reliability fixes.",
+      "id": "kb5137295",
+      "name": "Install 2026-12 Cumulative Update for .NET Framework 4.8 on WS2016 (KB5137295)",
+      "descriptionPl": "Pakiet zbiorczy (2026-12) dla .NET Framework 4.8 na Windows Server 2016. Aktualizuje środowisko .NET 4.8 i ASP.NET o najnowsze poprawki bezpieczeństwa i stabilności.",
+      "descriptionEn": "2026-12 Cumulative Update for .NET Framework 4.8 on Windows Server 2016. Updates the .NET 4.8 and ASP.NET runtimes with the latest security and reliability fixes.",
       "category": "windows_updates_2016",
       "categoryOrder": 20,
-      "versionBuild": "4.8.4811.0 (KB5127684)",
+      "versionBuild": "4.8.4813.0 (KB5137295)",
       "status": "UNPREPARED",
       "requirementChain": {
         "requires": [
           "install-netfx48",
-          "kb5131291"
+          "kb5143581"
         ],
         "orderBefore": [],
         "orderAfter": [
           "install-netfx48",
-          "kb5131291"
+          "kb5143581"
         ],
         "triggersAfter": []
       },
@@ -1704,26 +1704,26 @@
       "applyToLanguage": "all",
       "restart": "DETECT AFTER INSTALL",
       "configFile": [],
-      "hotfixId": "KB5127684"
+      "hotfixId": "KB5137295"
     },
     {
-      "id": "kb5127685",
-      "name": "Install 2026-10 Cumulative Update for .NET Framework 3.5 & 4.8 on WS2019 (KB5127685 / KB5128923)",
-      "descriptionPl": "Pakiet zbiorczy (2026-10) dla .NET Framework 3.5 i 4.8 na Windows Server 2019. Dostarcza skumulowane poprawki zabezpieczeń i jakości dla obu środowisk .NET używanych przez SharePoint.",
-      "descriptionEn": "2026-10 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2019. Delivers cumulative security and quality fixes for both .NET runtimes used by SharePoint.",
+      "id": "kb5137289",
+      "name": "Install 2026-12 Cumulative Update for .NET Framework 3.5 & 4.8 on WS2019 (KB5137289 / KB5139772)",
+      "descriptionPl": "Pakiet zbiorczy (2026-12) dla .NET Framework 3.5 i 4.8 na Windows Server 2019. Dostarcza skumulowane poprawki zabezpieczeń i jakości dla obu środowisk .NET używanych przez SharePoint.",
+      "descriptionEn": "2026-12 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2019. Delivers cumulative security and quality fixes for both .NET runtimes used by SharePoint.",
       "category": "windows_updates_2019",
       "categoryOrder": 20,
-      "versionBuild": "4.8.4811.0 (KB5127685 / KB5128923)",
+      "versionBuild": "4.8.4813.0 (KB5137289 / KB5139772)",
       "status": "UNPREPARED",
       "requirementChain": {
         "requires": [
           "install-netfx48",
-          "kb5136490"
+          "kb5143582"
         ],
         "orderBefore": [],
         "orderAfter": [
           "install-netfx48",
-          "kb5136490"
+          "kb5143582"
         ],
         "triggersAfter": []
       },
@@ -1747,7 +1747,7 @@
       "applyToLanguage": "all",
       "restart": "DETECT AFTER INSTALL",
       "configFile": [],
-      "hotfixId": "KB5127685"
+      "hotfixId": "KB5137289"
     },
     {
       "id": "kb4532941",
@@ -1828,13 +1828,13 @@
       "hotfixId": "KB5020878"
     },
     {
-      "id": "kb5136487",
-      "name": "Install 2026-11 Cumulative Update for Windows Server 2022 21H2 (KB5136487)",
-      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2026-11) dla Windows Server 2022 (21H2). Instaluje skumulowane poprawki zabezpieczeń i stabilności jądra Windows, IIS, Kerberos oraz Active Directory.",
-      "descriptionEn": "2026-11 Cumulative Update for Windows Server 2022 (21H2). Installs cumulative security and reliability patches across the Windows kernel, IIS, Kerberos, and Active Directory.",
+      "id": "kb5143584",
+      "name": "Install 2026-12 OOB Cumulative Update for Windows Server 2022 21H2 (KB5143584)",
+      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2026-12) dla Windows Server 2022 (21H2). Instaluje skumulowane poprawki zabezpieczeń i stabilności jądra Windows, IIS, Kerberos oraz Active Directory.",
+      "descriptionEn": "2026-12 Cumulative Update for Windows Server 2022 (21H2). Installs cumulative security and reliability patches across the Windows kernel, IIS, Kerberos, and Active Directory.",
       "category": "windows_updates_2022",
       "categoryOrder": 20,
-      "versionBuild": "10.0.20348.5873 (KB5136487)",
+      "versionBuild": "10.0.20348.6019 (KB5143584)",
       "status": "UNPREPARED",
       "requirementChain": {
         "requires": [
@@ -1870,27 +1870,27 @@
       "applyToLanguage": "all",
       "restart": "FORCE SKIP until NEXT",
       "configFile": [],
-      "hotfixId": "KB5136487",
+      "hotfixId": "KB5143584",
       "appliedBySystemBuilds": {
-        "WS2022": 5873
+        "WS2022": 6019
       }
     },
     {
-      "id": "kb5127687",
-      "name": "Install 2026-10 Cumulative Update for .NET Framework 3.5 & 4.8 on WS2022 (KB5127687)",
-      "descriptionPl": "Pakiet zbiorczy (2026-10) dla .NET Framework 3.5 i 4.8 na Windows Server 2022. Aktualizuje oba środowiska uruchomieniowe .NET o bieżące poprawki bezpieczeństwa i stabilności ASP.NET/CLR.",
-      "descriptionEn": "2026-10 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2022. Updates both .NET runtimes with current ASP.NET and CLR security and stability patches.",
+      "id": "kb5137287",
+      "name": "Install 2026-12 Cumulative Update for .NET Framework 3.5 & 4.8 on WS2022 (KB5137287 / KB5139776)",
+      "descriptionPl": "Pakiet zbiorczy (2026-12) dla .NET Framework 3.5 i 4.8 na Windows Server 2022. Aktualizuje oba środowiska uruchomieniowe .NET o bieżące poprawki bezpieczeństwa i stabilności ASP.NET/CLR.",
+      "descriptionEn": "2026-12 Cumulative Update for .NET Framework 3.5 & 4.8 on Windows Server 2022. Updates both .NET runtimes with current ASP.NET and CLR security and stability patches.",
       "category": "windows_updates_2022",
       "categoryOrder": 20,
-      "versionBuild": "4.8.4811.0 (KB5127687)",
+      "versionBuild": "4.8.4813.0 (KB5137287 / KB5139776)",
       "status": "UNPREPARED",
       "requirementChain": {
         "requires": [
-          "kb5136487"
+          "kb5143584"
         ],
         "orderBefore": [],
         "orderAfter": [
-          "kb5136487"
+          "kb5143584"
         ],
         "triggersAfter": []
       },
@@ -1914,7 +1914,7 @@
       "applyToLanguage": "all",
       "restart": "FORCED RESTART",
       "configFile": [],
-      "hotfixId": "KB5127687"
+      "hotfixId": "KB5137287"
     },
     {
       "id": "kb5066791",
@@ -2049,13 +2049,13 @@
       }
     },
     {
-      "id": "kb5136489",
-      "name": "Install 2026-11 Cumulative Update for Windows Server 2025 24H2 (KB5136489)",
-      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2026-11) dla Windows Server 2025 (24H2). Instaluje skumulowane poprawki zabezpieczeń, stabilności IIS, AD DS i jądra systemu.",
-      "descriptionEn": "2026-11 Cumulative Update for Windows Server 2025 (24H2). Installs cumulative security and quality patches across IIS, AD DS, networking, and the OS kernel.",
+      "id": "kb5143580",
+      "name": "Install 2026-12 OOB Cumulative Update for Windows Server 2025 24H2 (KB5143580)",
+      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2026-12) dla Windows Server 2025 (24H2). Instaluje skumulowane poprawki zabezpieczeń, stabilności IIS, AD DS i jądra systemu.",
+      "descriptionEn": "2026-12 Cumulative Update for Windows Server 2025 (24H2). Installs cumulative security and quality patches across IIS, AD DS, networking, and the OS kernel.",
       "category": "windows_updates_2025",
       "categoryOrder": 20,
-      "versionBuild": "10.0.26100.33828 (KB5136489)",
+      "versionBuild": "10.0.26100.34034 (KB5143580)",
       "status": "UNPREPARED",
       "requirementChain": {
         "requires": [
@@ -2089,19 +2089,19 @@
       "applyToLanguage": "all",
       "restart": "FORCE SKIP until NEXT",
       "configFile": [],
-      "hotfixId": "KB5136489",
+      "hotfixId": "KB5143580",
       "appliedBySystemBuilds": {
-        "WS2025": 33828
+        "WS2025": 34034
       }
     },
     {
-      "id": "kb5132061",
-      "name": "Install 2026-11 Cumulative Update for Windows 11 24H2 / 25H2 x64 (KB5132061)",
-      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2026-11) dla Windows 11 (24H2 / 25H2) x64. Wdraża skumulowane poprawki zabezpieczeń i stabilności systemu klienckiego.",
-      "descriptionEn": "2026-11 Cumulative Update for Windows 11 (24H2 / 25H2) x64. Applies cumulative security and reliability improvements to the client OS.",
+      "id": "kb5143579",
+      "name": "Install 2026-12 OOB Cumulative Update for Windows 11 24H2 / 25H2 / 26H2 x64 (KB5143579)",
+      "descriptionPl": "Pakiet zbiorczy (Cumulative Update, 2026-12) dla Windows 11 (24H2 / 25H2) x64. Wdraża skumulowane poprawki zabezpieczeń i stabilności systemu klienckiego.",
+      "descriptionEn": "2026-12 Cumulative Update for Windows 11 (24H2 / 25H2) x64. Applies cumulative security and reliability improvements to the client OS.",
       "category": "windows_client_win11",
       "categoryOrder": 20,
-      "versionBuild": "10.0.26100.9974 (KB5132061)",
+      "versionBuild": "10.0.26100.10251 (KB5143579)",
       "status": "UNPREPARED",
       "requirementChain": {
         "requires": [
@@ -2131,29 +2131,29 @@
       "applyToLanguage": "all",
       "restart": "FORCE SKIP until NEXT",
       "configFile": [],
-      "hotfixId": "KB5132061",
+      "hotfixId": "KB5143579",
       "appliedBySystemBuilds": {
-        "WIN11": 9974
+        "WIN11": 10251
       }
     },
     {
-      "id": "kb5127690",
-      "name": "Install 2026-10 Cumulative Update for .NET Framework 3.5 & 4.8.1 on 24H2 (KB5127690)",
-      "descriptionPl": "Pakiet zbiorczy (2026-10) dla .NET Framework 3.5 i 4.8.1 na Windows Server 2025 / Windows 11 24H2. Aktualizuje oba środowiska .NET o bieżące poprawki bezpieczeństwa i jakości.",
-      "descriptionEn": "2026-10 Cumulative Update for .NET Framework 3.5 & 4.8.1 on Windows Server 2025 / Windows 11 24H2. Updates both .NET runtimes with current security and reliability patches.",
+      "id": "kb5137282",
+      "name": "Install 2026-12 Cumulative Update for .NET Framework 3.5 & 4.8.1 on 24H2 / 25H2 / 26H2 (KB5137282)",
+      "descriptionPl": "Pakiet zbiorczy (2026-12) dla .NET Framework 3.5 i 4.8.1 na Windows Server 2025 / Windows 11 24H2. Aktualizuje oba środowiska .NET o bieżące poprawki bezpieczeństwa i jakości.",
+      "descriptionEn": "2026-12 Cumulative Update for .NET Framework 3.5 & 4.8.1 on Windows Server 2025 / Windows 11 24H2. Updates both .NET runtimes with current security and reliability patches.",
       "category": "windows_updates_2025",
       "categoryOrder": 20,
-      "versionBuild": "4.8.9363.0 (KB5127690)",
+      "versionBuild": "4.8.9366.0 (KB5137282)",
       "status": "UNPREPARED",
       "requirementChain": {
         "requires": [
-          "kb5136489",
-          "kb5132061"
+          "kb5143580",
+          "kb5143579"
         ],
         "orderBefore": [],
         "orderAfter": [
-          "kb5136489",
-          "kb5132061"
+          "kb5143580",
+          "kb5143579"
         ],
         "triggersAfter": []
       },
@@ -2178,7 +2178,7 @@
       "applyToLanguage": "all",
       "restart": "FORCED RESTART",
       "configFile": [],
-      "hotfixId": "KB5127690",
+      "hotfixId": "KB5137282",
       "categoryBySystem": {
         "WS2025": "windows_updates_2025",
         "WIN11": "windows_client_win11"
@@ -2186,12 +2186,12 @@
     },
     {
       "id": "prep-7zip",
-      "name": "Unpack 7-Zip 26.03 Archive Utility",
+      "name": "Unpack 7-Zip 26.07 Archive Utility",
       "descriptionPl": "Rozpakowuje przenośny archiwizator 7-Zip (7z.exe) do folderu roboczego InstallersUnpacked\\7zip. Kolejne kroki przygotowawcze wykorzystują go do szybkiego wypakowywania obrazów ISO, pakietów EXE i archiwów CAB.",
       "descriptionEn": "Unpacks the portable 7-Zip archive utility (7z.exe) into InstallersUnpacked\\7zip. Subsequent preparation steps rely on it to extract ISO images, self-extracting EXE packages, and CAB archives.",
       "category": "prep_extract",
       "categoryOrder": 25,
-      "versionBuild": "26.03 (InstallersUnpacked\\7zip\\7z.exe)",
+      "versionBuild": "26.07 (InstallersUnpacked\\7zip\\7z.exe)",
       "status": "UNPREPARED",
       "requirementChain": {
         "requires": [],
@@ -3349,11 +3349,11 @@
     {
       "id": "prereq-vcredist-v14",
       "name": "Install Visual C++ v14 Redistributable (2015-2026, x64)",
-      "descriptionPl": "Instaluje najnowsze, jednolite biblioteki uruchomieniowe Microsoft Visual C++ v14 (2015–2026, x64 — 14.52.37029.0). W pełni zgodny wstecznie pakiet zastępujący przestarzałe VC++ 2015/2017/2019/2022 dla SharePoint Server 2016, 2019 oraz SE (z aktualnymi poprawkami bezpieczeństwa i bez konfliktów z SQL Server).",
-      "descriptionEn": "Installs the latest unified Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37029.0). Fully backward-compatible v14 runtime replacing legacy VC++ 2015/2017/2019/2022 for SharePoint Server 2016, 2019, and SE with current security fixes and no SQL Server conflicts.",
+      "descriptionPl": "Instaluje najnowsze, jednolite biblioteki uruchomieniowe Microsoft Visual C++ v14 (2015–2026, x64 — 14.52.37025.0). W pełni zgodny wstecznie pakiet zastępujący przestarzałe VC++ 2015/2017/2019/2022 dla SharePoint Server 2016, 2019 oraz SE (z aktualnymi poprawkami bezpieczeństwa i bez konfliktów z SQL Server).",
+      "descriptionEn": "Installs the latest unified Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37025.0). Fully backward-compatible v14 runtime replacing legacy VC++ 2015/2017/2019/2022 for SharePoint Server 2016, 2019, and SE with current security fixes and no SQL Server conflicts.",
       "category": "prereq-SP_SE",
       "categoryOrder": 30,
-      "versionBuild": "14.52.37029.0 (VC++ v14)",
+      "versionBuild": "14.52.37025.0 (VC++ v14)",
       "status": "UNPREPARED",
       "requirementChain": {
         "requires": [
@@ -3366,9 +3366,9 @@
           "role-wcf-activation",
           "role-adds-dns",
           "install-netfx48",
-          "kb5127685",
-          "kb5127687",
-          "kb5127690"
+          "kb5137289",
+          "kb5137287",
+          "kb5137282"
         ],
         "triggersAfter": []
       },
@@ -4207,8 +4207,8 @@
     {
       "id": "sql-alias-config",
       "name": "Configure SQL Server Cliconfg TCP/IP Alias & Database Permissions",
-      "descriptionPl": "Konfiguruje 64-bitowy i 32-bitowy alias klienta SQL Server (cliconfg / TCP/IP DBMSSOCN, np. sql-single-server-farm -> localhost\\SHAREPOINT) oraz weryfikuje uprawnienia kont farmy w SQL. Ułatwia przyszłą migrację baz bez przebudowy farmy.",
-      "descriptionEn": "Configures 64-bit and 32-bit SQL Server Client Aliases (cliconfg / TCP/IP DBMSSOCN, e.g. sql-single-server-farm -> localhost\\SHAREPOINT) and verifies farm SQL permissions, allowing future DB migrations without rebuilding the farm.",
+      "descriptionPl": "Konfiguruje 64-bitowy i 32-bitowy alias klienta SQL Server (cliconfg / TCP/IP DBMSSOCN, np. sql-server -> localhost\\SHAREPOINT) oraz weryfikuje uprawnienia kont farmy w SQL. Ułatwia przyszłą migrację baz bez przebudowy farmy.",
+      "descriptionEn": "Configures 64-bit and 32-bit SQL Server Client Aliases (cliconfg / TCP/IP DBMSSOCN, e.g. sql-server -> localhost\\SHAREPOINT) and verifies farm SQL permissions, allowing future DB migrations without rebuilding the farm.",
       "category": "sql_server",
       "categoryOrder": 45,
       "versionBuild": "DBMSSOCN (TCP/IP)",
@@ -5978,7 +5978,7 @@
         "SPS2013": "15.0.5545.1000 (KB5002381)",
         "SPS2016": "16.0.5565.1001 (KB5002905 / KB5002906)",
         "SPS2019": "16.0.10417.20198 (KB5002894 / KB5002896)",
-        "SPSSE": "16.0.20326.20278 (KB5002945)"
+        "SPSSE": "16.0.20326.20440 (KB5002953)"
       }
     },
     {
@@ -6136,7 +6136,7 @@
         "SPS2013": "15.0.5545.1000 (PSConfig)",
         "SPS2016": "16.0.5565.1001 (PSConfig)",
         "SPS2019": "16.0.10417.20198 (PSConfig)",
-        "SPSSE": "16.0.20326.20278 (PSConfig)"
+        "SPSSE": "16.0.20326.20440 (PSConfig)"
       }
     },
     {

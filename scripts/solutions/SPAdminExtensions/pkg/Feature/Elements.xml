@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <!-- Central Administration -> Application Management -> Site Collections -->
+  <CustomAction
+      Id="SPAdminExt_CreateSiteWithDb"
+      GroupId="SiteCollections"
+      Location="Microsoft.SharePoint.Administration.Applications"
+      Sequence="15"
+      Title="$Resources:SPAdminExtensions,LinkCreateSiteTitle;"
+      Description="$Resources:SPAdminExtensions,LinkCreateSiteDesc;">
+    <UrlAction Url="/_admin/SPAdminExtensions/CreateSiteWithDb.aspx" />
+  </CustomAction>
+
+  <CustomAction
+      Id="SPAdminExt_RenameSiteAndDb"
+      GroupId="SiteCollections"
+      Location="Microsoft.SharePoint.Administration.Applications"
+      Sequence="16"
+      Title="$Resources:SPAdminExtensions,LinkRenameSiteTitle;"
+      Description="$Resources:SPAdminExtensions,LinkRenameSiteDesc;">
+    <UrlAction Url="/_admin/SPAdminExtensions/RenameSiteAndDb.aspx" />
+  </CustomAction>
+
+  <!-- Central Administration -> Application Management -> Service Applications -->
+  <CustomAction
+      Id="SPAdminExt_CreateFoundationSvc"
+      GroupId="ServiceApplications"
+      Location="Microsoft.SharePoint.Administration.Applications"
+      Sequence="15"
+      Title="$Resources:SPAdminExtensions,LinkCreateSvcTitle;"
+      Description="$Resources:SPAdminExtensions,LinkCreateSvcDesc;">
+    <UrlAction Url="/_admin/SPAdminExtensions/CreateFoundationServiceApp.aspx" />
+  </CustomAction>
+
+  <!-- Central Administration -> Security -> General Security -->
+  <CustomAction
+      Id="SPAdminExt_KerberosDiagnostics_Sec"
+      GroupId="GeneralSecurity"
+      Location="Microsoft.SharePoint.Administration.Security"
+      Sequence="35"
+      Title="$Resources:SPAdminExtensions,LinkKerbDiagTitle;"
+      Description="$Resources:SPAdminExtensions,LinkKerbDiagDesc;">
+    <UrlAction Url="/_admin/SPAdminExtensions/KerberosDiagnostics.aspx" />
+  </CustomAction>
+
+  <!-- Central Administration -> Application Management -> Web Applications -->
+  <CustomAction
+      Id="SPAdminExt_KerberosDiagnostics_App"
+      GroupId="WebApplications"
+      Location="Microsoft.SharePoint.Administration.Applications"
+      Sequence="35"
+      Title="$Resources:SPAdminExtensions,LinkKerbDiagTitle;"
+      Description="$Resources:SPAdminExtensions,LinkKerbDiagDesc;">
+    <UrlAction Url="/_admin/SPAdminExtensions/KerberosDiagnostics.aspx" />
+  </CustomAction>
+
+  <!-- Manage Service Applications Ribbon: FlyoutAnchor next to built-in New button -->
+  <CustomAction
+      Id="SPAdminExt_Ribbon_NewFoundation"
+      Location="CommandUI.Ribbon"
+      Sequence="15">
+    <CommandUIExtension>
+      <CommandUIDefinitions>
+        <CommandUIDefinition Location="Ribbon.SvcApp.Create.Controls._children">
+          <FlyoutAnchor
+              Id="Ribbon.SvcApp.Create.NewFoundation"
+              Sequence="15"
+              Command="SPAdminExt_NewFoundation_Cmd"
+              LabelText="$Resources:SPAdminExtensions,RibbonNewFoundationLabel;"
+              Alt="$Resources:SPAdminExtensions,RibbonNewFoundationAlt;"
+              ToolTipTitle="$Resources:SPAdminExtensions,RibbonNewFoundationTipTitle;"
+              ToolTipDescription="$Resources:SPAdminExtensions,RibbonNewFoundationTipDesc;"
+              Image16by16="/_layouts/15/$Resources:core,Language;/images/formatmap16x16.png?rev=23"
+              Image16by16Top="-163"
+              Image16by16Left="-127"
+              Image32by32="/_layouts/15/$Resources:core,Language;/images/formatmap32x32.png?rev=23"
+              Image32by32Top="-443"
+              Image32by32Left="-35"
+              TemplateAlias="o1">
+            <Menu Id="Ribbon.SvcApp.Create.NewFoundation.Menu">
+              <MenuSection Id="Ribbon.SvcApp.Create.NewFoundation.Section1" DisplayMode="Menu16">
+                <Controls Id="Ribbon.SvcApp.Create.NewFoundation.Section1.Controls">
+                  <Button
+                      Id="Ribbon.SvcApp.Create.NewFoundation.Search"
+                      Sequence="10"
+                      Command="SPAdminExt_NewSearch_Cmd"
+                      LabelText="$Resources:SPAdminExtensions,SvcSearchLabel;"
+                      Image16by16="/_layouts/images/ServiceApplication16.png" />
+                  <Button
+                      Id="Ribbon.SvcApp.Create.NewFoundation.State"
+                      Sequence="20"
+                      Command="SPAdminExt_NewState_Cmd"
+                      LabelText="$Resources:SPAdminExtensions,SvcStateLabel;"
+                      Image16by16="/_layouts/images/ServiceApplication16.png" />
+                  <Button
+                      Id="Ribbon.SvcApp.Create.NewFoundation.Usage"
+                      Sequence="30"
+                      Command="SPAdminExt_NewUsage_Cmd"
+                      LabelText="$Resources:SPAdminExtensions,SvcUsageLabel;"
+                      Image16by16="/_layouts/images/ServiceApplication16.png" />
+                  <Button
+                      Id="Ribbon.SvcApp.Create.NewFoundation.Subscription"
+                      Sequence="40"
+                      Command="SPAdminExt_NewSub_Cmd"
+                      LabelText="$Resources:SPAdminExtensions,SvcSubscriptionLabel;"
+                      Image16by16="/_layouts/images/ServiceApplication16.png" />
+                </Controls>
+              </MenuSection>
+            </Menu>
+          </FlyoutAnchor>
+        </CommandUIDefinition>
+      </CommandUIDefinitions>
+      <CommandUIHandlers>
+        <CommandUIHandler
+            Command="SPAdminExt_NewFoundation_Cmd"
+            CommandAction="javascript:void(0);"
+            EnabledScript="javascript:return true;" />
+        <CommandUIHandler
+            Command="SPAdminExt_NewSearch_Cmd"
+            CommandAction="javascript:window.location.href='/_admin/SPAdminExtensions/CreateFoundationServiceApp.aspx?svc=search';"
+            EnabledScript="javascript:return true;" />
+        <CommandUIHandler
+            Command="SPAdminExt_NewState_Cmd"
+            CommandAction="javascript:window.location.href='/_admin/SPAdminExtensions/CreateFoundationServiceApp.aspx?svc=state';"
+            EnabledScript="javascript:return true;" />
+        <CommandUIHandler
+            Command="SPAdminExt_NewUsage_Cmd"
+            CommandAction="javascript:window.location.href='/_admin/SPAdminExtensions/CreateFoundationServiceApp.aspx?svc=usage';"
+            EnabledScript="javascript:return true;" />
+        <CommandUIHandler
+            Command="SPAdminExt_NewSub_Cmd"
+            CommandAction="javascript:window.location.href='/_admin/SPAdminExtensions/CreateFoundationServiceApp.aspx?svc=subscription';"
+            EnabledScript="javascript:return true;" />
+      </CommandUIHandlers>
+    </CommandUIExtension>
+  </CustomAction>
+
+  <!-- Register lightweight Ribbon PageComponent on ServiceApplications.aspx so New (Foundation) is always active -->
+  <CustomAction
+      Id="SPAdminExt_RibbonScript"
+      Location="ScriptLink"
+      Sequence="100"
+      ScriptBlock="
+(function () {
+    if (!window.location || window.location.pathname.toLowerCase().indexOf('serviceapplications.aspx') === -1) { return; }
+    var cmds = ['SPAdminExt_NewFoundation_Cmd', 'SPAdminExt_NewSearch_Cmd', 'SPAdminExt_NewState_Cmd', 'SPAdminExt_NewUsage_Cmd', 'SPAdminExt_NewSub_Cmd'];
+    var urls = {
+        'SPAdminExt_NewSearch_Cmd': '/_admin/SPAdminExtensions/CreateFoundationServiceApp.aspx?svc=search',
+        'SPAdminExt_NewState_Cmd': '/_admin/SPAdminExtensions/CreateFoundationServiceApp.aspx?svc=state',
+        'SPAdminExt_NewUsage_Cmd': '/_admin/SPAdminExtensions/CreateFoundationServiceApp.aspx?svc=usage',
+        'SPAdminExt_NewSub_Cmd': '/_admin/SPAdminExtensions/CreateFoundationServiceApp.aspx?svc=subscription'
+    };
+    function registerComp() {
+        try {
+            if (!window.CUI || !window.SP || !SP.Ribbon || !SP.Ribbon.PageManager) { return; }
+            var pm = SP.Ribbon.PageManager.get_instance();
+            if (!pm || window.__spAdminExtRibbonReg) { return; }
+            window.__spAdminExtRibbonReg = true;
+            var comp = {
+                getId: function () { return 'SPAdminExtRibbonComponent'; },
+                init: function () {},
+                getFocusedCommands: function () { return []; },
+                getGlobalCommands: function () { return cmds; },
+                isFocusable: function () { return false; },
+                canHandleCommand: function (c) { return cmds.indexOf(c) !== -1; },
+                handleCommand: function (c) {
+                    if (urls[c]) { window.location.href = urls[c]; return true; }
+                    return true;
+                }
+            };
+            pm.addPageComponent(comp);
+            try {
+                if (window.Commands &amp;&amp; Commands.CommandIds) {
+                    pm.get_commandDispatcher().executeCommand(Commands.CommandIds.ApplicationStateChanged, null);
+                }
+            } catch (e2) {}
+        } catch (e) {}
+    }
+    if (typeof ExecuteOrDelayUntilScriptLoaded === 'function') {
+        ExecuteOrDelayUntilScriptLoaded(registerComp, 'sp.ribbon.js');
+    }
+    if (window.addEventListener) {
+        window.addEventListener('load', function () { setTimeout(registerComp, 250); }, false);
+    }
+})();
+" />
+</Elements>

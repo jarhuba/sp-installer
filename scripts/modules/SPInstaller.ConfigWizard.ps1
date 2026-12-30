@@ -77,6 +77,8 @@ function Build-SPPsConfigStepSequence {
     $safeDbEnc = if ($allowedDbEnc -contains $rawDbEnc) { $rawDbEnc } elseif ($edCodeCfg -eq "SPSSE") { "Optional" } else { "" }
     $dbEncArg = if (-not [string]::IsNullOrWhiteSpace($safeDbEnc)) { " -dbencryption $safeDbEnc" } else { "" }
     $skipHelp = [bool]$Config.SkipHelpCollections
+    $skipDistCache = [bool]($Config.ContainsKey('SkipRegisterAsDistributedCacheHost') -and $Config.SkipRegisterAsDistributedCacheHost)
+    $skipDcArg = if ($skipDistCache -and ($op -in @("Create", "Connect")) -and ($edCodeCfg -notin @("SPF2010", "SPS2010")) -and ((-not $UseMinRole) -or ($safeRole -in @("", "Custom")))) { " -skipregisterasdistributedcachehost" } else { "" }
     $hostCa = if ($Config.ContainsKey('HostCentralAdmin')) { [bool]$Config.HostCentralAdmin } else { ($op -eq "Create") }
     $portVal = if ($Config.Port -and [int]$Config.Port -ge 1 -and [int]$Config.Port -le 65535) { [int]$Config.Port } else { 8080 }
 
@@ -130,8 +132,8 @@ function Build-SPPsConfigStepSequence {
             # farm credentials are stored in SharePoint_Config and unlocked via -passphrase.
             $steps.Add([PSCustomObject]@{
                 Name       = "configdb"
-                Args       = "-cmd configdb -connect -server $srvE -database $dbE$dbEncArg -passphrase $phrE$roleArg"
-                MaskedArgs = "-cmd configdb -connect -server $srvE -database $dbE$dbEncArg -passphrase `"********`"$roleArg"
+                Args       = "-cmd configdb -connect -server $srvE -database $dbE$dbEncArg -passphrase $phrE$roleArg$skipDcArg"
+                MaskedArgs = "-cmd configdb -connect -server $srvE -database $dbE$dbEncArg -passphrase `"********`"$roleArg$skipDcArg"
                 Weight     = 34.0
             })
             if (-not $skipHelp) {
@@ -155,8 +157,8 @@ function Build-SPPsConfigStepSequence {
             $phrE = & $escArg $Config.Passphrase
             $steps.Add([PSCustomObject]@{
                 Name       = "configdb"
-                Args       = "-cmd configdb -create -server $srvE -database $dbE$dbEncArg -user $usrE -password $pwdE -passphrase $phrE -admincontentdatabase $admE$roleArg"
-                MaskedArgs = "-cmd configdb -create -server $srvE -database $dbE$dbEncArg -user $usrE -password `"********`" -passphrase `"********`" -admincontentdatabase $admE$roleArg"
+                Args       = "-cmd configdb -create -server $srvE -database $dbE$dbEncArg -user $usrE -password $pwdE -passphrase $phrE -admincontentdatabase $admE$roleArg$skipDcArg"
+                MaskedArgs = "-cmd configdb -create -server $srvE -database $dbE$dbEncArg -user $usrE -password `"********`" -passphrase `"********`" -admincontentdatabase $admE$roleArg$skipDcArg"
                 Weight     = 34.0
             })
             if (-not $skipHelp) {
@@ -476,8 +478,8 @@ function Get-SPPsConfigDiagnosticReport {
             Pattern = '(?i)(database .* already exists|SharePoint_Config.*already exists|Cannot create database .* because it already exists|configuration database already exists)'
             TitleEn = "Orphaned SharePoint database already exists on SQL Server"
             TitlePl = "Na SQL Server istniej$([char]0x0105) ju$([char]0x017C) osierocone bazy SharePoint"
-            FixEn   = "Open Tab 4 ('Repair, CU Upgrade & Cleanup') -> 'Scan SQL Server' -> select orphaned SharePoint_Config / SharePoint_AdminContent databases and drop them before retrying."
-            FixPl   = "Przejd$([char]0x017A) do zak$([char]0x0142)adki 4 ('Naprawa, Upgrade CU i Czyszczenie') -> 'Skanuj SQL Server' -> zaznacz osierocone bazy SharePoint_Config / SharePoint_AdminContent i usu$([char]0x0144) je przed ponown$([char]0x0105) pr$([char]0x00F3)b$([char]0x0105)."
+            FixEn   = "Open Tab 3 ('Repair, CU Upgrade & Cleanup') -> 'Scan SQL Server' -> select orphaned SharePoint_Config / SharePoint_AdminContent databases and drop them before retrying."
+            FixPl   = "Przejd$([char]0x017A) do zak$([char]0x0142)adki 3 ('Naprawa, Upgrade CU i Czyszczenie') -> 'Skanuj SQL Server' -> zaznacz osierocone bazy SharePoint_Config / SharePoint_AdminContent i usu$([char]0x0144) je przed ponown$([char]0x0105) pr$([char]0x00F3)b$([char]0x0105)."
         },
         @{
             Id = "SDDL_WORKGROUP"
@@ -492,16 +494,16 @@ function Get-SPPsConfigDiagnosticReport {
             Pattern = '(?i)(_catalogs/masterpage/minimal\.master|SPCoordinatedStreamBufferOnFile|0x81070906|ab1a9)'
             TitleEn = "Windows Server 2019+ SPKernel32.ReOpenFile / stale NGEN native image (Microsoft.SharePoint.ni.dll)"
             TitlePl = "B$([char]0x0142)$([char]0x0105)d Windows Server 2019+ SPKernel32.ReOpenFile / nieaktualny obraz NGEN (Microsoft.SharePoint.ni.dll)"
-            FixEn   = "Purge stale Microsoft.SharePoint.ni.dll under C:\Windows\assembly\NativeImages_v4.0.30319_64\Microsoft.SharePoint, rebuild via ngen.exe (after patching Microsoft.SharePoint.dll), drop orphaned Config/AdminContent DBs on Tab 4, and re-run PSConfig."
-            FixPl   = "Usu$([char]0x0144) nieaktualny obraz NGEN Microsoft.SharePoint.ni.dll z C:\Windows\assembly\NativeImages_v4.0.30319_64\Microsoft.SharePoint, odbuduj go przez ngen.exe (po patchu Microsoft.SharePoint.dll), usu$([char]0x0144) osierocone bazy na zak$([char]0x0142)adce 4 i pon$([char]0x00F3)w PSConfig."
+            FixEn   = "Purge stale Microsoft.SharePoint.ni.dll under C:\Windows\assembly\NativeImages_v4.0.30319_64\Microsoft.SharePoint, rebuild via ngen.exe (after patching Microsoft.SharePoint.dll), drop orphaned Config/AdminContent DBs on Tab 3, and re-run PSConfig."
+            FixPl   = "Usu$([char]0x0144) nieaktualny obraz NGEN Microsoft.SharePoint.ni.dll z C:\Windows\assembly\NativeImages_v4.0.30319_64\Microsoft.SharePoint, odbuduj go przez ngen.exe (po patchu Microsoft.SharePoint.dll), usu$([char]0x0144) osierocone bazy na zak$([char]0x0142)adce 3 i pon$([char]0x00F3)w PSConfig."
         },
         @{
             Id = "DISTRIBUTED_CACHE"
             Pattern = '(?i)(AppFabric|SPDistributedCache|CacheHost|ERRCA0017|DistributedCacheService|cacheHostInfo is null)'
             TitleEn = "AppFabric / Distributed Cache cluster failure"
             TitlePl = "Problem z us$([char]0x0142)ug$([char]0x0105) AppFabric / Distributed Cache"
-            FixEn   = "Open Tab 4 and run 'Repair Distributed Cache' (rebuilds AppFabric host registration, firewall ports 22233-22236, and cluster config)."
-            FixPl   = "Otw$([char]0x00F3)rz zak$([char]0x0142)adk$([char]0x0119) 4 i kliknij 'Napraw Distributed Cache' (odbuduje rejestracj$([char]0x0119) hosta AppFabric, regu$([char]0x0142)y zapory 22233-22236 i konfiguracj$([char]0x0119) klastra)."
+            FixEn   = "Open Tab 3 and run 'Repair Distributed Cache' (rebuilds AppFabric host registration, firewall ports 22233-22236, and cluster config)."
+            FixPl   = "Otw$([char]0x00F3)rz zak$([char]0x0142)adk$([char]0x0119) 3 i kliknij 'Napraw Distributed Cache' (odbuduje rejestracj$([char]0x0119) hosta AppFabric, regu$([char]0x0142)y zapory 22233-22236 i konfiguracj$([char]0x0119) klastra)."
         },
         @{
             Id = "DC_LOCALSERVICE"
@@ -532,16 +534,16 @@ function Get-SPPsConfigDiagnosticReport {
             Pattern = '(?i)(requires upgrade|backwards compatibility|product version|missing patch|not backwards compatible|upgrade.*required)'
             TitleEn = "SharePoint patch / CU version mismatch — B2B upgrade required"
             TitlePl = "Niezgodno$([char]0x015B)$([char]0x0107) wersji poprawek CU/PU — wymagany Upgrade B2B"
-            FixEn   = "Open Tab 4 -> 'Run CU/PU Upgrade (PSConfig B2B + DB)' or ensure the same SharePoint Cumulative Update is installed on all farm servers."
-            FixPl   = "Przejd$([char]0x017A) do zak$([char]0x0142)adki 4 -> 'Uruchom Upgrade po CU/PU (PSConfig B2B + DB)' i upewnij si$([char]0x0119), $([char]0x017C)e wszystkie serwery maj$([char]0x0105) ten sam poziom CU."
+            FixEn   = "Open Tab 3 -> 'Run CU/PU Upgrade (PSConfig B2B + DB)' or ensure the same SharePoint Cumulative Update is installed on all farm servers."
+            FixPl   = "Przejd$([char]0x017A) do zak$([char]0x0142)adki 3 -> 'Uruchom Upgrade po CU/PU (PSConfig B2B + DB)' i upewnij si$([char]0x0119), $([char]0x017C)e wszystkie serwery maj$([char]0x0105) ten sam poziom CU."
         },
         @{
             Id = "CONFIG_CACHE"
             Pattern = '(?i)(SPUpdatedConcurrencyException|cache\.ini|InvalidObject|SPPersistedObject|concurrency)'
             TitleEn = "SharePoint Configuration Cache corruption / concurrency conflict"
             TitlePl = "Uszkodzenie SharePoint Configuration Cache lub konflikt wsp$([char]0x00F3)$([char]0x0142)bie$([char]0x017C)no$([char]0x015B)ci"
-            FixEn   = "Open Tab 4 -> click 'Clear Config Cache' (stops SPTimerV4, clears XML cache, resets cache.ini to 1, restarts SPTimerV4) and re-run PSConfig."
-            FixPl   = "Przejd$([char]0x017A) do zak$([char]0x0142)adki 4 -> kliknij 'Wyczy$([char]0x015B)$([char]0x0107) Config Cache' (czy$([char]0x015B)ci XML i resetuje cache.ini do 1) oraz pon$([char]0x00F3)w PSConfig."
+            FixEn   = "Open Tab 3 -> click 'Clear Config Cache' (stops SPTimerV4, clears XML cache, resets cache.ini to 1, restarts SPTimerV4) and re-run PSConfig."
+            FixPl   = "Przejd$([char]0x017A) do zak$([char]0x0142)adki 3 -> kliknij 'Wyczy$([char]0x015B)$([char]0x0107) Config Cache' (czy$([char]0x015B)ci XML i resetuje cache.ini do 1) oraz pon$([char]0x00F3)w PSConfig."
         },
         @{
             Id = "UPS_PROVISION"
@@ -556,8 +558,8 @@ function Get-SPPsConfigDiagnosticReport {
             Pattern = '(?i)(System\.ServiceModel|aspnet_regiis|500\.19|applicationHost\.config|IIS.*W3SVC)'
             TitleEn = "IIS / WCF .NET handler registration error"
             TitlePl = "B$([char]0x0142)$([char]0x0105)d konfiguracji IIS / WCF (.NET)"
-            FixEn   = "Run 'Repair Services & Proxies' on Tab 4 and verify W3SVC/WAS + .NET 4.x WCF HTTP Activation features."
-            FixPl   = "Uruchom 'Napraw us$([char]0x0142)ugi i Proxy' w zak$([char]0x0142)adce 4 oraz sprawd$([char]0x017A) us$([char]0x0142)ugi W3SVC/WAS i funkcje WCF HTTP Activation."
+            FixEn   = "Run 'Repair Services & Proxies' on Tab 3 and verify W3SVC/WAS + .NET 4.x WCF HTTP Activation features."
+            FixPl   = "Uruchom 'Napraw us$([char]0x0142)ugi i Proxy' w zak$([char]0x0142)adce 3 oraz sprawd$([char]0x017A) us$([char]0x0142)ugi W3SVC/WAS i funkcje WCF HTTP Activation."
         },
         @{
             Id = "INVALID_CLI"
@@ -647,13 +649,36 @@ function Build-SPFarmConfigScript {
     }
 
     $isFoundation = ($EditionCode -in @("SPF2010", "SPF2013"))
-    $dbPrefix = if (-not [string]::IsNullOrWhiteSpace([string]$Spec.DbPrefix)) { ([string]$Spec.DbPrefix).Trim() } else { "SP_" }
-    $svcPoolName = if (-not [string]::IsNullOrWhiteSpace([string]$Spec.ServiceAppPoolName)) { ([string]$Spec.ServiceAppPoolName).Trim() } else { "SharePoint Web Services Default" }
+    $rawDisplayPrefix = if ($Spec.ContainsKey('RawPrefix') -and $null -ne $Spec.RawPrefix) {
+        ([string]$Spec.RawPrefix).Trim()
+    } elseif ($Spec.ContainsKey('DbPrefix') -and $null -ne $Spec.DbPrefix) {
+        ([string]$Spec.DbPrefix).Trim()
+    } else {
+        "SP-"
+    }
+    $rawDbPrefix = if ($Spec.ContainsKey('DbPrefix') -and $null -ne $Spec.DbPrefix) {
+        ([string]$Spec.DbPrefix).Trim()
+    } elseif ($Spec.ContainsKey('RawPrefix') -and $null -ne $Spec.RawPrefix) {
+        ([string]$Spec.RawPrefix).Trim()
+    } else {
+        "SP_"
+    }
+    $dbPrefix = ($rawDbPrefix -replace '-', '_')
+    $svcPoolName = if (-not [string]::IsNullOrWhiteSpace([string]$Spec.ServiceAppPoolName)) {
+        ([string]$Spec.ServiceAppPoolName).Trim()
+    } else {
+        "${rawDisplayPrefix}SharePoint Web Services Default"
+    }
     $svcAccount = if (-not [string]::IsNullOrWhiteSpace([string]$Spec.ServicesAccount)) { ([string]$Spec.ServicesAccount).Trim() } else { ([string]$Spec.FarmAccount).Trim() }
     $appPoolAccount = if (-not [string]::IsNullOrWhiteSpace([string]$Spec.AppPoolAccount)) { ([string]$Spec.AppPoolAccount).Trim() } else { $svcAccount }
     $searchAccount = if (-not [string]::IsNullOrWhiteSpace([string]$Spec.SearchAccount)) { ([string]$Spec.SearchAccount).Trim() } else { $svcAccount }
     $crawlAccount = if (-not [string]::IsNullOrWhiteSpace([string]$Spec.CrawlAccount)) { ([string]$Spec.CrawlAccount).Trim() } else { "" }
     $accPass = [string]$Spec.AccountPassword
+    $useSepPass = ($Spec.ContainsKey('UseSeparatePasswords') -and [bool]$Spec.UseSeparatePasswords)
+    $appPoolPass  = if ($Spec.ContainsKey('AppPoolPassword')  -and (-not [string]::IsNullOrEmpty([string]$Spec.AppPoolPassword))  -and ($useSepPass -or (-not $Spec.ContainsKey('UseSeparatePasswords')))) { [string]$Spec.AppPoolPassword }  else { "" }
+    $servicesPass = if ($Spec.ContainsKey('ServicesPassword') -and (-not [string]::IsNullOrEmpty([string]$Spec.ServicesPassword)) -and ($useSepPass -or (-not $Spec.ContainsKey('UseSeparatePasswords')))) { [string]$Spec.ServicesPassword } else { "" }
+    $searchPass   = if ($Spec.ContainsKey('SearchPassword')   -and (-not [string]::IsNullOrEmpty([string]$Spec.SearchPassword))   -and ($useSepPass -or (-not $Spec.ContainsKey('UseSeparatePasswords')))) { [string]$Spec.SearchPassword }   else { "" }
+    $crawlPass    = if ($Spec.ContainsKey('CrawlPassword')    -and (-not [string]::IsNullOrEmpty([string]$Spec.CrawlPassword))    -and ($useSepPass -or (-not $Spec.ContainsKey('UseSeparatePasswords')))) { [string]$Spec.CrawlPassword }    else { "" }
 
     $sb = New-Object System.Text.StringBuilder
     $null = $sb.AppendLine("# ==============================================================================")
@@ -685,40 +710,54 @@ function Build-SPFarmConfigScript {
     $null = $sb.AppendLine("")
 
     # 1. Managed Accounts (note: Search Crawler sp-crawl is intentionally NOT registered as a Managed Account)
-    $managedList = New-Object System.Collections.Generic.List[string]
-    if ($Spec.RegisterAppPoolAccount -and -not [string]::IsNullOrWhiteSpace($appPoolAccount) -and $appPoolAccount -notmatch '(?i)Network\s*Service') {
-        if (-not $managedList.Contains($appPoolAccount)) { $managedList.Add($appPoolAccount) }
+    $managedEntries = New-Object System.Collections.Generic.List[hashtable]
+    $seenManaged = @{}
+    $addManagedEntry = {
+        param([string]$AcctName, [string]$PassVarName)
+        if ([string]::IsNullOrWhiteSpace($AcctName) -or $AcctName -match '(?i)Network\s*Service') { return }
+        $keyLower = $AcctName.Trim().ToLowerInvariant()
+        if (-not $seenManaged.ContainsKey($keyLower)) {
+            $seenManaged[$keyLower] = $true
+            $managedEntries.Add(@{ Account = $AcctName.Trim(); PassVar = $PassVarName })
+        }
     }
-    if ($Spec.RegisterServicesAccount -and -not [string]::IsNullOrWhiteSpace($svcAccount) -and $svcAccount -notmatch '(?i)Network\s*Service') {
-        if (-not $managedList.Contains($svcAccount)) { $managedList.Add($svcAccount) }
-    }
-    if (($Spec.RegisterSearchAccount -or $Spec.SvcSearch) -and -not [string]::IsNullOrWhiteSpace($searchAccount) -and $searchAccount -notmatch '(?i)Network\s*Service') {
-        if (-not $managedList.Contains($searchAccount)) { $managedList.Add($searchAccount) }
-    }
-    if ($Spec.RegisterFarmAccount -and -not [string]::IsNullOrWhiteSpace([string]$Spec.FarmAccount) -and ([string]$Spec.FarmAccount) -notmatch '(?i)Network\s*Service') {
-        $fa = ([string]$Spec.FarmAccount).Trim()
-        if (-not $managedList.Contains($fa)) { $managedList.Add($fa) }
-    }
+    if ($Spec.RegisterAppPoolAccount)  { & $addManagedEntry $appPoolAccount '$secAppPoolPass' }
+    if ($Spec.RegisterServicesAccount) { & $addManagedEntry $svcAccount     '$secServicesPass' }
+    if ($Spec.RegisterSearchAccount -or $Spec.SvcSearch) { & $addManagedEntry $searchAccount '$secSearchPass' }
+    if ($Spec.RegisterFarmAccount)     { & $addManagedEntry ([string]$Spec.FarmAccount) '$secAccPass' }
 
     if ($UseEnvironmentSecrets) {
         $null = $sb.AppendLine('$rawAccPass = [string]$env:SPWIZ_ACC_PASS')
+        $null = $sb.AppendLine('$rawAppPoolPass = if (-not [string]::IsNullOrEmpty([string]$env:SPWIZ_APPPOOL_PASS)) { [string]$env:SPWIZ_APPPOOL_PASS } else { $rawAccPass }')
+        $null = $sb.AppendLine('$rawServicesPass = if (-not [string]::IsNullOrEmpty([string]$env:SPWIZ_SERVICES_PASS)) { [string]$env:SPWIZ_SERVICES_PASS } else { $rawAccPass }')
+        $null = $sb.AppendLine('$rawSearchPass = if (-not [string]::IsNullOrEmpty([string]$env:SPWIZ_SEARCH_PASS)) { [string]$env:SPWIZ_SEARCH_PASS } else { $rawAccPass }')
+        $null = $sb.AppendLine('$rawCrawlPass = if (-not [string]::IsNullOrEmpty([string]$env:SPWIZ_CRAWL_PASS)) { [string]$env:SPWIZ_CRAWL_PASS } else { $rawAccPass }')
         $null = $sb.AppendLine('$rawFarmPassphrase = [string]$env:SPWIZ_FARM_PASSPHRASE')
     } else {
         $null = $sb.AppendLine('$rawAccPass = if ($env:SPWIZ_ACC_PASS) { [string]$env:SPWIZ_ACC_PASS } else { ' + (& $sq $accPass) + ' }')
+        $null = $sb.AppendLine('$rawAppPoolPass = if (-not [string]::IsNullOrEmpty([string]$env:SPWIZ_APPPOOL_PASS)) { [string]$env:SPWIZ_APPPOOL_PASS } elseif (-not [string]::IsNullOrEmpty(' + (& $sq $appPoolPass) + ')) { ' + (& $sq $appPoolPass) + ' } else { $rawAccPass }')
+        $null = $sb.AppendLine('$rawServicesPass = if (-not [string]::IsNullOrEmpty([string]$env:SPWIZ_SERVICES_PASS)) { [string]$env:SPWIZ_SERVICES_PASS } elseif (-not [string]::IsNullOrEmpty(' + (& $sq $servicesPass) + ')) { ' + (& $sq $servicesPass) + ' } else { $rawAccPass }')
+        $null = $sb.AppendLine('$rawSearchPass = if (-not [string]::IsNullOrEmpty([string]$env:SPWIZ_SEARCH_PASS)) { [string]$env:SPWIZ_SEARCH_PASS } elseif (-not [string]::IsNullOrEmpty(' + (& $sq $searchPass) + ')) { ' + (& $sq $searchPass) + ' } else { $rawAccPass }')
+        $null = $sb.AppendLine('$rawCrawlPass = if (-not [string]::IsNullOrEmpty([string]$env:SPWIZ_CRAWL_PASS)) { [string]$env:SPWIZ_CRAWL_PASS } elseif (-not [string]::IsNullOrEmpty(' + (& $sq $crawlPass) + ')) { ' + (& $sq $crawlPass) + ' } else { $rawAccPass }')
         $null = $sb.AppendLine('$rawFarmPassphrase = if ($env:SPWIZ_FARM_PASSPHRASE) { [string]$env:SPWIZ_FARM_PASSPHRASE } else { ' + (& $sq ([string]$Spec.FarmPassphrase)) + ' }')
     }
     $null = $sb.AppendLine('$secAccPass = $null')
     $null = $sb.AppendLine('if (-not [string]::IsNullOrEmpty($rawAccPass)) { $secAccPass = ConvertTo-SecureString $rawAccPass -AsPlainText -Force }')
+    $null = $sb.AppendLine('$secAppPoolPass = if (-not [string]::IsNullOrEmpty($rawAppPoolPass)) { ConvertTo-SecureString $rawAppPoolPass -AsPlainText -Force } else { $secAccPass }')
+    $null = $sb.AppendLine('$secServicesPass = if (-not [string]::IsNullOrEmpty($rawServicesPass)) { ConvertTo-SecureString $rawServicesPass -AsPlainText -Force } else { $secAccPass }')
+    $null = $sb.AppendLine('$secSearchPass = if (-not [string]::IsNullOrEmpty($rawSearchPass)) { ConvertTo-SecureString $rawSearchPass -AsPlainText -Force } else { $secAccPass }')
+    $null = $sb.AppendLine('$secCrawlPass = if (-not [string]::IsNullOrEmpty($rawCrawlPass)) { ConvertTo-SecureString $rawCrawlPass -AsPlainText -Force } else { $secAccPass }')
 
-    if ($managedList.Count -gt 0) {
+    if ($managedEntries.Count -gt 0) {
         $null = $sb.AppendLine("# --- 1. REGISTER MANAGED ACCOUNTS ---")
-        foreach ($ma in $managedList) {
-            $maQ = & $sq $ma
+        foreach ($me in $managedEntries) {
+            $maQ = & $sq $me.Account
+            $pv  = $me.PassVar
             $null = $sb.AppendLine("try {")
             $null = $sb.AppendLine("    `$existingMa = Get-SPManagedAccount -Identity $maQ -ErrorAction SilentlyContinue")
             $null = $sb.AppendLine("    if (-not `$existingMa) {")
-            $null = $sb.AppendLine("        if (`$null -eq `$secAccPass) { throw 'Service account password is empty.' }")
-            $null = $sb.AppendLine("        `$credMa = New-Object System.Management.Automation.PSCredential($maQ, `$secAccPass)")
+            $null = $sb.AppendLine("        if (`$null -eq $pv) { throw 'Service account password is empty.' }")
+            $null = $sb.AppendLine("        `$credMa = New-Object System.Management.Automation.PSCredential($maQ, $pv)")
             $null = $sb.AppendLine("        `$null = New-SPManagedAccount -Credential `$credMa -ErrorAction Stop")
             $null = $sb.AppendLine("        Write-Output ('[OK] Registered Managed Account: ' + $maQ)")
             $null = $sb.AppendLine("    } else {")
@@ -746,19 +785,29 @@ function Build-SPFarmConfigScript {
         $null = $sb.AppendLine("")
     }
 
-    # 2A. State Service (SharePoint Server only)
-    if ($Spec.SvcState -and (-not $isFoundation)) {
+    # 2A. State Service (SharePoint Server 2010–SE and SharePoint Foundation 2013)
+    if ($Spec.SvcState -and ((-not $isFoundation) -or ($HiveShort -ne "14"))) {
         $dbNameQ = & $sq "${dbPrefix}StateService"
         $null = $sb.AppendLine("# --- SERVICE: State Service ---")
         $null = $sb.AppendLine("try {")
         $null = $sb.AppendLine("    if (Get-Command New-SPStateServiceApplication -ErrorAction SilentlyContinue) {")
-        $null = $sb.AppendLine("        if (-not (Get-SPStateServiceApplication -ErrorAction SilentlyContinue)) {")
-        $null = $sb.AppendLine("            `$stDb = New-SPStateServiceDatabase -Name $dbNameQ")
-        $null = $sb.AppendLine("            `$stApp = New-SPStateServiceApplication -Name 'State Service' -Database `$stDb")
+        $null = $sb.AppendLine("        `$stApp = Get-SPStateServiceApplication -ErrorAction SilentlyContinue | Select-Object -First 1")
+        $null = $sb.AppendLine("        if (-not `$stApp) {")
+        $null = $sb.AppendLine("            `$stApp = New-SPStateServiceApplication -Name 'State Service'")
+        $null = $sb.AppendLine("            `$stDb = New-SPStateServiceDatabase -Name $dbNameQ -ServiceApplication `$stApp")
         $null = $sb.AppendLine("            `$null = New-SPStateServiceApplicationProxy -Name 'State Service Proxy' -ServiceApplication `$stApp -DefaultProxyGroup")
+        $null = $sb.AppendLine("            try {")
+        $null = $sb.AppendLine("                `$farmDefAcctSt = (Get-SPFarm -ErrorAction SilentlyContinue).DefaultServiceAccount")
+        $null = $sb.AppendLine("                if (`$farmDefAcctSt -and (-not [string]::IsNullOrEmpty([string]`$farmDefAcctSt.Name)) -and `$stDb.PSObject.Methods['GrantAccessToProcessIdentity']) {")
+        $null = $sb.AppendLine("                    `$stDb.GrantAccessToProcessIdentity([string]`$farmDefAcctSt.Name)")
+        $null = $sb.AppendLine("                }")
+        $null = $sb.AppendLine("            } catch {}")
+        $null = $sb.AppendLine("            if ((Get-Command Initialize-SPStateServiceDatabase -ErrorAction SilentlyContinue) -and (`$stDb.NeedsUpgrade -eq `$true -or ([string]`$stDb.IsBackwardsCompatible -eq 'False'))) {")
+        $null = $sb.AppendLine("                try { `$null = Initialize-SPStateServiceDatabase -Identity `$stDb -ErrorAction SilentlyContinue } catch {}")
+        $null = $sb.AppendLine("            }")
         $null = $sb.AppendLine("            Write-Output ('[OK] Provisioned State Service (DB: ' + $dbNameQ + ')')")
         $null = $sb.AppendLine("        } else { Write-Output '[INFO] State Service already exists.' }")
-        $null = $sb.AppendLine("    }")
+        $null = $sb.AppendLine("    } else { Write-Output '[INFO] State Service cmdlet unavailable on this SharePoint SKU.' }")
         $null = $sb.AppendLine("} catch { `$script:Stage2ErrorCount++; Write-Output ('[ERROR] State Service: ' + `$_.Exception.Message) }")
     }
 
@@ -771,6 +820,20 @@ function Build-SPFarmConfigScript {
         $null = $sb.AppendLine("        `$null = New-SPUsageApplication -Name 'Usage and Health Data Collection' -DatabaseName $dbNameQ")
         $null = $sb.AppendLine("        Write-Output ('[OK] Provisioned Usage and Health Data Collection (DB: ' + $dbNameQ + ')')")
         $null = $sb.AppendLine("    } else { Write-Output '[INFO] Usage and Health Data Collection already exists.' }")
+        $null = $sb.AppendLine("    # Known SP2013/2016 bug: New-SPUsageApplication creates SPUsageApplicationProxy in Disabled/Stopped state until Provision() is called")
+        $null = $sb.AppendLine("    `$uProxies = @(Get-SPServiceApplicationProxy -ErrorAction SilentlyContinue | Where-Object { `$_.GetType().Name -eq 'SPUsageApplicationProxy' -or `$_.TypeName -like '*Usage and Health*' })")
+        $null = $sb.AppendLine("    foreach (`$uPrx in `$uProxies) {")
+        $null = $sb.AppendLine("        if ([string]`$uPrx.Status -ne 'Online') {")
+        $null = $sb.AppendLine("            `$uPrx.Provision()")
+        $null = $sb.AppendLine("            Write-Output '[OK] Provisioned Usage and Health Data Collection Proxy (Status: Online).'")
+        $null = $sb.AppendLine("        }")
+        $null = $sb.AppendLine("        try {")
+        $null = $sb.AppendLine("            `$defPgU = Get-SPServiceApplicationProxyGroup -Default -ErrorAction SilentlyContinue")
+        $null = $sb.AppendLine("            if (`$defPgU -and (-not (`$defPgU.Proxies | Where-Object { `$_.Id -eq `$uPrx.Id }))) {")
+        $null = $sb.AppendLine("                `$null = Add-SPServiceApplicationProxyGroupMember -Identity `$defPgU -Member `$uPrx -ErrorAction SilentlyContinue")
+        $null = $sb.AppendLine("            }")
+        $null = $sb.AppendLine("        } catch {}")
+        $null = $sb.AppendLine("    }")
         $null = $sb.AppendLine("} catch { `$script:Stage2ErrorCount++; Write-Output ('[ERROR] Usage Service: ' + `$_.Exception.Message) }")
     }
 
@@ -791,8 +854,8 @@ function Build-SPFarmConfigScript {
         $null = $sb.AppendLine("} catch { `$script:Stage2ErrorCount++; Write-Output ('[ERROR] Managed Metadata: ' + `$_.Exception.Message) }")
     }
 
-    # 2D. Secure Store Service (SPS)
-    if ($Spec.SvcSecureStore -and (-not $isFoundation)) {
+    # 2D. Secure Store Service (SharePoint Server 2010–SE and SharePoint Foundation 2013)
+    if ($Spec.SvcSecureStore -and ((-not $isFoundation) -or ($HiveShort -ne "14"))) {
         $dbNameQ = & $sq "${dbPrefix}SecureStore"
         $null = $sb.AppendLine("# --- SERVICE: Secure Store Service ---")
         $null = $sb.AppendLine("try {")
@@ -807,7 +870,7 @@ function Build-SPFarmConfigScript {
         $null = $sb.AppendLine("            }")
         $null = $sb.AppendLine("            Write-Output ('[OK] Provisioned Secure Store Service (DB: ' + $dbNameQ + ')')")
         $null = $sb.AppendLine("        } else { Write-Output '[INFO] Secure Store Service already exists.' }")
-        $null = $sb.AppendLine("    }")
+        $null = $sb.AppendLine("    } else { Write-Output '[INFO] Secure Store Service cmdlet unavailable on this SharePoint SKU.' }")
         $null = $sb.AppendLine("} catch { `$script:Stage2ErrorCount++; Write-Output ('[ERROR] Secure Store: ' + `$_.Exception.Message) }")
     }
 
@@ -861,7 +924,7 @@ function Build-SPFarmConfigScript {
         $null = $sb.AppendLine("    }")
         $null = $sb.AppendLine("    if (`$amApp -and (Get-Command New-SPAppManagementServiceApplicationProxy -ErrorAction SilentlyContinue) -and -not (Get-SPServiceApplicationProxy | Where-Object { `$_.GetType().Name -like '*AppManagement*' })) {")
         $null = $sb.AppendLine("        `$amProxy = New-SPAppManagementServiceApplicationProxy -Name 'App Management Service Proxy' -ServiceApplication `$amApp")
-        $null = $sb.AppendLine("        if (`$amProxy) { try { Add-SPServiceApplicationProxyGroupMember -Identity (Get-SPServiceApplicationProxyGroup -Default) -Member `$amProxy -ErrorAction SilentlyContinue } catch {} }")
+        $null = $sb.AppendLine("        if (`$amProxy) { try { `$null = Add-SPServiceApplicationProxyGroupMember -Identity (Get-SPServiceApplicationProxyGroup -Default) -Member `$amProxy -ErrorAction SilentlyContinue } catch {} }")
         $null = $sb.AppendLine("        Write-Output '[OK] Provisioned App Management Service Proxy.'")
         $null = $sb.AppendLine("    }")
         $null = $sb.AppendLine("    `$subInst = Get-SPServiceInstance -Server `$env:COMPUTERNAME | Where-Object { `$_.TypeName -like '*Subscription Settings*' -or `$_.GetType().Name -like '*SubscriptionSettings*' } | Select-Object -First 1")
@@ -873,19 +936,46 @@ function Build-SPFarmConfigScript {
         $null = $sb.AppendLine("    }")
         $null = $sb.AppendLine("    if (`$ss2App -and (Get-Command New-SPSubscriptionSettingsServiceApplicationProxy -ErrorAction SilentlyContinue) -and -not (Get-SPServiceApplicationProxy | Where-Object { `$_.GetType().Name -like '*SubscriptionSettings*' })) {")
         $null = $sb.AppendLine("        `$ss2Proxy = New-SPSubscriptionSettingsServiceApplicationProxy -ServiceApplication `$ss2App")
-        $null = $sb.AppendLine("        if (`$ss2Proxy) { try { Add-SPServiceApplicationProxyGroupMember -Identity (Get-SPServiceApplicationProxyGroup -Default) -Member `$ss2Proxy -ErrorAction SilentlyContinue } catch {} }")
+        $null = $sb.AppendLine("        if (`$ss2Proxy) { try { `$null = Add-SPServiceApplicationProxyGroupMember -Identity (Get-SPServiceApplicationProxyGroup -Default) -Member `$ss2Proxy -ErrorAction SilentlyContinue } catch {} }")
         $null = $sb.AppendLine("        Write-Output '[OK] Provisioned Subscription Settings Service Proxy.'")
         $null = $sb.AppendLine("    }")
+        $cfgAppDom = if ($Spec.ContainsKey('ConfigureAppDomain') -and $null -ne $Spec.ConfigureAppDomain) { [bool]$Spec.ConfigureAppDomain } else { $true }
+        if ($cfgAppDom) {
+            $appDomVal = if ($Spec.ContainsKey('AppDomain') -and -not [string]::IsNullOrWhiteSpace([string]$Spec.AppDomain)) { ([string]$Spec.AppDomain).Trim() } else { "" }
+            $appPfxVal = if ($Spec.ContainsKey('AppPrefix') -and -not [string]::IsNullOrWhiteSpace([string]$Spec.AppPrefix)) { ([string]$Spec.AppPrefix).Trim() } else { "app" }
+            $appDomQ = & $sq $appDomVal
+            $appPfxQ = & $sq $appPfxVal
+            $null = $sb.AppendLine("    try {")
+            $null = $sb.AppendLine("        `$effAppDom = $appDomQ")
+            $null = $sb.AppendLine("        if ([string]::IsNullOrEmpty(`$effAppDom)) {")
+            $null = $sb.AppendLine("            `$csAppD = Get-WmiObject Win32_ComputerSystem -ErrorAction SilentlyContinue")
+            $null = $sb.AppendLine("            if (`$csAppD -and `$csAppD.PartOfDomain -and (-not [string]::IsNullOrEmpty(([string]`$csAppD.Domain).Trim()))) { `$effAppDom = 'apps.' + ([string]`$csAppD.Domain).Trim().ToLower() }")
+            $null = $sb.AppendLine("        }")
+            $null = $sb.AppendLine("        if ((-not [string]::IsNullOrEmpty(`$effAppDom)) -and (Get-Command Set-SPAppDomain -ErrorAction SilentlyContinue)) {")
+            $null = $sb.AppendLine("            `$curAppDom = try { [string](Get-SPAppDomain -ErrorAction SilentlyContinue) } catch { '' }")
+            $null = $sb.AppendLine("            if ([string]::IsNullOrEmpty(`$curAppDom)) {")
+            $null = $sb.AppendLine("                `$null = Set-SPAppDomain -AppDomain `$effAppDom -Confirm:`$false -ErrorAction Stop")
+            $null = $sb.AppendLine("                Write-Output ('[OK] Configured SharePoint App Domain: ' + `$effAppDom + ' (note: add wildcard DNS *.' + `$effAppDom + ' -> WFE IP before opening Add-ins).')")
+            $null = $sb.AppendLine("            } else { Write-Output ('[INFO] SharePoint App Domain already configured: ' + `$curAppDom) }")
+            $null = $sb.AppendLine("        }")
+            $null = $sb.AppendLine("        if ((-not [string]::IsNullOrEmpty($appPfxQ)) -and (Get-Command Set-SPAppSiteSubscriptionName -ErrorAction SilentlyContinue)) {")
+            $null = $sb.AppendLine("            `$null = Set-SPAppSiteSubscriptionName -Name $appPfxQ -Confirm:`$false -ErrorAction SilentlyContinue")
+            $null = $sb.AppendLine("            Write-Output ('[OK] Configured SharePoint App Prefix: ' + $appPfxQ)")
+            $null = $sb.AppendLine("        }")
+            $null = $sb.AppendLine("    } catch { Write-Output ('[WARN] SharePoint App Domain configuration note: ' + `$_.Exception.Message) }")
+        }
         $null = $sb.AppendLine("} catch { `$script:Stage2ErrorCount++; Write-Output ('[ERROR] App Management / Subscription Settings: ' + `$_.Exception.Message) }")
     }
 
     # 2H. Search Service (SPF2010 native SPSearch4 via stsadm -o spsearch; SP2013+ / SPS2010 Enterprise Search Service Application)
     if ($Spec.SvcSearch) {
         $srchDbQ = & $sq "${dbPrefix}Search"
-        $srchPoolNameQ = & $sq "SharePoint Search Service Pool"
+        $srchPoolNameQ = & $sq "${rawDisplayPrefix}SharePoint Search Service Pool"
         $srchAccQ = & $sq $searchAccount
         if ($isFoundation -and $HiveShort -eq "14") {
-            $crawlEff14 = if (-not [string]::IsNullOrWhiteSpace($crawlAccount) -and $crawlAccount -notmatch '(?i)Network\s*Service|Local\s*Service|SYSTEM$') { $crawlAccount } else { $searchAccount }
+            $useDedicatedCrawl14 = (-not [string]::IsNullOrWhiteSpace($crawlAccount) -and $crawlAccount -notmatch '(?i)Network\s*Service|Local\s*Service|SYSTEM$')
+            $crawlEff14 = if ($useDedicatedCrawl14) { $crawlAccount } else { $searchAccount }
+            $crawl14PassVar = if ($useDedicatedCrawl14) { '$rawCrawlPass' } else { '$rawSearchPass' }
             $crawl14Q = & $sq $crawlEff14
             $null = $sb.AppendLine("# --- SERVICE: SharePoint Foundation 2010 Search (SPSearch4) ---")
             $null = $sb.AppendLine("try {")
@@ -893,11 +983,11 @@ function Build-SPFarmConfigScript {
             $null = $sb.AppendLine("    if (-not (Test-Path -LiteralPath `$stsadm14)) { throw ('stsadm.exe (Hive 14) not found at ' + `$stsadm14) }")
             $null = $sb.AppendLine("    `$sqlSrvSrch14 = (Get-SPDatabase | Select-Object -First 1).Server.Name")
             $null = $sb.AppendLine("    `$spSrchArgs = @('-o', 'spsearch', '-action', 'start', '-databaseserver', `$sqlSrvSrch14, '-databasename', $srchDbQ)")
-            $null = $sb.AppendLine("    if ((-not [string]::IsNullOrEmpty($srchAccQ)) -and ($srchAccQ -notmatch '(?i)Network\s*Service|Local\s*Service|SYSTEM$') -and (-not [string]::IsNullOrEmpty(`$rawAccPass))) {")
-            $null = $sb.AppendLine("        `$spSrchArgs += @('-farmserviceaccount', $srchAccQ, '-farmservicepassword', `$rawAccPass)")
+            $null = $sb.AppendLine("    if ((-not [string]::IsNullOrEmpty($srchAccQ)) -and ($srchAccQ -notmatch '(?i)Network\s*Service|Local\s*Service|SYSTEM$') -and (-not [string]::IsNullOrEmpty(`$rawSearchPass))) {")
+            $null = $sb.AppendLine("        `$spSrchArgs += @('-farmserviceaccount', $srchAccQ, '-farmservicepassword', `$rawSearchPass)")
             $null = $sb.AppendLine("    }")
-            $null = $sb.AppendLine("    if ((-not [string]::IsNullOrEmpty($crawl14Q)) -and ($crawl14Q -notmatch '(?i)Network\s*Service|Local\s*Service|SYSTEM$') -and (-not [string]::IsNullOrEmpty(`$rawAccPass))) {")
-            $null = $sb.AppendLine("        `$spSrchArgs += @('-farmcontentaccessaccount', $crawl14Q, '-farmcontentaccesspassword', `$rawAccPass)")
+            $null = $sb.AppendLine("    if ((-not [string]::IsNullOrEmpty($crawl14Q)) -and ($crawl14Q -notmatch '(?i)Network\s*Service|Local\s*Service|SYSTEM$') -and (-not [string]::IsNullOrEmpty($crawl14PassVar))) {")
+            $null = $sb.AppendLine("        `$spSrchArgs += @('-farmcontentaccessaccount', $crawl14Q, '-farmcontentaccesspassword', $crawl14PassVar)")
             $null = $sb.AppendLine("    }")
             $null = $sb.AppendLine("    `$spSrchOut = (& `$stsadm14 @spSrchArgs 2>&1) | ForEach-Object { [string]`$_ }")
             $null = $sb.AppendLine("    `$spSrchRc = `$LASTEXITCODE")
@@ -941,9 +1031,11 @@ function Build-SPFarmConfigScript {
         $null = $sb.AppendLine("            `$srchSvcObj = Get-SPEnterpriseSearchService -ErrorAction SilentlyContinue")
         $null = $sb.AppendLine("            `$curSrchId = if (`$srchSvcObj -and `$srchSvcObj.ProcessIdentity) { if (`$srchSvcObj.ProcessIdentity -is [string]) { `$srchSvcObj.ProcessIdentity } else { [string]`$srchSvcObj.ProcessIdentity.Username } } else { '' }")
         $null = $sb.AppendLine("            if (`$srchSvcObj -and (`$curSrchId -ine `$srchMa.Username)) {")
-        $null = $sb.AppendLine("                if ((Get-Command Set-SPEnterpriseSearchService -ErrorAction SilentlyContinue) -and (`$null -ne `$secAccPass)) {")
-        $null = $sb.AppendLine("                    `$null = Set-SPEnterpriseSearchService -Identity `$srchSvcObj -ServiceAccount `$srchMa.Username -ServicePassword `$secAccPass -ErrorAction Stop")
+        $null = $sb.AppendLine("                if ((Get-Command Set-SPEnterpriseSearchService -ErrorAction SilentlyContinue) -and (`$null -ne `$secSearchPass)) {")
+        $null = $sb.AppendLine("                    `$null = Set-SPEnterpriseSearchService -Identity `$srchSvcObj -ServiceAccount `$srchMa.Username -ServicePassword `$secSearchPass -ErrorAction Stop")
         $null = $sb.AppendLine("                    Write-Output ('[OK] Configured Search Service process identity via Set-SPEnterpriseSearchService: ' + $srchAccQ)")
+        $null = $sb.AppendLine("                    # Let OWSTIMER finish any async SearchRuntimeServiceInstance identity update before starting Search Host Controller (prevents SPUpdatedConcurrencyException leaving SHC stuck in Provisioning)")
+        $null = $sb.AppendLine("                    Start-Sleep -Seconds 5")
         $null = $sb.AppendLine("                } elseif (`$srchSvcObj.ProcessIdentity -and (`$srchSvcObj.ProcessIdentity -isnot [string])) {")
         $null = $sb.AppendLine("                    `$srchSvcObj.ProcessIdentity.CurrentIdentityType = [Microsoft.SharePoint.Administration.IdentityType]::SpecificUser")
         $null = $sb.AppendLine("                    `$srchSvcObj.ProcessIdentity.ManagedAccount = `$srchMa")
@@ -985,7 +1077,18 @@ function Build-SPFarmConfigScript {
             $null = $sb.AppendLine("        }")
             $null = $sb.AppendLine("    } catch { Write-Output ('[WARN] Search TempPath/ACL prep note: ' + `$_.Exception.Message) }")
             $null = $sb.AppendLine("    `$shcInst = Get-SPServiceInstance -Server `$env:COMPUTERNAME | Where-Object { `$_.GetType().Name -eq 'SearchRuntimeServiceInstance' -or `$_.TypeName -like '*Search Host Controller*' } | Select-Object -First 1")
-            $null = $sb.AppendLine("    if (`$shcInst -and `$shcInst.Status -ne 'Online') { Start-SPServiceInstance -Identity `$shcInst | Out-Null; Wait-SPServiceInstanceOnline -Instance `$shcInst -TimeoutSeconds 180 }")
+            $null = $sb.AppendLine("    if (`$shcInst -and `$shcInst.Status -ne 'Online') {")
+            $null = $sb.AppendLine("        Start-SPServiceInstance -Identity `$shcInst | Out-Null")
+            $null = $sb.AppendLine("        Wait-SPServiceInstanceOnline -Instance `$shcInst -TimeoutSeconds 180")
+            $null = $sb.AppendLine("        `$shcChk = Get-SPServiceInstance -Identity `$shcInst.Id -ErrorAction SilentlyContinue")
+            $null = $sb.AppendLine("        if (`$shcChk -and ([string]`$shcChk.Status -eq 'Provisioning')) {")
+            $null = $sb.AppendLine("            `$shcJobs = @(Get-SPTimerJob -ErrorAction SilentlyContinue | Where-Object { `$_.Name -like ('*' + `$shcChk.Id + '*') })")
+            $null = $sb.AppendLine("            if (`$shcJobs.Count -eq 0) {")
+            $null = $sb.AppendLine("                Write-Output '[INFO] Search Host Controller Service stuck in Provisioning with no active timer job (update conflict) - running synchronous Provision()...'")
+            $null = $sb.AppendLine("                try { `$shcChk.Provision() } catch { Write-Output ('[WARN] Search Host Controller synchronous Provision() note: ' + `$_.Exception.Message) }")
+            $null = $sb.AppendLine("            }")
+            $null = $sb.AppendLine("        }")
+            $null = $sb.AppendLine("    }")
             $null = $sb.AppendLine("    if (Get-Command Get-SPEnterpriseSearchQueryAndSiteSettingsServiceInstance -ErrorAction SilentlyContinue) {")
             $null = $sb.AppendLine("        `$sqInst = Get-SPEnterpriseSearchQueryAndSiteSettingsServiceInstance -Local -ErrorAction SilentlyContinue")
             $null = $sb.AppendLine("        if (`$sqInst -and `$sqInst.Status -ne 'Online') { Start-SPEnterpriseSearchQueryAndSiteSettingsServiceInstance -Identity `$sqInst | Out-Null; Wait-SPServiceInstanceOnline -Instance `$sqInst -TimeoutSeconds 120 }")
@@ -1010,12 +1113,12 @@ function Build-SPFarmConfigScript {
             $null = $sb.AppendLine("        `$sApp.Provision()")
             $null = $sb.AppendLine("        `$sProxy = `$ssObj.CreateProxy('Search Service Application Proxy', `$sApp)")
             $null = $sb.AppendLine("        `$sProxy.Provision()")
-            $null = $sb.AppendLine("        if (`$sProxy) { try { Add-SPServiceApplicationProxyGroupMember -Identity (Get-SPServiceApplicationProxyGroup -Default) -Member `$sProxy -ErrorAction SilentlyContinue } catch {} }")
+            $null = $sb.AppendLine("        if (`$sProxy) { try { `$null = Add-SPServiceApplicationProxyGroupMember -Identity (Get-SPServiceApplicationProxyGroup -Default) -Member `$sProxy -ErrorAction SilentlyContinue } catch {} }")
         } else {
             $null = $sb.AppendLine("        if (Get-Command New-SPEnterpriseSearchServiceApplication -ErrorAction SilentlyContinue) {")
             $null = $sb.AppendLine("            `$sApp = New-SPEnterpriseSearchServiceApplication -Name 'Search Service Application' -ApplicationPool `$srchPool -DatabaseName $srchDbQ")
             $null = $sb.AppendLine("            `$sProxy = New-SPEnterpriseSearchServiceApplicationProxy -Name 'Search Service Application Proxy' -SearchApplication `$sApp")
-            $null = $sb.AppendLine("            if (`$sProxy) { try { Add-SPServiceApplicationProxyGroupMember -Identity (Get-SPServiceApplicationProxyGroup -Default) -Member `$sProxy -ErrorAction SilentlyContinue } catch {} }")
+            $null = $sb.AppendLine("            if (`$sProxy) { try { `$null = Add-SPServiceApplicationProxyGroupMember -Identity (Get-SPServiceApplicationProxyGroup -Default) -Member `$sProxy -ErrorAction SilentlyContinue } catch {} }")
             $null = $sb.AppendLine("        }")
         }
         $null = $sb.AppendLine("    } else { Write-Output '[INFO] Search Service Application already exists.' }")
@@ -1089,9 +1192,9 @@ function Build-SPFarmConfigScript {
         }
         if (-not [string]::IsNullOrWhiteSpace($crawlAccount) -and $crawlAccount -notmatch '(?i)Network\s*Service|Local\s*Service|SYSTEM$') {
             $crawlQ = & $sq $crawlAccount
-            $null = $sb.AppendLine("        if (`$null -ne `$secAccPass) {")
+            $null = $sb.AppendLine("        if (`$null -ne `$secCrawlPass) {")
             $null = $sb.AppendLine("            try {")
-            $null = $sb.AppendLine("                `$null = Set-SPEnterpriseSearchServiceApplication -Identity `$sApp -DefaultContentAccessAccountName $crawlQ -DefaultContentAccessAccountPassword `$secAccPass -ErrorAction Stop")
+            $null = $sb.AppendLine("                `$null = Set-SPEnterpriseSearchServiceApplication -Identity `$sApp -DefaultContentAccessAccountName $crawlQ -DefaultContentAccessAccountPassword `$secCrawlPass -ErrorAction Stop")
             $null = $sb.AppendLine("                Write-Output ('[OK] Configured Search Default Content Access (Crawler) Account: ' + $crawlQ)")
             $null = $sb.AppendLine("            } catch { Write-Output ('[WARN] Search Crawler account config: ' + `$_.Exception.Message) }")
             $null = $sb.AppendLine("        }")
@@ -1120,6 +1223,34 @@ function Build-SPFarmConfigScript {
             $null = $sb.AppendLine("            }")
             $null = $sb.AppendLine("        } catch { Write-Output ('[WARN] Multi-server Search content registration note: ' + `$_.Exception.Message) }")
         }
+        $cfgSearchSched = if ($Spec.ContainsKey('ConfigureSearchSchedule') -and $null -ne $Spec.ConfigureSearchSchedule) { [bool]$Spec.ConfigureSearchSchedule } else { $true }
+        if ($cfgSearchSched -and $HiveShort -ne "14") {
+            $incMins = 30
+            if ($Spec.ContainsKey('SearchIncIntervalMinutes') -and $null -ne $Spec.SearchIncIntervalMinutes) {
+                $imTry = 0
+                if ([int]::TryParse([string]$Spec.SearchIncIntervalMinutes, [ref]$imTry) -and $imTry -ge 5 -and $imTry -le 1440) { $incMins = $imTry }
+            }
+            $allowedDays = @("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
+            $fullDay = if ($Spec.ContainsKey('SearchFullDayOfWeek') -and ($allowedDays -contains [string]$Spec.SearchFullDayOfWeek)) { [string]$Spec.SearchFullDayOfWeek } else { "Sunday" }
+            $fullHr = 2
+            if ($Spec.ContainsKey('SearchFullHour') -and $null -ne $Spec.SearchFullHour) {
+                $fhTry = -1
+                if ([int]::TryParse([string]$Spec.SearchFullHour, [ref]$fhTry) -and $fhTry -ge 0 -and $fhTry -le 23) { $fullHr = $fhTry }
+            }
+            $fullDayQ = & $sq $fullDay
+            $null = $sb.AppendLine("        if (Get-Command Set-SPEnterpriseSearchCrawlContentSource -ErrorAction SilentlyContinue) {")
+            $null = $sb.AppendLine("            try {")
+            $null = $sb.AppendLine("                `$localCsSch = Get-SPEnterpriseSearchCrawlContentSource -SearchApplication `$sApp -ErrorAction SilentlyContinue | Where-Object { `$_.Type -eq 'SharePoint' } | Select-Object -First 1")
+            $null = $sb.AppendLine("                if (`$localCsSch) {")
+            $null = $sb.AppendLine("                    `$incStartDt  = (Get-Date).Date")
+            $null = $sb.AppendLine("                    `$fullStartDt = (Get-Date).Date.AddHours($fullHr)")
+            $null = $sb.AppendLine("                    `$null = Set-SPEnterpriseSearchCrawlContentSource -Identity `$localCsSch -ScheduleType Incremental -DailyCrawlSchedule -CrawlScheduleRunEveryInterval 1 -CrawlScheduleStartDateTime `$incStartDt -CrawlScheduleRepeatInterval $incMins -CrawlScheduleRepeatDuration 1440 -Confirm:`$false -ErrorAction Stop")
+            $null = $sb.AppendLine("                    `$null = Set-SPEnterpriseSearchCrawlContentSource -Identity `$localCsSch -ScheduleType Full -WeeklyCrawlSchedule -CrawlScheduleRunEveryInterval 1 -CrawlScheduleDaysOfWeek $fullDayQ -CrawlScheduleStartDateTime `$fullStartDt -Confirm:`$false -ErrorAction Stop")
+            $null = $sb.AppendLine("                    Write-Output ('[OK] Configured Search Crawl schedule (Incremental: every $incMins min; Full: ' + $fullDayQ + ' ${fullHr}:00).')")
+            $null = $sb.AppendLine("                }")
+            $null = $sb.AppendLine("            } catch { Write-Output ('[WARN] Search Crawl schedule note: ' + `$_.Exception.Message) }")
+            $null = $sb.AppendLine("        }")
+        }
         $null = $sb.AppendLine("        Write-Output ('[OK] Provisioned Search Service Application (DB: ' + $srchDbQ + ')')")
         $null = $sb.AppendLine("    } else { Write-Output '[INFO] Search Service Application cmdlet unavailable.' }")
         $null = $sb.AppendLine("} catch { `$script:Stage2ErrorCount++; Write-Output ('[ERROR] Search Service: ' + `$_.Exception.Message) }")
@@ -1128,15 +1259,15 @@ function Build-SPFarmConfigScript {
 
     # 3. First Web Application & Root Site Collection
     if ($Spec.CreateWebApp) {
-        $waName = if (-not [string]::IsNullOrWhiteSpace([string]$Spec.WebAppName)) { ([string]$Spec.WebAppName).Trim() } else { "SharePoint - 80" }
+        $waName = if (-not [string]::IsNullOrWhiteSpace([string]$Spec.WebAppName)) { ([string]$Spec.WebAppName).Trim() } elseif (-not [string]::IsNullOrWhiteSpace($rawDisplayPrefix)) { "${rawDisplayPrefix}SharePoint" } else { "SharePoint" }
         $waPort = if ($Spec.WebAppPort -and [int]$Spec.WebAppPort -ge 1 -and [int]$Spec.WebAppPort -le 65535) { [int]$Spec.WebAppPort } else { 80 }
         $waHost = if ($Spec.WebAppHostHeader) { ([string]$Spec.WebAppHostHeader).Trim() } else { "" }
         $waProto = if ($Spec.WebAppUseHttps) { "https" } else { "http" }
-        $waContentDb = if (-not [string]::IsNullOrWhiteSpace([string]$Spec.WebAppContentDb)) { ([string]$Spec.WebAppContentDb).Trim() } else { "WSS_Content" }
+        $waContentDb = if (-not [string]::IsNullOrWhiteSpace([string]$Spec.WebAppContentDb)) { ([string]$Spec.WebAppContentDb).Trim() } else { "${dbPrefix}WSS_Content_Root" }
         $waPoolName = if (-not [string]::IsNullOrWhiteSpace([string]$Spec.WebAppPoolName)) { ([string]$Spec.WebAppPoolName).Trim() } else { $waName }
         $waAuth = if ($Spec.WebAppAuth) { [string]$Spec.WebAppAuth } else { "ClaimsNTLM" }
 
-        $siteTitle = if (-not [string]::IsNullOrWhiteSpace([string]$Spec.SiteTitle)) { ([string]$Spec.SiteTitle).Trim() } else { "SharePoint Intranet" }
+        $siteTitle = if (-not [string]::IsNullOrWhiteSpace([string]$Spec.SiteTitle)) { ([string]$Spec.SiteTitle).Trim() } elseif (-not [string]::IsNullOrWhiteSpace($rawDisplayPrefix)) { "${rawDisplayPrefix}SharePoint Intranet" } else { "SharePoint Intranet" }
         $siteOwner1 = if (-not [string]::IsNullOrWhiteSpace([string]$Spec.SitePrimaryAdmin)) { ([string]$Spec.SitePrimaryAdmin).Trim() } else { try { [System.Security.Principal.WindowsIdentity]::GetCurrent().Name } catch { "" } }
         $siteOwner2 = if ($Spec.SiteSecondaryAdmin) { ([string]$Spec.SiteSecondaryAdmin).Trim() } else { "" }
         $siteLcid = if ($Spec.SiteLcid -and [int]$Spec.SiteLcid -gt 0) { [int]$Spec.SiteLcid } else { 1033 }
@@ -1243,6 +1374,306 @@ function Build-SPFarmConfigScript {
         $null = $sb.AppendLine("} catch { `$script:Stage2ErrorCount++; Write-Output ('[ERROR] WebApp/Site: ' + `$_.Exception.Message) }")
     }
 
+    $cfgUlsLimits = if ($Spec.ContainsKey('ConfigureUlsLimits') -and $null -ne $Spec.ConfigureUlsLimits) { [bool]$Spec.ConfigureUlsLimits } else { $true }
+    if ($cfgUlsLimits) {
+        $ulsDays = 7
+        if ($Spec.ContainsKey('UlsDaysToKeep') -and $null -ne $Spec.UlsDaysToKeep) { $dT = 0; if ([int]::TryParse([string]$Spec.UlsDaysToKeep, [ref]$dT) -and $dT -ge 1 -and $dT -le 365) { $ulsDays = $dT } }
+        $ulsGb = 5
+        if ($Spec.ContainsKey('UlsMaxDiskGB') -and $null -ne $Spec.UlsMaxDiskGB) { $gT = 0; if ([int]::TryParse([string]$Spec.UlsMaxDiskGB, [ref]$gT) -and $gT -ge 1 -and $gT -le 1000) { $ulsGb = $gT } }
+        $usageGb = 5
+        if ($Spec.ContainsKey('UsageMaxDiskGB') -and $null -ne $Spec.UsageMaxDiskGB) { $uT = 0; if ([int]::TryParse([string]$Spec.UsageMaxDiskGB, [ref]$uT) -and $uT -ge 1 -and $uT -le 1000) { $usageGb = $uT } }
+        $null = $sb.AppendLine("")
+        $null = $sb.AppendLine("# --- 3B. ULS & USAGE LOG RETENTION LIMITS ---")
+        $null = $sb.AppendLine("try {")
+        $null = $sb.AppendLine("    if (Get-Command Set-SPDiagnosticConfig -ErrorAction SilentlyContinue) {")
+        $null = $sb.AppendLine("        `$null = Set-SPDiagnosticConfig -DaysToKeepLogs $ulsDays -LogMaxDiskSpaceUsageEnabled -LogDiskSpaceUsageGB $ulsGb -EventLogFloodProtectionEnabled -ErrorAction Stop")
+        $null = $sb.AppendLine("        Write-Output '[OK] Configured ULS log limits (DaysToKeepLogs=$ulsDays, MaxDiskSpace=$ulsGb GB, FloodProtection=On).'")
+        $null = $sb.AppendLine("    }")
+        $null = $sb.AppendLine("    if (Get-Command Set-SPUsageService -ErrorAction SilentlyContinue) {")
+        $null = $sb.AppendLine("        `$null = Set-SPUsageService -UsageLogMaxSpaceGB $usageGb -ErrorAction SilentlyContinue")
+        $null = $sb.AppendLine("        Write-Output '[OK] Configured Usage & Health log limit (UsageLogMaxSpaceGB=$usageGb GB).'")
+        $null = $sb.AppendLine("    }")
+        $null = $sb.AppendLine("} catch { Write-Output ('[WARN] ULS/Usage log limits note: ' + `$_.Exception.Message) }")
+    }
+
+    $skipDcSpec = [bool]($Spec.ContainsKey('SkipRegisterAsDistributedCacheHost') -and $Spec.SkipRegisterAsDistributedCacheHost)
+    $cfgDcSize = if ($Spec.ContainsKey('ConfigureDistributedCacheSize') -and $null -ne $Spec.ConfigureDistributedCacheSize) { [bool]$Spec.ConfigureDistributedCacheSize } else { ($HiveShort -ne "14") }
+    if ($cfgDcSize -and ($HiveShort -ne "14") -and (-not $skipDcSpec)) {
+        $dcSizeMb = 512
+        if ($Spec.ContainsKey('DistributedCacheSizeMB') -and $null -ne $Spec.DistributedCacheSizeMB) {
+            $dcT = 0
+            if ([int]::TryParse([string]$Spec.DistributedCacheSizeMB, [ref]$dcT) -and $dcT -ge 256 -and $dcT -le 16384) { $dcSizeMb = $dcT }
+        }
+        $null = $sb.AppendLine("")
+        $null = $sb.AppendLine("# --- 3C. DISTRIBUTED CACHE MEMORY ALLOCATION (Update-SPDistributedCacheSize) ---")
+        $null = $sb.AppendLine("try {")
+        $null = $sb.AppendLine("    if (Get-Command Update-SPDistributedCacheSize -ErrorAction SilentlyContinue) {")
+        $null = $sb.AppendLine("        `$dcInstS2 = Get-SPServiceInstance -Server `$env:COMPUTERNAME -ErrorAction SilentlyContinue | Where-Object { `$_.GetType().Name -eq 'SPDistributedCacheServiceInstance' } | Select-Object -First 1")
+        $null = $sb.AppendLine("        if (`$dcInstS2 -and ([string]`$dcInstS2.Status -eq 'Online')) {")
+        $null = $sb.AppendLine("            `$totRamMb = try { [int][Math]::Floor((Get-WmiObject Win32_ComputerSystem -ErrorAction SilentlyContinue).TotalPhysicalMemory / 1MB) } catch { 8192 }")
+        $null = $sb.AppendLine("            `$maxSafeDcMb = [Math]::Max(256, [Math]::Min(16384, [int][Math]::Floor(`$totRamMb * 0.40)))")
+        $null = $sb.AppendLine("            `$effDcMb = [Math]::Max(256, [Math]::Min($dcSizeMb, `$maxSafeDcMb))")
+        $null = $sb.AppendLine("            `$curDcMb = 0")
+        $null = $sb.AppendLine("            try {")
+        $null = $sb.AppendLine("                Import-Module DistributedCacheAdministration -ErrorAction SilentlyContinue")
+        $null = $sb.AppendLine("                Use-CacheCluster -ErrorAction SilentlyContinue")
+        $null = $sb.AppendLine("                `$hFqdnDc = try { [System.Net.Dns]::GetHostEntry(`$env:COMPUTERNAME).HostName } catch { `$env:COMPUTERNAME }")
+        $null = $sb.AppendLine("                `$hCfgDc = Get-CacheHostConfig -ComputerName `$hFqdnDc -CachePort 22233 -ErrorAction SilentlyContinue")
+        $null = $sb.AppendLine("                if (`$hCfgDc -and `$hCfgDc.Size) { `$curDcMb = [int]`$hCfgDc.Size }")
+        $null = $sb.AppendLine("            } catch {}")
+        $null = $sb.AppendLine("            if (`$curDcMb -ne `$effDcMb) {")
+        $null = $sb.AppendLine("                # Pause >1s so Update-SPDistributedCacheSize opens a fresh timestamped DCacheAdministration*.log instead of colliding with Get-CacheHostConfig's open log handle (avoids AppFabric Console Sink debug flood)")
+        $null = $sb.AppendLine("                Start-Sleep -Milliseconds 1500")
+        $null = $sb.AppendLine("                `$null = Update-SPDistributedCacheSize -CacheSizeInMB `$effDcMb -ErrorAction Stop")
+        $null = $sb.AppendLine("                try { `$afS2 = Get-Service -Name 'AppFabricCachingService' -ErrorAction SilentlyContinue; if (`$afS2 -and `$afS2.Status -ne 'Running') { Start-Service -Name 'AppFabricCachingService' -ErrorAction SilentlyContinue } } catch {}")
+        $null = $sb.AppendLine("                Write-Output ('[OK] Configured Distributed Cache memory allocation: ' + `$effDcMb + ' MB (Host RAM: ' + `$totRamMb + ' MB).')")
+        $null = $sb.AppendLine("            } else {")
+        $null = $sb.AppendLine("                Write-Output ('[INFO] Distributed Cache memory allocation already at ' + `$effDcMb + ' MB.')")
+        $null = $sb.AppendLine("            }")
+        $null = $sb.AppendLine("        } else { Write-Output '[INFO] Distributed Cache instance is not Online on this server - skipping cache size tuning.' }")
+        $null = $sb.AppendLine("    }")
+        $null = $sb.AppendLine("} catch { Write-Output ('[WARN] Distributed Cache size tuning note: ' + `$_.Exception.Message) }")
+    }
+
+    $smtpSrvVal = if ($Spec.ContainsKey('SmtpServer') -and -not [string]::IsNullOrWhiteSpace([string]$Spec.SmtpServer)) { ([string]$Spec.SmtpServer).Trim() } else { "" }
+    if (-not [string]::IsNullOrWhiteSpace($smtpSrvVal)) {
+        $smtpFromVal  = if ($Spec.ContainsKey('SmtpFromAddress') -and -not [string]::IsNullOrWhiteSpace([string]$Spec.SmtpFromAddress)) { ([string]$Spec.SmtpFromAddress).Trim() } else { "" }
+        $smtpReplyVal = if ($Spec.ContainsKey('SmtpReplyToAddress') -and -not [string]::IsNullOrWhiteSpace([string]$Spec.SmtpReplyToAddress)) { ([string]$Spec.SmtpReplyToAddress).Trim() } else { "" }
+        $smtpSrvQ   = & $sq $smtpSrvVal
+        $smtpFromQ  = & $sq $smtpFromVal
+        $smtpReplyQ = & $sq $smtpReplyVal
+        $null = $sb.AppendLine("")
+        $null = $sb.AppendLine("# --- 3D. OUTGOING E-MAIL (SMTP) ---")
+        $null = $sb.AppendLine("try {")
+        $null = $sb.AppendLine("    `$effSmtpFrom = $smtpFromQ")
+        $null = $sb.AppendLine("    if ([string]::IsNullOrEmpty(`$effSmtpFrom)) {")
+        $null = $sb.AppendLine("        `$csSmtp = Get-WmiObject Win32_ComputerSystem -ErrorAction SilentlyContinue")
+        $null = $sb.AppendLine("        `$domSmtp = if (`$csSmtp -and `$csSmtp.PartOfDomain -and (-not [string]::IsNullOrEmpty(([string]`$csSmtp.Domain).Trim()))) { ([string]`$csSmtp.Domain).Trim().ToLower() } else { 'local.lan' }")
+        $null = $sb.AppendLine("        `$effSmtpFrom = 'sharepoint@' + `$domSmtp")
+        $null = $sb.AppendLine("    }")
+        $null = $sb.AppendLine("    `$effSmtpReply = if (-not [string]::IsNullOrEmpty($smtpReplyQ)) { $smtpReplyQ } else { `$effSmtpFrom }")
+        $null = $sb.AppendLine("    `$webSvcSmtp = [Microsoft.SharePoint.Administration.SPWebService]::ContentService")
+        $null = $sb.AppendLine("    if (`$webSvcSmtp) {")
+        $null = $sb.AppendLine("        `$webSvcSmtp.UpdateMailSettings($smtpSrvQ, `$effSmtpFrom, `$effSmtpReply, 65001)")
+        $null = $sb.AppendLine("        Write-Output ('[OK] Configured SharePoint Outgoing Email (SMTP: ' + $smtpSrvQ + ', From: ' + `$effSmtpFrom + ', UTF-8).')")
+        $null = $sb.AppendLine("    }")
+        $null = $sb.AppendLine("} catch { Write-Output ('[WARN] Outgoing Email (SMTP) note: ' + `$_.Exception.Message) }")
+    }
+
+    if ($HiveShort -ne "14") {
+        $null = $sb.AppendLine("")
+        $null = $sb.AppendLine("# --- 3E-MUI. CENTRAL ADMINISTRATION MULTILINGUAL USER INTERFACE (MUI) ---")
+        $null = $sb.AppendLine("try {")
+        $null = $sb.AppendLine("    `$caWaMui = Get-SPWebApplication -IncludeCentralAdministration -ErrorAction SilentlyContinue | Where-Object { `$_.IsAdministrationWebApplication } | Select-Object -First 1")
+        $null = $sb.AppendLine("    if (`$caWaMui -and `$caWaMui.Url) {")
+        $null = $sb.AppendLine("        `$caSiteMui = Get-SPSite -Identity ([string]`$caWaMui.Url) -ErrorAction SilentlyContinue")
+        $null = $sb.AppendLine("        if (`$caSiteMui) {")
+        $null = $sb.AppendLine("            try {")
+        $null = $sb.AppendLine("                `$caWebMui = `$caSiteMui.RootWeb")
+        $null = $sb.AppendLine("                if (`$caWebMui) {")
+        $null = $sb.AppendLine("                    try {")
+        $null = $sb.AppendLine("                        `$fmMui = if (`$farm -and `$farm.BuildVersion) { [int]`$farm.BuildVersion.Major } else { 15 }")
+        $null = $sb.AppendLine("                        `$lpsMui = @([Microsoft.SharePoint.SPLanguageSettings]::GetGlobalInstalledLanguages(`$fmMui))")
+        $null = $sb.AppendLine("                        `$muiUpd = `$false")
+        $null = $sb.AppendLine("                        if (`$lpsMui.Count -gt 1 -and (-not `$caWebMui.IsMultilingual)) { `$caWebMui.IsMultilingual = `$true; `$muiUpd = `$true }")
+        $null = $sb.AppendLine("                        `$curLcids = @([int]`$caWebMui.Language)")
+        $null = $sb.AppendLine("                        foreach (`$scM in @(`$caWebMui.SupportedUICultures)) { if (`$scM -and `$scM.LCID) { `$curLcids += [int]`$scM.LCID } }")
+        $null = $sb.AppendLine("                        `$addedMui = @()")
+        $null = $sb.AppendLine("                        foreach (`$lpM in `$lpsMui) {")
+        $null = $sb.AppendLine("                            if (`$lpM -and `$lpM.LCID -and (`$curLcids -notcontains [int]`$lpM.LCID)) {")
+        $null = $sb.AppendLine("                                try { `$ciM = [System.Globalization.CultureInfo]::GetCultureInfo([int]`$lpM.LCID); `$caWebMui.AddSupportedUICulture(`$ciM); `$addedMui += `$ciM.Name; `$muiUpd = `$true } catch {}")
+        $null = $sb.AppendLine("                            }")
+        $null = $sb.AppendLine("                        }")
+        $null = $sb.AppendLine("                        if (`$muiUpd) {")
+        $null = $sb.AppendLine("                            `$caWebMui.Update()")
+        $null = $sb.AppendLine("                            Write-Output ('[OK] Enabled Central Administration MUI (added UI cultures: ' + (`$addedMui -join ', ') + ').')")
+        $null = $sb.AppendLine("                        }")
+        $null = $sb.AppendLine("                    } finally { `$caWebMui.Dispose() }")
+        $null = $sb.AppendLine("                }")
+        $null = $sb.AppendLine("            } finally { `$caSiteMui.Dispose() }")
+        $null = $sb.AppendLine("        }")
+        $null = $sb.AppendLine("    }")
+        $null = $sb.AppendLine("} catch { Write-Output ('[WARN] Central Administration MUI note: ' + `$_.Exception.Message) }")
+    }
+
+    $installAdminWsp = if ($Spec.ContainsKey('InstallAdminExtensionsWsp') -and $null -ne $Spec.InstallAdminExtensionsWsp) { [bool]$Spec.InstallAdminExtensionsWsp } else { ($HiveShort -ne "14") }
+    if ($installAdminWsp -and ($HiveShort -ne "14")) {
+        $null = $sb.AppendLine("")
+        $null = $sb.AppendLine("# --- 3E. CENTRAL ADMINISTRATION EXTENSIONS (.WSP: Site+ContentDB & Foundation Services) ---")
+        $null = $sb.AppendLine("try {")
+        $null = $sb.AppendLine("    `$wspDeployScript = ''")
+        $null = $sb.AppendLine("    `$wspRoots = @()")
+        $null = $sb.AppendLine("    if (-not [string]::IsNullOrWhiteSpace([string]`$env:SPWIZ_PROJECT_ROOT)) { `$wspRoots += [string]`$env:SPWIZ_PROJECT_ROOT }")
+        $null = $sb.AppendLine("    `$wspRoots += (Join-Path `$(if (`$env:ProgramData) { `$env:ProgramData } else { 'C:\ProgramData' }) 'sp-install')")
+        $null = $sb.AppendLine("    foreach (`$wr in (`$wspRoots | Select-Object -Unique)) {")
+        $null = $sb.AppendLine("        `$candWsp = Join-Path `$wr 'scripts\solutions\SPAdminExtensions\Deploy-SPAdminExtensionsWsp.ps1'")
+        $null = $sb.AppendLine("        if (Test-Path -LiteralPath `$candWsp -PathType Leaf -ErrorAction SilentlyContinue) { `$wspDeployScript = `$candWsp; break }")
+        $null = $sb.AppendLine("    }")
+        $null = $sb.AppendLine("    if (-not [string]::IsNullOrWhiteSpace(`$wspDeployScript)) {")
+        $null = $sb.AppendLine("        `$wspStateDir = if (-not [string]::IsNullOrWhiteSpace([string]`$env:SPWIZ_STATE_DIR)) { [string]`$env:SPWIZ_STATE_DIR } else { '' }")
+        $null = $sb.AppendLine("        `$wspRes = & `$wspDeployScript -StateDir `$wspStateDir")
+        $null = $sb.AppendLine("        if (`$wspRes) { Write-Output '[OK] Deployed Central Administration Extensions (SPAdminExtensions.wsp: Site+ContentDB & Foundation Services).' }")
+        $null = $sb.AppendLine("        else { Write-Output '[WARN] SPAdminExtensions.wsp deployment returned False.' }")
+        $null = $sb.AppendLine("    } else {")
+        $null = $sb.AppendLine("        Write-Output '[WARN] Deploy-SPAdminExtensionsWsp.ps1 not found under installer root - skipping Central Administration .wsp.'")
+        $null = $sb.AppendLine("    }")
+        $null = $sb.AppendLine("} catch { Write-Output ('[WARN] Central Administration Extensions (.wsp) note: ' + `$_.Exception.Message) }")
+    }
+
+    $null = $sb.AppendLine("")
+    $null = $sb.AppendLine("# --- 4. POST-PROVISIONING DATABASE ACCESS, SCHEMA VERIFICATION & B2B UPGRADE ---")
+    $null = $sb.AppendLine("# SecureStore & BDC databases are created by SharePoint under the Farm Account (dbo), locking out the Setup Account")
+    $null = $sb.AppendLine("# in least-privilege SQL setups (dbcreator+securityadmin). Granting db_owner on those farm-owned DBs to the Setup Account")
+    $null = $sb.AppendLine("# via Farm Account impersonation prevents false NeedsUpgrade=True, Event 3760, and future CU PSConfig failures.")
+    $null = $sb.AppendLine("try {")
+    $null = $sb.AppendLine("    function Test-SPStage2CallerDbAccess {")
+    $null = $sb.AppendLine("        param(`$DbObj)")
+    $null = $sb.AppendLine("        if (-not `$DbObj) { return `$true }")
+    $null = $sb.AppendLine("        `$ds = try { [string]`$DbObj.NormalizedDataSource } catch { '' }")
+    $null = $sb.AppendLine("        if ([string]::IsNullOrEmpty(`$ds)) { `$ds = try { [string]`$DbObj.Server.Name } catch { '' } }")
+    $null = $sb.AppendLine("        `$dn = [string]`$DbObj.Name")
+    $null = $sb.AppendLine("        if ([string]::IsNullOrEmpty(`$ds) -or [string]::IsNullOrEmpty(`$dn)) { return `$true }")
+    $null = $sb.AppendLine("        `$c = `$null")
+    $null = $sb.AppendLine("        try {")
+    $null = $sb.AppendLine("            `$csb = New-Object System.Data.SqlClient.SqlConnectionStringBuilder")
+    $null = $sb.AppendLine("            `$csb['Data Source'] = `$ds")
+    $null = $sb.AppendLine("            `$csb['Initial Catalog'] = `$dn")
+    $null = $sb.AppendLine("            `$csb['Integrated Security'] = `$true")
+    $null = $sb.AppendLine("            `$csb['Connect Timeout'] = 5")
+    $null = $sb.AppendLine("            `$csb['Pooling'] = `$false")
+    $null = $sb.AppendLine("            `$c = New-Object System.Data.SqlClient.SqlConnection(`$csb.ConnectionString)")
+    $null = $sb.AppendLine("            `$c.Open()")
+    $null = $sb.AppendLine("            return `$true")
+    $null = $sb.AppendLine("        } catch { return `$false }")
+    $null = $sb.AppendLine("        finally { if (`$c) { try { `$c.Close(); `$c.Dispose() } catch {} } }")
+    $null = $sb.AppendLine("    }")
+    $null = $sb.AppendLine("    `$curCallerS2 = try { [System.Security.Principal.WindowsIdentity]::GetCurrent().Name } catch { '' }")
+    $null = $sb.AppendLine("    `$farmAcctS2  = try { [string](Get-SPFarm -ErrorAction SilentlyContinue).DefaultServiceAccount.Name } catch { '' }")
+    $null = $sb.AppendLine("    `$inaccessibleInit = @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { -not (Test-SPStage2CallerDbAccess -DbObj `$_) })")
+    $null = $sb.AppendLine("    if (`$inaccessibleInit.Count -gt 0 -and (-not [string]::IsNullOrEmpty(`$curCallerS2)) -and (-not [string]::IsNullOrEmpty(`$farmAcctS2)) -and (-not [string]::IsNullOrEmpty(`$rawAccPass)) -and (`$farmAcctS2 -ine `$curCallerS2) -and (`$farmAcctS2 -notmatch '(?i)Network\s*Service|Local\s*Service|SYSTEM$')) {")
+    $null = $sb.AppendLine("        if (-not ('SPStage2SqlLogonHelper' -as [type])) {")
+    $null = $sb.AppendLine("            `$s2LogonCs = @'")
+    $null = $sb.AppendLine("using System;")
+    $null = $sb.AppendLine("using System.Runtime.InteropServices;")
+    $null = $sb.AppendLine("public static class SPStage2SqlLogonHelper {")
+    $null = $sb.AppendLine("    [DllImport(""advapi32.dll"", SetLastError = true, CharSet = CharSet.Unicode)]")
+    $null = $sb.AppendLine("    public static extern bool LogonUser(string lpszUsername, string lpszDomain, string lpszPassword, int dwLogonType, int dwLogonProvider, out IntPtr phToken);")
+    $null = $sb.AppendLine("    [DllImport(""kernel32.dll"", SetLastError = true)]")
+    $null = $sb.AppendLine("    public static extern bool CloseHandle(IntPtr hObject);")
+    $null = $sb.AppendLine("}")
+    $null = $sb.AppendLine("'@")
+    $null = $sb.AppendLine("            Add-Type -TypeDefinition `$s2LogonCs -ErrorAction SilentlyContinue")
+    $null = $sb.AppendLine("        }")
+    $null = $sb.AppendLine("        if ('SPStage2SqlLogonHelper' -as [type]) {")
+    $null = $sb.AppendLine("            `$uDomS2 = `$null; `$uUsrS2 = `$farmAcctS2")
+    $null = $sb.AppendLine("            if (`$farmAcctS2 -match '^(.*?)\\(.*)$') { `$uDomS2 = `$matches[1]; `$uUsrS2 = `$matches[2]; if (`$uDomS2 -eq '.') { `$uDomS2 = `$env:COMPUTERNAME } }")
+    $null = $sb.AppendLine("            elseif (`$farmAcctS2 -match '@') { `$uDomS2 = `$null; `$uUsrS2 = `$farmAcctS2 }")
+    $null = $sb.AppendLine("            `$grantSqlS2 = @'")
+    $null = $sb.AppendLine("IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE name = @acct)")
+    $null = $sb.AppendLine("BEGIN")
+    $null = $sb.AppendLine("    DECLARE @sqlU nvarchar(max) = N'CREATE USER ' + QUOTENAME(@acct) + N' FOR LOGIN ' + QUOTENAME(@acct) + N';';")
+    $null = $sb.AppendLine("    EXEC sp_executesql @sqlU;")
+    $null = $sb.AppendLine("END;")
+    $null = $sb.AppendLine("IF ISNULL(IS_ROLEMEMBER(N'db_owner', @acct), 0) = 0")
+    $null = $sb.AppendLine("BEGIN")
+    $null = $sb.AppendLine("    DECLARE @sqlR nvarchar(max) = CASE WHEN CAST(SERVERPROPERTY('ProductMajorVersion') AS int) >= 11")
+    $null = $sb.AppendLine("        THEN N'ALTER ROLE [db_owner] ADD MEMBER ' + QUOTENAME(@acct) + N';'")
+    $null = $sb.AppendLine("        ELSE N'EXEC sp_addrolemember N''db_owner'', ' + QUOTENAME(@acct, CHAR(39)) + N';'")
+    $null = $sb.AppendLine("    END;")
+    $null = $sb.AppendLine("    EXEC sp_executesql @sqlR;")
+    $null = $sb.AppendLine("END;")
+    $null = $sb.AppendLine("'@")
+    $null = $sb.AppendLine("            `$anyGrantedS2 = `$false")
+    $null = $sb.AppendLine("            foreach (`$lkDb in `$inaccessibleInit) {")
+    $null = $sb.AppendLine("                `$dsLk = try { [string]`$lkDb.NormalizedDataSource } catch { '' }")
+    $null = $sb.AppendLine("                if ([string]::IsNullOrEmpty(`$dsLk)) { `$dsLk = try { [string]`$lkDb.Server.Name } catch { '' } }")
+    $null = $sb.AppendLine("                `$grantedThis = `$false")
+    $null = $sb.AppendLine("                foreach (`$la in @(@{ Type = 9; Provider = 3 }, @{ Type = 2; Provider = 0 })) {")
+    $null = $sb.AppendLine("                    `$hTok = [IntPtr]::Zero; `$idImp = `$null; `$ctxImp = `$null; `$cImp = `$null")
+    $null = $sb.AppendLine("                    try {")
+    $null = $sb.AppendLine("                        if ([SPStage2SqlLogonHelper]::LogonUser(`$uUsrS2, `$uDomS2, `$rawAccPass, `$la.Type, `$la.Provider, [ref]`$hTok) -and `$hTok -ne [IntPtr]::Zero) {")
+    $null = $sb.AppendLine("                            `$idImp = New-Object System.Security.Principal.WindowsIdentity(`$hTok)")
+    $null = $sb.AppendLine("                            `$ctxImp = `$idImp.Impersonate()")
+    $null = $sb.AppendLine("                            `$csbG = New-Object System.Data.SqlClient.SqlConnectionStringBuilder")
+    $null = $sb.AppendLine("                            `$csbG['Data Source'] = `$dsLk; `$csbG['Initial Catalog'] = [string]`$lkDb.Name; `$csbG['Integrated Security'] = `$true; `$csbG['Connect Timeout'] = 10; `$csbG['Pooling'] = `$false")
+    $null = $sb.AppendLine("                            `$cImp = New-Object System.Data.SqlClient.SqlConnection(`$csbG.ConnectionString)")
+    $null = $sb.AppendLine("                            `$cImp.Open()")
+    $null = $sb.AppendLine("                            `$cmdG = `$cImp.CreateCommand()")
+    $null = $sb.AppendLine("                            `$cmdG.CommandText = `$grantSqlS2")
+    $null = $sb.AppendLine("                            `$null = `$cmdG.Parameters.AddWithValue('@acct', `$curCallerS2)")
+    $null = $sb.AppendLine("                            `$null = `$cmdG.ExecuteNonQuery()")
+    $null = $sb.AppendLine("                            `$cmdG.Dispose()")
+    $null = $sb.AppendLine("                            `$grantedThis = `$true; `$anyGrantedS2 = `$true")
+    $null = $sb.AppendLine("                            Write-Output ('[OK] Granted db_owner on farm-owned database ' + `$lkDb.Name + ' to Setup Account ' + `$curCallerS2 + ' (via ' + `$farmAcctS2 + ').')")
+    $null = $sb.AppendLine("                            break")
+    $null = $sb.AppendLine("                        }")
+    $null = $sb.AppendLine("                    } catch { } finally {")
+    $null = $sb.AppendLine("                        if (`$cImp) { try { `$cImp.Close(); `$cImp.Dispose() } catch {} }")
+    $null = $sb.AppendLine("                        if (`$ctxImp) { try { `$ctxImp.Undo(); `$ctxImp.Dispose() } catch {} }")
+    $null = $sb.AppendLine("                        if (`$idImp) { try { `$idImp.Dispose() } catch {} }")
+    $null = $sb.AppendLine("                        if (`$hTok -ne [IntPtr]::Zero) { try { `$null = [SPStage2SqlLogonHelper]::CloseHandle(`$hTok) } catch {} }")
+    $null = $sb.AppendLine("                    }")
+    $null = $sb.AppendLine("                }")
+    $null = $sb.AppendLine("            }")
+    $null = $sb.AppendLine("            if (`$anyGrantedS2) { try { [System.Data.SqlClient.SqlConnection]::ClearAllPools() } catch {} }")
+    $null = $sb.AppendLine("        }")
+    $null = $sb.AppendLine("    }")
+    $null = $sb.AppendLine("    `$pendingDbs = @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { `$_.NeedsUpgrade -eq `$true -or `$_.NeedsUpgradeIncludeChildren -eq `$true -or ([string]`$_.IsBackwardsCompatible -eq 'False') })")
+    $null = $sb.AppendLine("    if (`$pendingDbs.Count -gt 0) {")
+    $null = $sb.AppendLine("        foreach (`$pDb in `$pendingDbs) {")
+    $null = $sb.AppendLine("            if ((`$pDb -is [Microsoft.SharePoint.Administration.SPContentDatabase]) -and (Get-Command Upgrade-SPContentDatabase -ErrorAction SilentlyContinue)) {")
+    $null = $sb.AppendLine("                Write-Output ('[INFO] Upgrading content database schema: ' + `$pDb.Name + '...')")
+    $null = $sb.AppendLine("                try { Upgrade-SPContentDatabase -Identity `$pDb -Confirm:`$false -ErrorAction Stop | Out-Null; Write-Output ('[OK] Upgraded content database: ' + `$pDb.Name) } catch { Write-Output ('[WARN] Content DB upgrade (' + `$pDb.Name + '): ' + `$_.Exception.Message) }")
+    $null = $sb.AppendLine("            } elseif (`$pDb.GetType().Name -eq 'StateDatabase') {")
+    $null = $sb.AppendLine("                try {")
+    $null = $sb.AppendLine("                    `$farmAcctDb = (Get-SPFarm -ErrorAction SilentlyContinue).DefaultServiceAccount")
+    $null = $sb.AppendLine("                    if (`$farmAcctDb -and (-not [string]::IsNullOrEmpty([string]`$farmAcctDb.Name)) -and `$pDb.PSObject.Methods['GrantAccessToProcessIdentity']) { `$pDb.GrantAccessToProcessIdentity([string]`$farmAcctDb.Name) }")
+    $null = $sb.AppendLine("                } catch {}")
+    $null = $sb.AppendLine("                if (([string]`$pDb.IsBackwardsCompatible -eq 'False') -and (Get-Command Initialize-SPStateServiceDatabase -ErrorAction SilentlyContinue)) {")
+    $null = $sb.AppendLine("                    try { `$null = Initialize-SPStateServiceDatabase -Identity `$pDb -ErrorAction SilentlyContinue } catch {}")
+    $null = $sb.AppendLine("                }")
+    $null = $sb.AppendLine("            }")
+    $null = $sb.AppendLine("        }")
+    $null = $sb.AppendLine("        `$nonContentNeedUpg = @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { (-not (`$_ -is [Microsoft.SharePoint.Administration.SPContentDatabase])) -and (`$_.NeedsUpgrade -eq `$true -or `$_.NeedsUpgradeIncludeChildren -eq `$true -or ([string]`$_.IsBackwardsCompatible -eq 'False')) })")
+    $null = $sb.AppendLine("        `$upgradableNcS2 = @(); `$lockedNcS2 = @()")
+    $null = $sb.AppendLine("        foreach (`$ncItem in `$nonContentNeedUpg) {")
+    $null = $sb.AppendLine("            if (Test-SPStage2CallerDbAccess -DbObj `$ncItem) { `$upgradableNcS2 += `$ncItem } else { `$lockedNcS2 += `$ncItem }")
+    $null = $sb.AppendLine("        }")
+    $null = $sb.AppendLine("        if (`$lockedNcS2.Count -gt 0) {")
+    $null = $sb.AppendLine("            `$lkList = ((`$lockedNcS2 | ForEach-Object { [string]`$_.Name }) -join ', ')")
+    $null = $sb.AppendLine("            Write-Output ('[WARN] Skipping PSConfig B2B for farm-owned DB(s) not yet openable by ' + `$curCallerS2 + ': ' + `$lkList + '. Grant db_owner on SQL before running future CU PSConfig.')")
+    $null = $sb.AppendLine("        }")
+    $null = $sb.AppendLine("        if (`$upgradableNcS2.Count -gt 0) {")
+    $null = $sb.AppendLine("            `$dbNameList = ((`$upgradableNcS2 | ForEach-Object { [string]`$_.Name }) -join ', ')")
+    $null = $sb.AppendLine("            Write-Output ('[INFO] Service database(s) require build-to-build schema upgrade: ' + `$dbNameList)")
+    $null = $sb.AppendLine("            `$psCfgPathS2 = Join-Path `$env:CommonProgramFiles 'Microsoft Shared\Web Server Extensions\$HiveShort\BIN\psconfig.exe'")
+    $null = $sb.AppendLine("            if (Test-Path -LiteralPath `$psCfgPathS2) {")
+    $null = $sb.AppendLine("                Write-Output '[INFO] Running psconfig.exe -cmd upgrade -inplace b2b -wait -force to upgrade service database schemas...'")
+    $null = $sb.AppendLine("                `$psCfgUpgOut = (& `$psCfgPathS2 -cmd upgrade -inplace b2b -wait -force 2>&1) | ForEach-Object { [string]`$_ }")
+    $null = $sb.AppendLine("                `$psCfgUpgRc = `$LASTEXITCODE")
+    $null = $sb.AppendLine("                if (`$psCfgUpgRc -eq 0) {")
+    $null = $sb.AppendLine("                    Write-Output '[OK] PSConfig B2B database schema upgrade completed cleanly.'")
+    $null = $sb.AppendLine("                } else {")
+    $null = $sb.AppendLine("                    Write-Output ('[WARN] PSConfig B2B upgrade exited with code ' + `$psCfgUpgRc + '.')")
+    $null = $sb.AppendLine("                    if (Get-Command Upgrade-SPFarm -ErrorAction SilentlyContinue) {")
+    $null = $sb.AppendLine("                        try { Upgrade-SPFarm -Confirm:`$false -ErrorAction SilentlyContinue | Out-Null } catch {}")
+    $null = $sb.AppendLine("                    }")
+    $null = $sb.AppendLine("                }")
+    $null = $sb.AppendLine("                try {")
+    $null = $sb.AppendLine("                    Import-Module WebAdministration -ErrorAction SilentlyContinue")
+    $null = $sb.AppendLine("                    foreach (`$apS2 in @(Get-ChildItem IIS:\AppPools -ErrorAction SilentlyContinue | Where-Object { `$_.Name -match '(?i)SharePoint|SecurityTokenService' -and `$_.state -ne 'Started' })) { try { Start-WebAppPool -Name `$apS2.Name -ErrorAction SilentlyContinue } catch {} }")
+    $null = $sb.AppendLine("                    foreach (`$wsS2 in @(Get-ChildItem IIS:\Sites -ErrorAction SilentlyContinue | Where-Object { `$_.Name -match '(?i)SharePoint' -and `$_.state -ne 'Started' })) { try { Start-Website -Name `$wsS2.Name -ErrorAction SilentlyContinue } catch {} }")
+    $null = $sb.AppendLine("                } catch {}")
+    $null = $sb.AppendLine("            } elseif (Get-Command Upgrade-SPFarm -ErrorAction SilentlyContinue) {")
+    $null = $sb.AppendLine("                Write-Output '[INFO] Running Upgrade-SPFarm to upgrade service database schemas...'")
+    $null = $sb.AppendLine("                try { Upgrade-SPFarm -Confirm:`$false -ErrorAction Stop | Out-Null; Write-Output '[OK] Upgrade-SPFarm completed.' } catch { Write-Output ('[WARN] Upgrade-SPFarm: ' + `$_.Exception.Message) }")
+    $null = $sb.AppendLine("            }")
+    $null = $sb.AppendLine("            foreach (`$stRem in @(Get-SPDatabase -ErrorAction SilentlyContinue | Where-Object { `$_.GetType().Name -eq 'StateDatabase' -and ([string]`$_.IsBackwardsCompatible -eq 'False') })) {")
+    $null = $sb.AppendLine("                try { `$stRem.Provision(); Write-Output ('[OK] Re-provisioned StateDatabase schema: ' + `$stRem.Name) } catch { Write-Output ('[WARN] StateDatabase Provision (' + `$stRem.Name + '): ' + `$_.Exception.Message) }")
+    $null = $sb.AppendLine("            }")
+    $null = $sb.AppendLine("        }")
+    $null = $sb.AppendLine("    }")
+    $null = $sb.AppendLine("} catch { Write-Output ('[WARN] Post-provisioning DB upgrade check: ' + `$_.Exception.Message) }")
     $null = $sb.AppendLine("")
     $null = $sb.AppendLine('if ($script:Stage2ErrorCount -gt 0) {')
     $null = $sb.AppendLine('    Write-Output "[ERROR] Stage-2 Farm Configuration finished with $($script:Stage2ErrorCount) error(s)."')
@@ -1404,7 +1835,7 @@ foreach ($dbObj in @(Get-SPDatabase | Sort-Object Name)) {
         Name         = [string]$dbObj.Name
         Type         = [string]$dbObj.Type
         Version      = [string]$dbObj.Version
-        NeedsUpgrade = [bool]$dbObj.NeedsUpgrade
+        NeedsUpgrade = [bool]($dbObj.NeedsUpgrade -or $dbObj.NeedsUpgradeIncludeChildren -or ([string]$dbObj.IsBackwardsCompatible -eq 'False'))
         Status       = [string]$dbObj.Status
     })
 }
@@ -1645,4 +2076,503 @@ function Remove-SPSqlOrphanDatabases {
         Dropped = $dropped.ToArray()
         Failed  = $failed.ToArray()
     }
+}
+
+function ConvertFrom-SPFarmConfigToStage2Spec {
+    param(
+        $FarmConfig,
+        $AccountsConfig = $null,
+        [string]$InstallMode = "1",
+        [string]$FarmAccount = "",
+        [string]$FarmPassword = "",
+        [string]$FarmPassphrase = "",
+        [bool]$IsExistingFarm = $false,
+        [switch]$AllowExistingFarm
+    )
+    if (-not $FarmConfig) { return $null }
+    if ($IsExistingFarm -and (-not $AllowExistingFarm)) { return $null }
+    if ($FarmConfig.PSObject.Properties['InstallMode'] -and -not [string]::IsNullOrWhiteSpace([string]$FarmConfig.InstallMode) -and ([string]$FarmConfig.InstallMode -ne [string]$InstallMode)) {
+        return $null
+    }
+    if (-not ($FarmConfig.PSObject.Properties['Stage2'] -and $FarmConfig.Stage2)) {
+        return $null
+    }
+    $s2 = $FarmConfig.Stage2
+    $runAuto = if ($s2.PSObject.Properties['RunAfterPsConfig'] -and $null -ne $s2.RunAfterPsConfig) { [bool]$s2.RunAfterPsConfig } else { ($InstallMode -ne "2") }
+    if (-not $runAuto) { return $null }
+
+    $getStrProp = {
+        param($Obj, [string]$Name, [string]$DefaultVal = "")
+        if ($Obj -and $Obj.PSObject.Properties[$Name] -and $null -ne $Obj.$Name) {
+            return ([string]$Obj.$Name)
+        }
+        return $DefaultVal
+    }
+    $getBoolProp = {
+        param($Obj, [string]$Name, [bool]$DefaultVal = $false)
+        if ($Obj -and $Obj.PSObject.Properties[$Name] -and $null -ne $Obj.$Name) {
+            return [bool]$Obj.$Name
+        }
+        return $DefaultVal
+    }
+
+    $rawPrefix = ""
+    if ($s2.PSObject.Properties['RawPrefix'] -and $null -ne $s2.RawPrefix) {
+        $rawPrefix = ([string]$s2.RawPrefix).Trim()
+    } elseif ($FarmConfig.PSObject.Properties['DbPrefix'] -and $null -ne $FarmConfig.DbPrefix) {
+        $rawPrefix = ([string]$FarmConfig.DbPrefix).Trim()
+    } elseif ($FarmConfig.PSObject.Properties['Database'] -and ([string]$FarmConfig.Database) -match '^(.+_)Config$' -and ([string]$FarmConfig.Database) -ine 'SharePoint_Config') {
+        $rawPrefix = $matches[1]
+    }
+    $dbPrefix = if ($s2.PSObject.Properties['DbPrefix'] -and $null -ne $s2.DbPrefix) {
+        (([string]$s2.DbPrefix).Trim()) -replace '-', '_'
+    } else {
+        ($rawPrefix -replace '-', '_')
+    }
+
+    $effFarmAcct = if (-not [string]::IsNullOrWhiteSpace($FarmAccount)) { $FarmAccount.Trim() } else { (& $getStrProp $FarmConfig 'User' '').Trim() }
+    $useSinglePw = (& $getBoolProp $s2 'UseSinglePassword' $false) -or (& $getBoolProp $AccountsConfig 'UseSinglePassword' $false)
+    $resolvePw = {
+        param([string]$PropName)
+        if ($useSinglePw) { return [string]$FarmPassword }
+        $vAcc = & $getStrProp $AccountsConfig $PropName ''
+        if (-not [string]::IsNullOrEmpty($vAcc)) { return $vAcc }
+        return [string]$FarmPassword
+    }
+
+    $waNameVal = (& $getStrProp $s2 'WebAppName' '').Trim()
+    $waPoolVal = (& $getStrProp $s2 'WebAppPoolName' '').Trim()
+    if ([string]::IsNullOrWhiteSpace($waPoolVal)) { $waPoolVal = $waNameVal }
+    $waPortVal = 80
+    if ($s2.PSObject.Properties['WebAppPort'] -and $null -ne $s2.WebAppPort) {
+        $pTry = 0
+        if ([int]::TryParse([string]$s2.WebAppPort, [ref]$pTry) -and $pTry -ge 1 -and $pTry -le 65535) { $waPortVal = $pTry }
+    }
+    $siteLcidVal = 1033
+    if ($s2.PSObject.Properties['SiteLcid'] -and $null -ne $s2.SiteLcid) {
+        $lTry = 0
+        if ([int]::TryParse([string]$s2.SiteLcid, [ref]$lTry) -and $lTry -gt 0) { $siteLcidVal = $lTry }
+    }
+
+    $appPoolAcct = (& $getStrProp $s2 'AppPoolAccount' '').Trim()
+    if ([string]::IsNullOrWhiteSpace($appPoolAcct)) { $appPoolAcct = (& $getStrProp $AccountsConfig 'AppPoolAccount' '').Trim() }
+    if ([string]::IsNullOrWhiteSpace($appPoolAcct)) { $appPoolAcct = $effFarmAcct }
+
+    $svcAcct = (& $getStrProp $s2 'ServicesAccount' '').Trim()
+    if ([string]::IsNullOrWhiteSpace($svcAcct)) { $svcAcct = (& $getStrProp $AccountsConfig 'ServicesAccount' '').Trim() }
+    if ([string]::IsNullOrWhiteSpace($svcAcct)) { $svcAcct = $effFarmAcct }
+
+    $srchAcct = (& $getStrProp $s2 'SearchAccount' '').Trim()
+    if ([string]::IsNullOrWhiteSpace($srchAcct)) { $srchAcct = (& $getStrProp $AccountsConfig 'SearchAccount' '').Trim() }
+    if ([string]::IsNullOrWhiteSpace($srchAcct)) { $srchAcct = $svcAcct }
+
+    $crawlAcct = (& $getStrProp $s2 'CrawlAccount' '').Trim()
+    if ([string]::IsNullOrWhiteSpace($crawlAcct)) { $crawlAcct = (& $getStrProp $AccountsConfig 'CrawlAccount' '').Trim() }
+
+    $getIntProp = {
+        param($Obj, [string]$Name, [int]$DefaultVal)
+        if ($Obj -and $Obj.PSObject.Properties[$Name] -and $null -ne $Obj.$Name) {
+            $vI = 0
+            if ([int]::TryParse([string]$Obj.$Name, [ref]$vI)) { return $vI }
+        }
+        return $DefaultVal
+    }
+    $skipDcCfg = (& $getBoolProp $FarmConfig 'SkipRegisterAsDistributedCacheHost' $false) -or (& $getBoolProp $s2 'SkipRegisterAsDistributedCacheHost' $false)
+
+    return @{
+        RunAfterPsConfig                   = $true
+        SkipRegisterAsDistributedCacheHost = $skipDcCfg
+        FarmAccount             = $effFarmAcct
+        AppPoolAccount          = $appPoolAcct
+        ServicesAccount         = $svcAcct
+        SearchAccount           = $srchAcct
+        CrawlAccount            = $crawlAcct
+        AccountPassword         = [string]$FarmPassword
+        AppPoolPassword         = (& $resolvePw 'AppPoolPassword')
+        ServicesPassword        = (& $resolvePw 'ServicesPassword')
+        SearchPassword          = (& $resolvePw 'SearchPassword')
+        CrawlPassword           = (& $resolvePw 'CrawlPassword')
+        FarmPassphrase          = [string]$FarmPassphrase
+        RegisterAppPoolAccount  = (& $getBoolProp $s2 'RegisterAppPoolAccount' ($InstallMode -ne "2"))
+        RegisterServicesAccount = (& $getBoolProp $s2 'RegisterServicesAccount' ($InstallMode -ne "2"))
+        RegisterSearchAccount   = (& $getBoolProp $s2 'RegisterSearchAccount' ($InstallMode -ne "2"))
+        RegisterFarmAccount     = (& $getBoolProp $s2 'RegisterFarmAccount' $false)
+        UseSinglePassword       = $useSinglePw
+        UseSeparatePasswords    = (-not $useSinglePw)
+        DbPrefix                = $dbPrefix
+        RawPrefix               = $rawPrefix
+        ServiceAppPoolName      = (& $getStrProp $s2 'ServiceAppPoolName' '').Trim()
+        SvcState                = (& $getBoolProp $s2 'SvcState' $false)
+        SvcUsage                = (& $getBoolProp $s2 'SvcUsage' $false)
+        SvcManagedMetadata      = (& $getBoolProp $s2 'SvcManagedMetadata' $false)
+        SvcSecureStore          = (& $getBoolProp $s2 'SvcSecureStore' $false)
+        SvcBdc                  = (& $getBoolProp $s2 'SvcBdc' $false)
+        SvcUserProfile          = (& $getBoolProp $s2 'SvcUserProfile' $false)
+        SvcAppManagement        = (& $getBoolProp $s2 'SvcAppManagement' $false)
+        SvcSearch               = (& $getBoolProp $s2 'SvcSearch' $false)
+        ConfigureUlsLimits            = (& $getBoolProp $s2 'ConfigureUlsLimits' $true)
+        UlsDaysToKeep                 = (& $getIntProp $s2 'UlsDaysToKeep' 7)
+        UlsMaxDiskGB                  = (& $getIntProp $s2 'UlsMaxDiskGB' 5)
+        UsageMaxDiskGB                = (& $getIntProp $s2 'UsageMaxDiskGB' 5)
+        ConfigureDistributedCacheSize = (& $getBoolProp $s2 'ConfigureDistributedCacheSize' $true)
+        DistributedCacheSizeMB        = (& $getIntProp $s2 'DistributedCacheSizeMB' 512)
+        ConfigureSearchSchedule       = (& $getBoolProp $s2 'ConfigureSearchSchedule' $true)
+        SearchIncIntervalMinutes      = (& $getIntProp $s2 'SearchIncIntervalMinutes' 30)
+        SearchFullDayOfWeek           = (& $getStrProp $s2 'SearchFullDayOfWeek' 'Sunday').Trim()
+        SearchFullHour                = (& $getIntProp $s2 'SearchFullHour' 2)
+        ConfigureAppDomain            = (& $getBoolProp $s2 'ConfigureAppDomain' $true)
+        AppDomain                     = (& $getStrProp $s2 'AppDomain' '').Trim()
+        AppPrefix                     = (& $getStrProp $s2 'AppPrefix' 'app').Trim()
+        SmtpServer                    = (& $getStrProp $s2 'SmtpServer' '').Trim()
+        SmtpFromAddress               = (& $getStrProp $s2 'SmtpFromAddress' '').Trim()
+        SmtpReplyToAddress            = (& $getStrProp $s2 'SmtpReplyToAddress' '').Trim()
+        InstallAdminExtensionsWsp     = (& $getBoolProp $s2 'InstallAdminExtensionsWsp' ($true -and (-not ($FarmConfig.PSObject.Properties['FarmOperation'] -and ([string]$FarmConfig.FarmOperation -eq 'Connect')))))
+        CreateWebApp            = (& $getBoolProp $s2 'CreateWebApp' $true)
+        WebAppName              = $waNameVal
+        WebAppPort              = $waPortVal
+        WebAppUseHttps          = (& $getBoolProp $s2 'WebAppUseHttps' $false)
+        WebAppHostHeader        = (& $getStrProp $s2 'WebAppHostHeader' '').Trim()
+        WebAppAuth              = $(if (-not [string]::IsNullOrWhiteSpace((& $getStrProp $s2 'WebAppAuth' '').Trim())) { (& $getStrProp $s2 'WebAppAuth' '').Trim() } else { "ClaimsNTLM" })
+        WebAppContentDb         = (& $getStrProp $s2 'WebAppContentDb' '').Trim()
+        WebAppPoolName          = $waPoolVal
+        SiteTitle               = (& $getStrProp $s2 'SiteTitle' '').Trim()
+        SitePrimaryAdmin        = (& $getStrProp $s2 'SitePrimaryAdmin' '').Trim()
+        SiteSecondaryAdmin      = (& $getStrProp $s2 'SiteSecondaryAdmin' '').Trim()
+        SiteTemplate            = $(if (-not [string]::IsNullOrWhiteSpace((& $getStrProp $s2 'SiteTemplate' '').Trim())) { (& $getStrProp $s2 'SiteTemplate' '').Trim() } else { "STS#0" })
+        SiteLcid                = $siteLcidVal
+    }
+}
+
+function Resolve-SPPostConfigWebAppConfig {
+    param(
+        $FarmConfig = $null,
+        [string]$InstallMode = "3",
+        [string]$SpAuthMode = "NTLM",
+        [string]$ComputerName = "",
+        [string]$ActiveConfigDbName = ""
+    )
+    $compVal = if (-not [string]::IsNullOrWhiteSpace($ComputerName)) { $ComputerName.Trim() } elseif (-not [string]::IsNullOrWhiteSpace($env:COMPUTERNAME)) { $env:COMPUTERNAME.Trim() } else { "localhost" }
+    $compLower = $compVal.ToLowerInvariant()
+
+    $matchedCfg = $null
+    if ($FarmConfig) {
+        $cfgMode = if ($FarmConfig.PSObject.Properties['InstallMode'] -and $null -ne $FarmConfig.InstallMode) { ([string]$FarmConfig.InstallMode).Trim() } else { "" }
+        if ([string]::IsNullOrWhiteSpace($cfgMode) -or ($cfgMode -eq [string]$InstallMode)) {
+            $matchedCfg = $FarmConfig
+        }
+    }
+
+    $s2 = if ($matchedCfg -and $matchedCfg.PSObject.Properties['Stage2'] -and $matchedCfg.Stage2) { $matchedCfg.Stage2 } else { $null }
+    $configDbName = if ($matchedCfg -and $matchedCfg.PSObject.Properties['Database'] -and -not [string]::IsNullOrWhiteSpace([string]$matchedCfg.Database)) {
+        ([string]$matchedCfg.Database).Trim()
+    } elseif (-not [string]::IsNullOrWhiteSpace($ActiveConfigDbName)) {
+        $ActiveConfigDbName.Trim()
+    } else { "" }
+    $adminDbName  = if ($matchedCfg -and $matchedCfg.PSObject.Properties['AdminContentDb'] -and -not [string]::IsNullOrWhiteSpace([string]$matchedCfg.AdminContentDb)) { ([string]$matchedCfg.AdminContentDb).Trim() } else { "" }
+
+    $rawPrefix = ""
+    if ($s2 -and $s2.PSObject.Properties['RawPrefix'] -and $null -ne $s2.RawPrefix) {
+        $rawPrefix = ([string]$s2.RawPrefix).Trim()
+    } elseif ($matchedCfg -and $matchedCfg.PSObject.Properties['DbPrefix'] -and $null -ne $matchedCfg.DbPrefix) {
+        $rawPrefix = ([string]$matchedCfg.DbPrefix).Trim()
+    } elseif ($configDbName -match '^(.+_)Config$' -and $configDbName -ine 'SharePoint_Config') {
+        $rawPrefix = $matches[1]
+    } elseif (-not [string]::IsNullOrWhiteSpace($ActiveConfigDbName) -and $ActiveConfigDbName.Trim() -match '^(.+_)Config$' -and $ActiveConfigDbName.Trim() -ine 'SharePoint_Config') {
+        $rawPrefix = $matches[1]
+    }
+    $sqlPrefix = if ($s2 -and $s2.PSObject.Properties['DbPrefix'] -and -not [string]::IsNullOrWhiteSpace([string]$s2.DbPrefix)) {
+        (([string]$s2.DbPrefix).Trim()) -replace '-', '_'
+    } else {
+        ($rawPrefix -replace '-', '_')
+    }
+
+    $createWebApp = if ($s2 -and $s2.PSObject.Properties['CreateWebApp'] -and $null -ne $s2.CreateWebApp) {
+        [bool]$s2.CreateWebApp
+    } else {
+        $true
+    }
+
+    $waName = if ($s2 -and $s2.PSObject.Properties['WebAppName'] -and -not [string]::IsNullOrWhiteSpace([string]$s2.WebAppName)) {
+        ([string]$s2.WebAppName).Trim()
+    } elseif (-not [string]::IsNullOrWhiteSpace($rawPrefix)) {
+        "${rawPrefix}SharePoint"
+    } else {
+        "SharePoint - 80"
+    }
+
+    $appPoolName = if ($s2 -and $s2.PSObject.Properties['WebAppPoolName'] -and -not [string]::IsNullOrWhiteSpace([string]$s2.WebAppPoolName)) {
+        ([string]$s2.WebAppPoolName).Trim()
+    } elseif ($s2 -and $s2.PSObject.Properties['WebAppName'] -and -not [string]::IsNullOrWhiteSpace([string]$s2.WebAppName)) {
+        ([string]$s2.WebAppName).Trim()
+    } else {
+        $waName
+    }
+
+    $contentDbName = if ($s2 -and $s2.PSObject.Properties['WebAppContentDb'] -and -not [string]::IsNullOrWhiteSpace([string]$s2.WebAppContentDb)) {
+        ([string]$s2.WebAppContentDb).Trim()
+    } elseif (-not [string]::IsNullOrWhiteSpace($sqlPrefix)) {
+        "${sqlPrefix}WSS_Content_Root"
+    } else {
+        "WSS_Content"
+    }
+
+    $waPort = 80
+    if ($s2 -and $s2.PSObject.Properties['WebAppPort'] -and $null -ne $s2.WebAppPort) {
+        $pParsed = 0
+        if ([int]::TryParse([string]$s2.WebAppPort, [ref]$pParsed) -and $pParsed -ge 1 -and $pParsed -le 65535) {
+            $waPort = $pParsed
+        }
+    }
+    $waUseHttps = if ($s2 -and $s2.PSObject.Properties['WebAppUseHttps'] -and $null -ne $s2.WebAppUseHttps) { [bool]$s2.WebAppUseHttps } else { $false }
+    $waHost = if ($s2 -and $s2.PSObject.Properties['WebAppHostHeader'] -and $null -ne $s2.WebAppHostHeader) { ([string]$s2.WebAppHostHeader).Trim() } else { "" }
+
+    $waProto = if ($waUseHttps) { "https" } else { "http" }
+    $waUrlHost = if (-not [string]::IsNullOrWhiteSpace($waHost)) { $waHost } else { $compLower }
+    $waPortSuffix = if (($waProto -eq "http" -and $waPort -eq 80) -or ($waProto -eq "https" -and $waPort -eq 443)) { "" } else { ":$waPort" }
+    $waUrl = "${waProto}://${waUrlHost}${waPortSuffix}"
+
+    $waAuth = if ($s2 -and $s2.PSObject.Properties['WebAppAuth'] -and -not [string]::IsNullOrWhiteSpace([string]$s2.WebAppAuth)) {
+        ([string]$s2.WebAppAuth).Trim()
+    } elseif ($InstallMode -ne "2" -and ($SpAuthMode -match 'Kerberos|Negotiate')) {
+        "ClaimsKerberos"
+    } else {
+        "ClaimsNTLM"
+    }
+    if ($InstallMode -eq "2" -and $waAuth -eq "ClaimsKerberos") { $waAuth = "ClaimsNTLM" }
+
+    $appPoolAccount = if ($InstallMode -ne "2" -and $s2 -and $s2.PSObject.Properties['AppPoolAccount'] -and -not [string]::IsNullOrWhiteSpace([string]$s2.AppPoolAccount)) {
+        ([string]$s2.AppPoolAccount).Trim()
+    } else {
+        ""
+    }
+
+    $siteTitle = if ($s2 -and $s2.PSObject.Properties['SiteTitle'] -and -not [string]::IsNullOrWhiteSpace([string]$s2.SiteTitle)) {
+        ([string]$s2.SiteTitle).Trim()
+    } elseif (-not [string]::IsNullOrWhiteSpace($rawPrefix)) {
+        "${rawPrefix}SharePoint Intranet"
+    } else {
+        "$compVal - SharePoint Team Site"
+    }
+
+    $sitePrimaryAdmin = if ($s2 -and $s2.PSObject.Properties['SitePrimaryAdmin'] -and -not [string]::IsNullOrWhiteSpace([string]$s2.SitePrimaryAdmin) -and ([string]$s2.SitePrimaryAdmin -notmatch '(?i)^NT AUTHORITY\\NetworkService$')) {
+        ([string]$s2.SitePrimaryAdmin).Trim()
+    } else {
+        ""
+    }
+
+    $hasExplicitSecAdmin = ($null -ne $s2) -and ($null -ne $s2.PSObject.Properties['SiteSecondaryAdmin'])
+    $siteSecondaryAdmin = if ($hasExplicitSecAdmin -and -not [string]::IsNullOrWhiteSpace([string]$s2.SiteSecondaryAdmin)) {
+        ([string]$s2.SiteSecondaryAdmin).Trim()
+    } else {
+        ""
+    }
+
+    $siteTemplate = if ($s2 -and $s2.PSObject.Properties['SiteTemplate'] -and -not [string]::IsNullOrWhiteSpace([string]$s2.SiteTemplate)) {
+        ([string]$s2.SiteTemplate).Trim()
+    } else {
+        "STS#0"
+    }
+
+    $siteLcid = 0
+    if ($s2 -and $s2.PSObject.Properties['SiteLcid'] -and $null -ne $s2.SiteLcid) {
+        $lParsed = 0
+        if ([int]::TryParse([string]$s2.SiteLcid, [ref]$lParsed) -and $lParsed -gt 0) { $siteLcid = $lParsed }
+    }
+
+    $caPort = 8080
+    if ($matchedCfg -and $matchedCfg.PSObject.Properties['Port'] -and $null -ne $matchedCfg.Port) {
+        $cpTry = 0
+        if ([int]::TryParse([string]$matchedCfg.Port, [ref]$cpTry) -and $cpTry -ge 1 -and $cpTry -le 65535) { $caPort = $cpTry }
+    }
+    $caAuth = if ($matchedCfg -and $matchedCfg.PSObject.Properties['AuthMode'] -and ([string]$matchedCfg.AuthMode -match 'Kerberos|Negotiate')) { "Negotiate" } else { "NTLM" }
+
+    $hasCustomWebApp = (-not $createWebApp) -or ($contentDbName -ine "WSS_Content") -or ($waName -ine "SharePoint - 80") -or ($waPort -ne 80) -or $waUseHttps -or (-not [string]::IsNullOrWhiteSpace($waHost))
+
+    return [PSCustomObject]@{
+        HasFarmConfig             = ($null -ne $matchedCfg)
+        HasStage2                 = ($null -ne $s2)
+        HasCustomWebAppConfig     = $hasCustomWebApp
+        ConfigDbName              = $configDbName
+        AdminContentDbName        = $adminDbName
+        RawPrefix                 = $rawPrefix
+        SqlPrefix                 = $sqlPrefix
+        CreateWebApp              = $createWebApp
+        WebAppName                = $waName
+        AppPoolName               = $appPoolName
+        ContentDbName             = $contentDbName
+        Port                      = $waPort
+        UseHttps                  = $waUseHttps
+        HostHeader                = $waHost
+        WebAppUrl                 = $waUrl
+        WebAppAuth                = $waAuth
+        AppPoolAccount            = $appPoolAccount
+        SiteTitle                 = $siteTitle
+        SitePrimaryAdmin          = $sitePrimaryAdmin
+        SiteSecondaryAdmin        = $siteSecondaryAdmin
+        HasExplicitSecondaryAdmin = $hasExplicitSecAdmin
+        SiteTemplate              = $siteTemplate
+        SiteLcid                  = $siteLcid
+        CaPort                    = $caPort
+        CaAuth                    = $caAuth
+    }
+}
+
+function Test-SPDatabaseCallerSqlAccess {
+    [CmdletBinding()]
+    param(
+        $Database = $null,
+        [string]$DataSource = "",
+        [string]$DatabaseName = "",
+        [int]$TimeoutSeconds = 5
+    )
+    if ($Database) {
+        if ([string]::IsNullOrEmpty($DataSource)) {
+            $DataSource = try { [string]$Database.NormalizedDataSource } catch { "" }
+            if ([string]::IsNullOrEmpty($DataSource)) {
+                $DataSource = try { [string]$Database.Server.Name } catch { "" }
+            }
+        }
+        if ([string]::IsNullOrEmpty($DatabaseName)) {
+            $DatabaseName = [string]$Database.Name
+        }
+    }
+    if ([string]::IsNullOrEmpty($DataSource) -or [string]::IsNullOrEmpty($DatabaseName)) {
+        return $true
+    }
+    $conn = $null
+    try {
+        $csb = New-Object System.Data.SqlClient.SqlConnectionStringBuilder
+        $csb["Data Source"] = $DataSource
+        $csb["Initial Catalog"] = $DatabaseName
+        $csb["Integrated Security"] = $true
+        $csb["Connect Timeout"] = $TimeoutSeconds
+        $csb["Pooling"] = $false
+        $conn = New-Object System.Data.SqlClient.SqlConnection($csb.ConnectionString)
+        $conn.Open()
+        return $true
+    } catch {
+        return $false
+    } finally {
+        if ($conn) { try { $conn.Close(); $conn.Dispose() } catch { $null = $_ } }
+    }
+}
+
+function Grant-SPSetupAccountFarmDbAccess {
+    [CmdletBinding()]
+    param(
+        $Database = $null,
+        [string]$DataSource = "",
+        [string]$DatabaseName = "",
+        [string]$SetupAccount = "",
+        [string]$FarmAccount = "",
+        [string]$FarmPassword = "",
+        [int]$TimeoutSeconds = 10
+    )
+    if ($Database) {
+        if ([string]::IsNullOrEmpty($DataSource)) {
+            $DataSource = try { [string]$Database.NormalizedDataSource } catch { "" }
+            if ([string]::IsNullOrEmpty($DataSource)) {
+                $DataSource = try { [string]$Database.Server.Name } catch { "" }
+            }
+        }
+        if ([string]::IsNullOrEmpty($DatabaseName)) {
+            $DatabaseName = [string]$Database.Name
+        }
+    }
+    if ([string]::IsNullOrEmpty($SetupAccount)) {
+        $SetupAccount = try { [System.Security.Principal.WindowsIdentity]::GetCurrent().Name } catch { "" }
+    }
+    if ([string]::IsNullOrEmpty($DataSource) -or [string]::IsNullOrEmpty($DatabaseName) -or [string]::IsNullOrEmpty($SetupAccount)) {
+        return [PSCustomObject]@{ Success = $false; Changed = $false; Database = $DatabaseName; Message = "Missing DataSource, DatabaseName, or SetupAccount." }
+    }
+    if (Test-SPDatabaseCallerSqlAccess -DataSource $DataSource -DatabaseName $DatabaseName -TimeoutSeconds 5) {
+        return [PSCustomObject]@{ Success = $true; Changed = $false; Database = $DatabaseName; Message = "Setup account '$SetupAccount' already has SQL access to '$DatabaseName'." }
+    }
+    if ([string]::IsNullOrEmpty($FarmAccount) -or [string]::IsNullOrEmpty($FarmPassword) -or ($FarmAccount -ieq $SetupAccount) -or ($FarmAccount -match '(?i)Network\s*Service|Local\s*Service|SYSTEM$')) {
+        return [PSCustomObject]@{ Success = $false; Changed = $false; Database = $DatabaseName; Message = "Farm account credentials unavailable to grant db_owner on '$DatabaseName' to '$SetupAccount'." }
+    }
+
+    if (-not ('SPDbGrantLogonHelper' -as [type])) {
+        $pinvokeSrc = @'
+using System;
+using System.Runtime.InteropServices;
+public static class SPDbGrantLogonHelper {
+    [DllImport("advapi32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    public static extern bool LogonUser(string lpszUsername, string lpszDomain, string lpszPassword, int dwLogonType, int dwLogonProvider, out IntPtr phToken);
+    [DllImport("kernel32.dll", SetLastError = true)]
+    public static extern bool CloseHandle(IntPtr hObject);
+}
+'@
+        Add-Type -TypeDefinition $pinvokeSrc -ErrorAction SilentlyContinue
+    }
+    if (-not ('SPDbGrantLogonHelper' -as [type])) {
+        return [PSCustomObject]@{ Success = $false; Changed = $false; Database = $DatabaseName; Message = "Win32 LogonUser helper unavailable." }
+    }
+
+    $uDom = $null
+    $uUsr = $FarmAccount
+    if ($FarmAccount -match '^(.*?)\\(.*)$') {
+        $uDom = $matches[1]
+        $uUsr = $matches[2]
+        if ($uDom -eq '.') { $uDom = $env:COMPUTERNAME }
+    } elseif ($FarmAccount -match '@') {
+        $uDom = $null
+        $uUsr = $FarmAccount
+    }
+
+    $grantSql = @'
+IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE name = @acct)
+BEGIN
+    DECLARE @sqlU nvarchar(max) = N'CREATE USER ' + QUOTENAME(@acct) + N' FOR LOGIN ' + QUOTENAME(@acct) + N';';
+    EXEC sp_executesql @sqlU;
+END;
+IF ISNULL(IS_ROLEMEMBER(N'db_owner', @acct), 0) = 0
+BEGIN
+    DECLARE @sqlR nvarchar(max) = CASE WHEN CAST(SERVERPROPERTY('ProductMajorVersion') AS int) >= 11
+        THEN N'ALTER ROLE [db_owner] ADD MEMBER ' + QUOTENAME(@acct) + N';'
+        ELSE N'EXEC sp_addrolemember N''db_owner'', ' + QUOTENAME(@acct, CHAR(39)) + N';'
+    END;
+    EXEC sp_executesql @sqlR;
+END;
+'@
+
+    $lastErr = ""
+    foreach ($la in @(@{ Type = 9; Provider = 3 }, @{ Type = 2; Provider = 0 })) {
+        $hTok = [IntPtr]::Zero
+        $idImp = $null
+        $ctxImp = $null
+        $conn = $null
+        try {
+            if (-not ([SPDbGrantLogonHelper]::LogonUser($uUsr, $uDom, $FarmPassword, $la.Type, $la.Provider, [ref]$hTok)) -or $hTok -eq [IntPtr]::Zero) {
+                $lastErr = "LogonUser(type=$($la.Type)) failed for '$FarmAccount'."
+                continue
+            }
+            $idImp = New-Object System.Security.Principal.WindowsIdentity($hTok)
+            $ctxImp = $idImp.Impersonate()
+            $csb = New-Object System.Data.SqlClient.SqlConnectionStringBuilder
+            $csb["Data Source"] = $DataSource
+            $csb["Initial Catalog"] = $DatabaseName
+            $csb["Integrated Security"] = $true
+            $csb["Connect Timeout"] = $TimeoutSeconds
+            $csb["Pooling"] = $false
+            $conn = New-Object System.Data.SqlClient.SqlConnection($csb.ConnectionString)
+            $conn.Open()
+            $cmd = $conn.CreateCommand()
+            $cmd.CommandTimeout = 15
+            $cmd.CommandText = $grantSql
+            $null = $cmd.Parameters.AddWithValue('@acct', $SetupAccount)
+            $null = $cmd.ExecuteNonQuery()
+            $cmd.Dispose()
+            try { [System.Data.SqlClient.SqlConnection]::ClearAllPools() } catch { $null = $_ }
+            return [PSCustomObject]@{ Success = $true; Changed = $true; Database = $DatabaseName; Message = "Granted db_owner on '$DatabaseName' to '$SetupAccount' via '$FarmAccount'." }
+        } catch {
+            $lastErr = $_.Exception.Message
+        } finally {
+            if ($conn)   { try { $conn.Close(); $conn.Dispose() } catch { $null = $_ } }
+            if ($ctxImp) { try { $ctxImp.Undo(); $ctxImp.Dispose() } catch { $null = $_ } }
+            if ($idImp)  { try { $idImp.Dispose() } catch { $null = $_ } }
+            if ($hTok -ne [IntPtr]::Zero) { try { $null = [SPDbGrantLogonHelper]::CloseHandle($hTok) } catch { $null = $_ } }
+        }
+    }
+    return [PSCustomObject]@{ Success = $false; Changed = $false; Database = $DatabaseName; Message = "Could not grant db_owner on '$DatabaseName' to '$SetupAccount': $lastErr" }
 }

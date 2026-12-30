@@ -830,48 +830,48 @@
         "Name": "系统重启检查（安装 SharePoint CU 更新 {0} 后）",
         "Phase": "系统重启"
       },
-      "kb5131083": {
-        "Name": "2026-11 Windows Server 2016 x64 服务堆栈更新 — SSU (KB5131083)",
+      "kb5134638": {
+        "Name": "2026-12 Windows Server 2016 x64 服务堆栈更新 — SSU (KB5134638)",
         "Phase": "OS 更新"
       },
-      "kb5131291": {
-        "Name": "2026-11 Windows Server 2016 x64 累积更新 (KB5131291)",
+      "kb5143581": {
+        "Name": "2026-12 Windows Server 2016 x64 累积更新 (KB5143581)",
         "Phase": "OS 更新"
       },
-      "kb5127684": {
-        "Name": "2026-10 Windows Server 2016 x64 上的 .NET Framework 4.8 累积更新 (KB5127684)",
+      "kb5137295": {
+        "Name": "2026-12 Windows Server 2016 x64 上的 .NET Framework 4.8 累积更新 (KB5137295)",
         "Phase": "OS 更新"
       },
-      "kb5136490": {
-        "Name": "2026-11 Windows Server 2019 x64 累积更新（KB5136490 — 取代 KB5131085）",
+      "kb5143582": {
+        "Name": "2026-12 Windows Server 2019 x64 累积更新（KB5143582 — 取代 KB5134640）",
         "Phase": "OS 更新"
       },
-      "kb5127685": {
-        "Name": "2026-10 Windows Server 2019 x64 上的 .NET Framework 3.5 和 4.8 累积更新 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "2026-12 Windows Server 2019 x64 上的 .NET Framework 3.5 和 4.8 累积更新 (KB5137289 / KB5139772)",
         "Phase": "OS 更新"
       },
-      "kb5136487": {
-        "Name": "2026-11 Windows Server 2022 21H2 x64 累积更新（KB5136487 — 取代 KB5131090）",
+      "kb5143584": {
+        "Name": "2026-12 Windows Server 2022 21H2 x64 累积更新（KB5143584 — 取代 KB5133464）",
         "Phase": "OS 更新"
       },
-      "kb5127687": {
-        "Name": "2026-10 Windows Server 2022 x64 上的 .NET Framework 3.5 和 4.8 累积更新 (KB5127687)",
+      "kb5137287": {
+        "Name": "2026-12 Windows Server 2022 x64 上的 .NET Framework 3.5 和 4.8 累积更新 (KB5137287)",
         "Phase": "OS 更新"
       },
       "kb5043080": {
         "Name": "2024-09 适用于 24H2 x64 系统的检查点累积更新 (KB5043080)",
         "Phase": "OS 更新"
       },
-      "kb5136489": {
-        "Name": "2026-11 Windows Server 2025 24H2 x64 累积更新（KB5136489 — 取代 KB5131080）",
+      "kb5143580": {
+        "Name": "2026-12 Windows Server 2025 24H2 x64 累积更新（KB5143580 — 取代 KB5134635）",
         "Phase": "OS 更新"
       },
-      "kb5132061": {
-        "Name": "2026-11 Windows 11 24H2 / 25H2 x64 累积更新 (KB5132061)",
+      "kb5143579": {
+        "Name": "2026-12 Windows 11 24H2 / 25H2 x64 累积更新 (KB5143579)",
         "Phase": "OS 更新"
       },
-      "kb5127690": {
-        "Name": "2026-10 24H2 / 25H2 x64 上的 .NET Framework 3.5 和 4.8.1 累积更新 (KB5127690)",
+      "kb5137282": {
+        "Name": "2026-12 24H2 / 25H2 x64 上的 .NET Framework 3.5 和 4.8.1 累积更新 (KB5137282)",
         "Phase": "OS 更新"
       },
       "kb4490628": {
@@ -977,6 +977,17 @@
     "SqlDiagStep4": "4. SQL 就绪状态",
     "SqlDiagSection1Title": "1. SQL Server 参数（网络、版本、模板数据库 'model'、MAXDOP、并行度、内存）",
     "SqlDiagSection2Title": "2. SQL Server 上的帐户与权限（安装帐户与服务器场服务帐户）",
+    "SqlDiagTabParams": "1. SQL 参数与账户",
+    "SqlDiagTabDatabasesFmt": "2. 现有数据库与场 ({0})",
+    "SqlDiagSection3Title": "SQL Server 上的现有用户数据库（所有者与检测到的场账户）",
+    "SqlDiagColDbType": "类型",
+    "SqlDiagColDbName": "数据库",
+    "SqlDiagColDbOwner": "所有者（创建者）",
+    "SqlDiagColDbAccounts": "检测到的场 / 数据库账户",
+    "SqlDiagColDbCompatSize": "兼容性 / 大小",
+    "SqlDiagPillDbsFmt": "[数据库] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "在此 SQL Server 实例上未找到用户数据库（干净的 SQL 实例）。",
+    "SqlDiagDbNotConnected": "连接到 SQL Server 以查看现有用户数据库、所有者和场账户。",
     "SqlDiagColCat": "类别",
     "SqlDiagColParam": "SQL 参数 / 网络",
     "SqlDiagColCurrent": "当前值",
@@ -997,6 +1008,9 @@
     "SqlDiagStatusWarn": "⚠ 警告",
     "SqlDiagStatusFail": "✕ 失败",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (自动)",
+    "SqlDiagStatusOkOpt": "✓ OK (可选)",
+    "SqlDiagStatusCheck": "? 需检查",
     "SqlDiagPillMode1": "[M1: FARM] 完整 / 服务器场（外部 SQL Server）",
     "SqlDiagPillMode2": "[M2: AUTO] 独立安装（内置 SQL Server 2014 Express）",
     "SqlDiagPillMode3": "[M3: 1-SRV] 单服务器场（SQL Server 2016 Express Adv + AD DS）",
@@ -1011,6 +1025,19 @@
     "SqlDiagMsgApplyingFmt": "正在 SQL Server ({0}) 上应用配置...",
     "SqlDiagMsgApplyOkFmt": "[OK] 已成功配置帐户 '{0}' 和 SQL 参数 (MAXDOP=1, model=120)！",
     "SqlDiagMsgApplyErrPrefix": "[X] 错误",
+    "SqlDiagTipRowHint": "ℹ 将鼠标悬停在任意行上可查看说明、应用 SQL 前的状态及其他可能值",
+    "SqlDiagTipSecAssessment": "评估",
+    "SqlDiagTipSecBefore": "应用 SQL 前的状态",
+    "SqlDiagTipSecCurrent": "当前值",
+    "SqlDiagTipSecApplyEffect": "应用到 SQL 的操作",
+    "SqlDiagTipSecPossible": "其他可能的值",
+    "SqlDiagTipStateChanged": "已通过应用到 SQL 更改",
+    "SqlDiagTipStateUnchanged": "未更改 (值保持不变)",
+    "SqlDiagTipStateNotRun": "此会话尚未执行 (初始状态)",
+    "SqlDiagTipStateNotManaged": "不会被应用到 SQL 修改",
+    "SqlDiagMsgApplyChangedFmt": "[OK] 应用到 SQL 完成 — 已更改 ({0}): {1}。悬停行可对比更改前后。",
+    "SqlDiagMsgApplyNoChange": "[OK] 应用到 SQL 完成 — 0 项更改 (所有选定的 SQL 设置均已配置)。",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] 应用到 SQL 完成，但未更改引擎参数 — 修改 MAXDOP、model 和 Cost/CLR 需要 sysadmin 权限。",
     "SqlDiagProgressStep1": "步骤 1/4：网络、IP 地址、TCP 端口与 SQL 客户端别名...",
     "SqlDiagProgressStep2": "步骤 2/4：SQL 版本、'model' 数据库兼容级别 (120)、MAXDOP 与并行度...",
     "SqlDiagProgressStep3": "步骤 3/4：正在验证 SQL Server 上的帐户权限 (dbcreator, securityadmin)...",
@@ -1172,7 +1199,7 @@
     "AccKerbColRole": "帐户角色",
     "AccKerbColAccount": "帐户 (DOMAIN\\user 或 gMSA$)",
     "AccKerbColDesc": "所需权限与用途",
-    "AccKerbRoleInstall": "安装帐户 (sp-install)：",
+    "AccKerbRoleInstall": "安装帐户 (sp-installer)：",
     "AccKerbDescInstall": "本地管理员 + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "服务器场帐户 (sp-farm)：",
     "AccKerbDescFarm": "ConfigDB、管理中心与 SPTimerV4 服务帐户",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "带有独立 [v] 复选框的组件下载列表。\n切换第一列中的复选框可手动包含或跳过特定文件。右键单击某一行可打开其 KB 文章或复制下载 URL。\n\n示例：如果此主机不需要 SQL 管理工具，可手动取消勾选 SSMS。",
       "ExtractShowAll": "除仍需解压的软件包外，同时显示已解压并就绪的软件包。\n默认取消勾选，以便界面聚焦于待准备项目。\n\n示例：勾选以检查所有已解压安装程序的目标文件夹和就绪状态。",
       "AutoLogon": "在 Windows 更新、AD DS 提升和 SharePoint 安装程序触发重启后，自动登录当前 Windows 帐户。\n在安装期间临时设置 Winlogon AutoAdminLogon，并在完成后自动清除，实现端到端无人值守安装。\n\n示例：在虚拟机上启用（模式 3 需要多次重启），在旁边输入当前帐户密码，即可让安装全自动完成。",
-      "AutoLogonPassword": "当前登录 Windows 用户的密码，仅用于安装重启期间的 AutoLogon 机制。\n必须与当前活动交互用户的 Windows 密码一致。\n\n示例：sp-install 或 Administrator 的密码（例如实验室虚拟机中的 q1!）。",
+      "AutoLogonPassword": "当前登录 Windows 用户的密码，仅用于安装重启期间的 AutoLogon 机制。\n必须与当前活动交互用户的 Windows 密码一致。\n\n示例：sp-installer 或 Administrator 的密码（例如实验室虚拟机中的 q1!）。",
       "InstallStepsSelect": "安装步骤选择列 [v]。\n勾选或取消勾选要执行的步骤（必需依赖项会自动勾选，已完成的步骤会自动跳过）。单击 [v] 列标题可一次性全选或取消全选所有步骤。\n\n示例：若此服务器无需管理工具，可取消勾选 SSMS 或 ULS Viewer。",
       "WizardRunLive": "在此窗口的选项卡 2 中实时运行 PSConfig 及维护命令，提供实时进度与自动 PSCDiagnostics 错误分析。\n取消勾选将在独立的经典控制台窗口中启动 PSConfig.exe。\n\n示例：保持勾选（推荐），以获取第 1–10 步进度跟踪和即时根因诊断。",
       "WizardOpNewFarm": "创建全新的 SharePoint 服务器场 (psconfig -cmd configdb -create)。\n在目标 SQL Server 上预配新的配置数据库 (SharePoint_Config) 和管理中心内容数据库。在服务器场的第一台服务器上使用。\n\n示例：全新模式 3 单服务器场的初始配置，或多服务器场的首个节点。",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "管理中心的 Windows 身份验证提供程序（NTLM 或 Negotiate/Kerberos）。\nNTLM 无需 SPN 即可开箱即用。Negotiate (Kerberos) 提供更强的安全性与委派能力，但需要在 Active Directory 中配置有效的 HTTP SPN。\n\n示例：NTLM（最安全的默认选项），或在严格启用 Kerberos 的环境中使用 Negotiate (Kerberos)。",
       "WizardSkipHelp": "跳过“psconfig -cmd helpcollections -installall”（安装 SharePoint 内置帮助集合）。\n可在服务器场配置期间节省约 1–3 分钟。适合快速实验室重建；生产环境请取消勾选。\n\n示例：快速测试虚拟机可勾选；完整生产部署请取消勾选。",
       "WizardSaveJson": "将服务器场配置参数保存到状态目录中的可复用 JSON 应答文件 (sp_farm_config.json)。\n方便日后通过“加载 JSON...”重新加载完全相同的数据库名称、端口和帐户。\n\n示例：在 dev、staging 和 prod 之间标准化可重复部署时勾选。",
-      "AccInstall": "安装/部署帐户（例如 sp-install），用于运行 SharePoint 安装程序、PSConfig 和 PowerShell 管理。\n\n附加帐户设置（超出默认 AD 用户）：\n• AD：PasswordNeverExpires、CannotChangePassword；启用 Kerberos 时：TrustedForDelegation + AES128/AES256/RC4 加密（SharePoint OU）。\n• Windows 组：本地 Administrators、WSS_ADMIN_WPG、WSS_WPG、Performance Monitor Users、Performance Log Users。\n• SQL Server：Windows 登录名 + dbcreator 与 securityadmin 角色（模式 3 实验室还包含 sysadmin）。\n• SharePoint：根网站的默认主网站集管理员（请与 IIS 应用程序池分开）。\n\n示例：SPFARM\\sp-install（模式 3）或 CORP\\sp-install（模式 1）。",
+      "AccInstall": "安装/部署帐户（例如 sp-installer），用于运行 SharePoint 安装程序、PSConfig 和 PowerShell 管理。\n\n附加帐户设置（超出默认 AD 用户）：\n• AD：PasswordNeverExpires、CannotChangePassword；启用 Kerberos 时：TrustedForDelegation + AES128/AES256/RC4 加密（SharePoint OU）。\n• Windows 组：本地 Administrators、WSS_ADMIN_WPG、WSS_WPG、Performance Monitor Users、Performance Log Users。\n• SQL Server：Windows 登录名 + dbcreator 与 securityadmin 角色（模式 3 实验室还包含 sysadmin）。\n• SharePoint：根网站的默认主网站集管理员（请与 IIS 应用程序池分开）。\n\n示例：SPFARM\\sp-installer（模式 3）或 CORP\\sp-installer（模式 1）。",
       "AccAppPool": "IIS Web 应用程序池标识（例如 sp-apppool），运行为最终用户 SharePoint 网站提供服务的 w3wp.exe 工作进程。\n\n附加帐户设置（超出默认 AD 用户）：\n• AD：PasswordNeverExpires、CannotChangePassword；启用 Kerberos 时：TrustedForDelegation、AES128/AES256/RC4 以及 HTTP/<host> + HTTP/<host>.<domain> SPN（SharePoint OU）。\n• Windows 组：WSS_WPG、Performance Monitor Users、Performance Log Users（明确排除 Administrators 和 WSS_ADMIN_WPG）。\n• SQL Server：Windows 登录名（模式 1 为 CONNECT SQL；模式 3 实验室为 sysadmin）+ 内容数据库的 db_owner（由 SharePoint 授予）。\n• SharePoint：注册为托管帐户 (SPManagedAccount)。\n\n示例：SPFARM\\sp-apppool（将 Web 内容进程与服务器场管理员权限隔离）。",
       "AccServices": "SharePoint 服务应用程序池标识（例如 sp-services），用于运行 MMS、Secure Store、BDC、App Management 和 User Profile Service。\n\n附加帐户设置（超出默认 AD 用户）：\n• AD：PasswordNeverExpires、CannotChangePassword；启用 Kerberos 时：TrustedForDelegation + AES128/AES256/RC4 加密（SharePoint OU）。\n• Windows 组：WSS_WPG、Performance Monitor Users、Performance Log Users（明确排除 Administrators 和 WSS_ADMIN_WPG）。\n• SQL Server：Windows 登录名（模式 1 为 CONNECT SQL；模式 3 实验室为 sysadmin）。\n• SharePoint：注册为“SharePoint Web Services Default”池的托管帐户。\n\n示例：SPFARM\\sp-services（最佳实践：与 sp-apppool 和 sp-farm 分离）。",
       "AccSearch": "专用 SharePoint 搜索服务帐户（例如 sp-search），用于 OSearch / Host Controller 服务及搜索应用程序池。\n\n附加帐户设置（超出默认 AD 用户）：\n• AD：PasswordNeverExpires、CannotChangePassword；启用 Kerberos 时：TrustedForDelegation + AES128/AES256/RC4 加密（SharePoint OU）。\n• Windows 组：WSS_WPG、Performance Monitor Users、Performance Log Users（明确排除 Administrators 和 WSS_ADMIN_WPG）。\n• SQL Server：Windows 登录名（模式 1 为 CONNECT SQL；模式 3 实验室为 sysadmin）。\n• SharePoint：注册为托管帐户，分配给 Search Service 及“SharePoint Search Service Pool”。\n\n示例：SPFARM\\sp-search（将搜索工作负载与其他服务应用程序隔离）。",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "新 Web 应用程序的用户身份验证模式。\n• Claims NTLM — 推荐标准模式（无需 SPN 即可立即使用）。\n• Claims Kerberos (Negotiate) — 最高安全性与委派支持，需要配置 HTTP SPN。\n• Classic NTLM — 仅适用于 SP 2010 的旧版模式。\n\n示例：Claims NTLM（最常见），或在已配置 Kerberos 的域中选择 Claims Kerberos。",
       "WizardWaDb": "存储此 Web 应用程序所有文档、列表和页面的 SQL Server 内容数据库名称。\n\n示例：WSS_Content（默认）、WSS_Content_Intranet 或 SP_Content_Portal80。",
       "WizardSiteTitle": "显示在门户页眉和浏览器选项卡中的根网站集标题。\n之后可随时在“网站设置”中修改。\n\n示例：SharePoint Intranet、企业门户或 SP2013 实验室。",
-      "WizardSiteAdmin1": "对新根网站拥有完全控制权限的主网站集管理员。\n通常为 DOMAIN\\user 格式的安装帐户 (sp-install) 或指定的 SharePoint 管理员。\n\n示例：SPFARM\\sp-install 或 CORP\\john.doe。",
+      "WizardSiteAdmin1": "对新根网站拥有完全控制权限的主网站集管理员。\n通常为 DOMAIN\\user 格式的安装帐户 (sp-installer) 或指定的 SharePoint 管理员。\n\n示例：SPFARM\\sp-installer 或 CORP\\john.doe。",
       "WizardSiteAdmin2": "可选的备用网站集管理员。\n生产环境中建议设置，以防主管理员帐户被锁定或不可用；实验室中可留空。\n\n示例：实验室留空，生产环境中填写 SPFARM\\Administrator 或 CORP\\sp-admin2。",
       "WizardSiteTemplate": "定义根网站集布局、库及启用功能的初始模板。\n• STS#0 — 经典团队网站（支持 SP 2010–SE 所有版本）。\n• STS#3 / SITEPAGEPUBLISHING#0 — 现代模板（SP 2019 / SE）。\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — 发布、文档中心、Wiki（SharePoint Server）。\n\n示例：SP 2010–2016 选择 STS#0 - Team Site (Classic)，SP 2019/SE 选择 STS#3。",
       "WizardSiteLang": "新建根网站集的界面语言 (LCID)。\n注意：所选语言必须已安装在 SharePoint 中（作为基础语言或语言包），否则创建网站会失败。\n\n示例：1033 - English (en-US)（始终可用）或安装简体中文语言包后的 2052 - 中文(简体) (zh-CN)。",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Active Directory 域的短 NetBIOS 名称（最多 15 个字符、大写、不含点号），用于 DOMAIN\\user 登录。\n任何修改都会自动更新下方所有 SharePoint 和 SQL 帐户字段的前缀（无论这些帐户位于哪个嵌套 AD OU 中）。\n\n示例：SPFARM（对应 spfarm.local）或 CORP（对应 corp.company.local）。",
       "AdPromoteDc": "在模式 3 且当前处于 WORKGROUP 时，安装 Active Directory 域服务 (AD DS) + DNS 并将此服务器自动提升为域控制器 (DC)。\n仅当您打算先手动将服务器加入现有外部 AD 域时才取消勾选。\n\n示例：独立的模式 3 实验室保持勾选（提升为 DC 后会触发 1 次自动重启）。",
       "AdDsrmPassword": "提升为域控制器时必需的目录服务还原模式 (DSRM) 管理员密码。\n仅在 AD 恢复启动时使用（独立于常规域登录密码）。必须符合 Windows 复杂性规则（8 位及以上，包含大小写字母、数字、符号）。\n\n示例：Pa$$w0rd（实验室）或存储在密码库中的强恢复密码。",
-      "AccountsPassword": "预配 AD 服务帐户（sp-install、sp-farm、sp-apppool、sp-services、sp-search、sp-crawl、sql-engine、sql-agent）时使用并传递给服务器场配置的初始密码。\n生产环境中请为每个帐户设置独立密码，或在支持的情况下使用 gMSA。\n\n示例：q1!（模式 3 本地 AD 默认实验室密码）或符合企业策略的密码。",
+      "AccountsPassword": "预配 AD 服务帐户（sp-installer、sp-farm、sp-apppool、sp-services、sp-search、sp-crawl、sql-engine、sql-agent）时使用并传递给服务器场配置的初始密码。\n生产环境中请为每个帐户设置独立密码，或在支持的情况下使用 gMSA。\n\n示例：q1!（模式 3 本地 AD 默认实验室密码）或符合企业策略的密码。",
       "UseSqlGmsa": "将 SQL Server 引擎和代理配置为使用组托管服务帐户（以“$”结尾的 gMSA，例如 SPFARM\\sql-engine$），实现 AD 自动密码轮换。\n需要 Active Directory (WS 2012+) 和 KDS 根密钥。免除手动维护 SQL 服务密码的麻烦。\n\n示例：在加固的 AD 环境中启用以实现免维护 SQL 密码；简单实验室保持取消勾选。",
       "SpAuthMode": "SharePoint Web 应用程序与诊断的目标 Windows 身份验证协议。\n• NTLM — 配置最简单，无需 SPN 或委派。\n• Kerberos (Negotiate) — 降低 DC 负载并支持到 SQL/BI 的双跳委派，需要配置 HTTP SPN。\n\n示例：快速部署选 NTLM，使用委派 BI/SQL 连接时选 Kerberos (Negotiate)。",
       "SqlAuthMode": "SharePoint 到 SQL Server 连接的目标身份验证协议。\n选择 Kerberos 时，工具会在 sql-engine 上验证/注册 MSSQLSvc SPN，并检查 SQL sys.dm_exec_connections 中的 auth_scheme = KERBEROS。\n\n示例：NTLM（同机本地 SQL）或 Kerberos（推荐用于远程域 SQL 服务器）。",
@@ -1521,11 +1548,11 @@
       "DlLangList": "可勾选的 SharePoint 语言包列表。\n单击任意行可切换是否下载该语言包及其对应的校对工具 (Proofing Tools)。\n\n示例：勾选中文(简体) (zh-CN) 和德语 (de-DE)，然后单击“应用并关闭”。",
       "ElevAdminUser": "具有本地管理员权限、用于提升 (UAC) 安装程序进程的帐户名。\n同时支持本地 (.\\Administrator) 和域 (DOMAIN\\user) 格式。\n\n示例：.\\Administrator（本地管理员）或 SPFARM\\Administrator（域管理员）。",
       "ElevAdminPass": "上述 Windows 管理员帐户的密码，仅用于启动已提升权限的进程。\n\n示例：本地 Administrator 密码（例如实验室虚拟机中的 q1!）。",
-      "SharePointAdOu": "将要创建新 SharePoint 服务帐户（sp-install、sp-farm、sp-apppool、sp-services、sp-search、sp-crawl）的目标 Active Directory 组织单位 (OU)。\n支持任意层级的嵌套 OU 路径（例如 OU=SharePoint,OU=ServiceAccounts）或完整 DN。现有帐户会在整个域子树中自动发现，绝不会从其当前 OU 或安全组移出。\n\n示例：OU=SharePoint,OU=ServiceAccounts 或 OU=SP2013,OU=Apps,OU=ServiceAccounts。",
+      "SharePointAdOu": "将要创建新 SharePoint 服务帐户（sp-installer、sp-farm、sp-apppool、sp-services、sp-search、sp-crawl）的目标 Active Directory 组织单位 (OU)。\n支持任意层级的嵌套 OU 路径（例如 OU=SharePoint,OU=ServiceAccounts）或完整 DN。现有帐户会在整个域子树中自动发现，绝不会从其当前 OU 或安全组移出。\n\n示例：OU=SharePoint,OU=ServiceAccounts 或 OU=SP2013,OU=Apps,OU=ServiceAccounts。",
       "SqlAdOu": "独立于 SharePoint 帐户的、用于新 SQL Server 服务帐户（sql-engine / sql-agent，标准或 gMSA）的单独 Active Directory 组织单位 (OU) 或容器。\n支持嵌套 OU 以及内置 gMSA 容器 (CN=Managed Service Accounts)。任意 OU 中已存在的 SQL 帐户均会通过全域子树搜索自动发现。\n\n示例：OU=SQL,OU=ServiceAccounts、OU=Databases,OU=Infra 或 CN=Managed Service Accounts。",
-      "BtnAccountsKerberos": "打开专用配置窗口，用于管理 Active Directory 域（FQDN、NetBIOS、SharePoint 与 SQL 各自的嵌套 OU）、全部服务帐户（sp-install、sp-farm、sp-apppool、sp-services、sp-search、sp-crawl、sql-engine/gMSA、sql-agent/gMSA）、密码、服务器场密码短语以及 NTLM / Kerberos (SPN) 诊断。\n\n示例：在模式 1 或模式 3 安装前单击，以自定义 AD 域、OU 路径、帐户名/密码、启用 SQL gMSA 或将身份验证切换为 Kerberos。",
-      "AccKerbBtnVerify": "使用当前表单值运行只读诊断检查（不对 AD、SQL、注册表或配置文件做任何更改），并在上方输出 [PASS]/[WARN]/[FAIL] 报告。\n\n检查项：\n• AD 域、DNS、AD DS/DNS 功能（模式 3）及 KDS 根密钥 (gMSA)，\n• AD 中全部 8 个帐户是否存在、已启用且密码可登录（含 sp-install 本地管理员权限与 sp-crawl 非管理员验证），\n• DisableLoopbackCheck、实时 SQL 连接及 SQL 角色 (dbcreator/securityadmin/sysadmin)，\n• SPN（MSSQLSvc/*、HTTP/*）、重复 SPN (setspn -X) 及实时 SQL auth_scheme (NTLM/KERBEROS)。\n\n示例：修改帐户、密码或切换到 Kerberos 后单击，以便在保存前确认哪些项已通过、哪些项仍缺失。",
-      "AccKerbBtnProvision": "将当前配置保存到 sp_accounts_config.json，立即预配 Windows/AD/SQL，并自动重新运行完整验证（保持此窗口打开）。\n\n执行的操作：\n• 注册表：设置 DisableLoopbackCheck=1 和 DisableStrictNameChecking=1，\n• AD（已加入域时）：创建缺失的 KDS 根密钥 (gMSA/DC)、缺失的 OU、服务用户或 SQL gMSA 帐户，以及 Kerberos 委派/加密（不包括 sp-crawl）；现有帐户保留在原 OU 中，\n• Windows 组：将 sp-install 和 sp-farm 加入 Administrators，将适用的 SP 帐户加入 WSS_WPG/WSS_ADMIN_WPG，\n• SPN 与 SQL：注册 MSSQLSvc/* 和 HTTP/* (Kerberos)，若 SQL 可达则创建登录名并授予角色（dbcreator/securityadmin；模式 3 还授予 sysadmin）。\n\n在 WORKGROUP 中仅保存配置（DC 提升和预配将在模式 3 第 1 步执行）。模式 2 中不可用。\n\n示例：在已加域服务器（模式 1，或模式 3 提升为 DC 之后）上单击，立即创建缺失的 AD 帐户、SPN 和 SQL 登录名。",
+      "BtnAccountsKerberos": "打开专用配置窗口，用于管理 Active Directory 域（FQDN、NetBIOS、SharePoint 与 SQL 各自的嵌套 OU）、全部服务帐户（sp-installer、sp-farm、sp-apppool、sp-services、sp-search、sp-crawl、sql-engine/gMSA、sql-agent/gMSA）、密码、服务器场密码短语以及 NTLM / Kerberos (SPN) 诊断。\n\n示例：在模式 1 或模式 3 安装前单击，以自定义 AD 域、OU 路径、帐户名/密码、启用 SQL gMSA 或将身份验证切换为 Kerberos。",
+      "AccKerbBtnVerify": "使用当前表单值运行只读诊断检查（不对 AD、SQL、注册表或配置文件做任何更改），并在上方输出 [PASS]/[WARN]/[FAIL] 报告。\n\n检查项：\n• AD 域、DNS、AD DS/DNS 功能（模式 3）及 KDS 根密钥 (gMSA)，\n• AD 中全部 8 个帐户是否存在、已启用且密码可登录（含 sp-installer 本地管理员权限与 sp-crawl 非管理员验证），\n• DisableLoopbackCheck、实时 SQL 连接及 SQL 角色 (dbcreator/securityadmin/sysadmin)，\n• SPN（MSSQLSvc/*、HTTP/*）、重复 SPN (setspn -X) 及实时 SQL auth_scheme (NTLM/KERBEROS)。\n\n示例：修改帐户、密码或切换到 Kerberos 后单击，以便在保存前确认哪些项已通过、哪些项仍缺失。",
+      "AccKerbBtnProvision": "将当前配置保存到 sp_accounts_config.json，立即预配 Windows/AD/SQL，并自动重新运行完整验证（保持此窗口打开）。\n\n执行的操作：\n• 注册表：设置 DisableLoopbackCheck=1 和 DisableStrictNameChecking=1，\n• AD（已加入域时）：创建缺失的 KDS 根密钥 (gMSA/DC)、缺失的 OU、服务用户或 SQL gMSA 帐户，以及 Kerberos 委派/加密（不包括 sp-crawl）；现有帐户保留在原 OU 中，\n• Windows 组：将 sp-installer 和 sp-farm 加入 Administrators，将适用的 SP 帐户加入 WSS_WPG/WSS_ADMIN_WPG，\n• SPN 与 SQL：注册 MSSQLSvc/* 和 HTTP/* (Kerberos)，若 SQL 可达则创建登录名并授予角色（dbcreator/securityadmin；模式 3 还授予 sysadmin）。\n\n在 WORKGROUP 中仅保存配置（DC 提升和预配将在模式 3 第 1 步执行）。模式 2 中不可用。\n\n示例：在已加域服务器（模式 1，或模式 3 提升为 DC 之后）上单击，立即创建缺失的 AD 帐户、SPN 和 SQL 登录名。",
       "AccKerbBtnSave": "将此窗口中的全部设置（AD 域、OU、全部 8 个帐户、密码、服务器场密码短语、gMSA、NTLM/Kerberos 模式、SQL 实例和 Web 主机）保存到 config\\state\\sp_accounts_config.json，更新主安装程序窗口并关闭此对话框。\n\n与“预配 AD 帐户、SPN 与 SQL”不同，此操作当前不会更改 AD、SQL 或注册表 — 保存的值将由后续安装步骤（AD DS、SQL、PSConfig）自动应用。模式 2（独立安装）中不可用。\n\n示例：在模式 3 开始安装前（仍处于 WORKGROUP 时），或在模式 1 中 AD/SQL 帐户已存在、仅需为安装程序保存这些信息时单击。",
       "AccKerbBtnCancel": "关闭帐户配置窗口，不保存表单字段中未保存的修改，也不更新主安装程序窗口中的字段。\n\n注意：如果您此前已单击过“预配 AD 帐户、SPN 与 SQL”，则该配置已被保存，且已应用到 AD/SQL/注册表的更改不会被回滚。\n\n示例：单击以退出只读查看（例如模式 2 独立安装）或放弃对帐户名和密码的误操作编辑。",
       "AccKerbChkRelaxPwd": "仅适用于隔离的模式 3 实验室（本地 AD DS 域控制器）的可选功能。勾选后，如果输入的服务帐户密码不符合 AD 复杂性要求，安装程序可放宽本地 DC 的默认域密码策略。出于安全考虑默认禁用，且在模式 1（现有生产域）中永久禁止。\n\n示例：配合强密码（例如 Pa$$w0rd!2026）保持取消勾选，或仅在一次性模式 3 实验室虚拟机上明确启用。",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Windows Server 2012 R2 上 UEFI 安全启动 DBX 吊销数据库的安全更新。阻止已知存在漏洞的引导加载程序在系统启动时执行。",
       "kb5031419": "Windows Server 2012 R2 最终月度安全质量汇总。为操作系统内核、IIS、SMB、Kerberos 和核心 Windows 服务安装累积安全与可靠性补丁。",
       "kb5029915": "Windows Server 2012 R2 上 .NET Framework 3.5 的安全与质量汇总。修补 WIF 3.5 和旧版 SharePoint 组件所使用的 .NET 3.5 中的安全漏洞和运行时错误。",
-      "kb5131083": "适用于 Windows Server 2016 的 2026-11 服务堆栈更新 (SSU)，用于更新 Windows 服务引擎 (CBS)。必须在安装最新累积更新前应用以确保可靠安装。",
-      "kb5131291": "适用于 Windows Server 2016 的 2026-11 累积更新。安装针对 Windows 内核、IIS、AD DS、Kerberos 和网络的全部累积安全与质量修复。",
+      "kb5134638": "适用于 Windows Server 2016 的 2026-12 服务堆栈更新 (SSU)，用于更新 Windows 服务引擎 (CBS)。必须在安装最新累积更新前应用以确保可靠安装。",
+      "kb5143581": "适用于 Windows Server 2016 的 2026-12 累积更新。安装针对 Windows 内核、IIS、AD DS、Kerberos 和网络的全部累积安全与质量修复。",
       "kb5005112": "适用于 Windows Server 2019 的桥接服务堆栈更新 (SSU)。允许全新 WS2019 镜像安装现代最新累积更新 (LCU) 的必需前置步骤。",
-      "kb5136490": "适用于 Windows Server 2019 的 2026-11 累积更新。在操作系统内核、IIS、Kerberos 和 Active Directory 中应用全部累积安全与可靠性改进。",
+      "kb5143582": "适用于 Windows Server 2019 的 2026-12 累积更新。在操作系统内核、IIS、Kerberos 和 Active Directory 中应用全部累积安全与可靠性改进。",
       "kb974405": "为 Windows 7 SP1 x64 安装 Windows Identity Foundation (WIF)（客户端对应服务器 WIF 功能）。提供 SharePoint 2010/2013 所需的基于声明的身份验证。",
       "kb976462": "SharePoint 2010 所需的 Windows 7 SP1 x64 WCF Data Services 修补程序。确保 Windows 7 开发环境中 REST/OData 数据服务 (ListData.svc) 正常运行。",
       "kb4490628": "适用于 Windows 7 SP1 x64 的 2019-03 桥接服务堆栈更新 (SSU)。安装 SHA-2 代码签名支持及后续汇总更新前的必需前置条件。",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "离线安装 Microsoft .NET Framework 4.8 运行时。提供完整的 TLS 1.2 支持、PowerShell/SSMS/SQL Server 所需的现代 API 以及 SharePoint 所需的更新版 CLR。",
       "kb3191564": "在 Windows Server 2012 R2 和 Windows 8.1 上安装 Windows Management Framework 5.1 (PowerShell 5.1)。提供安装程序自动化和服务器场管理脚本所需的现代 PowerShell 引擎。",
       "kb5031003": "Windows Server 2012 R2 上 .NET Framework 4.8 的最终安全与质量汇总。应用累积 CLR 和 ASP.NET 安全与可靠性补丁。",
-      "kb5127684": "Windows Server 2016 上 .NET Framework 4.8 的 2026-10 累积更新。使用最新的安全与可靠性修复更新 .NET 4.8 和 ASP.NET 运行时。",
-      "kb5127685": "Windows Server 2019 上 .NET Framework 3.5 与 4.8 的 2026-10 累积更新。为 SharePoint 使用的这两个 .NET 运行时提供累积安全与质量修复。",
+      "kb5137295": "Windows Server 2016 上 .NET Framework 4.8 的 2026-12 累积更新。使用最新的安全与可靠性修复更新 .NET 4.8 和 ASP.NET 运行时。",
+      "kb5137289": "Windows Server 2019 上 .NET Framework 3.5 与 4.8 的 2026-12 累积更新。为 SharePoint 使用的这两个 .NET 运行时提供累积安全与质量修复。",
       "kb4532941": "Windows 7 SP1 x64 上 .NET Framework 4.8 的 2020-01 安全与质量汇总。修补安全问题并提高 .NET 4.8 运行时稳定性。",
       "kb5020878": "Windows 8.1 x64 上 .NET Framework 4.8 的 2022-12 安全与质量汇总。为 .NET 4.8 运行时应用最终安全与质量修复。",
-      "kb5136487": "适用于 Windows Server 2022 (21H2) 的 2026-11 累积更新。安装针对 Windows 内核、IIS、Kerberos 和 Active Directory 的累积安全与可靠性补丁。",
-      "kb5127687": "Windows Server 2022 上 .NET Framework 3.5 与 4.8 的 2026-10 累积更新。使用当前 ASP.NET 和 CLR 安全与稳定性补丁更新两个 .NET 运行时。",
+      "kb5143584": "适用于 Windows Server 2022 (21H2) 的 2026-12 累积更新。安装针对 Windows 内核、IIS、Kerberos 和 Active Directory 的累积安全与可靠性补丁。",
+      "kb5137287": "Windows Server 2022 上 .NET Framework 3.5 与 4.8 的 2026-12 累积更新。使用当前 ASP.NET 和 CLR 安全与稳定性补丁更新两个 .NET 运行时。",
       "kb5066791": "适用于 Windows 10 版本 22H2 x64 的 2025-10 累积更新。将 Windows 10 客户端操作系统更新至最新安全与可靠性补丁级别。",
       "kb5066135": "Windows 10 22H2 x64 上 .NET Framework 3.5 与 4.8 的 2025-10 累积更新。为 .NET 运行时提供累积安全与质量修复。",
       "kb5043080": "适用于 Windows 24H2（WS2025 / Windows 11）的 2024-09 检查点累积更新。安装后续 24H2 累积更新前必需的基础检查点。",
-      "kb5136489": "适用于 Windows Server 2025 (24H2) 的 2026-11 累积更新。安装针对 IIS、AD DS、网络和操作系统内核的累积安全与质量补丁。",
-      "kb5132061": "适用于 Windows 11 (24H2 / 25H2) x64 的 2026-11 累积更新。为客户端操作系统应用累积安全与可靠性改进。",
-      "kb5127690": "Windows Server 2025 / Windows 11 24H2 上 .NET Framework 3.5 与 4.8.1 的 2026-10 累积更新。使用当前安全与可靠性补丁更新两个 .NET 运行时。",
+      "kb5143580": "适用于 Windows Server 2025 (24H2) 的 2026-12 累积更新。安装针对 IIS、AD DS、网络和操作系统内核的累积安全与质量补丁。",
+      "kb5143579": "适用于 Windows 11 (24H2 / 25H2) x64 的 2026-12 累积更新。为客户端操作系统应用累积安全与可靠性改进。",
+      "kb5137282": "Windows Server 2025 / Windows 11 24H2 上 .NET Framework 3.5 与 4.8.1 的 2026-12 累积更新。使用当前安全与可靠性补丁更新两个 .NET 运行时。",
       "prep-7zip": "将便携版 7-Zip 归档工具 (7z.exe) 解压至 InstallersUnpacked\\7zip。后续准备步骤将使用它提取 ISO 镜像、自解压 EXE 软件包和 CAB 归档文件。",
       "prereq-sqlncli-2008r2": "安装支持 TLS 1.2 的 Microsoft SQL Server 2008 R2 SP3 Native Client (KB4057113)。SharePoint 2010 需要它来与 SQL Server 数据库安全通信。",
       "prereq-sqlclr-2008r2": "安装 SQL Server 2008 R2 SP3 System CLR Types（SQL geometry、geography 和 hierarchyid 数据类型）。SharePoint 2010 报表和 BI 组件的必备条件。",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "安装 AppFabric 1.1 累积更新 7 (KB3092423)。Microsoft 最新的 AppFabric 汇总更新，修复内存泄漏、Distributed Cache 挂起和群集可靠性问题。",
       "prereq-appfabric-hf": "安装 AppFabric 1.1 .NET 4.6+ 垃圾回收 (Garbage Collection) 修补程序 (KB3199763)。防止在 .NET Framework 4.6 或 4.8 上运行时 Distributed Cache 服务崩溃或停滞。",
       "prereq-vcredist2012": "安装 Microsoft Visual C++ 2012 Update 4 Redistributable (x64)。SharePoint Server 2016 和 2019 中的本机 C++ 组件（包括搜索与索引引擎）需要此组件。",
-      "prereq-vcredist-v14": "安装最新的统一 Microsoft Visual C++ v14 Redistributable（2015–2026，x64 — 14.52.37029.0）。完全向后兼容的 v14 运行时，替代旧版 VC++ 2015/2017/2019/2022 用于 SharePoint Server 2016、2019 和 SE，包含最新安全修复且无 SQL Server 冲突。",
+      "prereq-vcredist-v14": "安装最新的统一 Microsoft Visual C++ v14 Redistributable（2015–2026，x64 — 14.52.37025.0）。完全向后兼容的 v14 运行时，替代旧版 VC++ 2015/2017/2019/2022 用于 SharePoint Server 2016、2019 和 SE，包含最新安全修复且无 SQL Server 冲突。",
       "install-adds-environment": "配置模式 3 Active Directory 环境：将此主机提升为新 AD DS + DNS 林的域控制器，创建 KDS 根密钥（用于 gMSA），创建 SharePoint/SQL OU 及服务帐户，并注册 Kerberos SPN。",
       "prep-sql-installer": "将下载的 Microsoft SQL Server 安装介质或 ISO 解压至 InstallersUnpacked，为本地 SHAREPOINT 实例的无人参与安装准备文件。",
       "sql-install": "使用生成的 SETUP.INI 对本地 Microsoft SQL Server 实例 (SHAREPOINT) 执行无人参与安装（Latin1_General_CI_AS_KS_WS 排序规则、启用 TCP/IP、配置服务帐户及可选 SQL Agent）。",

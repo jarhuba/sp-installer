@@ -830,48 +830,48 @@
         "Name": "Comprovació de reinici del sistema (després de l'actualització acumulativa CU del SharePoint {0})",
         "Phase": "Reinici del sistema"
       },
-      "kb5131083": {
-        "Name": "Actualització de la pila de manteniment 2026-11 — SSU per al Windows Server 2016 x64 (KB5131083)",
+      "kb5134638": {
+        "Name": "Actualització de la pila de manteniment 2026-12 — SSU per al Windows Server 2016 x64 (KB5134638)",
         "Phase": "Actualitzacions del SO"
       },
-      "kb5131291": {
-        "Name": "Actualització acumulativa 2026-11 per al Windows Server 2016 x64 (KB5131291)",
+      "kb5143581": {
+        "Name": "Actualització acumulativa 2026-12 per al Windows Server 2016 x64 (KB5143581)",
         "Phase": "Actualitzacions del SO"
       },
-      "kb5127684": {
-        "Name": "Actualització acumulativa 2026-10 per al .NET Framework 4.8 al Windows Server 2016 x64 (KB5127684)",
+      "kb5137295": {
+        "Name": "Actualització acumulativa 2026-12 per al .NET Framework 4.8 al Windows Server 2016 x64 (KB5137295)",
         "Phase": "Actualitzacions del SO"
       },
-      "kb5136490": {
-        "Name": "Actualització acumulativa 2026-11 per al Windows Server 2019 x64 (KB5136490 — substitueix KB5131085)",
+      "kb5143582": {
+        "Name": "Actualització acumulativa 2026-12 per al Windows Server 2019 x64 (KB5143582 — substitueix KB5134640)",
         "Phase": "Actualitzacions del SO"
       },
-      "kb5127685": {
-        "Name": "Actualització acumulativa 2026-10 per al .NET Framework 3.5 i 4.8 al Windows Server 2019 x64 (KB5127685 / KB5128923)",
+      "kb5137289": {
+        "Name": "Actualització acumulativa 2026-12 per al .NET Framework 3.5 i 4.8 al Windows Server 2019 x64 (KB5137289 / KB5139772)",
         "Phase": "Actualitzacions del SO"
       },
-      "kb5136487": {
-        "Name": "Actualització acumulativa 2026-11 per al Windows Server 2022 21H2 x64 (KB5136487 — substitueix KB5131090)",
+      "kb5143584": {
+        "Name": "Actualització acumulativa 2026-12 per al Windows Server 2022 21H2 x64 (KB5143584 — substitueix KB5133464)",
         "Phase": "Actualitzacions del SO"
       },
-      "kb5127687": {
-        "Name": "Actualització acumulativa 2026-10 per al .NET Framework 3.5 i 4.8 al Windows Server 2022 x64 (KB5127687)",
+      "kb5137287": {
+        "Name": "Actualització acumulativa 2026-12 per al .NET Framework 3.5 i 4.8 al Windows Server 2022 x64 (KB5137287)",
         "Phase": "Actualitzacions del SO"
       },
       "kb5043080": {
         "Name": "Actualització acumulativa de punt de control 2024-09 per a sistemes 24H2 x64 (KB5043080)",
         "Phase": "Actualitzacions del SO"
       },
-      "kb5136489": {
-        "Name": "Actualització acumulativa 2026-11 per al Windows Server 2025 24H2 x64 (KB5136489 — substitueix KB5131080)",
+      "kb5143580": {
+        "Name": "Actualització acumulativa 2026-12 per al Windows Server 2025 24H2 x64 (KB5143580 — substitueix KB5134635)",
         "Phase": "Actualitzacions del SO"
       },
-      "kb5132061": {
-        "Name": "Actualització acumulativa 2026-11 per al Windows 11 24H2 / 25H2 x64 (KB5132061)",
+      "kb5143579": {
+        "Name": "Actualització acumulativa 2026-12 per al Windows 11 24H2 / 25H2 x64 (KB5143579)",
         "Phase": "Actualitzacions del SO"
       },
-      "kb5127690": {
-        "Name": "Actualització acumulativa 2026-10 per al .NET Framework 3.5 i 4.8.1 en 24H2 / 25H2 x64 (KB5127690)",
+      "kb5137282": {
+        "Name": "Actualització acumulativa 2026-12 per al .NET Framework 3.5 i 4.8.1 en 24H2 / 25H2 x64 (KB5137282)",
         "Phase": "Actualitzacions del SO"
       },
       "kb4490628": {
@@ -977,6 +977,17 @@
     "SqlDiagStep4": "4. Disponibilitat de SQL",
     "SqlDiagSection1Title": "1. Paràmetres de SQL Server (Xarxa, versió, BD plantilla 'model', MAXDOP, paral·lelisme, RAM)",
     "SqlDiagSection2Title": "2. Comptes i permisos a SQL Server (Compte d'instal·lació i compte de servei de la granja)",
+    "SqlDiagTabParams": "1. Paràmetres SQL i comptes",
+    "SqlDiagTabDatabasesFmt": "2. Bases de dades i granges existents ({0})",
+    "SqlDiagSection3Title": "Bases de dades d'usuari existents a SQL Server (Propietari i comptes de granja detectats)",
+    "SqlDiagColDbType": "Tipus",
+    "SqlDiagColDbName": "Base de dades",
+    "SqlDiagColDbOwner": "Propietari (Creador)",
+    "SqlDiagColDbAccounts": "Comptes de granja / BD detectats",
+    "SqlDiagColDbCompatSize": "Compat. / Mida",
+    "SqlDiagPillDbsFmt": "[BD] {0} ({1} SP)",
+    "SqlDiagNoUserDbs": "No s'han trobat bases de dades d'usuari en aquesta instància de SQL Server (instància neta).",
+    "SqlDiagDbNotConnected": "Connecteu-vos a SQL Server per inspeccionar les bases de dades existents, propietaris i comptes de granja.",
     "SqlDiagColCat": "Cat.",
     "SqlDiagColParam": "Paràmetre SQL / Xarxa",
     "SqlDiagColCurrent": "Valor actual",
@@ -997,6 +1008,9 @@
     "SqlDiagStatusWarn": "⚠ AVÍS",
     "SqlDiagStatusFail": "✕ ERROR",
     "SqlDiagStatusInfo": "ℹ INFO",
+    "SqlDiagStatusOkAuto": "✓ OK (auto)",
+    "SqlDiagStatusOkOpt": "✓ OK (opc.)",
+    "SqlDiagStatusCheck": "? REVISAR",
     "SqlDiagPillMode1": "[M1: FARM] Completa / Granja de servidors",
     "SqlDiagPillMode2": "[M2: AUTO] Autònom",
     "SqlDiagPillMode3": "[M3: 1-SRV] Granja d'un sol servidor",
@@ -1011,6 +1025,19 @@
     "SqlDiagMsgApplyingFmt": "S'està aplicant la configuració a SQL Server ({0})...",
     "SqlDiagMsgApplyOkFmt": "[OK] S'ha configurat correctament el compte '{0}' i els paràmetres SQL (MAXDOP=1, model=120)!",
     "SqlDiagMsgApplyErrPrefix": "[X] Error",
+    "SqlDiagTipRowHint": "ℹ Passeu el cursor sobre una fila: detalls, estat previ a SQL i altres valors possibles",
+    "SqlDiagTipSecAssessment": "Avaluació",
+    "SqlDiagTipSecBefore": "Abans d'aplicar a SQL",
+    "SqlDiagTipSecCurrent": "Valor actual",
+    "SqlDiagTipSecApplyEffect": "Acció d'aplicar a SQL",
+    "SqlDiagTipSecPossible": "Altres valors possibles",
+    "SqlDiagTipStateChanged": "CANVIAT en aplicar a SQL",
+    "SqlDiagTipStateUnchanged": "Sense canvis (el valor ja era el mateix)",
+    "SqlDiagTipStateNotRun": "Encara no executat en aquesta sessió (estat inicial)",
+    "SqlDiagTipStateNotManaged": "No modificat en aplicar a SQL",
+    "SqlDiagMsgApplyChangedFmt": "[OK] Aplicació a SQL completada — canviat ({0}): {1}. Passeu el cursor per una fila per veure abans/després.",
+    "SqlDiagMsgApplyNoChange": "[OK] Aplicació a SQL completada — 0 canvis (tots els paràmetres SQL seleccionats ja estaven configurats).",
+    "SqlDiagMsgApplyNeedSysAdmin": "[!] Completat sense canvis del motor — modificar MAXDOP, model i Cost/CLR requereix sysadmin.",
     "SqlDiagProgressStep1": "Pas 1/4: Xarxa, adreces IP, port TCP i àlies de client SQL...",
     "SqlDiagProgressStep2": "Pas 2/4: Versió SQL, nivell de compatibilitat de la BD 'model' (120), MAXDOP i paral·lelisme...",
     "SqlDiagProgressStep3": "Pas 3/4: Verificant els permisos dels comptes a SQL Server (dbcreator, securityadmin)...",
@@ -1172,7 +1199,7 @@
     "AccKerbColRole": "Rol del compte",
     "AccKerbColAccount": "Compte (DOMINI\\usuari o gMSA$)",
     "AccKerbColDesc": "Permisos requerits i propòsit",
-    "AccKerbRoleInstall": "Compte d'instal·lació (sp-install):",
+    "AccKerbRoleInstall": "Compte d'instal·lació (sp-installer):",
     "AccKerbDescInstall": "Administrador local + SQL sysadmin/securityadmin/dbcreator",
     "AccKerbRoleFarm": "Compte de la granja (sp-farm):",
     "AccKerbDescFarm": "Compte de servei ConfigDB, Administració central i SPTimerV4",
@@ -1452,7 +1479,7 @@
       "DlGridSelect": "Llista de baixada de components amb caselles de selecció individuals [v].\nCommuteu les caselles de la primera columna per incloure o ometre fitxers específics manualment. Feu clic dret sobre una fila per obrir el seu article KB o copiar l'URL de baixada.\n\nExemple: Desmarqueu SSMS manualment si no necessiteu eines de gestió SQL en aquest amfitrió.",
       "ExtractShowAll": "Mostra els paquets que ja estan desempaquetats i llestos juntament amb els que encara s'han d'extreure.\nDesmarcat per defecte per mantenir la vista centrada en els elements pendents de preparació.\n\nExemple: Marqueu-ho per auditar les carpetes de destinació i l'estat de disponibilitat de tots els instal·ladors desempaquetats.",
       "AutoLogon": "Inicia sessió automàticament amb el compte del Windows actual després dels reinicis requerits per les actualitzacions del Windows, la promoció d'AD DS i el SharePoint Setup.\nEstableix temporalment Winlogon AutoAdminLogon durant la instal·lació i ho neteja automàticament en acabar per a execucions desateses de principi a fi.\n\nExemple: Activeu-ho en màquines virtuals (el Mode 3 necessita diversos reinicis), introduïu la contrasenya del compte actual al costat i deixeu que la instal·lació s'executi sola.",
-      "AutoLogonPassword": "Contrasenya de l'usuari del Windows amb sessió iniciada actualment, utilitzada exclusivament pel mecanisme AutoLogon durant els reinicis de la instal·lació.\nHa de coincidir amb la contrasenya actual del Windows de l'usuari interactiu actiu.\n\nExemple: Contrasenya de sp-install o Administrator (p. ex., q1! en una VM de laboratori).",
+      "AutoLogonPassword": "Contrasenya de l'usuari del Windows amb sessió iniciada actualment, utilitzada exclusivament pel mecanisme AutoLogon durant els reinicis de la instal·lació.\nHa de coincidir amb la contrasenya actual del Windows de l'usuari interactiu actiu.\n\nExemple: Contrasenya de sp-installer o Administrator (p. ex., q1! en una VM de laboratori).",
       "InstallStepsSelect": "Columna de selecció de passos d'instal·lació [v].\nMarqueu o desmarqueu passos per incloure'ls a l'execució (les dependències obligatòries es marquen automàticament i els passos ja completats s'ometen). Feu clic a la capçalera [v] per commutar tots els passos alhora.\n\nExemple: Desmarqueu SSMS o ULS Viewer si no necessiteu eines d'administració en aquest servidor.",
       "WizardRunLive": "Executa PSConfig i les ordres de manteniment en directe dins la Pestanya 2 d'aquesta finestra amb progrés en temps real i anàlisi automàtica d'errors de PSCDiagnostics.\nDesmarqueu-ho per iniciar PSConfig.exe en una finestra de consola clàssica separada.\n\nExemple: Marcat (recomanat) per al seguiment dels passos 1–10 i el diagnòstic instantani de la causa arrel.",
       "WizardOpNewFarm": "Crea una granja de servidors SharePoint completament nova (psconfig -cmd configdb -create).\nAprovisiona una nova base de dades de configuració (SharePoint_Config) i la BD de contingut de l'Administració central al SQL Server de destinació. Utilitzeu-ho al primer servidor d'una granja.\n\nExemple: Configuració inicial d'una nova Granja d'un sol servidor en Mode 3 o el primer node d'una granja multiservidor.",
@@ -1466,7 +1493,7 @@
       "WizardCaAuth": "Proveïdor d'autenticació del Windows per a l'Administració central (NTLM o Negotiate/Kerberos).\nNTLM funciona immediatament sense SPN. Negotiate (Kerberos) ofereix més seguretat i delegació, però requereix SPN HTTP vàlids a Active Directory.\n\nExemple: NTLM (opció per defecte més segura) o Negotiate (Kerberos) en entorns estrictes amb Kerberos habilitat.",
       "WizardSkipHelp": "Omet «psconfig -cmd helpcollections -installall» (instal·lació de les col·leccions d'ajuda integrades del SharePoint).\nEstalvia aproximadament 1–3 minuts durant la configuració de la granja. Pràctic per reconstruir laboratoris ràpidament; deixeu-ho desmarcat a producció.\n\nExemple: Marcat per a màquines virtuals de proves ràpides; desmarcat per a desplegaments complets de producció.",
       "WizardSaveJson": "Desa els paràmetres de configuració de la granja en un fitxer de respostes JSON reutilitzable (sp_farm_config.json) al directori d'estat.\nPermet tornar a carregar els mateixos noms de BD, ports i comptes més endavant mitjançant «Carrega JSON...».\n\nExemple: Marcat en estandarditzar desplegaments repetibles a desenvolupament, preproducció i producció.",
-      "AccInstall": "Compte d'instal·lació (Setup Account, p. ex., sp-install) utilitzat per executar SharePoint Setup, PSConfig i administració amb PowerShell.\n\nParàmetres addicionals del compte (a més de l'usuari AD per defecte):\n• AD: PasswordNeverExpires, CannotChangePassword; amb Kerberos: TrustedForDelegation + xifratge AES128/AES256/RC4 (SharePoint OU).\n• Grups del Windows: Administrators locals, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: inici de sessió de Windows + rols dbcreator i securityadmin (també sysadmin al laboratori del Mode 3).\n• SharePoint: Administrador principal de la col·lecció de llocs per defecte per al lloc arrel (manteniu-lo separat dels AppPools d'IIS).\n\nExemple: SPFARM\\sp-install (Mode 3) o CORP\\sp-install (Mode 1).",
+      "AccInstall": "Compte d'instal·lació (Setup Account, p. ex., sp-installer) utilitzat per executar SharePoint Setup, PSConfig i administració amb PowerShell.\n\nParàmetres addicionals del compte (a més de l'usuari AD per defecte):\n• AD: PasswordNeverExpires, CannotChangePassword; amb Kerberos: TrustedForDelegation + xifratge AES128/AES256/RC4 (SharePoint OU).\n• Grups del Windows: Administrators locals, WSS_ADMIN_WPG, WSS_WPG, Performance Monitor Users, Performance Log Users.\n• SQL Server: inici de sessió de Windows + rols dbcreator i securityadmin (també sysadmin al laboratori del Mode 3).\n• SharePoint: Administrador principal de la col·lecció de llocs per defecte per al lloc arrel (manteniu-lo separat dels AppPools d'IIS).\n\nExemple: SPFARM\\sp-installer (Mode 3) o CORP\\sp-installer (Mode 1).",
       "AccAppPool": "Identitat del grup d'aplicacions web d'IIS (p. ex., sp-apppool) que executa els processos de treball w3wp.exe per servir els llocs del SharePoint als usuaris finals.\n\nParàmetres addicionals del compte (a més de l'usuari AD per defecte):\n• AD: PasswordNeverExpires, CannotChangePassword; amb Kerberos: TrustedForDelegation, AES128/AES256/RC4 i SPN HTTP/<host> + HTTP/<host>.<domain> (SharePoint OU).\n• Grups del Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (exclòs explícitament d'Administrators i WSS_ADMIN_WPG).\n• SQL Server: inici de sessió de Windows (CONNECT SQL al Mode 1; sysadmin al laboratori del Mode 3) + db_owner a les BD de contingut (atorgat pel SharePoint).\n• SharePoint: registrat com a compte gestionat (SPManagedAccount).\n\nExemple: SPFARM\\sp-apppool (separa els processos de contingut web dels privilegis d'administració de la granja).",
       "AccServices": "Identitat del grup d'aplicacions de serveis del SharePoint (p. ex., sp-services) que executa MMS, Secure Store, BDC, App Management i User Profile Service.\n\nParàmetres addicionals del compte (a més de l'usuari AD per defecte):\n• AD: PasswordNeverExpires, CannotChangePassword; amb Kerberos: TrustedForDelegation + xifratge AES128/AES256/RC4 (SharePoint OU).\n• Grups del Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (exclòs explícitament d'Administrators i WSS_ADMIN_WPG).\n• SQL Server: inici de sessió de Windows (CONNECT SQL al Mode 1; sysadmin al laboratori del Mode 3).\n• SharePoint: registrat com a compte gestionat per al grup «SharePoint Web Services Default».\n\nExemple: SPFARM\\sp-services (bona pràctica de separació respecte a sp-apppool i sp-farm).",
       "AccSearch": "Compte dedicat del servei de cerca SharePoint Search (p. ex., sp-search) per als serveis OSearch / Host Controller i el grup d'aplicacions de Search.\n\nParàmetres addicionals del compte (a més de l'usuari AD per defecte):\n• AD: PasswordNeverExpires, CannotChangePassword; amb Kerberos: TrustedForDelegation + xifratge AES128/AES256/RC4 (SharePoint OU).\n• Grups del Windows: WSS_WPG, Performance Monitor Users, Performance Log Users (exclòs explícitament d'Administrators i WSS_ADMIN_WPG).\n• SQL Server: inici de sessió de Windows (CONNECT SQL al Mode 1; sysadmin al laboratori del Mode 3).\n• SharePoint: registrat com a compte gestionat, assignat a Search Service i a «SharePoint Search Service Pool».\n\nExemple: SPFARM\\sp-search (aïlla les càrregues de cerca d'altres aplicacions de serveis).",
@@ -1492,7 +1519,7 @@
       "WizardWaAuth": "Mode d'autenticació d'usuaris per a la nova aplicació web.\n• Claims NTLM — estàndard recomanat (funciona immediatament sense SPN).\n• Claims Kerberos (Negotiate) — màxima seguretat i delegació, requereix SPN HTTP.\n• Classic NTLM — mode antic només per a SP 2010.\n\nExemple: Claims NTLM (el més habitual) o Claims Kerberos en dominis configurats amb Kerberos.",
       "WizardWaDb": "Nom de la base de dades de contingut (Content Database) al SQL Server que emmagatzema tots els documents, llistes i pàgines d'aquesta aplicació web.\n\nExemple: WSS_Content (per defecte), WSS_Content_Intranet o SP_Content_Portal80.",
       "WizardSiteTitle": "Títol visible de la col·lecció de llocs arrel mostrat a la capçalera del portal i a la pestanya del navegador.\nEs pot canviar en qualsevol moment més endavant a la configuració del lloc.\n\nExemple: SharePoint Intranet, Corporate Portal o SP2013 Lab.",
-      "WizardSiteAdmin1": "Administrador principal de la col·lecció de llocs (Primary Site Collection Administrator) amb control total sobre el nou lloc arrel.\nNormalment és el compte d'instal·lació (sp-install) o un administrador del SharePoint en format DOMAIN\\user.\n\nExemple: SPFARM\\sp-install o CORP\\john.doe.",
+      "WizardSiteAdmin1": "Administrador principal de la col·lecció de llocs (Primary Site Collection Administrator) amb control total sobre el nou lloc arrel.\nNormalment és el compte d'instal·lació (sp-installer) o un administrador del SharePoint en format DOMAIN\\user.\n\nExemple: SPFARM\\sp-installer o CORP\\john.doe.",
       "WizardSiteAdmin2": "Administrador secundari opcional de la col·lecció de llocs.\nRecomanat a producció en cas que el compte principal quedi blocat o no estigui disponible; es pot deixar en blanc en laboratoris.\n\nExemple: En blanc en laboratoris, o SPFARM\\Administrator / CORP\\sp-admin2 a producció.",
       "WizardSiteTemplate": "Plantilla inicial per a la col·lecció de llocs arrel que defineix el disseny, les biblioteques i les funcions activades.\n• STS#0 — Lloc d'equip clàssic (admès a totes les versions SP 2010–SE).\n• STS#3 / SITEPAGEPUBLISHING#0 — Plantilles modernes (SP 2019 / SE).\n• BLANKINTERNET#0 / BDR#0 / ENTERWIKI#0 — Publicació, Centre de documents, Wiki (SharePoint Server).\n\nExemple: STS#0 - Team Site (Classic) per a SP 2010–2016, o STS#3 per a SP 2019/SE.",
       "WizardSiteLang": "Idioma de la interfície (LCID) de la col·lecció de llocs arrel acabada de crear.\nNota: L'idioma seleccionat ja ha d'estar instal·lat al SharePoint (com a idioma base o com a Language Pack), altrament la creació del lloc fallarà.\n\nExemple: 1033 - English (en-US) (sempre disponible) o 1027 - Català (ca-ES) després d'instal·lar el paquet d'idioma català.",
@@ -1503,7 +1530,7 @@
       "AdDomainNetBios": "Nom curt NetBIOS del domini d'Active Directory (màx. 15 caràcters, majúscules, sense punts), utilitzat en inicis de sessió DOMAIN\\user.\nQualsevol canvi actualitza automàticament el prefix a tots els camps de compte del SharePoint i SQL inferiors (independentment de quines OU niades d'AD allotgin els comptes).\n\nExemple: SPFARM (per a spfarm.local) o CORP (per a corp.company.local).",
       "AdPromoteDc": "Instal·la Active Directory Domain Services (AD DS) + DNS i promociona automàticament aquest servidor a controlador de domini (DC) al Mode 3 quan actualment es troba en un WORKGROUP.\nDesmarqueu-ho només si teniu previst unir primer el servidor manualment a un domini AD extern existent.\n\nExemple: Marcat per a laboratoris autònoms del Mode 3 (activa 1 reinici automàtic després de la promoció a DC).",
       "AdDsrmPassword": "Contrasenya d'administrador del mode de restauració de serveis de directori (DSRM) necessària en promocionar un controlador de domini (DC).\nS'utilitza només durant l'arrencada de recuperació d'AD (independent dels inicis de sessió habituals del domini). Ha de complir les regles de complexitat del Windows (8+ caràcters, majúscula/minúscula/dígit/símbol).\n\nExemple: Pa$$w0rd (en laboratoris) o una contrasenya de recuperació robusta desada en caixa forta.",
-      "AccountsPassword": "Contrasenya inicial utilitzada en aprovisionar els comptes de servei d'AD (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) i passada a la configuració de la granja.\nA producció, definiu contrasenyes úniques per a cada compte o utilitzeu gMSA on s'admeti.\n\nExemple: q1! (contrasenya de laboratori per defecte a l'AD local del Mode 3) o una contrasenya corporativa conforme a la política.",
+      "AccountsPassword": "Contrasenya inicial utilitzada en aprovisionar els comptes de servei d'AD (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine, sql-agent) i passada a la configuració de la granja.\nA producció, definiu contrasenyes úniques per a cada compte o utilitzeu gMSA on s'admeti.\n\nExemple: q1! (contrasenya de laboratori per defecte a l'AD local del Mode 3) o una contrasenya corporativa conforme a la política.",
       "UseSqlGmsa": "Configura SQL Server Engine i Agent perquè s'executin sota comptes de servei gestionats de grup (gMSA acabats en «$», p. ex., SPFARM\\sql-engine$) amb rotació automàtica de contrasenyes a AD.\nRequereix Active Directory (WS 2012+) i una clau arrel KDS (KDS Root Key). Elimina el manteniment manual de contrasenyes dels serveis SQL.\n\nExemple: Activeu-ho en entorns AD reforçats per a contrasenyes SQL sense intervenció; deixeu-ho desmarcat en laboratoris senzills.",
       "SpAuthMode": "Protocol d'autenticació del Windows de destinació per a les aplicacions web del SharePoint i els diagnòstics.\n• NTLM — configuració més senzilla, no requereix SPN ni delegació.\n• Kerberos (Negotiate) — menor càrrega al DC i admet delegació de doble salt (double-hop) cap a SQL/BI; requereix SPN HTTP.\n\nExemple: NTLM per a una configuració ràpida, o Kerberos (Negotiate) quan s'utilitzen connexions delegades de BI/SQL.",
       "SqlAuthMode": "Protocol d'autenticació de destinació per a les connexions del SharePoint al SQL Server.\nQuan s'estableix a Kerberos, l'eina verifica/registra SPN MSSQLSvc a sql-engine i comprova sys.dm_exec_connections al SQL per a auth_scheme = KERBEROS.\n\nExemple: NTLM (per a SQL local al mateix servidor) o Kerberos (recomanat per a servidors SQL remots al domini).",
@@ -1521,11 +1548,11 @@
       "DlLangList": "Llista seleccionable de paquets d'idioma del SharePoint.\nFeu clic a qualsevol fila per activar o desactivar la baixada d'aquest Language Pack juntament amb les seves Proofing Tools.\n\nExemple: Marqueu Català (ca-ES) i Alemany (de-DE), i després feu clic a «Aplica i tanca».",
       "ElevAdminUser": "Nom de compte amb privilegis d'Administrator local utilitzat per elevar (UAC) el procés de l'instal·lador.\nAdmet tant la sintaxi local (.\\Administrator) com de domini (DOMAIN\\user).\n\nExemple: .\\Administrator (administrador local) o SPFARM\\Administrator (administrador de domini).",
       "ElevAdminPass": "Contrasenya del compte Windows Administrator especificat anteriorment, utilitzada exclusivament per iniciar el procés elevat.\n\nExemple: Contrasenya de l'Administrator local (p. ex., q1! en una VM de laboratori).",
-      "SharePointAdOu": "Unitat organitzativa (OU) d'Active Directory de destinació on es crearan els NOUS comptes de servei del SharePoint (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nAdmet camins d'OU niats a qualsevol nivell (p. ex., OU=SharePoint,OU=ServiceAccounts) o DN complets. Els comptes existents es detecten a tot el subarbre del domini i no es mouen mai de les seves OU ni grups de seguretat actuals.\n\nExemple: OU=SharePoint,OU=ServiceAccounts o OU=SP2013,OU=Apps,OU=ServiceAccounts.",
+      "SharePointAdOu": "Unitat organitzativa (OU) d'Active Directory de destinació on es crearan els NOUS comptes de servei del SharePoint (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl).\nAdmet camins d'OU niats a qualsevol nivell (p. ex., OU=SharePoint,OU=ServiceAccounts) o DN complets. Els comptes existents es detecten a tot el subarbre del domini i no es mouen mai de les seves OU ni grups de seguretat actuals.\n\nExemple: OU=SharePoint,OU=ServiceAccounts o OU=SP2013,OU=Apps,OU=ServiceAccounts.",
       "SqlAdOu": "Unitat organitzativa (OU) o contenidor separat d'Active Directory per als NOUS comptes de servei de SQL Server (sql-engine / sql-agent, estàndard o gMSA) — independent dels comptes del SharePoint.\nAdmet OU niades i el contenidor integrat de gMSA (CN=Managed Service Accounts). Els comptes SQL existents a qualsevol OU es detecten automàticament mitjançant cerca a tot el subarbre del domini.\n\nExemple: OU=SQL,OU=ServiceAccounts, OU=Databases,OU=Infra o CN=Managed Service Accounts.",
-      "BtnAccountsKerberos": "Obre la finestra de configuració dedicada al domini d'Active Directory (FQDN, NetBIOS, OU niades separades per al SharePoint i SQL), tots els comptes de servei (sp-install, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), contrasenyes, frase de contrasenya de la granja i diagnòstics NTLM / Kerberos (SPN).\n\nExemple: Feu-hi clic abans d'instal·lar al Mode 1 o al Mode 3 per personalitzar el domini AD, els camins d'OU, els noms/contrasenyes dels comptes, activar SQL gMSA o canviar l'autenticació a Kerberos.",
-      "AccKerbBtnVerify": "Executa una comprovació de diagnòstic només de lectura (NO fa cap canvi a AD, SQL, al registre ni als fitxers de configuració) amb els valors actuals del formulari i mostra un informe [PASS]/[WARN]/[FAIL] a dalt.\n\nComprova:\n• domini AD, DNS, funcions AD DS/DNS (Mode 3) i KDS Root Key (gMSA),\n• existència, estat habilitat i inici de sessió amb contrasenya dels 8 comptes a AD (més Admin local a sp-install i no-admin a sp-crawl),\n• DisableLoopbackCheck, connectivitat SQL en directe i rols SQL (dbcreator/securityadmin/sysadmin),\n• SPN (MSSQLSvc/*, HTTP/*), SPN duplicats (setspn -X) i auth_scheme SQL en directe (NTLM/KERBEROS).\n\nExemple: Feu-hi clic després d'editar comptes, contrasenyes o canviar a Kerberos per comprovar què passa i què falta abans de desar.",
-      "AccKerbBtnProvision": "Desa la configuració actual a sp_accounts_config.json, aprovisiona immediatament Windows/AD/SQL i torna a executar automàticament la verificació completa (manté oberta aquesta finestra).\n\nAccions realitzades:\n• Registre: estableix DisableLoopbackCheck=1 i DisableStrictNameChecking=1,\n• AD (quan està unit a domini): crea la KDS Root Key que falti (gMSA/DC), les OU que faltin, usuaris de servei o comptes SQL gMSA i delegació/xifratge Kerberos (excloent sp-crawl); els comptes existents romanen a les seves OU,\n• Grups del Windows: afegeix sp-install i sp-farm a Administrators i els comptes SP corresponents a WSS_WPG/WSS_ADMIN_WPG,\n• SPN i SQL: registra MSSQLSvc/* i HTTP/* (Kerberos) i, si SQL és accessible, crea inicis de sessió i atorga rols (dbcreator/securityadmin; també sysadmin al Mode 3).\n\nEn WORKGROUP només desa la configuració (la promoció a DC i l'aprovisionament s'executen al Pas 1 del Mode 3). Desactivat al Mode 2.\n\nExemple: Feu-hi clic en un servidor unit a domini (Mode 1, o Mode 3 després de la promoció a DC) per crear immediatament els comptes AD, SPN i inicis de sessió SQL que faltin.",
+      "BtnAccountsKerberos": "Obre la finestra de configuració dedicada al domini d'Active Directory (FQDN, NetBIOS, OU niades separades per al SharePoint i SQL), tots els comptes de servei (sp-installer, sp-farm, sp-apppool, sp-services, sp-search, sp-crawl, sql-engine/gMSA, sql-agent/gMSA), contrasenyes, frase de contrasenya de la granja i diagnòstics NTLM / Kerberos (SPN).\n\nExemple: Feu-hi clic abans d'instal·lar al Mode 1 o al Mode 3 per personalitzar el domini AD, els camins d'OU, els noms/contrasenyes dels comptes, activar SQL gMSA o canviar l'autenticació a Kerberos.",
+      "AccKerbBtnVerify": "Executa una comprovació de diagnòstic només de lectura (NO fa cap canvi a AD, SQL, al registre ni als fitxers de configuració) amb els valors actuals del formulari i mostra un informe [PASS]/[WARN]/[FAIL] a dalt.\n\nComprova:\n• domini AD, DNS, funcions AD DS/DNS (Mode 3) i KDS Root Key (gMSA),\n• existència, estat habilitat i inici de sessió amb contrasenya dels 8 comptes a AD (més Admin local a sp-installer i no-admin a sp-crawl),\n• DisableLoopbackCheck, connectivitat SQL en directe i rols SQL (dbcreator/securityadmin/sysadmin),\n• SPN (MSSQLSvc/*, HTTP/*), SPN duplicats (setspn -X) i auth_scheme SQL en directe (NTLM/KERBEROS).\n\nExemple: Feu-hi clic després d'editar comptes, contrasenyes o canviar a Kerberos per comprovar què passa i què falta abans de desar.",
+      "AccKerbBtnProvision": "Desa la configuració actual a sp_accounts_config.json, aprovisiona immediatament Windows/AD/SQL i torna a executar automàticament la verificació completa (manté oberta aquesta finestra).\n\nAccions realitzades:\n• Registre: estableix DisableLoopbackCheck=1 i DisableStrictNameChecking=1,\n• AD (quan està unit a domini): crea la KDS Root Key que falti (gMSA/DC), les OU que faltin, usuaris de servei o comptes SQL gMSA i delegació/xifratge Kerberos (excloent sp-crawl); els comptes existents romanen a les seves OU,\n• Grups del Windows: afegeix sp-installer i sp-farm a Administrators i els comptes SP corresponents a WSS_WPG/WSS_ADMIN_WPG,\n• SPN i SQL: registra MSSQLSvc/* i HTTP/* (Kerberos) i, si SQL és accessible, crea inicis de sessió i atorga rols (dbcreator/securityadmin; també sysadmin al Mode 3).\n\nEn WORKGROUP només desa la configuració (la promoció a DC i l'aprovisionament s'executen al Pas 1 del Mode 3). Desactivat al Mode 2.\n\nExemple: Feu-hi clic en un servidor unit a domini (Mode 1, o Mode 3 després de la promoció a DC) per crear immediatament els comptes AD, SPN i inicis de sessió SQL que faltin.",
       "AccKerbBtnSave": "Desa tota la configuració d'aquesta finestra (domini AD, OU, els 8 comptes, contrasenyes, Frase de contrasenya de la granja, gMSA, modes NTLM/Kerberos, instància SQL i amfitrió web) a config\\state\\sp_accounts_config.json, actualitza la finestra principal de l'instal·lador i tanca aquest diàleg.\n\nA diferència d'«Aprovisiona comptes AD, SPN i SQL», NO fa cap canvi a AD, SQL ni al registre ara mateix — els valors desats s'aplicaran automàticament en els passos d'instal·lació següents (AD DS, SQL, PSConfig). Desactivat al Mode 2 (Autònom).\n\nExemple: Feu-hi clic al Mode 3 abans d'iniciar la instal·lació (encara en WORKGROUP) o al Mode 1 quan els comptes AD/SQL ja existeixen i només voleu desar-los per a l'instal·lador.",
       "AccKerbBtnCancel": "Tanca la finestra de configuració de comptes sense desar els canvis no desats fets als camps del formulari i sense actualitzar els camps de la finestra principal de l'instal·lador.\n\nNota: Si ja havíeu fet clic anteriorment a «Aprovisiona comptes AD, SPN i SQL», aquella configuració ja s'ha desat i els canvis aplicats a AD/SQL/registre no es desfan.\n\nExemple: Feu-hi clic per sortir de la inspecció només de lectura (p. ex., Mode 2 Autònom) o descartar edicions accidentals de noms de compte i contrasenyes.",
       "AccKerbChkRelaxPwd": "Opció voluntària estrictament per a un laboratori aïllat del Mode 3 (controlador de domini AD DS local). Quan està marcada, l'instal·lador pot relaxar la política Default Domain Password Policy del DC local si la contrasenya del compte de servei introduïda no compleix la complexitat d'AD. Desactivada per defecte per seguretat i blocada permanentment al Mode 1 (domini de producció existent).\n\nExemple: Deixeu-ho desmarcat amb una contrasenya segura (p. ex., Pa$$w0rd!2026), o activeu-ho explícitament només en una VM de laboratori temporal del Mode 3.",
@@ -1564,10 +1591,10 @@
       "kb5012170": "Actualització de seguretat per a la base de dades de revocació UEFI Secure Boot DBX al Windows Server 2012 R2. Bloca l'execució de carregadors d'arrencada vulnerables coneguts durant l'inici del sistema.",
       "kb5031419": "Paquet acumulat mensual final de qualitat de seguretat per al Windows Server 2012 R2. Instal·la pegats acumulatius de seguretat i fiabilitat al nucli del SO, IIS, SMB, Kerberos i serveis bàsics del Windows.",
       "kb5029915": "Paquet acumulat de seguretat i qualitat per al .NET Framework 3.5 al Windows Server 2012 R2. Corregeix vulnerabilitats de seguretat i errors d'execució al .NET 3.5 utilitzat per WIF 3.5 i components heretats del SharePoint.",
-      "kb5131083": "Actualització de la pila de serveis (SSU) 2026-11 per al Windows Server 2016 que actualitza el motor de manteniment del Windows (CBS). S'ha d'aplicar abans de la darrera actualització acumulativa per a una instal·lació fiable.",
-      "kb5131291": "Actualització acumulativa 2026-11 per al Windows Server 2016. Instal·la totes les correccions acumulatives de seguretat i qualitat per al nucli del Windows, IIS, AD DS, Kerberos i xarxa.",
+      "kb5134638": "Actualització de la pila de serveis (SSU) 2026-12 per al Windows Server 2016 que actualitza el motor de manteniment del Windows (CBS). S'ha d'aplicar abans de la darrera actualització acumulativa per a una instal·lació fiable.",
+      "kb5143581": "Actualització acumulativa 2026-12 per al Windows Server 2016. Instal·la totes les correccions acumulatives de seguretat i qualitat per al nucli del Windows, IIS, AD DS, Kerberos i xarxa.",
       "kb5005112": "Actualització pont de la pila de serveis (Bridge SSU) per al Windows Server 2019. Pas previ obligatori que permet a les imatges noves de WS2019 instal·lar actualitzacions acumulatives recents modernes (LCU).",
-      "kb5136490": "Actualització acumulativa 2026-11 per al Windows Server 2019. Aplica totes les millores acumulatives de seguretat i fiabilitat al nucli del SO, IIS, Kerberos i Active Directory.",
+      "kb5143582": "Actualització acumulativa 2026-12 per al Windows Server 2019. Aplica totes les millores acumulatives de seguretat i fiabilitat al nucli del SO, IIS, Kerberos i Active Directory.",
       "kb974405": "Instal·la Windows Identity Foundation (WIF) per al Windows 7 SP1 x64 (l'equivalent client de la característica WIF del servidor). Proporciona l'autenticació basada en notificacions (Claims) requerida per SharePoint 2010/2013.",
       "kb976462": "Correcció urgent de WCF Data Services per al Windows 7 SP1 x64 requerida per SharePoint 2010. Habilita el funcionament correcte dels serveis de dades REST/OData (ListData.svc) en instal·lacions de desenvolupament sobre Windows 7.",
       "kb4490628": "Actualització pont de la pila de serveis (Bridge SSU) 2019-03 per al Windows 7 SP1 x64. Requisit previ necessari abans d'instal·lar la compatibilitat de signatura de codi SHA-2 i paquets posteriors.",
@@ -1581,18 +1608,18 @@
       "install-netfx48": "Instal·la l'entorn d'execució Microsoft .NET Framework 4.8 fora de línia. Proporciona compatibilitat completa amb TLS 1.2, API modernes per a PowerShell/SSMS/SQL Server i el CLR actualitzat requerit pel SharePoint.",
       "kb3191564": "Instal·la Windows Management Framework 5.1 (PowerShell 5.1) al Windows Server 2012 R2 i Windows 8.1. Proporciona el motor modern de PowerShell necessari per a l'automatització de l'instal·lador i els scripts d'administració de la granja.",
       "kb5031003": "Paquet acumulat final de seguretat i qualitat per al .NET Framework 4.8 al Windows Server 2012 R2. Aplica pegats acumulatius de seguretat i fiabilitat per a CLR i ASP.NET.",
-      "kb5127684": "Actualització acumulativa 2026-10 per al .NET Framework 4.8 al Windows Server 2016. Actualitza els entorns d'execució .NET 4.8 i ASP.NET amb les darreres correccions de seguretat i fiabilitat.",
-      "kb5127685": "Actualització acumulativa 2026-10 per al .NET Framework 3.5 i 4.8 al Windows Server 2019. Ofereix correccions acumulatives de seguretat i qualitat per a tots dos entorns .NET utilitzats pel SharePoint.",
+      "kb5137295": "Actualització acumulativa 2026-12 per al .NET Framework 4.8 al Windows Server 2016. Actualitza els entorns d'execució .NET 4.8 i ASP.NET amb les darreres correccions de seguretat i fiabilitat.",
+      "kb5137289": "Actualització acumulativa 2026-12 per al .NET Framework 3.5 i 4.8 al Windows Server 2019. Ofereix correccions acumulatives de seguretat i qualitat per a tots dos entorns .NET utilitzats pel SharePoint.",
       "kb4532941": "Paquet acumulat de seguretat i qualitat (2020-01) per al .NET Framework 4.8 al Windows 7 SP1 x64. Corregeix problemes de seguretat i millora l'estabilitat de l'entorn d'execució .NET 4.8.",
       "kb5020878": "Paquet acumulat de seguretat i qualitat (2022-12) per al .NET Framework 4.8 al Windows 8.1 x64. Aplica les correccions finals de seguretat i qualitat a l'entorn d'execució .NET 4.8.",
-      "kb5136487": "Actualització acumulativa 2026-11 per al Windows Server 2022 (21H2). Instal·la pegats acumulatius de seguretat i fiabilitat al nucli del Windows, IIS, Kerberos i Active Directory.",
-      "kb5127687": "Actualització acumulativa 2026-10 per al .NET Framework 3.5 i 4.8 al Windows Server 2022. Actualitza tots dos entorns .NET amb els pegats actuals de seguretat i estabilitat d'ASP.NET i CLR.",
+      "kb5143584": "Actualització acumulativa 2026-12 per al Windows Server 2022 (21H2). Instal·la pegats acumulatius de seguretat i fiabilitat al nucli del Windows, IIS, Kerberos i Active Directory.",
+      "kb5137287": "Actualització acumulativa 2026-12 per al .NET Framework 3.5 i 4.8 al Windows Server 2022. Actualitza tots dos entorns .NET amb els pegats actuals de seguretat i estabilitat d'ASP.NET i CLR.",
       "kb5066791": "Actualització acumulativa 2025-10 per al Windows 10 versió 22H2 x64. Porta el SO client Windows 10 al seu nivell més recent de pegats de seguretat i fiabilitat.",
       "kb5066135": "Actualització acumulativa 2025-10 per al .NET Framework 3.5 i 4.8 al Windows 10 22H2 x64. Proporciona correccions acumulatives de seguretat i qualitat per als entorns d'execució .NET.",
       "kb5043080": "Actualització acumulativa de punt de control 2024-09 (Checkpoint CU) per al Windows 24H2 (WS2025 / Windows 11). Punt de control base obligatori necessari abans d'instal·lar actualitzacions acumulatives 24H2 posteriors.",
-      "kb5136489": "Actualització acumulativa 2026-11 per al Windows Server 2025 (24H2). Instal·la pegats acumulatius de seguretat i qualitat a IIS, AD DS, xarxa i al nucli del SO.",
-      "kb5132061": "Actualització acumulativa 2026-11 per al Windows 11 (24H2 / 25H2) x64. Aplica millores acumulatives de seguretat i fiabilitat al sistema operatiu client.",
-      "kb5127690": "Actualització acumulativa 2026-10 per al .NET Framework 3.5 i 4.8.1 al Windows Server 2025 / Windows 11 24H2. Actualitza tots dos entorns .NET amb els pegats actuals de seguretat i fiabilitat.",
+      "kb5143580": "Actualització acumulativa 2026-12 per al Windows Server 2025 (24H2). Instal·la pegats acumulatius de seguretat i qualitat a IIS, AD DS, xarxa i al nucli del SO.",
+      "kb5143579": "Actualització acumulativa 2026-12 per al Windows 11 (24H2 / 25H2) x64. Aplica millores acumulatives de seguretat i fiabilitat al sistema operatiu client.",
+      "kb5137282": "Actualització acumulativa 2026-12 per al .NET Framework 3.5 i 4.8.1 al Windows Server 2025 / Windows 11 24H2. Actualitza tots dos entorns .NET amb els pegats actuals de seguretat i fiabilitat.",
       "prep-7zip": "Desempaqueta la utilitat d'arxius portàtil 7-Zip (7z.exe) dins d'InstallersUnpacked\\7zip. Els passos de preparació següents se'n serveixen per extreure imatges ISO, paquets EXE autoextraïbles i arxius CAB.",
       "prereq-sqlncli-2008r2": "Instal·la Microsoft SQL Server 2008 R2 SP3 Native Client amb compatibilitat TLS 1.2 (KB4057113). Necessari perquè el SharePoint 2010 es comuniqui de manera segura amb bases de dades SQL Server.",
       "prereq-sqlclr-2008r2": "Instal·la SQL Server 2008 R2 SP3 System CLR Types (tipus de dades SQL geometry, geography i hierarchyid). Requisit previ obligatori per als components d'informes i BI del SharePoint 2010.",
@@ -1617,7 +1644,7 @@
       "prereq-appfabric-cu7": "Instal·la Cumulative Update 7 per a AppFabric 1.1 (KB3092423). Darrera actualització acumulada de Microsoft per a AppFabric que corregeix fuites de memòria, bloquejos de Distributed Cache i problemes de fiabilitat de clúster.",
       "prereq-appfabric-hf": "Instal·la la correcció urgent de Garbage Collection per a AppFabric 1.1 sobre .NET 4.6+ (KB3199763). Evita bloquejos i fallades del servei Distributed Cache quan s'executa sobre .NET Framework 4.6 o 4.8.",
       "prereq-vcredist2012": "Instal·la Microsoft Visual C++ 2012 Update 4 Redistributable (x64). Necessari pels components C++ natius (inclosos els motors de cerca i indexació) a SharePoint Server 2016 i 2019.",
-      "prereq-vcredist-v14": "Instal·la el darrer paquet unificat Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37029.0). Entorn d'execució v14 totalment retrocompatible que substitueix els antics VC++ 2015/2017/2019/2022 per a SharePoint Server 2016, 2019 i SE amb les correccions de seguretat actuals i sense conflictes amb SQL Server.",
+      "prereq-vcredist-v14": "Instal·la el darrer paquet unificat Microsoft Visual C++ v14 Redistributable (2015–2026, x64 — 14.52.37025.0). Entorn d'execució v14 totalment retrocompatible que substitueix els antics VC++ 2015/2017/2019/2022 per a SharePoint Server 2016, 2019 i SE amb les correccions de seguretat actuals i sense conflictes amb SQL Server.",
       "install-adds-environment": "Configura l'entorn d'Active Directory del Mode 3: promociona aquest amfitrió a controlador de domini d'un nou bosc AD DS + DNS, crea la clau arrel KDS (per a gMSA), crea les OU i els comptes de servei del SharePoint/SQL i registra els SPN de Kerberos.",
       "prep-sql-installer": "Extreu el suport d'instal·lació baixat o la imatge ISO de Microsoft SQL Server dins d'InstallersUnpacked, preparant els fitxers per a la instal·lació desatesa de la instància local SHAREPOINT.",
       "sql-install": "Executa una instal·lació desatesa de la instància local de Microsoft SQL Server (SHAREPOINT) mitjançant el SETUP.INI generat (ordenació Latin1_General_CI_AS_KS_WS, TCP/IP habilitat, comptes de servei configurats i SQL Agent opcional).",

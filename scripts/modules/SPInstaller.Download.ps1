@@ -21,7 +21,7 @@ function Remove-SPNonCatalogItemsFromDl {
 
     $allowedFiles = @{}
     $allowedFiles[".gitkeep"] = $true
-    $allowedFiles["7z2603-x64.exe"] = $true
+    $allowedFiles["7z2607-x64.exe"] = $true
     $allowedFiles["ulsviewer.zip"] = $true
     $allowedFiles["ubersrv_1.cab"] = $true
     $allowedFiles["ubersrv_2.cab"] = $true
@@ -145,7 +145,7 @@ function Remove-SPNonCatalogItemsFromDl {
 function Get-SP7ZipExpectedSha256 {
     [CmdletBinding()]
     param()
-    return "0859C524B8A63551848F0C246ABDDCB1D0B7B656B0FBFE879F8D85E61A9E6EDD"
+    return "8E060D5A418D7F546BFE731676C8ECCF7955F529F17B15A33BF4059200C37E49"
 }
 
 function Get-SP7ZipToolPath {
@@ -250,7 +250,7 @@ function Ensure-SP7ZipTool {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory = $true)][string]$ProjectRoot,
-        [string]$DownloadUrl = "https://www.7-zip.org/a/7z2603-x64.exe",
+        [string]$DownloadUrl = "https://github.com/ip7z/7zip/releases/download/26.07/7z2607-x64.exe",
         [string]$ExpectedSha256 = ""
     )
     $existing = Get-SP7ZipToolPath -ProjectRoot $ProjectRoot
@@ -258,7 +258,7 @@ function Ensure-SP7ZipTool {
 
     $sha = if (-not [string]::IsNullOrWhiteSpace($ExpectedSha256)) { $ExpectedSha256 } else { Get-SP7ZipExpectedSha256 }
     $dlDir = Join-Path $ProjectRoot "DL\prerequisities-2013"
-    $installerPath = Join-Path $dlDir "7z2603-x64.exe"
+    $installerPath = Join-Path $dlDir "7z2607-x64.exe"
     $needDl = $true
     if (Test-Path -LiteralPath $installerPath) {
         try {

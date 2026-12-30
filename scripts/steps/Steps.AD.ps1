@@ -239,11 +239,13 @@ function Ensure-SPDomainControllerSearchAndWpgPermissions {
 
 function Invoke-InstallAdEnvironmentAndAccounts {
     Write-InstallLog "Configuring Active Directory environment, KDS Root Key, service accounts, and SPNs (Single-Server Farm)..." "Info"
-    $accScript = Join-Path $ScriptDir "scripts\Show-SPAccountsKerberosGUI.ps1"
-    if (Test-Path -LiteralPath $accScript) {
-        . $accScript
-    } else {
-        throw "Accounts & Kerberos/NTLM configuration module not found: $accScript"
+    $accMod = Join-Path $ScriptDir "scripts\modules\SPInstaller.Accounts.ps1"
+    if (-not (Get-Command Get-SPAccountsConfiguration -ErrorAction SilentlyContinue)) {
+        if (Test-Path -LiteralPath $accMod) {
+            . $accMod
+        } else {
+            throw "Accounts & Kerberos/NTLM backend module not found: $accMod"
+        }
     }
 
     $accCfg = try { Get-SPAccountsConfiguration -RootPath $ScriptDir -Mode "3" } catch { Get-SPAccountsConfiguration }
@@ -413,7 +415,7 @@ function Invoke-InstallAdEnvironmentAndAccounts {
         $targetFarmAcct = if ($accCfg -and -not [string]::IsNullOrWhiteSpace($accCfg.FarmAccount)) { [string]$accCfg.FarmAccount } else { "$netBios\sp-farm" }
         $targetFarmPwd  = if ($accCfg -and -not [string]::IsNullOrWhiteSpace($accCfg.AccountPassword)) { [string]$accCfg.AccountPassword } else { "q1!" }
         $targetPhrase   = if ($accCfg -and -not [string]::IsNullOrWhiteSpace($accCfg.FarmPassphrase)) { [string]$accCfg.FarmPassphrase } else { 'Pa$$w0rd' }
-        $targetSqlAlias = "sql-single-server-farm (localhost\SHAREPOINT)"
+        $targetSqlAlias = "sql-server (localhost\SHAREPOINT)"
 
         $syncDcAutoResumeState = {
             $script:detectedUser = $targetResumeAdmin
@@ -600,7 +602,7 @@ function Invoke-InstallAdEnvironmentAndAccounts {
             $curModeLinesAd = if (Test-Path -LiteralPath $InstallModeFile) { try { [System.IO.File]::ReadAllLines($InstallModeFile, [System.Text.Encoding]::UTF8) } catch { @() } } else { @() }
             $curFarmUsrAd = if ($curModeLinesAd.Count -gt 2) { $curModeLinesAd[2].Trim() } else { "" }
             if ([string]::IsNullOrWhiteSpace($curFarmUsrAd) -or $curFarmUsrAd -eq "NT AUTHORITY\NetworkService" -or $curFarmUsrAd -match '^(?:\.|' + [regex]::Escape([string]$env:COMPUTERNAME) + ')\\') {
-                $updSrvAd = if ($curModeLinesAd.Count -gt 1 -and -not [string]::IsNullOrWhiteSpace($curModeLinesAd[1])) { $curModeLinesAd[1].Trim() } else { "sql-single-server-farm (localhost\SHAREPOINT)" }
+                $updSrvAd = if ($curModeLinesAd.Count -gt 1 -and -not [string]::IsNullOrWhiteSpace($curModeLinesAd[1])) { $curModeLinesAd[1].Trim() } else { "sql-server (localhost\SHAREPOINT)" }
                 $updUsrAd = [string]$accCfg.FarmAccount
                 $updPwdAd = if ($curModeLinesAd.Count -gt 3 -and -not [string]::IsNullOrWhiteSpace($curModeLinesAd[3])) { [string]$curModeLinesAd[3] } else { [string]$accCfg.AccountPassword }
                 $updPhrAd = if ($curModeLinesAd.Count -gt 4 -and -not [string]::IsNullOrWhiteSpace($curModeLinesAd[4])) { [string]$curModeLinesAd[4] } else { [string]$accCfg.FarmPassphrase }
@@ -643,7 +645,7 @@ function Invoke-ChooseInstallMode {
         Write-InstallLog "Waiting for installation architecture selection in dialog window (default: mode $preselectedMode)..." "Info"
         if ($script:GUIController) { $script:GUIController.SetSubProgressMarquee("Waiting for installation architecture selection...") }
         $targetComp = "localhost\SHAREPOINT"
-        $defaultCompleteSrv = "sql-complete ($targetComp)"
+        $defaultCompleteSrv = "sql-server ($targetComp)"
         $guiConfig = Show-InstallModeDialog -DefaultMode $preselectedMode -DefaultServer $defaultCompleteSrv -DefaultUser $detectedUser -OriginalUser $detectedUser -DefaultLanguage $script:CurrentSelectedLanguage
         if ($guiConfig -and $guiConfig.Action -eq "OK") {
             $installMode = $guiConfig.InstallMode
@@ -710,7 +712,8 @@ function Show-SharePointConfigDialog {
         [string]$EditionCode = "",
         [string]$DefaultServerRole = "",
         [Nullable[bool]]$ExistingFarmDetected = $null,
-        [string]$LogDir = ""
+        [string]$LogDir = "",
+        [switch]$PreConfigMode
     )
 
     $toolsDir = Join-Path $ScriptDir "scripts"
